@@ -1,5 +1,5 @@
 // Offline support for the standalone web build (node build.mjs web). The cache name changes with every build.
-const CACHE = "melachot-1794860077296";
+const CACHE = "melachot-1795950992746";
 const CORE = ["./", "manifest.webmanifest", "favicon-48.png", "icon-192.png"];
 
 self.addEventListener("install", (e) => {
@@ -38,6 +38,9 @@ self.addEventListener("fetch", (e) => {
     );
     return;
   }
+  // teacher narration (media/aud-*.mp3): cached on use like images, but audio is fetched with HTTP Range requests
+  // (the player asks for "bytes=0-", then for later bytes when the student seeks or resumes), so it gets its own path
+  if (/\/media\/aud-[^/]+\.mp3$/i.test(url.pathname)) { e.respondWith(audio(e, req, url)); return; }
   // only the app page itself is stored as "./" (a media file opened in its own tab must never replace it)
   if (req.mode === "navigate" && !/\/(media|src-img)\//.test(url.pathname)) {
     // the page: network first, so a new version appears as soon as the student is online; cached copy when offline
@@ -62,3 +65,53 @@ self.addEventListener("fetch", (e) => {
     }))
   );
 });
+
+// Audio with Range support, one download per file:
+//  - cached (the whole file): a Range request gets a 206 slice of it (Content-Range, Accept-Ranges), so seeking works offline;
+//    a request without Range gets the whole file (200).
+//  - not cached, request from the start ("bytes=0-" or no Range): the whole file is fetched once, without Range, and streamed
+//    to the player while a copy goes into the cache. The player gets it as "206 bytes 0-(n-1)/n" when it asked for a range
+//    and the size is known, so it stays seekable; the stream starts playing at once (no waiting for the full download).
+//  - not cached, a range in the middle (seeking before the copy is complete, Safari's first "bytes=0-1" probe): passed to the
+//    network as it is, and not cached (a 206 can never be stored as the file).
+// Offline and not cached: the fetch fails, the player reports an error, and the app says so and skips to the next part.
+function parseRange(h, size) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec((h || "").trim());
+  if (!m || (m[1] === "" && m[2] === "")) return null;
+  let start, end;
+  if (m[1] === "") { start = Math.max(0, size - Number(m[2])); end = size - 1; }
+  else { start = Number(m[1]); end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1); }
+  return start <= end && start < size ? { start, end } : { bad: true };
+}
+const AUD_LOADING = new Set();
+async function audio(e, req, url) {
+  const key = url.origin + url.pathname;
+  const range = req.headers.get("range");
+  const hit = await caches.match(key);
+  if (hit) {
+    if (!range) return hit;
+    const blob = await hit.blob();
+    const r = parseRange(range, blob.size);
+    if (!r) return new Response(blob, { status: 200, headers: { "Content-Type": hit.headers.get("Content-Type") || "audio/mpeg", "Content-Length": String(blob.size), "Accept-Ranges": "bytes" } });
+    if (r.bad) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + blob.size } });
+    return new Response(blob.slice(r.start, r.end + 1), {
+      status: 206,
+      headers: { "Content-Type": hit.headers.get("Content-Type") || "audio/mpeg", "Content-Range": "bytes " + r.start + "-" + r.end + "/" + blob.size, "Content-Length": String(r.end - r.start + 1), "Accept-Ranges": "bytes" }
+    });
+  }
+  const fromStart = !range || /^bytes=0-\s*$/.test(range.trim());
+  // one full download per file: while it runs, other requests for the same file go to the network as they are
+  if (!fromStart || AUD_LOADING.has(key)) return fetch(req);
+  const res = await fetch(key, { credentials: "same-origin" });
+  if (!res.ok || res.status !== 200) return res;
+  const copy = res.clone();
+  AUD_LOADING.add(key);
+  // the copy keeps downloading into the cache even if the player stops reading (pause, another clip)
+  e.waitUntil(caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {}).then(() => { AUD_LOADING.delete(key); }));
+  const size = Number(res.headers.get("Content-Length")) || 0;
+  if (!range || !size || res.headers.get("Content-Encoding")) return res;
+  return new Response(res.body, {
+    status: 206,
+    headers: { "Content-Type": res.headers.get("Content-Type") || "audio/mpeg", "Content-Range": "bytes 0-" + (size - 1) + "/" + size, "Content-Length": String(size), "Accept-Ranges": "bytes" }
+  });
+}
