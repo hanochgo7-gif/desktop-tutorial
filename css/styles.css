@@ -2323,3 +2323,423 @@ html[dir="rtl"] input[dir="ltr"]::placeholder { text-align: right; }
 .pvbar .pv__acts .btn { flex: 1 1 0; }
 .map { aspect-ratio: auto; height: 340px; }
 .map__facade { padding: 20px 20px 76px; }
+
+/* ==========================================================================
+   שלב 1: ביצועים, נראוּת ונגישות
+   הדף נח כשלא גוללים: אין אנימציות אינסופיות מחוץ למסך, אין שכבות מיותרות
+   ========================================================================== */
+.grain, .hero--word .hero__shade::after { animation: none; }
+.mobile-menu:not(.is-open) .mm__bg::before { animation: none; }
+[data-split] .w > span, .line > span { will-change: auto; }
+.paused-offscreen, .paused-offscreen *, .paused-offscreen *::before, .paused-offscreen *::after { animation-play-state: paused !important; }
+html.intro-done .hero__intro, html.intro-done .hero__mid p, html.intro-done .hero__cta, html.intro-done .feed, html.intro-done .wordmark > span > i, html.intro-done .hero__logo, html.intro-done .hero__title, html.intro-done .hero__lead, html.intro-done .hero__clients, html.intro-done .hero__rule { animation: none; opacity: 1; transform: none; }
+.scene.is-done svg .l, .scene.is-done svg .f, .scene.is-done svg .drop, .scene.is-done svg .truck, .scene.is-done svg .hook { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+.scene.is-done svg .crane { animation: none; opacity: 0; }
+
+/* מפת הפרויקטים: הפעימה רצה שלוש פעמים ונעצרת, בלי טשטוש מאחורי הלוח הדביק */
+.map__pin.is-on .map__ring, .mapsec .pin.on .ring { animation-iteration-count: 3; }
+@media (max-width: 999px) { .map-panel { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+/* זרימה בחתך: בלי טשטוש וזוהר על קווים שזזים */
+.cut__flow-halo, .cut__flow-pulse { filter: none; }
+.cut__flow-halo { stroke: rgba(79,187,234,.35); }
+/* כפתור הוואטסאפ לא מקפץ כל הזמן */
+.wa-float img, .mobile-cta__wa img { animation: none; }
+/* טשטוש רקע רק במקום שבאמת צריך אותו */
+.header .container.header__inner { background: rgba(50,45,42,.97); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.mobile-cta { background: rgb(18,17,16); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.band__tag, .band__kicker span { background: rgba(10,10,12,.78); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.cut__pin span, .steps__tag { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.cut__pin span { background: rgba(255,255,255,.82); }
+.steps__tag { background: rgba(15,14,13,.7); }
+
+/* בלי JavaScript (או כשהוא נכשל) כל התוכן נשאר גלוי */
+html:not(.js) .reveal, html:not(.js) .lqip img, html:not(.js) .footer__mark img, html:not(.js) .footer__brand,
+html:not(.js) .hero__intro, html:not(.js) .hero__title, html:not(.js) .hero__lead, html:not(.js) .hero__logo, html:not(.js) .hero__clients, html:not(.js) .hero__cta,
+html:not(.js) .pipe__node, html:not(.js) [data-split] .w > span, html:not(.js) .line > span {
+  opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important;
+}
+
+/* שורת המיקום (פירורי לחם) מיושרת, גם כשהפריט הראשון הוא קישור */
+.crumbs { align-items: center; }
+.crumbs li { display: inline-flex; align-items: center; }
+
+/* גודל טקסט מינימלי של 13 פיקסלים לכל מה שנועד לקריאה */
+.footer__bottom, .footer__bottom span, #year, .legal-links a, .legal-links__btn,
+.field__badge, .row .field__badge, .field-tile__name .field__badge,
+.card__stamp, .cut__stamp, .article-figure figcaption, .steps__tag, .sim__stamp, .pipe__sub,
+.case__gallery-note, .row .n, .article-card__tag, .cut__card-n, .card .n, .about__illu-tag, .ann__link {
+  font-size: max(.8125rem, 13px);
+}
+
+/* שטחי לחיצה של 44 פיקסלים לפחות */
+.ann__close { width: 44px; height: 44px; inset-inline-end: 0; }
+.ann__link { position: relative; min-height: 32px; display: inline-flex; align-items: center; }
+.ann__link::after { content: ""; position: absolute; inset: -6px -4px; }
+.mm__btn { min-height: 44px; height: auto; }
+.mm__links a, .mm .legal-links a, .mm .legal-links__btn { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.cut__pin::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 50%; }
+
+/* פס ההודעה בטלפון: הטקסט נשבר לשתי שורות במקום להיחתך, והסגירה לא עולה על הקישור */
+@media (max-width: 640px) {
+  :root { --ann-h: 52px; }
+  .ann { padding-inline: 12px 48px; gap: 10px; justify-content: flex-start; }
+  .ann__text { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+}
+
+/* מיקוד מקלדת גלוי על כפתור ההדמיה */
+.sim__play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+
+/* טלפון: אין פס בהיר בין הפוטר לסרגל הפעולות התחתון; כפתור הנגישות קטן יותר ומוסתר פחות תוכן */
+@media (max-width: 999px) {
+  body { padding-bottom: 0; }
+  .footer::after { content: ""; display: block; height: 72px; }
+  .a11y__btn { width: 44px; height: 44px; }
+  .a11y__btn svg { width: 24px; height: 24px; }
+}
+
+/* ==========================================================================
+   שלב 2: "מתחת לרחבת התדלוק" – שכבת העיצוב הסופית
+   משטח בטון, טקסט פחם, כחול אחד לפעולות; גופן אחד (Heebo); בלי קישוטים
+   ========================================================================== */
+:root {
+  --slab: #eeece7; --slab-2: #e3e0d9; --pit: #1f1b19; --carbon: #322d2a; --sand: #d9c7a3;
+  --paper: var(--slab); --paper-2: var(--slab-2);
+  --ink: #1f1b19; --ink-2: #2e2925; --muted: #5a544f;
+  --accent: #0b668f; --accent-deep: #0b668f; --accent-fill: #1c82ad; --accent-2: #6cc6ee;
+  --font-body: var(--font); --font-display: var(--font); --font-mono: var(--font);
+  --ease-ui: cubic-bezier(.23, 1, .32, 1); --ease-move: cubic-bezier(.77, 0, .175, 1);
+  --r-media: 16px; --r-block: 28px;
+  --fs-display: clamp(2.4rem, 5.4vw, 4.9rem);
+  --fs-h2: clamp(2rem, 3.8vw, 3.4rem);
+  --fs-h3: clamp(1.2rem, 1.5vw, 1.45rem);
+  --fs-lead: clamp(1.125rem, 1.35vw, 1.3rem);
+  --fs-body: 1.0625rem; --fs-small: .875rem;
+}
+body { font-family: var(--font); font-weight: 400; color: var(--ink); background: var(--slab); }
+p, li, dd, td, blockquote, figcaption, summary, .lead, .service-hero__lead, .about__list, .service-list, .faq__item, .story__body,
+.case p, .article-body, .quick__sub, .cta p, .manifesto p, .contact-list, .statement { font-family: var(--font); font-weight: 400; }
+:where(main) p { color: inherit; }
+:where([data-theme="light"], .section:not(.section--dark):not(.sim):not(.mapsec)) p:not([class*="__cap"]) { color: var(--ink-2); }
+:where(.section--dark, [data-theme="dark"], .band, .quick, .cta, .footer) p:not([class*="__cap"]) { color: rgba(255,255,255,.88); }
+
+/* כותרות: משקל 700, ריווח צפוף, בלי מילה אחת צבועה בכחול */
+h1, h2, h3, h4 { font-family: var(--font); font-weight: 700; letter-spacing: -.022em; }
+h1 { font-size: var(--fs-display); line-height: 1.02; }
+h2 { font-size: var(--fs-h2); line-height: 1.06; }
+h3 { font-size: var(--fs-h3); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.article-hero h1, .page-hero h1, .service-hero h1 { font-weight: 700; font-size: clamp(2.2rem, 4.6vw, 4.1rem); line-height: 1.04; }
+h1 em, h2 em, h3 em, .statement em { font-style: normal; color: inherit; }
+
+/* בלי צללי טקסט; קריאוּת על צילומים מגיעה מהכהיה שמתחת לטקסט */
+*, *::before, *::after { text-shadow: none !important; }
+
+/* בלי תוויות קטנות מעל כותרות. תווית שנשארת – טקסט רגיל, לא אותיות מרווחות */
+.section-head > .kicker:has(+ h1, + h2, + div h2), .article-hero .kicker:has(+ h1), .section-head > div > .kicker:has(+ h2) { display: none; }
+.kicker, .hero__kicker, .band__kicker span, .standards__label, .marquee__label, .map-panel__kicker, .case__tag, .post__cat, .article-card__tag {
+  font-family: var(--font); letter-spacing: 0; text-transform: none; font-size: max(.9rem, 14px); font-weight: 500;
+}
+.kicker::before, .kicker::after { display: none; }
+.kicker { color: var(--accent); gap: 0; }
+[data-theme="dark"] .kicker, .band .kicker, .footer .kicker, .article-hero .kicker { color: var(--accent-2); }
+
+/* בלי מספור 01–06 על דברים שאינם רצף שלבים */
+.row .n, .mm__item small, .case__num, .card .n { display: none !important; }
+
+/* כפתורים: צבע אחד, בלי זוהר, בלי תמונה ברקע; תגובה מיידית ללחיצה */
+.btn { box-shadow: none !important; transition: transform 160ms var(--ease-ui), background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.btn::before { display: none; }
+.btn:hover { transform: none; }
+.btn:active { transform: scale(.97); }
+.btn--primary { background: var(--accent); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .btn--primary:hover { background: #09577a; } .btn--light:hover { background: var(--slab-2); color: var(--ink); } .btn--dark:hover { background: #000; } }
+.btn--line { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.55); }
+@media (hover: hover) and (pointer: fine) { .btn--line:hover { border-color: #fff; background: rgba(255,255,255,.08); } }
+.btn--xl { min-height: 60px; padding-inline: 30px; font-size: 1.0625rem; }
+.btn--quote { height: auto; min-height: 60px; min-width: 0; padding: 0 30px; background: var(--accent); color: #fff; border-radius: 999px; font-weight: 700; }
+.btn--quote::before { display: none; }
+.btn--quote:hover { transform: none; box-shadow: none; }
+.btn--quote svg { display: inline-block; }
+.sim__go, .sim__btn { background: var(--accent) !important; box-shadow: none !important; color: #fff; }
+.sim__go:active, .sim__play:active .sim__btn { transform: scale(.97); }
+.tbtn:active, .navpill:active, .mm__btn:active, .row:active { transform: scale(.98); }
+
+/* בלי צל על דברים שלא מרחפים */
+.quick__form, .card, .post, .article-card, .case, .about__badge, .footer__mark img, .hero__logo img { box-shadow: none !important; }
+
+/* קווים דקים מיותרים */
+.hero__rule, .band__rule, .meta-line, .meta-line li { border: 0 !important; }
+.meta-line::before, .meta-line::after { display: none; }
+
+/* פינות: 16 לתמונות, 28 לבלוקים */
+.band, .quick, .cta { border-radius: var(--r-block); }
+
+/* ---------- פתיחת דף הבית ---------- */
+.opening { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; background: var(--pit); overflow: hidden; }
+.opening__media { position: absolute; inset: 0; z-index: -2; }
+.opening__media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.opening::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to left, rgba(20,17,15,.86) 0%, rgba(20,17,15,.62) 42%, rgba(20,17,15,.12) 75%),
+              linear-gradient(to top, rgba(20,17,15,.78) 0%, rgba(20,17,15,0) 46%); }
+.opening__in { width: 100%; padding-top: calc(var(--header-h) + 64px); padding-bottom: clamp(28px, 5vh, 56px); display: grid; gap: clamp(36px, 6vh, 72px); }
+body.has-ann .opening__in { padding-top: calc(var(--header-h) + 64px + var(--ann-h)); }
+.opening__copy { max-width: 760px; }
+.opening__title { font-size: var(--fs-display); font-weight: 700; line-height: 1.02; letter-spacing: -.03em; margin: 0 0 24px; max-width: 17ch; color: #fff; }
+.opening__lead { font-size: var(--fs-lead); line-height: 1.55; color: rgba(255,255,255,.92); max-width: 40em; margin: 0 0 34px; }
+.opening__acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.opening__acts .btn { min-height: 56px; }
+.opening__acts .btn svg { width: 20px; height: 20px; }
+.opening__clients { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.opening__clients-label { margin: 0; font-size: var(--fs-small); color: rgba(255,255,255,.82); }
+.opening__logos { list-style: none; display: flex; gap: 10px; margin: 0; padding: 0; }
+.opening__logos li { width: 64px; height: 52px; border-radius: 10px; background: #fff; display: grid; place-items: center; padding: 6px; }
+.opening__logos img { max-height: 40px; width: auto; max-width: 52px; object-fit: contain; }
+.opening__cap { position: absolute; top: calc(var(--header-h) + 40px); inset-inline-end: var(--gutter); margin: 0; font-size: .8125rem; color: rgba(255,255,255,.75); }
+@media (max-width: 760px) {
+  .opening { min-height: 0; display: block; }
+  .opening__media { position: relative; inset: auto; height: 46svh; min-height: 300px; z-index: 0; }
+  .opening::before { inset: 0 0 auto 0; height: 46svh; min-height: 300px; background: linear-gradient(to bottom, rgba(20,17,15,.55), rgba(20,17,15,0) 40%, rgba(20,17,15,.6)); z-index: 1; }
+  .opening__in { padding-top: 26px; padding-bottom: 36px; gap: 28px; }
+  body.has-ann .opening__in { padding-top: 26px; }
+  .opening__title { font-size: clamp(2.15rem, 9.6vw, 2.6rem); max-width: none; margin-bottom: 16px; }
+  .opening__lead { font-size: 1.0625rem; margin-bottom: 24px; }
+  .opening__acts { display: grid; grid-template-columns: 1fr; }
+  .opening__acts .btn { width: 100%; }
+  .opening__cap { position: absolute; top: max(270px, calc(46svh - 30px)); bottom: auto; inset-inline-start: var(--gutter); inset-inline-end: auto; z-index: 2; }
+  .opening__logos li { width: 56px; height: 46px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .opening__media img { animation: opening-settle 1.6s var(--ease-ui) both; }
+  .js .opening__copy > * { animation: opening-rise .7s var(--ease-ui) both; }
+  .js .opening__copy > :nth-child(2) { animation-delay: .08s; }
+  .js .opening__copy > :nth-child(3) { animation-delay: .16s; }
+}
+@keyframes opening-settle { from { transform: scale(1.06); } to { transform: none; } }
+@keyframes opening-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* הקטע "מה שמתחת לרחבת התדלוק" */
+.statement__h { font-size: var(--fs-h2); margin: 0; max-width: 14ch; }
+.section--statement .statement { font-size: clamp(1.3rem, 2.1vw, 1.85rem); line-height: 1.45; font-weight: 400; color: var(--ink); max-width: 30em; letter-spacing: -.01em; }
+
+/* ---------- פתיחת הדפים הפנימיים: טקסט וצילום אמיתי זה לצד זה, על משטח בהיר ---------- */
+.article-hero.hero-split { background: transparent; color: var(--ink); border-radius: 0; margin-inline: 0; max-width: none; padding-block: calc(var(--header-h) + 40px) clamp(48px, 7vw, 88px); overflow: visible; }
+.hero-split::before, .hero-split::after, .hero-split .container::before, .hero-split .container::after { display: none !important; }
+.hero-split .container { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); column-gap: clamp(32px, 5vw, 72px); align-items: center; border: 0; }
+.hero-split .container > :not(.hero-fig) { grid-column: 1; }
+.hero-split .hero-fig { grid-column: 2; grid-row: 1 / span 8; margin: 0; align-self: stretch; display: grid; grid-template-rows: 1fr auto; gap: 10px; }
+.hero-split .hero-fig img { width: 100%; height: 100%; min-height: 320px; max-height: 560px; object-fit: cover; border-radius: var(--r-media); }
+.hero-split .hero-fig figcaption { font-size: .875rem; color: var(--muted); }
+.hero-split h1 { color: var(--ink); margin-bottom: 20px; }
+.hero-split .service-hero__lead, .hero-split .lead, .hero-split p { color: var(--ink-2); font-size: var(--fs-lead); line-height: 1.55; }
+.hero-split .crumbs, .hero-split .crumbs a { color: var(--muted); }
+.hero-split .crumbs a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(31,27,25,.25); }
+.hero-split .crumbs li:last-child { color: var(--ink); }
+.hero-split .btn--light, .hero-split .hero-dl { background: transparent; color: var(--ink); border: 1.5px solid rgba(31,27,25,.35); }
+.hero-split .article-meta, .hero-split .article-meta * { color: var(--muted); }
+.hero-split + .section, .hero-split + section { padding-top: clamp(40px, 6vw, 80px); }
+@media (max-width: 900px) {
+  .hero-split .container { grid-template-columns: 1fr; row-gap: 0; }
+  .hero-split .hero-fig { grid-column: 1; grid-row: auto; order: 10; margin-top: 28px; }
+  .hero-split .hero-fig img { min-height: 0; aspect-ratio: 4 / 3; height: auto; }
+  .article-hero.hero-split { padding-top: calc(var(--header-h) + 24px); }
+}
+/* דפים משפטיים ומאמרים בלי צילום: אותה פתיחה בהירה */
+.article-hero:not(.hero-split):not(.service-hero--video) { background: transparent; color: var(--ink); margin-inline: 0; max-width: none; border-radius: 0; padding-block: calc(var(--header-h) + 40px) 32px; }
+.article-hero:not(.hero-split):not(.service-hero--video) h1 { color: var(--ink); }
+.article-hero:not(.hero-split):not(.service-hero--video) p, .article-hero:not(.hero-split):not(.service-hero--video) .crumbs, .article-hero:not(.hero-split):not(.service-hero--video) .crumbs a { color: var(--muted); }
+.article-hero h1 em, .service-hero h1 em, .page-hero h1 em, .hero-split h1 em, .band h2 em, .section h2 em, .cta h2 em, .quick h2 em { color: inherit !important; font-style: normal; }
+.article-hero.hero-split, .article-hero.hero-split.service-hero, .article-hero.hero-split.page-hero { padding-top: calc(var(--header-h) + 8px); }
+@media (max-width: 900px) { .article-hero.hero-split, .article-hero.hero-split.service-hero, .article-hero.hero-split.page-hero { padding-top: calc(var(--header-h) - 4px); } .hero-split .crumbs { margin-bottom: 8px; } }
+.article-hero.hero-split, .article-hero.hero-split.service-hero, .article-hero.hero-split.page-hero { padding-top: clamp(12px, 3vw, 40px) !important; }
+.hero-split .container { padding-top: 0; }
+.article-hero:not(.hero-split):not(.service-hero--video) { padding-top: clamp(16px, 3vw, 40px); }
+
+/* משקלים: בלי כותרות דקות (200/300) בשום מקום */
+h1, h2, .quick__title, .band__h, .statement__h, .case__title, .footer__h, .number .num { font-weight: 700 !important; }
+h3, .row h3 { font-weight: 600 !important; }
+.row small, .number p, .post p, .card p { font-weight: 400 !important; }
+
+/* קווים מעל כותרות קטעים ובין מספרים – הופרדות במרווח ובגודל */
+.section-head { padding-top: 0; }
+.section-head::before { display: none; }
+.number { border-top: 0; }
+.number + .number::before { display: none; }
+.numbers { gap: clamp(20px, 3vw, 40px); }
+.number .num { color: var(--ink); }
+.number p { color: var(--ink-2); font-size: 1rem; }
+
+/* רשימת התחומים: בלי עמודת המספר */
+.row { grid-template-columns: 1fr auto; }
+.row h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+.row small { font-size: 1rem; color: var(--muted); }
+
+/* שורת הפרטים מתחת להצהרה: טקסט בלבד, בלי סמלי פלסטלינה */
+.meta-line { font-family: var(--font); font-size: 1rem; padding-top: 0; }
+.meta-line img { display: none; }
+.meta-line strong { display: block; color: var(--ink); font-weight: 600; }
+.meta-line span { color: var(--muted); }
+
+/* כרטיסי צילום: כהיה עדינה מאחורי הכותרת במקום צל טקסט */
+.card--photo { isolation: isolate; }
+.card--photo::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(to bottom, rgba(20,17,15,.72) 0%, rgba(20,17,15,.25) 45%, rgba(20,17,15,.7) 100%); }
+.card--photo > .kicker, .card--photo > h3, .card--photo > p { position: relative; z-index: 1; }
+.card--photo .card__foot { position: relative; z-index: 2; }
+.card--photo .card__stamp { z-index: 2; }
+.card h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+@media (min-width: 1000px) {
+  .section--statement .container { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .section--statement .section-head { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+  .section--statement .statement, .section--statement .meta-line { grid-column: 2; }
+  .section--statement .statement { margin-top: .3em; }
+}
+
+/* אודות: צילום אמיתי במקום איור, בלי סמלי פלסטלינה ליד הרשימה */
+.about__illu img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-media); }
+.about__illu { background: none !important; padding: 0 !important; aspect-ratio: 4 / 3; }
+.about__list img { display: none; }
+.about__list li { gap: 0; }
+.about__list strong { color: var(--ink); font-weight: 600; }
+.steps__btn, .steps__title { font-weight: 600; }
+/* דף באנגלית: הכהיה בצד שבו נמצא הטקסט */
+html[lang="en"] .opening::before { background: linear-gradient(to right, rgba(20,17,15,.86) 0%, rgba(20,17,15,.62) 42%, rgba(20,17,15,.12) 75%), linear-gradient(to top, rgba(20,17,15,.78) 0%, rgba(20,17,15,0) 46%); }
+@media (max-width: 760px) { html[lang="en"] .opening::before { background: linear-gradient(to bottom, rgba(20,17,15,.55), rgba(20,17,15,0) 40%, rgba(20,17,15,.6)); } }
+
+/* בלי ריווח אותיות על עברית: רק הכותרות הגדולות שומרות ריווח צפוף */
+:where(body *):not(h1, h2, h3, .opening__title, .num, .statement__h) { letter-spacing: normal !important; }
+.case__title em { color: var(--muted) !important; font-style: normal; font-weight: 500; }
+/* צור קשר: בלי סמלי פלסטלינה ליד הפרטים ועל הכפתורים */
+.contact-list li > img, .contact-list .contact-list__ic, .btn--pic img { display: none !important; }
+.btn--pic { padding-inline: 24px; }
+
+/* רצפת 13 פיקסלים לשאר התוויות הקטנות */
+.case__tags li, .service-case__tags li, .cut__pin b, .cut__list button b, .footer__h, .navpill__lang, .legal-links__btn, .band__tag, .band__kicker,
+.pipe__legend, .ann__text, .footer__bottom span, .footer small, .cut__count, .cut__nav span, [data-office-status], .mm__btn, .office__status { font-size: max(.8125rem, 13px) !important; }
+.footer__h { font-size: max(.875rem, 14px) !important; }
+
+/* ==========================================================================
+   שלב 3: "עקבו אחרי הדלק" – רצף הגלילה בעמוד חוות השרתים
+   ברירת מחדל (בלי JS / הפחתת תנועה): תמונה סטטית ורשימה מלאה.
+   ff--live: מסילה גבוהה ובמה דביקה (position: sticky), המצלמה זזה על הקומפוזיטור.
+   ========================================================================== */
+.ff { padding-bottom: clamp(40px, 6vw, 80px); }
+.ff__head { margin-bottom: clamp(24px, 3vw, 40px); }
+.ff__head h2 { max-width: 18ch; margin: 0 0 14px; }
+.ff__head p { max-width: 52ch; margin: 0; font-size: var(--fs-lead); color: var(--ink-2); }
+.ff__stage { position: relative; overflow: hidden; border-radius: var(--r-media); background: #e7e3dc; aspect-ratio: 2000 / 848; }
+.ff__cam { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; }
+.ff__cam img { display: block; width: 100%; height: auto; }
+.ff__fuel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ff__fuel path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ff__fuel .base { stroke: rgba(255,255,255,.45); stroke-width: 6; }
+.ff__fuel .fill { stroke: var(--accent-fill); stroke-width: 7; stroke-dasharray: 1000; stroke-dashoffset: 0; }
+.ff__stamp, .ff__count { position: absolute; z-index: 2; top: 12px; font-size: 13px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--ink); }
+.ff__stamp { inset-inline-end: 12px; }
+.ff__count { inset-inline-start: 12px; direction: ltr; font-variant-numeric: tabular-nums; display: none; }
+.ff__steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); counter-reset: ff; }
+.ff__step { background: #fff; border-radius: var(--r-media); padding: 20px 22px; counter-increment: ff; }
+.ff__step h3 { margin: 0 0 6px; font-size: 1.25rem; }
+.ff__step h3::before { content: counter(ff) ". "; color: var(--accent); }
+.ff__step p { margin: 0 0 10px; color: var(--ink-2); }
+.ff__step ul { margin: 0; padding-inline-start: 1.1em; color: var(--ink-2); font-size: .95rem; display: grid; gap: 4px; }
+.ff__rail { display: none; }
+.ff__legend { margin: 18px 0 0; font-size: .875rem; color: var(--muted); max-width: 70ch; }
+
+.ff--live .ff__track { height: 560svh; position: relative; }
+.ff--live .ff__sticky { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 14px; padding-top: calc(var(--header-h) + 8px); padding-bottom: 18px; }
+.ff--live .ff__stage { aspect-ratio: auto; height: 100%; min-height: 0; contain: strict; }
+.ff--live .ff__cam { width: var(--cam-w); will-change: transform; }
+.ff--live .ff__count { display: block; }
+.ff--live .ff__steps { position: relative; margin: 0; display: block; min-height: 150px; }
+.ff--live .ff__step { position: absolute; inset: 0 0 auto 0; opacity: 0; }
+.ff--live .ff__step:first-child { opacity: 1; }
+.ff--live .ff__step ul { display: none; }
+.ff--live .ff__rail { display: block; position: relative; height: 4px; background: rgba(31,27,25,.12); border-radius: 4px; overflow: hidden; }
+.ff--live .ff__rail i { position: absolute; inset: 0; background: var(--accent-fill); transform-origin: right; transform: scaleX(0); }
+html[lang="en"] .ff--live .ff__rail i { transform-origin: left; }
+@media (min-width: 900px) {
+  .ff--live .ff__sticky { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding-top: calc(var(--header-h) + 12px); padding-bottom: 22px; }
+  .ff--live .ff__stage { grid-area: 1 / 1; height: 100%; aspect-ratio: auto; max-height: none; }
+  .ff--live .ff__steps { grid-area: 1 / 1; align-self: end; justify-self: start; width: min(400px, 40%); min-height: 0; margin: 0 20px 20px; z-index: 3; }
+  .ff--live .ff__step { inset: auto 0 0 0; box-shadow: 0 18px 40px -20px rgba(20,17,15,.45); }
+  .ff--live .ff__step ul { display: grid; }
+  .ff--live .ff__rail { grid-row: 2; grid-column: 1; }
+}
+@media (max-width: 899px) {
+  .ff--live .ff__track { height: 480svh; }
+  .ff--live .ff__steps { min-height: 128px; }
+  .ff--live .ff__step { padding: 16px 18px; }
+}
+.ff__stamp { left: 12px; right: auto; }
+.ff__count { right: 12px; left: auto; }
+html[lang="en"] .ff__stamp { right: 12px; left: auto; }
+html[lang="en"] .ff__count { left: 12px; right: auto; }
+
+/* שפת תנועה אחידה: עקומה אחת לכניסה, משכים קצרים, מדרג של 60ms */
+.reveal { transform: translateY(18px); transition: opacity .6s var(--ease-ui), transform .6s var(--ease-ui); }
+.reveal:nth-child(2) { transition-delay: .06s; } .reveal:nth-child(3) { transition-delay: .12s; }
+.reveal:nth-child(4) { transition-delay: .18s; } .reveal:nth-child(5) { transition-delay: .24s; } .reveal:nth-child(6) { transition-delay: .3s; }
+[data-stagger] .reveal { transition-delay: calc(var(--i, 0) * 60ms); }
+.cursor { display: none !important; }
+a, button, .btn, .row, .card, .post { -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+  .row .arr, .tbtn .arr, .btn .arr { transition: transform 200ms var(--ease-ui); }
+  .row:hover .arr, .tbtn:hover .arr, .btn:hover .arr { transform: translateX(-4px); }
+  html[lang="en"] .row:hover .arr, html[lang="en"] .tbtn:hover .arr, html[lang="en"] .btn:hover .arr { transform: translateX(4px); }
+  .card--photo img, .post__media img { transition: transform .6s var(--ease-ui); }
+  .card--photo:hover img, .post:hover .post__media img { transform: scale(1.03); }
+}
+@media (max-width: 899px) {
+  .ff--live .ff__sticky { grid-template-rows: auto minmax(0, 1fr) auto; padding-bottom: 84px; gap: 10px; }
+  .ff--live .ff__steps { grid-row: 1; }
+  .ff--live .ff__stage { grid-row: 2; }
+  .ff--live .ff__rail { grid-row: 3; }
+  .ff--live .ff__steps { min-height: 136px; }
+}
+
+/* פרויקטים בטלפון: טור קריאה אחד ברוחב מלא; המפה מוצגת פעם אחת מעל הרשימה ולא דוחקת את הטקסט */
+@media (max-width: 999px) {
+  .projects__layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .map-panel { position: relative; top: auto; order: -1; justify-self: center; width: min(200px, 54vw); padding: 14px 12px 10px; border-radius: var(--r-media); background: #fff; }
+  .map-panel__caption { display: block; }
+}
+
+.btn--whatsapp { background: #157a3c; color: #fff; }
+@media (hover: hover) and (pointer: fine) { .btn--whatsapp:hover { background: #106030; } }
+
+/* תיקוני גימור אחרי המדידה */
+@media (max-width: 860px) { .stage { position: relative !important; top: auto !important; outline: 0; box-shadow: none; } }
+.card > .kicker { display: none; }
+.post__cat { background: none !important; padding: 0 !important; border: 0 !important; color: var(--accent) !important; font-weight: 600; }
+.rows { border-top: 0; gap: 4px; }
+.row { border-bottom: 0; padding-block: 16px; }
+.post--sm { border-top: 0; }
+.post--lead, .post__body { display: flex; flex-direction: column; }
+.post--lead .post__media { order: 0; } .post--lead h3, .post__body h3 { order: 1; } .post--lead .post__meta, .post__body .post__meta { order: 2; margin-top: 6px; } .post--lead p { order: 3; }
+.post__meta { color: var(--muted); }
+.consent, .consent span, .consent a, [data-office], .footer__office span { font-size: max(.8125rem, 13px); }
+@media (max-width: 640px) { .ann { padding-inline: 16px 48px; } }
+@media (min-width: 1000px) {
+  .section--faq .container { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .section--faq .section-head { margin: 0; }
+}
+/* מאמרים: כותרות ארוכות בגודל קריא, עד ארבע שורות */
+.article-hero.hero-split:not(.service-hero) h1 { font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.08; }
+
+/* ==========================================================================
+   רקע: משטח בטון יצוק בכל הדפים, ובסוף כל דף יורדים "מתחת לרחבה"
+   דרך מצע החול, החצץ והאדמה אל הבור הכהה של הפוטר. אריחים סטטיים (בלי תנועה)
+   ========================================================================== */
+:root { --slab: #e8e5df; --slab-2: #dedad3; --paper: var(--slab); --paper-2: var(--slab-2); }
+body { background: var(--slab) url("../images/bg/slab.webp?v=2") 0 0 / 640px 640px repeat; }
+.section--paper2 { background: var(--slab-2) url("../images/bg/slab-2.webp?v=2") 0 0 / 640px 640px repeat; }
+.footer { background: linear-gradient(to bottom, transparent 0 150px, var(--pit) 150px) !important; padding-top: calc(150px + clamp(48px, 6vw, 72px)); }
+.footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 150px; background: url("../images/bg/strata.webp") 50% 0 / 1600px 150px repeat-x; pointer-events: none; }
+@media (max-width: 760px) {
+  .footer { background: linear-gradient(to bottom, transparent 0 100px, var(--pit) 100px) !important; padding-top: calc(100px + 44px); }
+  .footer::before { height: 100px; background-size: 1067px 100px; }
+}
+@media print { body, .section--paper2 { background: #fff; } .footer::before { display: none; } }
+/* טלפון: אריח ברזולוציה כפולה בגודל 320px, כדי שהבטון לא יימרח למשטח אפור במסך חד */
+@media (max-width: 760px) {
+  body { background-image: url("../images/bg/slab-m.webp?v=2"); background-size: 360px 360px; }
+  .section--paper2 { background-image: url("../images/bg/slab-2-m.webp?v=2"); background-size: 360px 360px; }
+}
