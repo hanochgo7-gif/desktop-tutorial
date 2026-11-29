@@ -61,7 +61,7 @@
   // =============================================================== settings (this device only, never synced)
   var SETKEY = "melachot-settings";
   // comfort settings (senior spec §3): every value is validated, so an old or damaged store falls back to the default
-  var SET_DEF = { theme: "auto", text: "m", motion: "auto", contrast: "auto", simple: false, rate: 1, examTimer: "off", swipe: false, comfortSeen: 0, backupAt: 0 };
+  var SET_DEF = { theme: "auto", text: "m", motion: "auto", contrast: "auto", simple: false, rate: 1, narrRate: 1, examTimer: "off", swipe: false, comfortSeen: 0, backupAt: 0 };
   var SET_OK = { theme: ["auto", "light", "dark"], text: ["m", "l", "xl", "xxl"], motion: ["auto", "reduce"], contrast: ["auto", "normal", "high"], examTimer: ["off", "on"] };
   function setBool(v) { return v === true || v === 1 || v === "1" || v === "true"; }
   function setNum(v) { v = +v; return isFinite(v) && v > 0 ? v : 0; }
@@ -71,6 +71,7 @@
     Object.keys(SET_OK).forEach(function (k) { if (SET_OK[k].indexOf(o[k]) !== -1) d[k] = o[k]; });
     d.simple = setBool(o.simple); d.swipe = setBool(o.swipe);
     d.rate = +o.rate === 0.85 ? 0.85 : 1;
+    d.narrRate = +o.narrRate === 0.85 || +o.narrRate === 1.2 ? +o.narrRate : 1;
     d.comfortSeen = setNum(o.comfortSeen); d.backupAt = setNum(o.backupAt);
     return d;
   }
@@ -766,6 +767,7 @@
     var ab = document.getElementById("ab"), nv = document.getElementById("nav"), off = 0;
     if (document.body.classList.contains("focus")) { if (ab && getComputedStyle(ab).position === "fixed") off = ab.offsetHeight; }
     else if (document.documentElement.getAttribute("data-nav") === "bottom" && nv) off = nv.offsetHeight;
+    var nb0 = document.getElementById("narr-bar"); if (nb0 && !nb0.hidden && !document.body.classList.contains("focus")) off += nb0.offsetHeight;
     t.style.bottom = off ? "calc(" + (off + 16) + "px + env(safe-area-inset-bottom, 0px))" : "";
     t.hidden = false;
     var ms = Math.max(SET.simple ? 8000 : 6000, 1500 + 70 * String(msg).length);
@@ -1134,6 +1136,7 @@
     var again = TTS.btn === btn;
     speakStop();
     if (again || !TTS.voice || !el) return;
+    if (NP.want) nPause();
     var parts = chunks(text || speakText(el)); if (!parts.length) return;
     TTS.el = el; TTS.btn = btn; var q = TTS.q;
     btn.setAttribute("data-label", btn.textContent.trim()); btn.setAttribute("data-on", "1");
@@ -1147,6 +1150,299 @@
     });
   }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && TTS.el) speakStop(); });
+
+  // =============================================================== teacher narration: recorded audio per lesson section
+  // window.COURSE_AUDIO = { "<lessonId>": { "s-quick": [{ f: "aud-....mp3", d: 42.3 }, ...], "s-full-1": [...] } }
+  // (f in media/, d in seconds; several clips play back to back). A section with a recording gets "הסבר בקול המורה"
+  // instead of the device read-aloud; without the data nothing new shows. One audio element serves the whole app, so the
+  // narration keeps going while the student moves around (the bar at the bottom says which lesson), and lock-screen
+  // controls work through the Media Session API.
+  var NAUD = isObj(window.COURSE_AUDIO) ? window.COURSE_AUDIO : null;
+  var NRATES = [[1, "רגיל"], [0.85, "איטי יותר"], [1.2, "מהיר יותר"]];
+  var NNOTE = "ההסבר הקולי נכתב על בסיס חומר השיעור ומוקרא בקול ממוחשב";
+  var NP = { el: null, lid: "", lv: "", secs: [], qi: 0, ci: 0, auto: false, on: false, want: false, playing: false, ended: false, errs: 0, wd: null, tok: 0, seek: 0, saveT: 0, rateOpen: false, ms: false };
+  var NPOS = (function () { var o = null; try { o = JSON.parse(ssGet("melachot-narr") || "null"); } catch (e) { o = null; } return isObj(o) ? o : {}; })();
+  function nClips(lid, sid) {
+    var a = NAUD && isObj(NAUD[lid]) ? NAUD[lid][sid] : null;
+    return Array.isArray(a) ? a.filter(function (c) { return isObj(c) && typeof c.f === "string" && /^[\w.-]+\.mp3$/i.test(c.f) && isFinite(+c.d) && +c.d > 0; }) : [];
+  }
+  function nSum(clips, upto) { var t = 0; for (var i = 0; i < clips.length && i < upto; i++) t += +clips[i].d; return t; }
+  // the sections of one level that have a recording, in page order (the deep level has none)
+  function nSecs(l, lv) {
+    if (!NAUD || !l || !isObj(NAUD[l.id]) || (lv !== "quick" && lv !== "full")) return [];
+    var raw = lv === "quick" ? [{ id: "s-quick", title: "הבנה מהירה" }] : arr(l.full).map(function (s, i) { return { id: "s-full-" + (i + 1), title: s.title, n: secNum(l, "full", i) }; });
+    return raw.filter(function (s) { s.clips = nClips(l.id, s.id); s.dur = nSum(s.clips, s.clips.length); return s.clips.length; });
+  }
+  function nWords(sec) { var m = Math.round(sec / 60); return sec < 45 ? "פחות מדקה" : m <= 1 ? "כדקה" : "כ-" + m + " דקות"; }
+  function nLeft(sec) { sec = sec / (SET.narrRate || 1); var m = Math.round(sec / 60); return sec < 45 ? "נשארה פחות מדקה" : m <= 1 ? "נשארה כדקה" : "נשארו כ-" + m + " דקות"; }
+  function nCur() { return NP.secs[NP.qi] || null; }
+  function nMine(lid, lv, sid) { var s = nCur(); return NP.on && NP.lid === lid && NP.lv === lv && !!s && (!sid || s.id === sid); }
+  function nStore() { ssSet("melachot-narr", JSON.stringify(NPOS)); }
+  function nSavePos(force) {
+    var s = nCur(); if (!s || !NP.el || NP.ended) return;
+    if (!force && Date.now() - NP.saveT < 2000) return;
+    NP.saveT = Date.now();
+    var t = NP.seek > 0 || !NP.el.getAttribute("src") ? NP.seek : Math.floor(NP.el.currentTime || 0);
+    NPOS[NP.lid + "|" + s.id] = { ci: NP.ci, t: t };
+    if (NP.auto) NPOS[NP.lid + "|@" + NP.lv] = s.id;
+    nStore();
+  }
+  // seconds already heard in a section: live for the playing one, else the position remembered for this session
+  function nHeard(lid, lv, sid, clips) {
+    if (nMine(lid, lv, sid)) return NP.ended ? 0 : nSum(clips, NP.ci) + (NP.seek > 0 || !(NP.el && NP.el.getAttribute("src")) ? NP.seek : NP.el.currentTime || 0);
+    var p = NPOS[lid + "|" + sid];
+    return isObj(p) && p.ci < clips.length ? nSum(clips, p.ci) + (+p.t || 0) : 0;
+  }
+  function nAudio() {
+    if (NP.el) return NP.el;
+    var a = NP.el = new window.Audio();
+    a.preload = "auto";
+    try { a.preservesPitch = true; } catch (e) { /* old engines */ }
+    a.addEventListener("playing", function () { NP.playing = true; NP.errs = 0; clearTimeout(NP.wd); nSync(); });
+    a.addEventListener("waiting", function () { NP.playing = false; nWatch(); });
+    // a pause that the app did not ask for (headphones out, the phone's own controls) is a real pause
+    a.addEventListener("pause", function () { NP.playing = false; if (!a.ended && NP.want) { NP.want = false; nSavePos(true); nSync(); } });
+    a.addEventListener("ended", nEnded);
+    a.addEventListener("timeupdate", function () { if (NP.want) { nSavePos(false); nProg(); } });
+    a.addEventListener("loadedmetadata", function () {
+      if (NP.seek > 0 && NP.seek < (a.duration || 0) - 1) { try { a.currentTime = NP.seek; } catch (e) { /* not seekable */ } }
+      NP.seek = 0; a.playbackRate = SET.narrRate;
+    });
+    a.addEventListener("error", function () { if (a.getAttribute("src") && NP.on && NP.want) nFail(); });
+    return a;
+  }
+  // never stuck: a clip that does not start (or stalls) within 20 s counts as failed
+  function nWatch() { clearTimeout(NP.wd); var tok = NP.tok; NP.wd = setTimeout(function () { if (NP.want && !NP.playing && NP.tok === tok) nFail(); }, 20000); }
+  function nLoad(t0) {
+    var a = nAudio(), s = nCur(), c = s && s.clips[NP.ci]; if (!c) return;
+    NP.seek = t0 > 0 ? t0 : 0; NP.tok++; NP.playing = false;
+    a.src = MEDIA_BASE + "media/" + c.f;
+    a.defaultPlaybackRate = SET.narrRate; a.playbackRate = SET.narrRate;
+    nMeta();
+  }
+  function nPlay() {
+    var a = nAudio();
+    NP.want = true; NP.on = true; NP.ended = false;
+    speakStop();
+    nWatch();
+    var pr = null; try { pr = a.play(); } catch (e) { pr = null; }
+    if (pr && pr.catch) pr.catch(function (e) { if (e && e.name === "NotAllowedError") { NP.want = false; nSync(); } });
+    nSync();
+  }
+  function nPause() { NP.want = false; if (NP.el) { try { NP.el.pause(); } catch (e) { /* ignore */ } } nSavePos(true); nSync(); }
+  // go to section qi of the queue: from its remembered position, or from the start
+  function nGo(qi, fromStart, moved) {
+    if (qi < 0 || qi >= NP.secs.length) return;
+    NP.qi = qi; NP.ended = false;
+    var s = nCur(), p = fromStart ? null : NPOS[NP.lid + "|" + s.id], ok = isObj(p) && p.ci < s.clips.length;
+    NP.ci = ok ? p.ci : 0;
+    nLoad(ok ? +p.t || 0 : 0);
+    nPlay();
+    if (moved) { announce("מוקרא עכשיו: " + s.title); nScroll(); }
+  }
+  function nStart(lid, lv, sid, auto, fromStart) {
+    var secs = nSecs(L[lid], lv); if (!secs.length) return;
+    if (NP.want) nSavePos(true);
+    var qi = 0; secs.forEach(function (s, i) { if (s.id === sid) qi = i; });
+    NP.lid = lid; NP.lv = lv; NP.secs = secs; NP.auto = !!auto; NP.errs = 0;
+    nGo(qi, fromStart, false);
+    if (auto) nScroll();
+  }
+  function nEnded() {
+    var s = nCur(); if (!s) return;
+    if (NP.ci < s.clips.length - 1) { NP.ci++; nLoad(0); nPlay(); return; }
+    delete NPOS[NP.lid + "|" + s.id];
+    if (NP.auto && NP.qi < NP.secs.length - 1) { nStore(); nGo(NP.qi + 1, true, true); return; }
+    if (NP.auto) delete NPOS[NP.lid + "|@" + NP.lv];
+    nStore();
+    NP.want = false; NP.playing = false; NP.ended = true;
+    announce(NP.auto ? "ההסבר הקולי של השיעור הסתיים" : "ההסבר הקולי של הקטע הסתיים");
+    nSync();
+  }
+  function nFail() {
+    clearTimeout(NP.wd);
+    var s = nCur(); if (!s) return;
+    NP.errs++;
+    var more = NP.ci < s.clips.length - 1 || (NP.auto && NP.qi < NP.secs.length - 1);
+    if (!more || NP.errs >= 3) {
+      NP.want = false; NP.playing = false;
+      try { NP.el.pause(); } catch (e) { /* ignore */ }
+      toast("ההסבר הקולי לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.");
+      nSync(); return;
+    }
+    toast("חלק מההסבר הקולי לא נטען. ממשיכים לחלק הבא.");
+    if (NP.ci < s.clips.length - 1) { NP.ci++; nLoad(0); nPlay(); } else nGo(NP.qi + 1, true, true);
+  }
+  function nToggle() {
+    if (!NP.on || !nCur()) return;
+    if (NP.want) { nPause(); return; }
+    if (NP.ended) { nGo(NP.auto ? 0 : NP.qi, true, NP.auto); return; }
+    var a = nAudio();
+    if (a.error || !a.getAttribute("src")) { var p = NPOS[NP.lid + "|" + nCur().id]; nLoad(isObj(p) && p.ci === NP.ci ? +p.t || 0 : 0); }
+    nPlay();
+  }
+  function nStep(d) {
+    if (!NP.on) return;
+    var q = NP.qi + d;
+    if (q < 0 || q >= NP.secs.length) { announce(d > 0 ? "זה הקטע האחרון בהסבר הקולי" : "זה הקטע הראשון בהסבר הקולי"); return; }
+    nSavePos(true);
+    nGo(q, true, true);
+  }
+  function nRate(v) {
+    v = +v; if (!NRATES.some(function (r) { return r[0] === v; })) return;
+    SET.narrRate = v; saveSettings();
+    if (NP.el) { NP.el.defaultPlaybackRate = v; NP.el.playbackRate = v; }
+    nSync(); nProg();
+  }
+  function nClose() {
+    var bar = document.getElementById("narr-bar"), had = bar && bar.contains(document.activeElement);
+    nPause();
+    NP.on = false; NP.playing = false; clearTimeout(NP.wd);
+    if (NP.el) { NP.el.removeAttribute("src"); try { NP.el.load(); } catch (e) { /* ignore */ } }
+    if (navigator.mediaSession) { try { navigator.mediaSession.metadata = null; } catch (e) { /* ignore */ } }
+    var s = nCur(), back = s && main.querySelector('.narr-play[data-target="' + s.id + '"]');
+    nSync();
+    if (had) { if (!(back && focusEl(back))) focusEl(main.querySelector("h1") || main); }
+    announce("נגן ההסבר הקולי נסגר");
+  }
+  // lesson mode: bring the section being read into view, under the sticky bars (smooth only when motion is welcome)
+  function nScroll() {
+    var s = nCur(); if (!s || route() !== "lesson-" + NP.lid || !LV || LV.lv !== NP.lv) return;
+    var el = document.getElementById(s.id); if (!el) return;
+    var r = el.getBoundingClientRect(), top = stickyH(), bot = barEdge(BARS_BOT, true);
+    if (r.top >= top && r.top < bot - 120) return;
+    window.scrollTo({ top: Math.max(0, window.scrollY + r.top - top - 8), behavior: motionOK() ? "smooth" : "auto" });
+  }
+  function nMeta() {
+    var ms = navigator.mediaSession, s = nCur(), l = L[NP.lid]; if (!ms || !s || !l) return;
+    if (!NP.ms) {
+      NP.ms = true;
+      [["play", function () { if (NP.on && !NP.want) nToggle(); }], ["pause", function () { if (NP.want) nPause(); }],
+        ["nexttrack", function () { nStep(1); }], ["previoustrack", function () { nStep(-1); }]].forEach(function (h) {
+        try { ms.setActionHandler(h[0], h[1]); } catch (e) { /* action not supported here */ }
+      });
+    }
+    try { if (window.MediaMetadata) ms.metadata = new window.MediaMetadata({ title: s.title, artist: "מלאכות הבנייה", album: "שיעור " + l.code + ": " + l.title, artwork: [{ src: BRAND_MARK, sizes: "144x147", type: "image/webp" }] }); } catch (e) { /* ignore */ }
+  }
+  // ---- markup
+  function nBtnLabel(st, dur, heard, all) {
+    var play = I.play, stop = I.pause;
+    if (st === "play") return stop + '<span class="narr-l">לעצור</span>';
+    if (st === "pause") return play + '<span class="narr-l">' + (all ? "להמשיך להאזין לשיעור" : "להמשיך") + "</span>";
+    if (st === "ended") return play + '<span class="narr-l">' + (all ? "להאזין שוב לכל השיעור" : "להאזין שוב") + "</span>";
+    if (st === "resume") return play + '<span class="narr-l">' + (all ? "להמשיך להאזין לשיעור" : "להמשיך את ההסבר בקול המורה") + '</span><span class="narr-d">' + nLeft(dur - heard) + "</span>";
+    return play + '<span class="narr-l">' + (all ? "להאזין לכל השיעור" : "הסבר בקול המורה") + '</span><span class="narr-d">' + (all ? "(" + nWords(dur) + ")" : nWords(dur)) + "</span>";
+  }
+  function nSecState(lid, lv, sid, clips) {
+    if (nMine(lid, lv, sid)) return NP.ended ? "ended" : NP.want ? "play" : "pause";
+    return nHeard(lid, lv, sid, clips) > 0 ? "resume" : "idle";
+  }
+  function nAllState(lid, lv) {
+    if (NP.auto && nMine(lid, lv)) return NP.ended ? "ended" : NP.want ? "play" : "pause";
+    return NPOS[lid + "|@" + lv] ? "resume" : "idle";
+  }
+  function narrSec(l, lv, s, note) {
+    var st = nSecState(l.id, lv, s.id, s.clips), heard = nHeard(l.id, lv, s.id, s.clips);
+    return '<div class="narr" data-lid="' + l.id + '" data-lv="' + lv + '" data-sec="' + s.id + '" data-st="' + st + '">' +
+      '<div class="narr-row"><button type="button" class="btn narr-play" data-act="narr-sec" data-target="' + s.id + '" aria-describedby="' + s.id + '-h">' + nBtnLabel(st, s.dur, heard) + "</button>" +
+      '<button type="button" class="btn btn-sm btn-ghost narr-re" data-act="narr-restart" data-target="' + s.id + '" aria-describedby="' + s.id + '-h"' + (st === "idle" || st === "ended" ? " hidden" : "") + ">להתחיל מההתחלה</button></div>" +
+      '<div class="narr-prog"' + (st === "idle" || st === "ended" ? " hidden" : "") + '><span class="narr-now">' + (st === "play" ? "מוקרא עכשיו" : "") + "</span>" +
+      '<progress max="1000" value="' + Math.round(1000 * Math.min(1, heard / s.dur)) + '" aria-label="כמה מההסבר כבר הושמע"></progress><span class="narr-left">' + (st === "idle" ? "" : nLeft(s.dur - heard)) + "</span></div>" +
+      (note ? '<p class="narr-note">' + NNOTE + "</p>" : "") + "</div>";
+  }
+  function narrAll(l, lv, secs) {
+    var st = nAllState(l.id, lv), dur = nSum(secs.map(function (s) { return { d: s.dur }; }), secs.length);
+    return '<div class="narr narr-all" data-lid="' + l.id + '" data-lv="' + lv + '" data-all="1" data-st="' + st + '" data-dur="' + dur.toFixed(1) + '">' +
+      '<div class="narr-row"><button type="button" class="btn narr-play" data-act="narr-lesson">' + nBtnLabel(st, dur, 0, true) + "</button>" +
+      '<button type="button" class="btn btn-sm btn-ghost narr-re" data-act="narr-restart" data-target="lesson"' + (st === "idle" || st === "ended" ? " hidden" : "") + ">להתחיל את השיעור מההתחלה</button></div>" +
+      '<p class="narr-note">' + NNOTE + "</p></div>";
+  }
+  function nBar() {
+    var bar = document.getElementById("narr-bar");
+    if (bar) return bar;
+    bar = document.createElement("section");
+    bar.id = "narr-bar"; bar.className = "narr-bar"; bar.hidden = true;
+    bar.setAttribute("aria-label", "נגן ההסבר הקולי");
+    bar.innerHTML = '<div class="nb-in">' +
+      '<div class="nb-info"><span class="nb-lesson"></span><b class="nb-sec"></b>' +
+      '<span class="nb-prog"><progress max="1000" value="0" aria-label="כמה מהקטע כבר הושמע"></progress><span class="nb-left"></span></span></div>' +
+      '<button type="button" class="btn btn-sm btn-ghost nb-x" data-act="narr-close">' + I.x + "<span>לסגור</span></button>" +
+      '<div class="nb-ctl"><button type="button" class="btn nb-step" data-act="narr-prev">' + I.arrowR + "<span>הקודם</span></button>" +
+      '<button type="button" class="btn btn-primary nb-play" data-act="narr-toggle"></button>' +
+      '<button type="button" class="btn nb-step" data-act="narr-next"><span>הבא</span>' + I.arrowL + "</button></div>" +
+      '<button type="button" class="btn btn-sm btn-ghost nb-rate-t" data-act="narr-rate-open" aria-expanded="false" aria-controls="nb-rate"></button>' +
+      '<div class="nb-rate" id="nb-rate" role="group" aria-labelledby="nb-rate-l"><span class="nb-rate-l" id="nb-rate-l">מהירות הדיבור</span>' +
+      NRATES.map(function (r) { return '<button type="button" class="btn btn-sm" data-act="narr-rate" data-v="' + r[0] + '" aria-pressed="false">' + r[1] + "</button>"; }).join("") + "</div>" +
+      "</div>";
+    var tst = document.getElementById("toast");
+    app.insertBefore(bar, tst);
+    if (window.ResizeObserver) { try { new window.ResizeObserver(nBarH).observe(bar); } catch (e) { /* ignore */ } }
+    return bar;
+  }
+  function nBarH() {
+    var bar = document.getElementById("narr-bar"), r = document.documentElement;
+    if (bar && !bar.hidden) { r.setAttribute("data-narr", "1"); r.style.setProperty("--narr-h", bar.offsetHeight + "px"); }
+    else { r.removeAttribute("data-narr"); r.style.removeProperty("--narr-h"); }
+  }
+  // the progress lines and "נשארו כ-…" (cheap; called on timeupdate)
+  function nProg() {
+    var s = nCur(); if (!s) return;
+    var heard = nHeard(NP.lid, NP.lv, s.id, s.clips), v = String(Math.round(1000 * Math.min(1, heard / s.dur))), left = nLeft(s.dur - heard);
+    var bar = document.getElementById("narr-bar");
+    if (bar && !bar.hidden) { bar.querySelector(".nb-prog progress").value = v; var bl = bar.querySelector(".nb-left"); if (bl.textContent !== left) bl.textContent = left; }
+    var box = main.querySelector('.narr[data-sec="' + s.id + '"][data-lid="' + NP.lid + '"][data-lv="' + NP.lv + '"]');
+    if (box) { box.querySelector("progress").value = v; var nl = box.querySelector(".narr-left"); if (nl.textContent !== left) nl.textContent = left; }
+  }
+  // brings every narration control on the page, the section highlight, the bar and the lock screen in line with the player
+  function nSync() {
+    if (!NAUD) return;
+    var focusR = !!FOCUS[parts().head];
+    // practice, exams and flashcards are a focus mode: the narration pauses and its bar steps aside
+    if (focusR && NP.want) { NP.want = false; try { NP.el.pause(); } catch (e) { /* ignore */ } nSavePos(true); }
+    main.querySelectorAll(".narr").forEach(function (box) {
+      var lid = box.getAttribute("data-lid"), lv = box.getAttribute("data-lv"), sid = box.getAttribute("data-sec"), all = box.hasAttribute("data-all");
+      var clips = all ? null : nClips(lid, sid), dur = all ? +box.getAttribute("data-dur") : nSum(clips, clips.length);
+      var st = all ? nAllState(lid, lv) : nSecState(lid, lv, sid, clips), heard = all ? 0 : nHeard(lid, lv, sid, clips);
+      var btn = box.querySelector(".narr-play");
+      if (box.getAttribute("data-st") !== st || st === "resume") { box.setAttribute("data-st", st); btn.innerHTML = nBtnLabel(st, dur, heard, all); }
+      var quiet = st === "idle" || st === "ended";
+      box.querySelector(".narr-re").hidden = quiet;
+      if (!all) {
+        var pg = box.querySelector(".narr-prog"); pg.hidden = quiet;
+        var now = st === "play" ? "מוקרא עכשיו" : st === "pause" ? "ההסבר עצור" : "", nn = box.querySelector(".narr-now");
+        if (nn.textContent !== now) nn.textContent = now;
+        if (!quiet) { pg.querySelector("progress").value = String(Math.round(1000 * Math.min(1, heard / dur))); pg.querySelector(".narr-left").textContent = nLeft(dur - heard); }
+        var sec = document.getElementById(sid), on = st === "play" || st === "pause";
+        if (sec) { sec.classList.toggle("narr-on", on); if (on) sec.setAttribute("aria-current", "true"); else sec.removeAttribute("aria-current"); }
+      }
+    });
+    var bar = nBar(), s = nCur(), l = L[NP.lid], show = NP.on && !!s && !!l && !focusR;
+    bar.hidden = !show;
+    if (show) {
+      var here = route() === "lesson-" + NP.lid, lt = "שיעור " + l.code + ": " + l.title, ls = bar.querySelector(".nb-lesson");
+      var lh = here ? '<span class="sr-only">' + esc(lt) + "</span>" : '<a href="#lesson-' + l.id + '">' + esc(lt) + "</a>";
+      if (ls.getAttribute("data-h") !== lh) { ls.setAttribute("data-h", lh); ls.innerHTML = lh; }
+      var sw = (NP.ended ? "ההסבר הסתיים: " : NP.want ? "מוקרא עכשיו: " : "עצור: ") + s.title, sb = bar.querySelector(".nb-sec");
+      if (sb.textContent !== sw) sb.textContent = sw;
+      var pb = bar.querySelector(".nb-play"), pst = NP.ended ? "ended" : NP.want ? "play" : "pause";
+      if (pb.getAttribute("data-st") !== pst) { pb.setAttribute("data-st", pst); pb.innerHTML = pst === "play" ? I.pause + "<span>לעצור</span>" : I.play + "<span>" + (pst === "ended" ? "להאזין שוב" : "להמשיך") + "</span>"; }
+      var pv = bar.querySelector('[data-act="narr-prev"]'), nx = bar.querySelector('[data-act="narr-next"]');
+      pv.setAttribute("aria-disabled", String(NP.qi <= 0)); nx.setAttribute("aria-disabled", String(NP.qi >= NP.secs.length - 1));
+      pv.setAttribute("aria-label", NP.qi > 0 ? "הקודם: " + NP.secs[NP.qi - 1].title : "הקודם (זה הקטע הראשון)");
+      nx.setAttribute("aria-label", NP.qi < NP.secs.length - 1 ? "הבא: " + NP.secs[NP.qi + 1].title : "הבא (זה הקטע האחרון)");
+      var compact = window.innerWidth < 900 || SET.text === "xl" || SET.text === "xxl";
+      bar.classList.toggle("compact", compact);
+      bar.classList.toggle("big", SET.text === "xl" || SET.text === "xxl");
+      bar.classList.toggle("rate-open", NP.rateOpen);
+      var rn = (NRATES.filter(function (r) { return r[0] === SET.narrRate; })[0] || NRATES[0])[1], rt = bar.querySelector(".nb-rate-t");
+      rt.innerHTML = "<span>מהירות: " + rn + "</span>" + I.chev; rt.setAttribute("aria-expanded", String(NP.rateOpen));
+      bar.querySelectorAll('[data-act="narr-rate"]').forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-v") === SET.narrRate)); });
+    }
+    nBarH();
+    if (show) nProg();
+    if (navigator.mediaSession) { try { navigator.mediaSession.playbackState = !NP.on ? "none" : NP.want ? "playing" : "paused"; } catch (e) { /* ignore */ } }
+  }
+  if (NAUD) window.addEventListener("resize", function () { if (NP.on) nSync(); });
   function awayPause() { if (typeof run !== "undefined" && run && run.mode === "exam" && !run.finished && !run.pausedAt) { pauseClock(true); persistRun(); } }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") awayPause();
@@ -1262,7 +1558,7 @@
     focusEl(main.querySelector("h1") || main);
   }
   function paint(html) { var key = focusKey(document.activeElement); main.innerHTML = html; post(); restoreFocus(key); }
-  function post() { setTopbarH(); animateTapes(); fitMarkers(); checkImgs(); tableRegions(); langParts(); checkPrints(main); }
+  function post() { nSync(); setTopbarH(); animateTapes(); fitMarkers(); checkImgs(); tableRegions(); langParts(); checkPrints(main); }
   function langParts() {
     main.querySelectorAll('[dir="ltr"]:not([lang])').forEach(function (el) {
       var t = el.textContent; if (/[A-Za-z]{2,}/.test(t) && !/[\u0590-\u05FF]/.test(t)) el.setAttribute("lang", "en");
@@ -1872,6 +2168,11 @@
       (SET.simple ? "" : '<button type="button" class="btn btn-sm btn-ghost" data-act="memo" aria-describedby="memo-d">' + I.eyeOff + memoLabel() + '</button><span class="sr-only" id="memo-d">כדי לבדוק את עצמכם</span>') +
       '<button type="button" class="btn btn-sm btn-ghost" data-act="legend" aria-haspopup="dialog">' + I.help + "מה אומרים הסימונים?</button></div></div>";
     // P2-3: the first lesson explains the three kinds of content inline (no sheet that opens by itself)
+    // teacher narration: "listen to the whole lesson" when the level has two or more recorded sections; the honest note
+    // (written from the lesson, read by a computer voice) shows once per lesson, next to the first narration control
+    var nsecs = nSecs(l, lv), nTop = nsecs.length > 1, nById = {};
+    nsecs.forEach(function (s) { nById[s.id] = s; });
+    if (nTop) html += narrAll(l, lv, nsecs);
     if (!S.seen.legend) html += '<div class="legend-box" id="legend-box"><b>שלושה סוגי תוכן בשיעור</b>' + legendList(false) + '<button type="button" class="btn btn-sm" data-act="legend-ok">הבנתי</button></div>';
 
     var secs = [];
@@ -1879,7 +2180,7 @@
     if (lv === "quick") {
       var qk = l.quick || {};
       secs.push({ id: "s-quick", title: "הבנה מהירה", n: "" });
-      html += '<section class="block quick" id="s-quick" aria-labelledby="s-quick-h"><h2 class="sr-only" id="s-quick-h">הבנה מהירה</h2>' + (canSpeak() ? '<div class="block-tools">' + speakBtn("s-quick") + "</div>" : "") +
+      html += '<section class="block quick" id="s-quick" aria-labelledby="s-quick-h"><h2 class="sr-only" id="s-quick-h">הבנה מהירה</h2>' + (nById["s-quick"] ? narrSec(l, lv, nById["s-quick"], !nTop) : canSpeak() ? '<div class="block-tools">' + speakBtn("s-quick") + "</div>" : "") +
         quickRow("מה זה?", qk.what) + quickRow("למה משתמשים בזה?", qk.why) + quickRow("איפה רואים את זה באתר?", qk.where) +
         ((qk.exam || []).length ? '<div class="q-row q-exam"><h3>מה חשוב לזכור למבחן</h3><ul>' + qk.exam.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul></div>" : "") +
         (qk.src ? '<div class="blk-meta">מבוסס על: ' + srcChips(qk.src) + "</div>" : "") +
@@ -1889,7 +2190,8 @@
         var anchor = "s-" + lv + "-" + (i + 1), bk = S.bookmarks[l.id + "|" + anchor], num = secNum(l, lv, i);
         secs.push({ id: anchor, title: s.title, n: num });
         html += '<section class="block" id="' + anchor + '"><div class="block-head"><h2 id="' + anchor + '-h">' + esc(s.title) + ' <span class="sn">' + esc(num) + "</span></h2>" +
-          '<div class="block-tools">' + speakBtn(anchor) + bmBtn(l.id, anchor, s.title, !!bk) + "</div></div>" +
+          '<div class="block-tools">' + (nById[anchor] ? "" : speakBtn(anchor)) + bmBtn(l.id, anchor, s.title, !!bk) + "</div></div>" +
+          (nById[anchor] ? narrSec(l, lv, nById[anchor], !nTop && nsecs[0].id === anchor) : "") +
           renderBlocks(s.blocks, ctx) + "</section>";
       });
       if (lv === "deep" && !(l.deep || []).length) html += '<p class="muted panel">בשיעור הזה אין חלק נוסף להעמקה.</p>';
@@ -3172,7 +3474,7 @@
       fs("נוחות קריאה", '<div class="field"><span class="lbl" id="lbl-text">גודל האותיות</span>' + sizeButtons(false) + "</div>" + comfortPreview() +
         seg("contrast", "ניגודיות", [["normal", "רגילה"], ["high", "גבוהה"], ["auto", "לפי המכשיר"]]) +
         seg("simple", "תצוגה פשוטה", [["0", "כבויה"], ["1", "פעילה"]], "פחות כפתורים בכל מסך, צעד אחד בכל פעם.") + printBlock(PRINTS.guide), "set-g-read") +
-      (canSpeak() ? fs("הקראה", seg("rate", "קצב הקראה", [["1", "רגיל"], ["0.85", "איטי"]])) : "") +
+      (canSpeak() || NAUD ? fs("הקראה והסבר קולי", (NAUD ? seg("narrRate", "מהירות ההסבר בקול המורה", NRATES.map(function (r) { return [String(r[0]), r[1]]; })) : "") + (canSpeak() ? seg("rate", "קצב ההקראה של המכשיר", [["1", "רגיל"], ["0.85", "איטי"]]) : "")) : "") +
       fs("תרגול ומבחנים", seg("examTimer", "שעון במבחנים", [["off", "בלי שעון"], ["on", "עם שעון"]], "אפשר לבחור מחדש לפני כל מבחן.") +
         seg("swipe", "החלקה לדירוג כרטיסיות", [["0", "כבויה"], ["1", "פעילה"]], "כשהיא פעילה, החלקה ימינה או שמאלה על כרטיסייה מדרגת אותה.")) +
       fs("מראה", seg("theme", "צבעי המסך", [["auto", "לפי המכשיר"], ["light", "רקע בהיר"], ["dark", "רקע כהה"]]) + seg("motion", "תנועה במסך", [["auto", "לפי המכשיר"], ["reduce", "מעט תנועה"]])) +
@@ -3245,15 +3547,16 @@
       case "settings": settingsSheet(); break;
       case "set":
         var sk = el.getAttribute("data-k"), sv = el.getAttribute("data-v");
-        SET = normSet(Object.assign({}, SET, (function () { var o = {}; o[sk] = sk === "simple" || sk === "swipe" ? sv === "1" : sk === "rate" ? +sv : sv; return o; })()));
+        SET = normSet(Object.assign({}, SET, (function () { var o = {}; o[sk] = sk === "simple" || sk === "swipe" ? sv === "1" : sk === "rate" || sk === "narrRate" ? +sv : sv; return o; })()));
         saveSettings();
         document.querySelectorAll('[data-act="set"][data-k="' + sk + '"]').forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-v") === sv)); });
         // the page itself is the live preview (senior §3.1): draw it again at the new size / mode, the sheet stays open
+        if (sk === "narrRate") nRate(SET.narrRate);
         if (sk === "text" || sk === "simple") { setTopbarH(); var sy = window.scrollY; if (!run || route() !== "run") render(); window.scrollTo(0, sy); }
         break;
       case "comfort-ok": SET.comfortSeen = Date.now(); saveSettings(); render(); window.scrollTo(0, 0); break;
       case "comfort-skip":
-        if (!hasActivity()) SET = normSet({ theme: SET.theme, motion: SET.motion, examTimer: SET.examTimer, swipe: SET.swipe, rate: SET.rate });
+        if (!hasActivity()) SET = normSet({ theme: SET.theme, motion: SET.motion, examTimer: SET.examTimer, swipe: SET.swipe, rate: SET.rate, narrRate: SET.narrRate });
         SET.comfortSeen = Date.now(); saveSettings(); render(); window.scrollTo(0, 0); break;
       case "comfort-open": SET.comfortSeen = Date.now(); saveSettings(); render(); settingsSheet("text"); break;
       case "settings-text": settingsSheet("text"); break;
@@ -3472,6 +3775,31 @@
       case "case-start": if (run && run.mode === "case") { run.intro = false; run.i = 0; saveCase(); viewRun(); window.scrollTo(0, 0); } break;
       case "case-restart": if (run && run.mode === "case") { buildCaseRun(CASEID[run.caseId], true); viewRun(); window.scrollTo(0, 0); } break;
       case "toc": tocSheet(); break;
+      case "narr-sec": case "narr-lesson": case "narr-restart":
+        var nbx = el.closest(".narr"), nlid = nbx && nbx.getAttribute("data-lid"), nlv = nbx && nbx.getAttribute("data-lv"), nsid = el.getAttribute("data-target");
+        if (!nlid || !L[nlid]) break;
+        if (act0 === "narr-restart") {
+          var nall = nsid === "lesson";
+          nSecs(L[nlid], nlv).forEach(function (s) { if (nall || s.id === nsid) delete NPOS[nlid + "|" + s.id]; });
+          if (nall) delete NPOS[nlid + "|@" + nlv];
+          nStore();
+          var keepAuto = !nall && NP.auto && nMine(nlid, nlv);
+          nStart(nlid, nlv, nall ? "" : nsid, nall || keepAuto, true);
+          announce(nall ? "ההסבר הקולי של השיעור מתחיל מההתחלה" : "ההסבר של הקטע מתחיל מההתחלה");
+        } else if (act0 === "narr-lesson") {
+          if (NP.auto && nMine(nlid, nlv)) nToggle();
+          else nStart(nlid, nlv, NPOS[nlid + "|@" + nlv] || "", true, false);
+        } else if (nMine(nlid, nlv, nsid)) nToggle();
+        // another section of the lesson that is being read aloud: jump there and keep reading the lesson
+        else if (NP.auto && nMine(nlid, nlv)) { nSavePos(true); var nq = -1; NP.secs.forEach(function (s, i) { if (s.id === nsid) nq = i; }); if (nq > -1) nGo(nq, false, false); }
+        else nStart(nlid, nlv, nsid, false, false);
+        break;
+      case "narr-toggle": nToggle(); break;
+      case "narr-prev": nStep(-1); break;
+      case "narr-next": nStep(1); break;
+      case "narr-close": nClose(); break;
+      case "narr-rate": nRate(el.getAttribute("data-v")); break;
+      case "narr-rate-open": NP.rateOpen = !NP.rateOpen; nSync(); break;
       case "toc-go": var tgt = document.getElementById(el.getAttribute("data-target")); if (tgt) tgt.scrollIntoView({ block: "start" }); break;
       case "memo":
         var mo = !clozeOn(); lsSet(CLOZE_KEY, mo ? "1" : "0"); el.innerHTML = I.eyeOff + memoLabel(); applyCloze(mo);
@@ -3617,7 +3945,7 @@
     });
   }
   // WCAG 2.4.11: a control that receives focus is scrolled clear of the sticky top bars and the fixed bottom bars
-  var BARS_TOP = ".topbar, #level-bar, .ch-nav, .studybar, .sb-tape", BARS_BOT = ".nav, #ab, .toast:not([hidden])";
+  var BARS_TOP = ".topbar, #level-bar, .ch-nav, .studybar, .sb-tape", BARS_BOT = ".nav, #ab, #narr-bar:not([hidden]), .toast:not([hidden])";
   function barEdge(sel, bottom) {
     var edge = bottom ? window.innerHeight : 0;
     document.querySelectorAll(sel).forEach(function (b) {

@@ -2134,3 +2134,72 @@ img.print-thumb { flex: none; width: 96px; height: 136px; border: 1px solid var(
   :root[data-text="xl"] .stats .stat, :root[data-text="xxl"] .stats .stat { border-inline-end: 0; border-bottom: 1px solid var(--line); }
   :root[data-text="xl"] .stats .stat:last-child, :root[data-text="xxl"] .stats .stat:last-child { border-bottom: 0; }
 }
+
+/* ---- teacher narration (recorded audio, window.COURSE_AUDIO): section control, whole-lesson control, the player bar.
+   Words on every control, 48px targets, the bar sits above the bottom menu and main gets room for it (never covers content) */
+.narr { display: flex; flex-direction: column; gap: 8px; margin: 2px 0 16px; }
+.narr-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.narr-play { border-width: 2px; flex-wrap: wrap; gap: 4px 10px; text-align: start; justify-content: flex-start; }
+.narr-play svg, .narr-bar .btn svg { width: 20px; height: 20px; flex: none; }
+.narr-l { font-weight: 800; }
+.narr-d { font-weight: 600; }
+.narr-all { padding: 12px 14px; margin: 0 0 16px; background: var(--surface); border: 1.5px solid var(--ink); border-inline-start: 5px solid var(--tape); border-radius: var(--r); }
+.narr-all .narr-play { background: var(--tape); color: var(--tape-ink); border-color: var(--tape-ink); }
+.narr-all .narr-play:hover { background: var(--tape); filter: brightness(1.04); }
+.narr-note { font-size: var(--fs-1); color: var(--muted); }
+.narr-prog { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: var(--fs-1); }
+.narr-now:not(:empty) { font-weight: 800; padding: 1px 8px; border-radius: var(--r); border: 1.5px solid var(--ink); }
+.narr[data-st="play"] .narr-now { background: var(--tape); color: var(--tape-ink); border-color: var(--tape-ink); }
+.narr-prog progress, .nb-prog progress {
+  -webkit-appearance: none; appearance: none; flex: 1 1 8em; min-width: 6em; max-width: 24em; height: 12px;
+  border: 1.5px solid var(--ink); border-radius: 6px; background: var(--surface-2); color: var(--ink); overflow: hidden;
+}
+.narr-prog progress::-webkit-progress-bar, .nb-prog progress::-webkit-progress-bar { background: var(--surface-2); }
+.narr-prog progress::-webkit-progress-value, .nb-prog progress::-webkit-progress-value { background: var(--ink); }
+.narr-prog progress::-moz-progress-bar, .nb-prog progress::-moz-progress-bar { background: var(--ink); }
+.narr-left { color: var(--muted); }
+/* the section being read: a measuring-tape outline (and "מוקרא עכשיו" in words, aria-current on the section) */
+.lesson-body > .block.narr-on { outline: 3px solid var(--tape); outline-offset: 6px; border-radius: 2px; }
+:root[data-contrast="high"] .lesson-body > .block.narr-on { outline-color: var(--ink); }
+
+.narr-bar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 24;
+  background: var(--surface); color: var(--ink); border-top: 2px solid var(--ink);
+  box-shadow: 0 -10px 24px -18px rgba(0, 0, 0, .55);
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+:root[data-nav="bottom"] .narr-bar { bottom: var(--nav-h, 72px); padding-bottom: 10px; }
+.nb-in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "info ctl rate x"; gap: 8px 16px; align-items: center; }
+.nb-info { grid-area: info; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nb-lesson { font-size: var(--fs-1); font-weight: 700; color: var(--muted); }
+.nb-lesson a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 32px; }
+.nb-sec { font-size: var(--fs-2); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.nb-prog { display: flex; align-items: center; gap: 10px; font-size: var(--fs-1); margin-top: 4px; }
+.nb-left { color: var(--muted); white-space: nowrap; }
+.nb-x { grid-area: x; }
+.nb-ctl { grid-area: ctl; display: flex; gap: 8px; }
+.nb-play { min-width: 7.5em; }
+.nb-step[aria-disabled="true"] { background: var(--surface-2); color: var(--muted); border: 2px dashed var(--line-strong); cursor: not-allowed; }
+.nb-rate { grid-area: rate; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nb-rate-l { font-size: var(--fs-1); font-weight: 700; margin-inline-end: 2px; }
+.nb-rate .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.nb-rate-t { display: none; grid-area: ratet; }
+.nb-rate-t svg { width: 18px; height: 18px; transition: transform var(--dur-fast) var(--ease-out); }
+.nb-rate-t[aria-expanded="true"] svg { transform: rotate(180deg); }
+.narr-bar .btn { min-height: 48px; }
+/* phones and large text: one row of the main controls, the speed choice folds behind "מהירות: …" */
+.narr-bar.compact .nb-in { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "info x" "info ratet" "ctl ctl" "rate rate"; gap: 8px 12px; }
+.narr-bar.compact.big .nb-in { grid-template-areas: "info x" "ctl ctl" "ratet ratet" "rate rate"; }
+.narr-bar.compact .nb-rate-t { display: inline-flex; justify-self: end; }
+.narr-bar.compact.big .nb-rate-t { justify-self: start; }
+.narr-bar.compact:not(.rate-open) .nb-rate { display: none; }
+.narr-bar.compact .nb-ctl > .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
+.narr-bar.compact .nb-rate .btn { flex: 1 1 auto; }
+.narr-bar.compact .nb-rate-l { flex: 1 0 100%; }
+/* main always gets room for the bar (and the bottom menu under it) */
+:root[data-narr] main { padding-bottom: calc(var(--narr-h, 180px) + 32px + env(safe-area-inset-bottom, 0px)) !important; }
+:root[data-narr][data-nav="bottom"] main { padding-bottom: calc(var(--nav-h, 72px) + var(--narr-h, 180px) + 28px + env(safe-area-inset-bottom, 0px)) !important; }
+:root[data-motion="reduce"] .nb-rate-t svg { transition: none; }
+@media (max-height: 34em) { .narr-bar.compact .nb-prog { display: none; } }
+@media print { .narr, .narr-bar { display: none !important; } }
+@media (forced-colors: active) { .narr-bar { border-top: 2px solid CanvasText; } .lesson-body > .block.narr-on { outline-color: Highlight; } }
