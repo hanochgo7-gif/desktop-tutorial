@@ -111,7 +111,8 @@ BASE_URL=http://localhost:3000 npm run test:e2e
 
 ### 2. Vercel
 
-1. מייבאים את הריפו ב-Vercel ובוחרים **Root Directory = `vault`**.
+1. מייבאים את הריפו ב-Vercel. בשורש הריפו יש `vercel.json` במצב שירותים (services) שמגדיר את `vault` כשירות היחיד,
+   בכתובת הראשית, ולכן אפשר להשאיר את Root Directory כמו שהוא. (גם בחירה ב-Root Directory = `vault` עובדת.)
 2. משתני סביבה:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
