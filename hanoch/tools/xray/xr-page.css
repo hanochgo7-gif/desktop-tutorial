@@ -120,3 +120,12 @@ html, body { background: var(--ink); color: var(--fg); font-family: var(--f-body
 .site .cake i { position: absolute; bottom: 134px; width: 8px; height: 26px; border-radius: 3px; background: #ffd36b; }
 .site .cake i::after { content: ""; position: absolute; left: -2px; top: -14px; width: 12px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #ff8a3d; }
 .site .cake i:nth-of-type(1) { left: 100px; } .site .cake i:nth-of-type(2) { left: 126px; } .site .cake i:nth-of-type(3) { left: 152px; }
+
+/* פרק המנעולן: דלת כניסה עם ידית, צילינדר ומפתח שתלוי בו */
+.site .door { position: relative; width: 150px; height: 196px; margin-top: 18px; border-radius: 8px 8px 0 0; background: #6d4a33; box-shadow: inset 0 0 0 10px #5a3c29, 0 10px 24px rgba(31, 95, 158, .22); }
+.site .door::before { content: ""; position: absolute; left: 22px; right: 22px; top: 24px; height: 64px; border-radius: 4px; box-shadow: inset 0 0 0 4px #5a3c29; }
+.site .door::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 22px; height: 64px; border-radius: 4px; box-shadow: inset 0 0 0 4px #5a3c29; }
+.site .door b { position: absolute; left: 18px; top: 92px; width: 30px; height: 10px; border-radius: 5px; background: #d9b25f; z-index: 1; }
+.site .door u { position: absolute; left: 26px; top: 110px; width: 14px; height: 14px; border-radius: 50%; background: #d9b25f; z-index: 1; }
+.site .door i { position: absolute; left: 30px; top: 120px; width: 6px; height: 26px; border-radius: 3px; background: #cfd6dc; z-index: 1; }
+.site .door i::after { content: ""; position: absolute; left: -6px; bottom: -14px; width: 18px; height: 18px; border-radius: 50%; border: 4px solid #cfd6dc; box-sizing: border-box; }
