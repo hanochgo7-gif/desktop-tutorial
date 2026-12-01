@@ -24,7 +24,7 @@ function Heading({ title, sub }: { title: string; sub?: string }) {
 
 export function CredentialsForm({ mode, next, linkError }: { mode: Mode; next?: string; linkError?: boolean }) {
   const [pending, start] = useTransition();
-  const [error, setErr] = useState<string | null>(linkError ? "הקישור פג תוקף או כבר נוצל. נסו שוב." : null);
+  const [error, setErr] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const form = useForm<{ email: string; password: string }>({ resolver: zodResolver(authSchema) as never, defaultValues: { email: "", password: "" } });
   const { register, handleSubmit, formState: { errors } } = form;
@@ -50,6 +50,12 @@ export function CredentialsForm({ mode, next, linkError }: { mode: Mode; next?: 
   return (
     <div>
       <Heading title={mode === "login" ? "כניסה" : "פתיחת חשבון"} sub={mode === "login" ? "ברוכים השבים." : "כמה שניות, ואפשר להתחיל."} />
+      {linkError && (
+        <p role="status" className="mb-5 rounded-md border border-gain/30 bg-gain/10 px-3 py-2 text-sm">
+          אם הגעתם מהקישור במייל, החשבון כבר אושר. נשאר רק להיכנס עם האימייל והסיסמה.
+          (הכניסה האוטומטית עובדת רק כשפותחים את הקישור באותו דפדפן שבו נרשמתם.)
+        </p>
+      )}
       <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
         <Field label="אימייל" error={errors.email?.message} htmlFor="email">
           <Input id="email" type="email" dir="ltr" autoComplete="email" {...register("email")} aria-invalid={!!errors.email} />
