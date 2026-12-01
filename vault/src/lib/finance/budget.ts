@@ -50,8 +50,11 @@ export interface BudgetLine {
   changeVsPrev: number | null; // relative change vs previous month (same span of days when month is in progress)
 }
 
+export const FORECAST_MIN_DAYS = 7;
+
 export interface Forecast {
-  projectedMinor: number;
+  /** Null until FORECAST_MIN_DAYS days of the month have passed: a pace from one or two days is noise. */
+  projectedMinor: number | null;
   spentSoFarMinor: number;
   upcomingRecurringMinor: number;
   variableRatePerDayMinor: number;
@@ -66,7 +69,12 @@ export interface BudgetReport {
   lines: BudgetLine[];
   unbudgeted: { category: Category; spentMinor: number }[];
   totalBudgetMinor: number;
-  totalSpentMinor: number;
+  totalSpentMinor: number; // all consumer spending in the month
+  /** What the total budget is compared with: all spending when an overall budget is set, otherwise only the
+   *  spending in categories that have a budget (comparing everything with a partial budget would mislead). */
+  comparedSpentMinor: number;
+  comparesAll: boolean;
+  unbudgetedSpentMinor: number;
   totalLevel: AlertLevel;
   forecast: Forecast | null; // only for the month in progress
 }
@@ -116,18 +124,21 @@ export function budgetReport(ds: Dataset, ym: string, today: ISODate): BudgetRep
   const categoriesTotal = sumMinor(lines.map((l) => l.budgetMinor));
   const totalBudget = eff.totalMinor ?? categoriesTotal;
   const totalSpent = flow.expenseMinor;
+  const budgetedSpent = sumMinor(lines.map((l) => l.spentMinor));
+  const comparesAll = eff.totalMinor != null;
+  const compared = comparesAll ? totalSpent : budgetedSpent;
 
   let forecast: Forecast | null = null;
   if (inProgress) {
     const dim = daysInMonth(ym);
     const elapsed = Number(today.slice(8, 10));
-    // variable spending pace excludes recurring items, which are added by their schedule instead
-    const recurringIds = new Set(ds.recurring.map((r) => r.id));
-    let recurringSpent = 0;
+    // the variable pace counts everyday spending only: recurring items and loan interest follow their own schedule
+    let variable = 0;
     for (const t of ds.transactions) {
-      if (t.type === "expense" && t.recurringId && recurringIds.has(t.recurringId) && t.date.startsWith(ym) && t.date <= today) recurringSpent += t.amountBaseMinor;
+      if (!t.date.startsWith(ym) || t.date > today) continue;
+      if (t.type === "expense" && !t.recurringId) variable += t.amountBaseMinor;
+      else if (t.type === "refund") variable -= t.amountBaseMinor;
     }
-    const variable = totalSpent - recurringSpent;
     const rate = elapsed > 0 ? Math.round(variable / elapsed) : 0;
     let upcoming = 0;
     for (const r of ds.recurring) {
@@ -138,7 +149,8 @@ export function budgetReport(ds: Dataset, ym: string, today: ISODate): BudgetRep
     }
     const remainingDays = dim - elapsed;
     forecast = {
-      projectedMinor: totalSpent + (remainingDays > 0 ? mulDiv(variable, remainingDays, Math.max(elapsed, 1)) : 0) + upcoming,
+      projectedMinor: elapsed < FORECAST_MIN_DAYS ? null
+        : totalSpent + (remainingDays > 0 ? mulDiv(Math.max(variable, 0), remainingDays, elapsed) : 0) + upcoming,
       spentSoFarMinor: totalSpent, upcomingRecurringMinor: upcoming, variableRatePerDayMinor: rate,
       daysElapsed: elapsed, daysInMonth: dim, isEstimate: true,
     };
@@ -146,7 +158,8 @@ export function budgetReport(ds: Dataset, ym: string, today: ISODate): BudgetRep
 
   return {
     month: ym, budgets: eff, lines, unbudgeted, totalBudgetMinor: totalBudget, totalSpentMinor: totalSpent,
-    totalLevel: alertLevel(totalSpent, totalBudget), forecast,
+    comparedSpentMinor: compared, comparesAll, unbudgetedSpentMinor: totalSpent - budgetedSpent,
+    totalLevel: alertLevel(compared, totalBudget), forecast,
   };
 }
 

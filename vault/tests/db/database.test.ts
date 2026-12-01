@@ -161,8 +161,9 @@ describe("money rules in the database", () => {
     const l = await one(db, A, `select current_balance_minor, next_payment_date from liabilities where id = $1`, [loan]);
     expect(num(l.current_balance_minor)).toBe(38_200_00);
     expect(String(l.next_payment_date)).toContain("2026");
-    const t = await one(db, A, `select t.amount_minor, c.system_key from transactions t join categories c on c.id = t.category_id where t.id = $1`, [tx]);
+    const t = await one(db, A, `select t.amount_minor, t.description, c.system_key from transactions t join categories c on c.id = t.category_id where t.id = $1`, [tx]);
     expect(num(t.amount_minor)).toBe(2_000_00);
+    expect(t.description).toBe("תשלום הלוואת רכב");
     expect(t.system_key).toBe("interest");
     expect(await balance(db, A, acc)).toBe(8_000_00);
     await expect(as(db, A, `select record_liability_payment($1, $2, 99_000_00, 0, '2026-05-11')`, [acc, loan])).rejects.toThrow(/גבוה מיתרת/);

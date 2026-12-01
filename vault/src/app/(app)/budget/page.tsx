@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 import { loadDataset } from "@/lib/data/load";
-import { budgetReport } from "@/lib/finance/budget";
+import { budgetReport, FORECAST_MIN_DAYS } from "@/lib/finance/budget";
 import { averageByCategory } from "@/lib/finance/averages";
 import { addMonths, daysInMonth, fmtMonth, monthKey } from "@/lib/finance/dates";
 import { formatMoney, formatPercent } from "@/lib/finance/money";
@@ -22,7 +22,7 @@ export default async function BudgetPage({ searchParams }: PageProps<"/budget">)
   const avg = averageByCategory(ds, month, 3);
   const inProgress = month === cur;
   const isFuture = month > cur;
-  const remaining = r.totalBudgetMinor - r.totalSpentMinor;
+  const remaining = r.totalBudgetMinor - r.comparedSpentMinor;
   const daysLeft = inProgress ? daysInMonth(month) - Number(today.slice(8, 10)) + 1 : 0;
 
   const lineFor = new Map(r.lines.map((l) => [l.category.id, l]));
@@ -44,7 +44,7 @@ export default async function BudgetPage({ searchParams }: PageProps<"/budget">)
   }
   const categoriesTotal = r.lines.reduce((s, l) => s + l.budgetMinor, 0);
   const levelColor = r.totalLevel === "over" ? "bg-loss" : r.totalLevel === "warn90" ? "bg-warn" : r.totalLevel === "warn70" ? "bg-warn/70" : "bg-gain";
-  const util = r.totalBudgetMinor > 0 ? r.totalSpentMinor / r.totalBudgetMinor : null;
+  const util = r.totalBudgetMinor > 0 ? r.comparedSpentMinor / r.totalBudgetMinor : null;
 
   return (
     <div className="space-y-5">
@@ -67,8 +67,8 @@ export default async function BudgetPage({ searchParams }: PageProps<"/budget">)
         <div className="surface p-5 md:col-span-2">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs text-muted-foreground">הוצאות {inProgress ? "עד היום" : "בחודש"}</p>
-              <p className="mt-1 text-3xl"><Money minor={r.totalSpentMinor} display cents="never" /></p>
+              <p className="text-xs text-muted-foreground">{r.comparesAll ? "כל ההוצאות" : "הוצאות בקטגוריות עם תקציב"} {inProgress ? "עד היום" : "בחודש"}</p>
+              <p className="mt-1 text-3xl"><Money minor={r.comparedSpentMinor} display cents="never" /></p>
             </div>
             <div className="text-left">
               <p className="text-xs text-muted-foreground">מתוך תקציב</p>
@@ -83,23 +83,31 @@ export default async function BudgetPage({ searchParams }: PageProps<"/budget">)
                 {inProgress && remaining > 0 && <span className="text-muted-foreground">כ-<Money minor={Math.floor(remaining / Math.max(daysLeft, 1))} cents="never" /> ליום ב-{daysLeft} הימים שנותרו</span>}
               </div>
             </>
-          ) : <p className="mt-4 text-sm text-muted-foreground">עוד לא הוגדר תקציב. הזינו סכומים בטבלה, או השתמשו בהצעה לפי ממוצע ההוצאות.</p>}
+          ) : null}
+          {r.totalBudgetMinor > 0 && !r.comparesAll && r.unbudgetedSpentMinor !== 0 && (
+            <p className="mt-2 text-xs text-muted-foreground">ועוד <Money minor={r.unbudgetedSpentMinor} cents="never" /> בקטגוריות בלי תקציב · סה״כ הוצאות <Money minor={r.totalSpentMinor} cents="never" /></p>
+          )}
+          {r.totalBudgetMinor <= 0 && (
+            <p className="mt-4 text-sm text-muted-foreground">עוד לא הוגדר תקציב. הזינו סכומים בטבלה, או השתמשו בהצעה לפי ממוצע ההוצאות.</p>
+          )}
         </div>
 
         <div className="surface p-5">
           <p className="text-xs text-muted-foreground">תחזית לסוף החודש</p>
-          {r.forecast ? (
+          {r.forecast && r.forecast.projectedMinor != null ? (
             <>
               <p className="mt-1 text-2xl"><Money minor={r.forecast.projectedMinor} display cents="never" /></p>
               <p className="mt-1 text-[11px] text-warn">אומדן בלבד</p>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                לפי קצב הוצאות משתנות של כ-{formatMoney(r.forecast.variableRatePerDayMinor, "ILS", { cents: "never" })} ליום ב-{r.forecast.daysElapsed} הימים הראשונים
+                ההוצאות עד היום, ועוד קצב ההוצאות השוטפות (כ-{formatMoney(r.forecast.variableRatePerDayMinor, "ILS", { cents: "never" })} ליום ב-{r.forecast.daysElapsed} הימים הראשונים) עד סוף החודש
                 {r.forecast.upcomingRecurringMinor > 0 && <>, ועוד {formatMoney(r.forecast.upcomingRecurringMinor, "ILS", { cents: "never" })} הוצאות קבועות שעוד לא חויבו</>}.
               </p>
-              {r.totalBudgetMinor > 0 && <p className={cn("mt-2 text-sm", r.forecast.projectedMinor > r.totalBudgetMinor ? "text-loss" : "text-gain")}>
+              {r.totalBudgetMinor > 0 && r.comparesAll && <p className={cn("mt-2 text-sm", r.forecast.projectedMinor > r.totalBudgetMinor ? "text-loss" : "text-gain")}>
                 {r.forecast.projectedMinor > r.totalBudgetMinor ? `צפויה חריגה של ${formatMoney(r.forecast.projectedMinor - r.totalBudgetMinor, "ILS", { cents: "never" })}` : "צפוי לעמוד בתקציב"}
               </p>}
             </>
+          ) : r.forecast ? (
+            <p className="mt-2 text-sm text-muted-foreground">התחזית תוצג אחרי {FORECAST_MIN_DAYS} ימים בחודש. קצב של יום או יומיים לא מספיק לאומדן אמין.</p>
           ) : <p className="mt-2 text-sm text-muted-foreground">{isFuture ? "התחזית תחושב כשהחודש יתחיל." : "החודש הסתיים: מוצגות ההוצאות בפועל."}</p>}
         </div>
       </div>

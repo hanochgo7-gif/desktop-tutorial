@@ -5,8 +5,9 @@ import { formatMoney, formatPercent } from "@/lib/finance/money";
 import { PageHeader, Section } from "@/components/app/page-header";
 import { Money } from "@/components/app/money";
 import { ValueChart } from "@/components/app/charts";
-import { AssetsManager, ASSET_LABEL, type AssetView } from "@/components/app/assets-manager";
-import { ACCOUNT_TYPE_LABEL } from "@/components/app/accounts-manager";
+import { AssetsManager, type AssetView } from "@/components/app/assets-manager";
+
+import { ACCOUNT_TYPE_LABEL, ASSET_LABEL } from "@/lib/finance/labels";
 
 export const metadata = { title: "נכסים והשקעות" };
 

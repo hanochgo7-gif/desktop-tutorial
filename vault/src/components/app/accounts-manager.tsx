@@ -16,11 +16,8 @@ import { fmtDate } from "@/lib/finance/dates";
 import type { Account } from "@/lib/finance/types";
 import { Field, NativeSelect, handleResult } from "./form-bits";
 import { cn } from "@/lib/utils";
+import { ACCOUNT_TYPE_LABEL } from "@/lib/finance/labels";
 
-export const ACCOUNT_TYPE_LABEL: Record<Account["type"], string> = {
-  bank: "חשבון בנק", cash: "מזומן", savings: "חשבון חיסכון", investment: "תיק השקעות", brokerage: "חשבון מסחר",
-  deposit: "פיקדון", credit_card: "כרטיס אשראי", other: "חשבון אחר",
-};
 
 export interface AccountView extends Account { balanceMinor: number; baseMinor: number | null; lastActivity: string | null; txCount: number }
 

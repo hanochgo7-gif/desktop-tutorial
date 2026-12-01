@@ -16,11 +16,8 @@ import { fmtDate } from "@/lib/finance/dates";
 import type { Asset, AssetSnapshot } from "@/lib/finance/types";
 import { Field, NativeSelect, handleResult } from "./form-bits";
 import { cn } from "@/lib/utils";
+import { ASSET_LABEL } from "@/lib/finance/labels";
 
-export const ASSET_LABEL: Record<Asset["category"], string> = {
-  portfolio: "תיק השקעות", stock: "מניות", etf: "קרנות סל", fund: "קרן נאמנות", pension: "פנסיה / השתלמות", deposit: "פיקדון",
-  real_estate: "נדל״ן", vehicle: "רכב", crypto: "קריפטו", other: "נכס אחר",
-};
 
 export interface AssetView extends Asset { costBasisMinor: number | null; gainMinor: number | null; gainPct: number | null; baseMinor: number | null; txCount: number; snapshots: AssetSnapshot[] }
 interface AccountLite { id: string; name: string; currency: string; archived: boolean }

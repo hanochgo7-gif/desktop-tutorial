@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Providers } from "@/components/app/providers";
+import Script from "next/script";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,7 +23,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="he" dir="rtl" suppressHydrationWarning className="h-full">
+    <html lang="he" dir="rtl" suppressHydrationWarning className="dark h-full" style={{ colorScheme: "dark" }}>
+      <head>
+        {/* applies the saved theme before first paint (dark by default) */}
+        <Script id="vault-theme" strategy="beforeInteractive">{THEME_SCRIPT}</Script>
+      </head>
       <body className="min-h-full">
         <Providers>{children}</Providers>
       </body>

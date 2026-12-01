@@ -230,17 +230,18 @@ create or replace function public.record_asset_purchase(
   p_description text default null, p_notes text default null
 ) returns uuid
 language plpgsql set search_path = '' as $$
-declare tx uuid; cur_value bigint; last_date date; uid uuid := auth.uid();
+declare tx uuid; cur_value bigint; last_date date; a_name text; uid uuid := auth.uid();
 begin
   if p_amount_minor is null or p_amount_minor <= 0 then raise exception 'סכום הרכישה חייב להיות חיובי' using errcode = '23514'; end if;
-  select current_value_minor, value_updated_at into cur_value, last_date from public.assets where id = p_asset_id and user_id = uid for update;
+  select current_value_minor, value_updated_at, name into cur_value, last_date, a_name from public.assets where id = p_asset_id and user_id = uid for update;
   if not found then raise exception 'הנכס לא נמצא' using errcode = '23503'; end if;
   if last_date is not null and p_date < last_date then
     raise exception 'תאריך הרכישה מוקדם מעדכון השווי האחרון של הנכס (%)', last_date using errcode = '23514';
   end if;
   perform set_config('vault.compound', 'on', true);
   insert into public.transactions (user_id, type, amount_minor, date, account_id, asset_id, asset_cost_delta_minor, description, notes)
-  values (uid, 'asset_purchase', p_amount_minor, p_date, p_account_id, p_asset_id, p_amount_minor, p_description, p_notes)
+  values (uid, 'asset_purchase', p_amount_minor, p_date, p_account_id, p_asset_id, p_amount_minor,
+          coalesce(nullif(btrim(p_description), ''), 'רכישת ' || a_name), p_notes)
   returning id into tx;
   perform set_config('vault.compound', 'off', true);
   insert into public.asset_snapshots (user_id, asset_id, as_of, value_minor, note, transaction_id)
@@ -255,10 +256,10 @@ create or replace function public.record_asset_sale(
   p_sell_all boolean default false, p_description text default null, p_notes text default null
 ) returns uuid
 language plpgsql set search_path = '' as $$
-declare tx uuid; cur_value bigint; last_date date; base_cost bigint; cost bigint; cost_part bigint; share numeric; uid uuid := auth.uid();
+declare tx uuid; cur_value bigint; last_date date; base_cost bigint; cost bigint; cost_part bigint; share numeric; a_name text; uid uuid := auth.uid();
 begin
   if p_amount_minor is null or p_amount_minor <= 0 then raise exception 'סכום המכירה חייב להיות חיובי' using errcode = '23514'; end if;
-  select current_value_minor, value_updated_at, purchase_price_minor into cur_value, last_date, base_cost
+  select current_value_minor, value_updated_at, purchase_price_minor, name into cur_value, last_date, base_cost, a_name
   from public.assets where id = p_asset_id and user_id = uid for update;
   if not found then raise exception 'הנכס לא נמצא' using errcode = '23503'; end if;
   if last_date is not null and p_date < last_date then
@@ -277,7 +278,7 @@ begin
   values (uid, 'asset_sale', p_amount_minor, p_date, p_account_id, p_asset_id, -cost_part,
           case when base_cost is null and not exists (select 1 from public.transactions where asset_id = p_asset_id and type = 'asset_purchase') then null
                else p_amount_minor - cost_part end,
-          p_description, p_notes)
+          coalesce(nullif(btrim(p_description), ''), 'מכירת ' || a_name), p_notes)
   returning id into tx;
   perform set_config('vault.compound', 'off', true);
   insert into public.asset_snapshots (user_id, asset_id, as_of, value_minor, note, transaction_id)
@@ -291,13 +292,13 @@ create or replace function public.record_liability_payment(
   p_date date default current_date, p_description text default null, p_notes text default null
 ) returns uuid
 language plpgsql set search_path = '' as $$
-declare tx uuid; bal bigint; interest_cat uuid; uid uuid := auth.uid();
+declare tx uuid; bal bigint; interest_cat uuid; l_name text; uid uuid := auth.uid();
 begin
   p_interest_minor := coalesce(p_interest_minor, 0);
   if p_principal_minor is null or p_principal_minor < 0 or p_interest_minor < 0 or p_principal_minor + p_interest_minor <= 0 then
     raise exception 'יש להזין קרן ו/או ריבית בסכום חיובי' using errcode = '23514';
   end if;
-  select current_balance_minor into bal from public.liabilities where id = p_liability_id and user_id = uid for update;
+  select current_balance_minor, name into bal, l_name from public.liabilities where id = p_liability_id and user_id = uid for update;
   if not found then raise exception 'ההתחייבות לא נמצאה' using errcode = '23503'; end if;
   if p_principal_minor > bal then
     raise exception 'החזר הקרן גבוה מיתרת ההתחייבות' using errcode = '23514';
@@ -306,7 +307,7 @@ begin
   perform set_config('vault.compound', 'on', true);
   insert into public.transactions (user_id, type, amount_minor, date, account_id, liability_id, category_id, description, notes)
   values (uid, 'liability_payment', p_principal_minor + p_interest_minor, p_date, p_account_id, p_liability_id,
-          interest_cat, p_description, p_notes)
+          interest_cat, coalesce(nullif(btrim(p_description), ''), 'תשלום ' || l_name), p_notes)
   returning id into tx;
   perform set_config('vault.compound', 'off', true);
   insert into public.liability_payments (user_id, liability_id, transaction_id, date, principal_minor, interest_minor)

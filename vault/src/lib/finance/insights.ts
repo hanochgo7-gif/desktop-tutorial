@@ -251,7 +251,7 @@ export function generateInsights(ds: Dataset, today: ISODate): Insight[] {
   }
 
   // estimated free balance to month end
-  if (br.forecast && cur.transactionCount > 0) {
+  if (br.forecast?.projectedMinor != null && cur.transactionCount > 0) {
     const free = cur.incomeMinor + upcomingRecurringIncome(ds, today) - br.forecast.projectedMinor;
     out.push({
       id: "free-balance", kind: "free_balance", severity: free < 0 ? "warning" : "info",

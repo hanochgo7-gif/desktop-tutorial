@@ -288,6 +288,22 @@ describe("financial engine", () => {
 
 // ---------------------------------------------------------------- budgets
 describe("budget", () => {
+  test("unbudgeted spending and loan interest don't inflate a partial budget or the everyday pace", () => {
+    const { ds, bank, food, interest } = world();
+    ds.budgets.push({ id: id("b"), month: "2026-03-01", categoryId: food.id, amountMinor: 1_000_00 });
+    ds.transactions.push(tx({ type: "expense", amountMinor: 500_00, date: "2026-03-02", accountId: bank.id, categoryId: food.id }));
+    const pay = tx({ type: "liability_payment", amountMinor: 2_000_00, date: "2026-03-01", accountId: bank.id, categoryId: interest.id, liabilityId: "l" });
+    ds.transactions.push(pay);
+    ds.payments.push({ id: id("p"), liabilityId: "l", transactionId: pay.id, date: "2026-03-01", principalMinor: 1_700_00, interestMinor: 300_00 });
+    const r = budgetReport(ds, "2026-03", "2026-03-10");
+    expect(r.totalSpentMinor).toBe(800_00);
+    expect(r.comparedSpentMinor).toBe(500_00);
+    expect(r.unbudgetedSpentMinor).toBe(300_00);
+    expect(r.totalLevel).toBe("ok");
+    // pace from the 500 of everyday spending only; interest counted once, not extrapolated
+    expect(r.forecast?.projectedMinor).toBe(800_00 + mulDiv(500_00, 21, 10));
+  });
+
   test("alert levels at 70%, 90% and over", () => {
     expect(alertLevel(69_00, 100_00)).toBe("ok");
     expect(alertLevel(70_00, 100_00)).toBe("warn70");
@@ -326,6 +342,11 @@ describe("budget", () => {
     // 1,500 in 10 days → 21 more days at 150/day = 4,650
     expect(r.forecast?.projectedMinor).toBe(1_500_00 + mulDiv(1_500_00, 21, 10));
     expect(budgetReport(ds, "2026-02", "2026-03-10").forecast).toBeNull();
+    // too early in the month: no projection from a day or two of data
+    expect(budgetReport(ds, "2026-03", "2026-03-06").forecast?.projectedMinor).toBeNull();
+    // the total compares only budgeted categories when no overall budget is set
+    expect(r.comparesAll).toBe(false);
+    expect(r.comparedSpentMinor).toBe(1_500_00);
   });
 
   test("recurring occurrences keep the 31st at month end (same as the SQL materializer)", () => {

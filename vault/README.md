@@ -1,36 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VAULT · Personal Wealth OS
 
-## Getting Started
+מערכת לניהול הון אישי: הכנסות והוצאות, תקציב חודשי, חשבונות, נכסים והשקעות, התחייבויות והלוואות, יעדים ותובנות.
+עברית ו-RTL מלא, מצב כהה כברירת מחדל ומצב בהיר, מובייל ודסקטופ.
 
-First, run the development server:
+**אין נתוני דמה.** כל מספר מחושב מהנתונים שהמשתמש הזין. כשאין מספיק נתונים, מוצג מצב ריק עם הסבר.
+
+## טכנולוגיה
+
+Next.js 16 (App Router, Server Actions) · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui (Radix, RTL) · Supabase (Postgres, Auth, RLS) · Recharts · React Hook Form · Zod · Vitest · PGlite · Playwright.
+
+## ארכיטקטורה
+
+```
+src/lib/finance/     מנוע החישובים (טהור, בלי תלות ב-UI או ב-DB), עם בדיקות
+  money.ts           כסף מדויק: מספרים שלמים ביחידות קטנות (אגורות), המרת מט"ח ב-BigInt
+  engine.ts          יתרות, תזרים, שווי נקי, היסטוריה, כרית ביטחון
+  budget.ts          תקציב, התראות 70/90/100%, תחזית (אומדן מסומן)
+  goals.ts           התקדמות, קצב (נמדד או מתוכנן), צפי השלמה
+  insights.ts        מנוע תובנות מבוסס כללים
+  quick-add.ts       פענוח הזנה מהירה ("הוצאה | 120 ₪ | מסעדות | היום")
+src/lib/validation/  סכמות Zod, משותפות לדפדפן ולשרת
+src/lib/data/        טעינת הנתונים (שרת בלבד) ועזרי פעולות
+src/app/actions/     Server Actions: כל כתיבה עוברת ולידציה בשרת ורצה כמשתמש המחובר
+src/app/(app)/       9 המסכים + דוח מסכם
+src/components/app/  רכיבי המערכת (טפסים, גרפים, רשימות)
+supabase/migrations/ סכמה, כללי כסף במסד הנתונים, RLS והרשאות
+tests/unit/          בדיקות המנוע (כל 13 תרחישי החישוב)
+tests/db/            המיגרציות האמיתיות על Postgres (PGlite), כולל RLS בין משתמשים
+tests/e2e/flow.mjs   זרימה מלאה בדפדפן מול שרת ו-Supabase אמיתיים
+```
+
+עקרונות:
+- **שתי שכבות הגנה על הכסף.** המנוע ב-TypeScript מחשב את כל מה שמוצג; מסד הנתונים אוכף את הכללים בעצמו (טריגרים, אילוצים,
+  פונקציות אטומיות לרכישת נכס, מכירה, תשלום הלוואה והתאמת יתרה), כך שגם באג בצד הלקוח לא יכול לשבור את הנתונים.
+- **אבטחה בשרת, לא בהסתרה.** RLS על כל טבלה; מפתחות זרים מורכבים `(id, user_id)` מונעים הצבעה על שורה של משתמש אחר
+  גם עם מזהה מנוחש. האפליקציה משתמשת רק במפתח הציבורי (publishable) ואין בה מפתח שרת סודי.
+- **בלי מטמון של מידע פיננסי.** כל דף נטען מחדש מהמסד בכל בקשה (`cacheComponents` כבוי במכוון).
+- **יומן שינויים.** כל עריכה ומחיקה נרשמת אוטומטית במסד (`audit_log`) עם הערכים הקודמים, וניתנת לצפייה בהגדרות.
+
+כללי החישוב המלאים: [`docs/FINANCIAL_RULES.md`](docs/FINANCIAL_RULES.md).
+
+## הרצה מקומית
+
+דרוש Node 20.9 ומעלה ו-Docker (ל-Supabase המקומי).
+
+```bash
+npm install
+```
+
+```bash
+npm run db:start
+```
+
+הפקודה מרימה Postgres, Auth ו-REST מקומיים ומריצה את כל המיגרציות. היא מדפיסה כתובת ומפתח Publishable.
+מעתיקים את `.env.example` ל-`.env.local` וממלאים:
+
+```bash
+cp .env.example .env.local
+```
+
+ואז:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+נכנסים ל-http://localhost:3000, נרשמים (במצב מקומי אין צורך באישור אימייל) ומתחילים.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## בדיקות
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run test:all
+```
 
-## Learn More
+52 בדיקות: המנוע הפיננסי (כל 13 התרחישים: הכנסה, הוצאה, העברה, רכישת ומכירת השקעה, החזר הלוואה, שינוי שווי,
+מט"ח, החזר כספי, מחיקה, שיעור חיסכון, שווי נקי, מעבר חודשים) ובדיקות מסד נתונים על המיגרציות האמיתיות, כולל
+הפרדה בין משתמשים (תרחיש 14), חסימת גישה אנונימית, יומן שינויים ותנועות חוזרות בלי כפילויות.
 
-To learn more about Next.js, take a look at the following resources:
+בדיקת קצה לקצה (דורשת שרת רץ ו-Supabase):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build && npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+BASE_URL=http://localhost:3000 npm run test:e2e
+```
 
-## Deploy on Vercel
+הבדיקה נרשמת עם שני משתמשים חדשים, מזינה דרך הממשק הכנסה, הוצאה, העברה, החזר, הלוואה ותשלום, נכס ועדכון שווי,
+תקציב, יעד, שער מט"ח, מוחקת ומשכפלת תנועות, מאמתת שהשווי הנקי והתזרים נכונים לאגורה ושהכול נשמר אחרי רענון,
+בודקת שמשתמש ב' לא רואה דבר ממשתמש א', ונכשלת על כל שגיאה בקונסול.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## העלאה לאוויר
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 1. Supabase
+
+1. יוצרים פרויקט חדש ב-[supabase.com](https://supabase.com) (אזור מומלץ: `eu-central-1`).
+2. מריצים את המיגרציות, באחת משתי דרכים:
+   - **CLI:**
+     ```bash
+     npx supabase@2.70.4 link --project-ref YOUR-PROJECT-REF
+     ```
+     ```bash
+     npx supabase@2.70.4 db push
+     ```
+   - **ידנית:** ב-SQL Editor מריצים לפי הסדר את שלושת הקבצים שב-`supabase/migrations`.
+3. **Authentication → URL Configuration:** ‏Site URL = כתובת האתר; ב-Redirect URLs מוסיפים `https://YOUR-DOMAIN/auth/callback`.
+4. **Authentication → Providers → Email:** מומלץ להשאיר את "Confirm email" פעיל ולהגדיר אורך סיסמה מינימלי 8.
+5. **Project Settings → API:** מעתיקים את Project URL ואת ה-Publishable key (לא את ה-secret).
+
+### 2. Vercel
+
+1. מייבאים את הריפו ב-Vercel ובוחרים **Root Directory = `vault`**.
+2. משתני סביבה:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - `NEXT_PUBLIC_SITE_URL` (הכתובת הציבורית, למשל `https://vault.example.com`)
+3. Deploy. בלי משתני הסביבה האתר מציג דף "חיבור למסד הנתונים חסר" ולא מעמיד פנים שהוא עובד.
+
+התיקייה `vault` מוחרגת מהפריסה של GitHub Pages (שמגישה רק אתרים סטטיים), והבדיקות רצות ב-GitHub Actions
+(`.github/workflows/vault-verify.yml`).
+
+## ברירות מחדל שנבחרו
+
+| נושא | החלטה | למה |
+|---|---|---|
+| מטבע בסיס | שקל, קבוע בגרסה הראשונה | כל הדוחות בשקלים; חשבונות, נכסים והתחייבויות יכולים להיות בכל מטבע |
+| שערי מט"ח | הזנה ידנית עם תאריך; כל תנועה שומרת את השער שלה | היסטוריה לא משתנה בדיעבד |
+| מזומן ועו"ש | נכסים דרך מסך החשבונות, לא כ"נכס" נפרד | מונע ספירה כפולה |
+| כרטיס אשראי | סוג חשבון; יתרה שלילית נספרת כהתחייבות | הוצאות נרשמות בכרטיס, התשלום החודשי הוא העברה |
+| נזילות | עו"ש, מזומן, חיסכון, ונכסים שסומנו "נזיל" | בסיס לכרית הביטחון |
+| תקציב | חודש בלי תקציב יורש את האחרון; שמירה יוצרת תקציב לחודש | בלי הזנה מחדש כל חודש |
+| תחזית סוף חודש | רק אחרי 7 ימים, ומסומנת "אומדן" | קצב של יום אחד הוא רעש |
+| תשואה | רק כשיש מחיר רכישה ועדכון שווי | בלי מספרים לא אמינים |
+| עריכת פעולות מורכבות | תשלום הלוואה, רכישה/מכירה, התאמה: עורכים רק טקסט; לשינוי סכום מוחקים ומזינים מחדש | שומר על עקביות היתרות |
+| מחיקת חשבון/נכס/התחייבות עם תנועות | חסומה, מציעים ארכיון | בלי אובדן היסטוריה |
+
+## מה עוד לא כלול (בכוונה)
+
+- ייבוא אוטומטי מהבנק (המשתמש בחר הזנה ידנית). ייצוא CSV וגיבוי JSON קיימים.
+- קבלת הלוואה חדשה ככסף שנכנס לחשבון: בגרסה זו מזינים את ההתחייבות ואת יתרת החשבון כפי שהן.
+- מחיקת משתמש מתוך האפליקציה: דורשת מפתח שרת, ולכן מתבצעת ב-Supabase (מחיקת המשתמש מוחקת את כל הנתונים שלו בשרשור).

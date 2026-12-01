@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Sparkles, Wand2 } from "lucide-react";
@@ -33,7 +33,8 @@ export function TransactionForm({ data, initial, editId, onDone, quick = true }:
   data: TxFormData; initial?: Partial<TransactionInput>; editId?: string; onDone?: () => void; quick?: boolean;
 }) {
   const accounts = data.accounts.filter((a) => !a.archived || a.id === initial?.accountId);
-  const [pending, start] = useTransition();
+  // not a transition: the dialog closes as soon as the server confirms, and the screens refresh behind it
+  const [pending, setPending] = useState(false);
   const [quickText, setQuickText] = useState("");
   const [draft, setDraft] = useState<QuickDraft | null>(null);
 
@@ -89,15 +90,18 @@ export function TransactionForm({ data, initial, editId, onDone, quick = true }:
     setQuickText("");
   }
 
-  const onSubmit = handleSubmit(() => {
+  const onSubmit = handleSubmit(async () => {
     const values = form.getValues();
-    start(async () => {
+    setPending(true);
+    try {
       const res = await saveTransaction(values, editId);
       if (handleResult(res, setError)) {
         writeLast(values.accountId);
         onDone?.();
       }
-    });
+    } finally {
+      setPending(false);
+    }
   });
 
   const catName = (id: string | null) => data.categories.find((c) => c.id === id)?.name;

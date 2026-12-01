@@ -7,9 +7,8 @@ import { fmtDate, fmtMonth, monthKey, resolvePeriod, type PeriodKey } from "@/li
 import { formatMoney, formatPercent } from "@/lib/finance/money";
 import { PeriodPicker } from "@/components/app/period-picker";
 import { PrintButton } from "@/components/app/print-button";
-import { ACCOUNT_TYPE_LABEL } from "@/components/app/accounts-manager";
-import { ASSET_LABEL } from "@/components/app/assets-manager";
-import { LIABILITY_LABEL } from "@/components/app/liabilities-manager";
+
+import { ACCOUNT_TYPE_LABEL, ASSET_LABEL, LIABILITY_LABEL } from "@/lib/finance/labels";
 
 export const metadata = { title: "דוח פיננסי מסכם" };
 const PERIODS: PeriodKey[] = ["month", "3m", "6m", "12m", "custom"];

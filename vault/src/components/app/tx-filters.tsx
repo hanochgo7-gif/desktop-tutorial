@@ -45,8 +45,8 @@ export function TxFilters({ accounts, categories }: { accounts: Account[]; categ
         </NativeSelect>
         <NativeSelect aria-label="קטגוריה" value={sp.get("category") ?? ""} onChange={(e) => set("category", e.target.value)}>
           <option value="">כל הקטגוריות</option>
-          <optgroup label="הוצאות"><CategoryOptions categories={categories} kind="expense" /></optgroup>
-          <optgroup label="הכנסות"><CategoryOptions categories={categories} kind="income" /></optgroup>
+          <optgroup label="הוצאות"><CategoryOptions categories={categories} kind="expense" flat /></optgroup>
+          <optgroup label="הכנסות"><CategoryOptions categories={categories} kind="income" flat /></optgroup>
         </NativeSelect>
         <NativeSelect aria-label="חשבון" value={sp.get("account") ?? ""} onChange={(e) => set("account", e.target.value)}>
           <option value="">כל החשבונות</option>

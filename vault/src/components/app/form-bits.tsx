@@ -33,8 +33,20 @@ export function NativeSelect({ className, invalid, ...props }: React.ComponentPr
   );
 }
 
-export function CategoryOptions({ categories, kind }: { categories: Category[]; kind: "income" | "expense" }) {
+/** Category <option>s. `flat` renders subcategories indented instead of in <optgroup>s, for use inside an <optgroup>
+ *  (optgroups can't nest: the browser would flatten them and React hydration would fail). */
+export function CategoryOptions({ categories, kind, flat = false }: { categories: Category[]; kind: "income" | "expense"; flat?: boolean }) {
   const top = categories.filter((c) => c.kind === kind && !c.parentId && !c.archived);
+  if (flat) {
+    return (
+      <>
+        {top.flatMap((c) => [
+          <option key={c.id} value={c.id}>{c.name}</option>,
+          ...categories.filter((s) => s.parentId === c.id && !s.archived).map((s) => <option key={s.id} value={s.id}>{"\u00a0\u00a0· "}{s.name}</option>),
+        ])}
+      </>
+    );
+  }
   return (
     <>
       {top.map((c) => {

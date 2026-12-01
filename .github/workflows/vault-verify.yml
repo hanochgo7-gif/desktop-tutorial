@@ -1,0 +1,46 @@
+# VAULT: types, lint, the financial engine tests, the database tests (real migrations on PGlite, RLS as real roles)
+# and the production build, on every push that touches vault/. It reports only: it does not gate the Pages deploy.
+name: VAULT verify
+
+on:
+  push:
+    paths:
+      - 'vault/**'
+      - '.github/workflows/vault-verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vault-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: vault
+    steps:
+      # Pinned to the same commits as pages.yml.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vault/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Types
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Financial engine and database tests
+        run: npm run test:all
+      - name: Production build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build

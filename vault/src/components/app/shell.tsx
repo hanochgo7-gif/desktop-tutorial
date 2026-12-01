@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { LogOut, Menu, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -56,10 +56,16 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 export function AppShell({ email, txData, children }: { email: string | null; txData: TxFormData; children: React.ReactNode }) {
   const [txOpen, setTxOpen] = useState(false);
   const [txOpts, setTxOpts] = useState<Parameters<OpenTx>[0]>();
+  // every open gets a fresh dialog instance: reopening during the previous one's exit animation would otherwise
+  // let the old instance's focus return close the new one
+  const [txSeq, setTxSeq] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const open: OpenTx = useCallback((opts) => { setTxOpts(opts); setTxOpen(true); }, []);
+  const seqRef = useRef(0);
+  const open: OpenTx = useCallback((opts) => { seqRef.current += 1; setTxOpts(opts); setTxSeq(seqRef.current); setTxOpen(true); }, []);
+  /** Closes the dialog only if it is still the one that asked (a slow save never closes a newer dialog). */
+  const closeIf = useCallback((seq: number) => { if (seqRef.current === seq) setTxOpen(false); }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -135,13 +141,13 @@ export function AppShell({ email, txData, children }: { email: string | null; tx
         </SheetContent>
       </Sheet>
 
-      <Dialog open={txOpen} onOpenChange={setTxOpen}>
+      <Dialog key={txSeq} open={txOpen} onOpenChange={setTxOpen}>
         <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-xl">
           <DialogHeader>
             <DialogTitle className="font-display text-xl font-medium">{txOpts?.title ?? (txOpts?.editId ? "עריכת תנועה" : "תנועה חדשה")}</DialogTitle>
             <DialogDescription>{txOpts?.editId ? "השינויים יעדכנו את היתרות והדוחות מיד." : "הקלידו בשורה אחת, או מלאו את הטופס."}</DialogDescription>
           </DialogHeader>
-          {txOpen && <TransactionForm key={txOpts?.editId ?? JSON.stringify(txOpts?.initial ?? {})} data={txData} initial={txOpts?.initial} editId={txOpts?.editId} onDone={() => setTxOpen(false)} />}
+          {txOpen && <TransactionForm key={txOpts?.editId ?? JSON.stringify(txOpts?.initial ?? {})} data={txData} initial={txOpts?.initial} editId={txOpts?.editId} onDone={() => closeIf(txSeq)} />}
         </DialogContent>
       </Dialog>
     </TxContext>

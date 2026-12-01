@@ -15,8 +15,8 @@ import { fmtDate } from "@/lib/finance/dates";
 import type { Liability, LiabilityPayment } from "@/lib/finance/types";
 import { Field, NativeSelect, handleResult } from "./form-bits";
 import { cn } from "@/lib/utils";
+import { LIABILITY_LABEL } from "@/lib/finance/labels";
 
-export const LIABILITY_LABEL: Record<Liability["type"], string> = { loan: "הלוואה", mortgage: "משכנתא", credit: "יתרת אשראי", debt: "חוב", future_payment: "תשלום עתידי", other: "התחייבות אחרת" };
 const INTEREST_LABEL: Record<Liability["interestType"], string> = { fixed: "קבועה", variable: "משתנה", prime: "צמודת פריים", cpi_linked: "צמודת מדד", none: "ללא ריבית" };
 
 export interface LiabilityView extends Liability { payments: LiabilityPayment[]; paidPct: number | null }
