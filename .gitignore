@@ -16,3 +16,5 @@ lucid/dist/
 
 # melachot: course material from the student (lecture slides, photos, transcripts). Kept out of the public repo.
 melachot/private/
+.vercel
+.env*

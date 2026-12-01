@@ -1,0 +1,8 @@
+# Local files that must never reach a deployment (Vercel builds from source with its own env vars)
+.env*
+!.env.example
+.next
+node_modules
+tests
+supabase/.temp
+supabase/.branches
