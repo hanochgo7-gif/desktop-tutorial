@@ -41,8 +41,8 @@ export function SmsPanel({ endpoint, accounts, tokens, today }: { endpoint: stri
   return (
     <div className="space-y-6">
       <p className="text-sm text-muted-foreground">
-        כל SMS מחברת האשראי על עסקה נרשם אוטומטית כהוצאה, עם הסכום, שם בית העסק והתאריך. הקטגוריה נלמדת מהפעם הקודמת שבה סיווגתם את אותו בית עסק.
-        הודעות על עסקאות שנדחו, קודי אימות והודעות פרסום לא נרשמות, והודעה כפולה נרשמת פעם אחת.
+        כל תשלום בארנק של האייפון (Apple Pay) נרשם אוטומטית כהוצאה, עם הסכום ושם בית העסק. הקטגוריה נלמדת מהפעם הקודמת שבה סיווגתם את אותו בית עסק.
+        אפשר גם לחבר SMS מחברת האשראי. עסקה ששלחו פעמיים נרשמת פעם אחת.
       </p>
 
       <section className="space-y-3 rounded-xl border p-4">
@@ -69,22 +69,28 @@ export function SmsPanel({ endpoint, accounts, tokens, today }: { endpoint: stri
       </section>
 
       <section className="space-y-3 rounded-xl border p-4">
-        <h3 className="flex items-center gap-2 text-sm font-medium"><MessageSquareText className="size-4 text-gain" />שלב 2: אוטומציה באייפון (פעם אחת)</h3>
+        <h3 className="flex items-center gap-2 text-sm font-medium"><MessageSquareText className="size-4 text-gain" />שלב 2: אוטומציה באייפון לתשלומים בארנק (Apple Pay)</h3>
         <ol className="list-decimal space-y-2 ps-5 text-sm leading-relaxed">
-          <li>פותחים את האפליקציה <b>קיצורים</b> (Shortcuts), עוברים ללשונית <b>אוטומציה</b> ולוחצים <b>+</b>.</li>
-          <li>בוחרים <b>הודעה</b> (Message). ב<b>שולח</b> בוחרים את חברת האשראי, או ב<b>ההודעה מכילה</b> כותבים <b>בסך</b>.</li>
-          <li>מסמנים <b>הפעל מיד</b> (Run Immediately), ולוחצים <b>הבא</b> ואז <b>אוטומציה ריקה חדשה</b>.</li>
-          <li>מוסיפים פעולה <b>קבל תוכן של URL</b> (Get Contents of URL), ומדביקים את ה<b>כתובת</b> משלב 1.</li>
-          <li>לוחצים על החץ שליד הכתובת: <b>שיטה</b> = POST, <b>גוף הבקשה</b> = JSON. מוסיפים שני שדות טקסט:
+          <li>באפליקציה <b>קיצורים</b>: לשונית <b>אוטומציה</b>, ואז <b>+</b>.</li>
+          <li>בוחרים <b>עסקה</b> (עם סמל הארנק). מסמנים את הכרטיסים שלכם, ובוחרים <b>הפעל מיד</b>.</li>
+          <li>מוסיפים פעולה <b>קבל תוכן של כתובת URL</b> ומדביקים את ה<b>כתובת</b> משלב 1.</li>
+          <li>לוחצים על החץ שליד הפעולה: <b>שיטה</b> = POST, <b>גוף הבקשה</b> = JSON. מוסיפים שלושה שדות <b>טקסט</b>:
             <ul className="mt-1 list-disc ps-5">
-              <li>מפתח <code dir="ltr">token</code>, ערך: הקוד האישי משלב 1.</li>
-              <li>מפתח <code dir="ltr">text</code>, ערך: לוחצים ובוחרים את המשתנה <b>הודעה</b> (תוכן ההודעה, Shortcut Input → Content).</li>
+              <li>מפתח <code dir="ltr">token</code>: מדביקים את הקוד האישי משלב 1.</li>
+              <li>מפתח <code dir="ltr">amount</code>: לוחצים בתיבה ובוחרים את המשתנה <b>קלט קיצור דרך</b>, לוחצים עליו שוב ובוחרים <b>סכום</b>.</li>
+              <li>מפתח <code dir="ltr">merchant</code>: שוב <b>קלט קיצור דרך</b>, ובוחרים <b>סוחר</b> (או <b>בית עסק</b>).</li>
             </ul>
           </li>
-          <li>מוסיפים פעולה <b>הצג התראה</b> (Show Notification) עם <b>תוכן של URL</b>, כדי לראות מה נרשם.</li>
-          <li>שומרים. מעכשיו כל SMS מחברת האשראי נרשם לבד, ותופיע התראה כמו ״נרשמה הוצאה: 89.90 ₪ · WOLT״.</li>
+          <li>מוסיפים פעולה <b>הצג התראה</b> עם <b>תוכן של כתובת URL</b>, ושומרים.</li>
         </ol>
-        <p className="text-xs text-muted-foreground">דרוש iOS 17 ומעלה כדי שהאוטומציה תרוץ בלי לבקש אישור בכל פעם.</p>
+        <p className="text-xs text-muted-foreground">האוטומציה רצה על תשלומים בהצמדת הטלפון או השעון (Apple Pay). רכישות אונליין והעברת כרטיס פיזי לא מפעילות אותה; אותן מוסיפים ידנית.</p>
+        <details className="text-sm">
+          <summary className="cursor-pointer text-xs text-muted-foreground">מקבלים SMS מחברת האשראי? אפשר גם כך</summary>
+          <ol className="mt-2 list-decimal space-y-1 ps-5 text-xs leading-relaxed text-muted-foreground">
+            <li>אוטומציה חדשה מסוג <b>הודעה</b>; בשולח בוחרים את חברת האשראי, ובמסנן <b>ההודעה מכילה</b> כותבים <b>בסך</b>; <b>הפעל מיד</b>.</li>
+            <li>אותה פעולת <b>קבל תוכן של כתובת URL</b>, עם השדות <code dir="ltr">token</code> ו-<code dir="ltr">text</code> (הערך של text: <b>קלט קיצור דרך</b>, תוכן ההודעה).</li>
+          </ol>
+        </details>
       </section>
 
       <section className="space-y-3 rounded-xl border p-4">

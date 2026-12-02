@@ -41,7 +41,7 @@ export default async function SettingsPage() {
       <Section title="פרופיל"><ProfileForm displayName={ds.profile?.displayName ?? null} target={ds.profile?.monthlySavingsTargetMinor ?? null} /></Section>
       <Section title="מראה" actions={<ThemeToggle withLabel />}><p className="text-sm text-muted-foreground">מצב כהה הוא ברירת המחדל. הבחירה נשמרת בדפדפן.</p></Section>
       <Section title="קטגוריות"><CategoriesPanel categories={ds.categories} usage={usage} /></Section>
-      <section id="sms" className="scroll-mt-20"><Section title="רישום אוטומטי מ-SMS של כרטיס האשראי" description="אוטומציה חד-פעמית באייפון, ומאז כל עסקה בכרטיס נרשמת לבד."><SmsPanel endpoint={endpoint} accounts={smsAccounts} tokens={tokens} today={today} /></Section></section>
+      <section id="sms" className="scroll-mt-20"><Section title="רישום אוטומטי של תשלומים מהאייפון" description="אוטומציה חד-פעמית באייפון, ומאז כל תשלום בארנק נרשם לבד."><SmsPanel endpoint={endpoint} accounts={smsAccounts} tokens={tokens} today={today} /></Section></section>
       <section id="rates" className="scroll-mt-20"><Section title="שערי המרה" description="מטבע הבסיס הוא שקל. השערים מוזנים ידנית ונשמרים עם תאריך."><RatesPanel rates={ds.rates} today={today} /></Section></section>
       <Section title="ייצוא וגיבוי" description="הנתונים שלכם, בכל רגע. הקבצים נוצרים בשרת מהנתונים שלכם בלבד.">
         <div className="flex flex-wrap gap-2">

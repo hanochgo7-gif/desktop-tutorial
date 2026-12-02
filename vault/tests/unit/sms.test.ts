@@ -56,3 +56,22 @@ describe("card SMS parser", () => {
     expect(r.merchant).toBeNull();
   });
 });
+
+describe("Apple Wallet amount formats (sent as the amount field)", () => {
+  const amount = (a: string) => {
+    const r = parseCardSms(`עסקה בסך ${a}`, TODAY);
+    return r.ok ? [r.amountMinor, r.currency] : null;
+  };
+  test("shekels in every order, with direction marks and thousands", () => {
+    expect(amount("₪89.90")).toEqual([89_90, "ILS"]);
+    expect(amount("89.90 ₪")).toEqual([89_90, "ILS"]);
+    expect(amount("‏89.90 ‏₪")).toEqual([89_90, "ILS"]);
+    expect(amount("₪1,234.50")).toEqual([1_234_50, "ILS"]);
+    expect(amount("89.9")).toEqual([89_90, "ILS"]);
+  });
+  test("foreign currency and unreadable values", () => {
+    expect(amount("$12.00")).toEqual([12_00, "USD"]);
+    expect(amount("€7")).toEqual([7_00, "EUR"]);
+    expect(amount("abc")).toBeNull();
+  });
+});
