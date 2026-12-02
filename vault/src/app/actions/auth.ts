@@ -43,6 +43,11 @@ export async function signUp(input: { email: string; password: string }): Promis
   const { data, error } = await sb.auth.signUp({ ...v.data, options: { emailRedirectTo: `${await origin()}/auth/callback` } });
   if (error) return { ok: false, error: authError(error.message) };
   if (data.session) redirect("/");
+  // Supabase answers a repeated sign-up like a new one (to hide which emails exist) but sends no email:
+  // a user with no identities means the address is already registered.
+  if (data.user && (data.user.identities?.length ?? 0) === 0) {
+    return { ok: false, error: "כבר קיים חשבון עם האימייל הזה. היכנסו עם הסיסמה, או לחצו על \"שכחתי סיסמה\" כדי לבחור סיסמה חדשה." };
+  }
   return { ok: true, message: "שלחנו אליכם אימייל לאישור החשבון. אחרי האישור אפשר להתחבר.", data: { confirm: true } };
 }
 
