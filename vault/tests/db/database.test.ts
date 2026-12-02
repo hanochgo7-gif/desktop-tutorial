@@ -4,6 +4,7 @@ import { describe, test, expect, beforeAll } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
+import { createHash } from "node:crypto";
 
 const A = "11111111-1111-4111-8111-111111111111";
 const B = "22222222-2222-4222-8222-222222222222";
@@ -243,5 +244,50 @@ describe("money rules in the database", () => {
     await db.exec(`delete from auth.users where id = '${B}'`);
     expect(num((await db.query<Row>(`select count(*) as c from categories where user_id = '${B}'`)).rows[0].c)).toBe(0);
     expect(before).toBe(0);
+  });
+});
+
+describe("SMS capture (ingest tokens)", () => {
+  const hash = (t: string) => createHash("sha256").update(t, "utf8").digest("hex");
+  const TOKEN_A = "vlt_" + "a".repeat(40);
+
+  test("a valid token records a card expense for its owner only, once", async () => {
+    const card = await account(db, A, "ויזה לאומי", "ILS", 0, "credit_card");
+    await as(db, A, `insert into ingest_tokens (token_hash, account_id, label) values ($1, $2, 'אייפון')`, [hash(TOKEN_A), card]);
+    // learn: a previous "WOLT" expense was categorised as restaurants
+    const dining = (await one(db, A, `select id from categories where name = 'מסעדות ובתי קפה'`)).id;
+    await as(db, A, `insert into transactions (type, amount_minor, date, account_id, category_id, description) values ('expense', 5000, '2026-11-01', $1, $2, 'WOLT')`, [card, dining]);
+
+    const call = (raw: string, amount = 8990) => as(db, null,
+      `select ingest_card_transaction($1, 'expense', $2, 'ILS', current_date, 'WOLT', $3) as r`, [TOKEN_A, amount, raw], "anon");
+    const r1 = (await call("MAX: עסקה ב-WOLT בסך 89.90 ₪"))[0].r as Record<string, unknown>;
+    expect(r1.status).toBe("created");
+    expect(r1.category).toBe("מסעדות ובתי קפה");
+    const r2 = (await call("MAX: עסקה ב-WOLT בסך 89.90 ₪"))[0].r as Record<string, unknown>;
+    expect(r2.status).toBe("duplicate");
+    const rows = await as(db, A, `select amount_minor, source, user_id from transactions where source = 'sms'`);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].user_id).toBe(A);
+    expect(await as(db, B, `select * from transactions where source = 'sms'`)).toEqual([]);
+    expect(await as(db, B, `select * from ingest_tokens`)).toEqual([]);
+  });
+
+  test("a wrong or revoked token is refused, and anon cannot read tokens", async () => {
+    await expect(as(db, null, `select ingest_card_transaction('vlt_${"z".repeat(40)}', 'expense', 100, 'ILS', current_date, 'x', 'y')`, [], "anon")).rejects.toThrow(/invalid token/);
+    await expect(as(db, null, `select * from ingest_tokens`, [], "anon")).rejects.toThrow(/permission denied/);
+    await as(db, A, `update ingest_tokens set revoked_at = now() where token_hash = $1`, [hash(TOKEN_A)]);
+    await expect(as(db, null, `select ingest_card_transaction($1, 'expense', 100, 'ILS', current_date, 'x', 'new message')`, [TOKEN_A], "anon")).rejects.toThrow(/invalid token/);
+  });
+
+  test("tokens can only point at a shekel account; foreign charges need a rate", async () => {
+    const usd = (await one(db, A, `select id from accounts where currency = 'USD' limit 1`)).id;
+    await expect(as(db, A, `insert into ingest_tokens (token_hash, account_id) values ($1, $2)`, [hash("vlt_" + "u".repeat(40)), usd])).rejects.toThrow(/בשקלים/);
+    const card = (await one(db, A, `select id from accounts where name = 'ויזה לאומי'`)).id;
+    const t2 = "vlt_" + "b".repeat(40);
+    await as(db, A, `insert into ingest_tokens (token_hash, account_id) values ($1, $2)`, [hash(t2), card]);
+    await expect(as(db, null, `select ingest_card_transaction($1, 'expense', 1000, 'GBP', current_date, 'Harrods', 'gbp msg')`, [t2], "anon")).rejects.toThrow(/אין שער המרה/);
+    const r = (await as(db, null, `select ingest_card_transaction($1, 'expense', 5000, 'USD', current_date, 'AMAZON', 'usd msg') as r`, [t2], "anon"))[0].r as Record<string, unknown>;
+    expect(r.status).toBe("created");
+    expect(Number(r.amount_minor)).toBe(19500); // $50 × 3.9 (latest USD rate on or before today)
   });
 });

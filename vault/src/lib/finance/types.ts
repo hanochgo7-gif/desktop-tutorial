@@ -61,6 +61,7 @@ export interface Transaction {
   notes: string | null;
   tags: string[];
   createdAt: string;
+  source?: "manual" | "sms" | "import";
 }
 
 export interface Asset {

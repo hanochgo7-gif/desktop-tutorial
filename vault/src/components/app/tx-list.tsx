@@ -101,6 +101,7 @@ export function TxList({ transactions, accounts, categories, compact = false, gr
                   <p className="flex items-center gap-1.5 truncate text-sm">
                     {title}
                     {t.recurringId && <Repeat className="size-3 shrink-0 text-muted-foreground" aria-label="תנועה חוזרת" />}
+                    {t.source === "sms" && <span className="shrink-0 rounded bg-muted px-1 text-[10px] text-muted-foreground" title="נרשם אוטומטית מ-SMS">SMS</span>}
                   </p>
                   <p className="truncate text-xs text-muted-foreground">{sub}</p>
                   {!compact && t.tags.length > 0 && <p className="mt-1 flex flex-wrap gap-1">{t.tags.map((g) => <span key={g} className="rounded bg-muted px-1.5 text-[10px] text-muted-foreground">#{g}</span>)}</p>}

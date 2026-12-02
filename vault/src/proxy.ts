@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { supabaseEnv } from "@/lib/env";
 
-const PUBLIC_PATHS = ["/login", "/signup", "/forgot-password", "/auth", "/setup"];
+const PUBLIC_PATHS = ["/login", "/signup", "/forgot-password", "/auth", "/setup", "/api/ingest"];
 
 // Refreshes the Supabase session cookie on every request and sends signed-out visitors to the login page.
 // This is a convenience redirect only: every page and action verifies the user again, and RLS guards the data.

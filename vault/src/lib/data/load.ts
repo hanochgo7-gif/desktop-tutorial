@@ -29,6 +29,7 @@ export const mapTransaction = (r: Row): Transaction => ({
   liabilityId: s(r.liability_id), assetCostDeltaMinor: nn(r.asset_cost_delta_minor), realizedGainMinor: nn(r.realized_gain_minor),
   refundOfId: s(r.refund_of_id), recurringId: s(r.recurring_id), description: s(r.description), notes: s(r.notes),
   tags: (r.tags as string[] | null) ?? [], createdAt: String(r.created_at),
+  source: (r.source as Transaction["source"]) ?? "manual",
 });
 export const mapAsset = (r: Row): Asset => ({
   id: String(r.id), name: String(r.name), category: r.category as Asset["category"], currency: String(r.currency),
