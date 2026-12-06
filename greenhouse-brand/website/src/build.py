@@ -787,6 +787,8 @@ def p_turnkey(L):
             n += 1
             lis.append(f'<li><b><span class="num">{n:02d}</span><span>{esc(t(title, L))}</span></b><span>{esc(t(rec, L))}</span></li>')
         phases.append(f'<div class="phase"><h3><span class="pn" aria-hidden="true">{len(phases) + 1}</span>{esc(t(ph, L))}</h3><ol start="{n - len(items) + 1}">{"".join(lis)}</ol></div>')
+    svc = "".join(f'<li><h3><span class="svc-n" aria-hidden="true">{i}</span>{esc(t(h, L))}</h3><ul>{"".join(f"<li>{esc(t(x, L))}</li>" for x in xs)}</ul></li>'
+                  for i, (h, xs) in enumerate(C.SERVICES, 1))
     return f"""
 <main id="main">
 {page_head("turnkey-farms", L, img=("farm-aerial", None), extra=f'<div class="actions ph-actions"><a class="btn btn-primary" href="contact.html{qs(need="turnkey")}" data-track="cta_click" data-label="turnkey-head">{esc(t(P["cta_tk"], L))}</a><a class="btn btn-line" href="profile.html" data-track="profile_open">{esc(t(P["profile_go"], L))}</a></div>')}
@@ -799,7 +801,7 @@ def p_turnkey(L):
 <section class="section dark" aria-labelledby="stages-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="stages-h">{esc(t(P["stages_h"], L))}</h2><p class="lead">{esc(t(P["stages_p"], L))}</p></div>
-    <div class="phases">{"".join(phases)}</div>
+    <ol class="svc">{svc}</ol>
   </div>
 </section>
 {cta_band(L, "turnkey", need="turnkey")}

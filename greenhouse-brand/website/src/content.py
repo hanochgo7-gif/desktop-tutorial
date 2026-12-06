@@ -256,6 +256,23 @@ STAGES = [  # (phase, [(title, what it means)]). Merav, 15 Nov 2026 (docs/review
     ]),
 ]
 
+SERVICES = [  # the turnkey page's "our range of services" as short headings and bullets (Hanoch, 6 Dec 2026: less text, add execution);
+    # condensed from STAGES (Merav, 15 Nov 2026) and from honest_p; STAGES itself still feeds the other pages
+    (("Feasibility study", "בדיקת היתכנות"), [
+        ("Business viability", "כדאיות עסקית"), ("Operational and technological potential", "פוטנציאל תפעולי וטכנולוגי")]),
+    (("Soil and land survey", "סקר קרקע ואיכות האדמה"), [
+        ("Topographic survey", "סקר טופוגרפי"), ("Infrastructure requirements", "דרישות תשתית"),
+        ("Hydrology and water resources", "הידרולוגיה ומשאבי מים"), ("Recommended technologies", "המלצות לטכנולוגיות")]),
+    (("Financial analysis", "ניתוח פיננסי וכלכלי"), [
+        ("Investment and operating costs", "השקעה ועלויות תפעול"), ("Business plan", "תוכנית עסקית"), ("Help finding financing", "סיוע במציאת מימון")]),
+    (("Design", "תכנון"), [
+        ("Complete agricultural systems", "מערכות חקלאיות מלאות"), ("International standards", "סטנדרטים בינלאומיים"),
+        ("Advanced technologies", "טכנולוגיות מתקדמות"), ("Environmental and social impact", "השפעה סביבתית וחברתית")]),
+    (("Execution", "ביצוע"), [
+        ("Building the structures and infrastructure", "הקמת המבנים והתשתיות"), ("Setting up every system", "הטמעת כלל המערכות"),
+        ("Training local crews and managing the site", "הדרכת צוותים מקומיים וניהול בשטח"), ("Handing over a working farm", "מסירת חווה פעילה")]),
+]
+
 TYPES = [  # Net houses page, organized by crop (market research implication 1)
     {"id": "banana", "img": "valley",
      "h": ("Banana net houses", "בתי רשת לבננות"), "crops": ("Bananas", "בננות"),
@@ -354,7 +371,7 @@ PAGES = {
         "stages_h": ("Our range of services", "מגוון השירותים שלנו"),
         "cta_tk": ("Discuss your land abroad", "דברו איתנו על הקרקע בחו״ל"),
         "profile_go": ("Company profile", "פרופיל החברה"),  # Hanoch, 23 Nov 2026
-        "stages_p": ("Our professional team includes experts with long experience in agronomy, irrigation, livestock, agricultural engineering, aquaculture (fish farming) and economics. Bringing these fields together lets us look at every part of the project and ensure the best design for its success. A one-stop shop, under one roof!", "הצוות המקצועי שלנו כולל מומחים בעלי ניסיון רב בתחומי האגרונומיה, ההשקיה, משק החי, ההנדסה החקלאית, חקלאות המים (מדגה) והכלכלה. שילוב המומחיות הרב-תחומית מאפשר לנו לבחון את כלל מרכיבי הפרויקט ולהבטיח תכנון מיטבי המוביל להצלחתו. והכל תחת קורת גג אחת!"),
+        "stages_p": ("Experts in agronomy, irrigation, livestock, agricultural engineering, aquaculture and economics. All under one roof.", "מומחים באגרונומיה, השקיה, משק חי, הנדסה חקלאית, מדגה וכלכלה. הכל תחת קורת גג אחת."),  # shortened (Hanoch, 6 Dec 2026)
         # "What stays with you" and "The most common mistake" removed from the turnkey page (Merav via Hanoch, 23 Nov 2026)
         "core_h": ("Structures at the core of the farm", "המבנים בלב החווה"),
         "core_p": ("The net houses, shade solutions and windbreaks of a turnkey farm are the same structures we design, make and build for growers.",
