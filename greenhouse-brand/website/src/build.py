@@ -245,6 +245,11 @@ def map_svg(L):
     return "".join(f'<svg class="map {k}" viewBox="{vb}" role="img" aria-label="{label}">{body}</svg>' for k, vb in panels)
 
 
+def thumb(cid):
+    """The crop tab's small round picture: a close-up when one exists (crop_images.py THUMB), else the crop illustration."""
+    return f"crop-{cid}-thumb.jpg" if (PUB / f"assets/img/crop-{cid}-thumb.jpg").exists() else f"crop-{cid}-640.jpg"
+
+
 def projects_table(L):
     P = C.PAGES["projects"]
     # no area column: Merav asked (10 Nov 2026) to drop the dunam figures for every project
@@ -523,7 +528,7 @@ def crop_selector(L, where="home"):
     for i, cr in enumerate(C.CROPS):
         sel = i == 0
         tabs.append(f'<button type="button" role="tab" id="tab-{cr["id"]}-{where}" aria-controls="crop-{cr["id"]}-{where}" aria-selected="{"true" if sel else "false"}"'
-                    f'{"" if sel else " tabindex=" + chr(34) + "-1" + chr(34)} data-crop="{cr["id"]}"><img class="ct-thumb" src="{r}assets/img/crop-{cr["id"]}-640.jpg?v={ver(PUB / f"assets/img/crop-{cr['id']}-640.jpg")}" alt="" width="44" height="44" loading="lazy" decoding="async"><span>{esc(t(cr["label"], L))}</span></button>')
+                    f'{"" if sel else " tabindex=" + chr(34) + "-1" + chr(34)} data-crop="{cr["id"]}"><img class="ct-thumb" src="{r}assets/img/{thumb(cr["id"])}?v={ver(PUB / "assets/img" / thumb(cr["id"]))}" alt="" width="44" height="44" loading="lazy" decoding="async"><span>{esc(t(cr["label"], L))}</span></button>')
         rows = "".join(f'<div><dt>{esc(t(k, L))}</dt><dd>{esc(t(v, L))}</dd></div>' for k, v in cr["rows"])
         proj = (f'<p class="crop-proj"><span>{esc(t(H["crop_proj"], L))}</span>{esc(t(cr["proj"], L))}</p>' if cr["proj"] else "")
         q = qs(need="nethouse") if cr["id"] == "other" else qs(crop=cr["id"], need="nethouse")

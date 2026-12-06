@@ -18,3 +18,9 @@ for c in CROPS:
         t = im.resize((wd, wd * 3 // 4), Image.LANCZOS); n = OUT / f"crop-{c}-{wd}"
         t.save(f"{n}.avif", quality=50); t.save(f"{n}.webp", quality=74); t.save(f"{n}.jpg", quality=78, optimize=True, progressive=True)
     print(c, im.size)
+
+# tab thumbnails (Hanoch, 6 Dec 2026): a close-up square where the whole picture is too small to read in a 40px circle
+THUMB = {"other": (0, 760, 440, 1200)}  # nectarines on the branch, from the left of other.png
+for c, box in THUMB.items():
+    t = Image.open(SRC / f"{c}.png").convert("RGB").crop(box).resize((160, 160), Image.LANCZOS)
+    t.save(OUT / f"crop-{c}-thumb.jpg", quality=82, optimize=True)
