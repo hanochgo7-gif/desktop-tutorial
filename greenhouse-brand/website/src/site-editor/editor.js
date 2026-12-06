@@ -963,6 +963,7 @@
   $("t-more").addEventListener("click", function () { TAB = "more"; renderPanel(); });
   $("t-find").addEventListener("click", function () { TAB = "find"; renderPanel(); });
   $("t-todo").addEventListener("click", function () { TAB = "todo"; renderPanel(); });
+  $("t-news").addEventListener("click", function () { TAB = "news"; renderPanel(); });
   $("b-find").addEventListener("click", function () { if (!$("panel").hidden && TAB === "find") closePanel(); else openFind(""); });
 
   function words(s) { return s.split(/(\s+)/); }
@@ -1000,8 +1001,8 @@
   }
   function renderPanel() {
     var pb = $("pb"), keep = pb.scrollTop; pb.textContent = "";
-    $("t-chg").setAttribute("aria-selected", TAB === "chg"); $("t-more").setAttribute("aria-selected", TAB === "more"); $("t-find").setAttribute("aria-selected", TAB === "find"); $("t-todo").setAttribute("aria-selected", TAB === "todo");
-    if (TAB === "chg") renderChanges(pb); else if (TAB === "find") { renderFind(pb); return; } else if (TAB === "todo") renderTodo(pb); else renderMore(pb);
+    $("t-chg").setAttribute("aria-selected", TAB === "chg"); $("t-more").setAttribute("aria-selected", TAB === "more"); $("t-find").setAttribute("aria-selected", TAB === "find"); $("t-todo").setAttribute("aria-selected", TAB === "todo"); $("t-news").setAttribute("aria-selected", TAB === "news");
+    if (TAB === "news") { renderNews(pb); return; } else if (TAB === "chg") renderChanges(pb); else if (TAB === "find") { renderFind(pb); return; } else if (TAB === "todo") renderTodo(pb); else renderMore(pb);
     pb.scrollTop = keep;
   }
   function renderChanges(pb) {
@@ -1100,6 +1101,21 @@
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("לא הצלחתי לשמור בדפדפן הזה. כדאי לשלוח לחנוך עכשיו, כדי שלא ילך לאיבוד."); }
     var sv = $("saved"); sv.classList.add("on"); clearTimeout(tSaved); tSaved = setTimeout(function () { sv.classList.remove("on"); }, 1400);
     count();
+  }
+  // what changed since her last round, page by page, with a button to each page (Hanoch, 6 Dec 2026)
+  var NEWS = D.news || [];
+  function renderNews(pb) {
+    pb.appendChild(el("div", "empty", "כל מה שהשתנה באתר מאז הסבב הקודם שלך. לוחצים ״לראות בעמוד״ והאתר עובר לשם."));
+    NEWS.forEach(function (g) {
+      var box = el("div", "chg news");
+      box.appendChild(el("div", "wh", g.t));
+      var ul = el("ul"); ul.style.margin = "6px 0 8px"; ul.style.paddingInlineStart = "18px";
+      g.i.forEach(function (x) { var li = el("li", "", x); li.style.margin = "4px 0"; ul.appendChild(li); });
+      box.appendChild(ul);
+      var b = el("button", "btn sm", "לראות בעמוד ←"); b.type = "button";
+      b.addEventListener("click", function () { sel.value = g.p; go(g.p); if (window.matchMedia("(max-width: 900px)").matches) { var px = $("p-x"); if (px) px.click(); } });
+      box.appendChild(b); pb.appendChild(box);
+    });
   }
   function renderTodo(pb) {
     if (!TODO.length) { pb.appendChild(el("div", "empty", "אין כרגע פריטים פתוחים.")); return; }
@@ -1366,7 +1382,7 @@
   // ---- start ----
   function topH() { document.documentElement.style.setProperty("--top", document.querySelector(".top").offsetHeight + "px"); }
   topH(); window.addEventListener("resize", topH);
-  function closeW() { $("welcome").hidden = true; var firstTime = !S.seenEditor; S.seenEditor = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} hint("לוחצים על כל טקסט באתר ומקלידים"); if (firstTime && TODO.length && todoOpen()) openPanel("todo"); }
+  function closeW() { $("welcome").hidden = true; var firstTime = !S.seenEditor; S.seenEditor = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} hint("לוחצים על כל טקסט באתר ומקלידים"); if (firstTime && NEWS.length) openPanel("news"); else if (firstTime && TODO.length && todoOpen()) openPanel("todo"); }
   $("start").addEventListener("click", closeW);
   $("b-help").addEventListener("click", function () { $("welcome").hidden = false; $("start").textContent = "חזרה לעריכה"; $("start").focus(); });
   if (S.dev && S.dev !== "desk" && window.innerWidth > 1000) { var db = document.querySelector('[data-dev="' + S.dev + '"]'); if (db) db.click(); }

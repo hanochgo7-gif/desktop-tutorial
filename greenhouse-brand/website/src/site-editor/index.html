@@ -207,6 +207,7 @@ mark { background: var(--hi); border-radius: 3px; padding: 0 1px; }
   <aside class="panel" id="panel" hidden aria-label="השינויים והטקסטים הנוספים">
     <div class="panel-h">
       <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="t-news" aria-selected="false">מה חדש</button>
         <button type="button" role="tab" id="t-chg" aria-selected="true">השינויים שלי</button>
         <button type="button" role="tab" id="t-todo" aria-selected="false">מה נשאר</button>
         <button type="button" role="tab" id="t-find" aria-selected="false">חיפוש והחלפה</button>
@@ -222,8 +223,11 @@ mark { background: var(--hi); border-radius: 3px; padding: 0 1px; }
   <div class="box">
     <span class="plate" style="display:inline-flex">{LOGO}</span>
     <h2 id="w-h">שלום מרב,</h2>
-    <p class="lead">זה האתר עצמו, כמו שהוא נראה עכשיו באוויר. אפשר לתקן בו כל טקסט ישירות על העמוד, ולראות מיד איך זה ייראה.</p>
-    <p class="lead" style="background:#EAF5EE;border-radius:10px;padding:10px 12px;color:#0E4239"><b>כל התיקונים ששלחת כבר באתר ✓</b> נשארו כמה פרטים שרק את יכולה לתת (בעלי תפקידים, שמות ישובים, צילומים ועוד). הם מחכים בלשונית <b>״מה נשאר״</b>, שתיפתח אחרי שתלחצי להתחיל.</p>
+    <p class="lead">האתר מוכן למסירה. זה האתר עצמו, בדיוק כמו שהוא באוויר עכשיו, וכל התיקונים ששלחת כבר בפנים.</p>
+    <p class="lead" style="background:#EAF5EE;border-radius:10px;padding:10px 12px;color:#0E4239"><b>שלוש לשוניות יחכו לך אחרי שתלחצי להתחיל:</b><br>
+      <b>״מה חדש״</b>: כל מה שהשתנה מאז הסבב הקודם שלך, עמוד אחרי עמוד, עם כפתור שמביא אותך בדיוק לשם.<br>
+      <b>״מה נשאר״</b>: כמה פרטים קטנים שרק את יכולה לתת.<br>
+      <b>״השינויים שלי״</b>: מה שתתקני עכשיו, אם תרצי לתקן משהו.</p>
     <ul class="how">
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><div><b>לוחצים על טקסט ומקלידים</b><span>כל טקסט שאפשר לשנות מקבל מסגרת ירוקה כשעוברים עליו. לוחצים, מתקנים, ולוחצים "סיום" או Enter. מה ששונה נצבע בצהוב.</span></div></li>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><b>מוסיפים כותרות ותוכן חדש</b><span>לוחצים "הוספה" למעלה, מצביעים על המקום (קו ירוק מראה בדיוק איפה), ובוחרים: כותרת, כותרת משנה, פסקה, שורה ברשימה, כפתור, ציטוט או מקום לתמונה. אפשר גם מתוך כל טקסט: "＋ להוסיף אחרי".</span></div></li>
