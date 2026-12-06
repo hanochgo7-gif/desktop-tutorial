@@ -836,11 +836,11 @@ HOME3 = {
     "steps_swipe": ("Swipe sideways for all four steps", "החליקו לצד כדי לראות את ארבעת השלבים"),
     "steps_h": ("From bare soil to a closed net house.", "מאדמה חשופה ועד בית רשת סגור."),
     "steps_p": ("The same four steps on every project, in Israel or abroad.", "אותם ארבעה שלבים בכל פרויקט, בישראל ובחו״ל."),
-    "who_h": ("You work directly with the owners, and our word is our bond.", "אתם עובדים מול הבעלים, ומילה זו מילה."),  # 4.5
+    "who_h": ("You work directly with the owners, who stand personally behind every commitment.", "עבודה ישירה מול הבעלים, עם אחריות אישית על כל התחייבות."),  # 4.5
     "who_p": ("MIFTAH is a family company at Kibbutz Kfar Masaryk, run by Merav Eyal Hasfel and Yiftach Hasfel. Yiftach, a Technion-trained construction technician, leads design, production and execution; Merav runs the company, finance, marketing and sales.",
               "מיפתח היא חברה משפחתית בקיבוץ כפר מסריק, בניהול מרב איל הספל ויפתח הספל. יפתח, הנדסאי בניין, מוביל את התכנון, הייצור והביצוע; מרב מנהלת את החברה, הכספים, השיווק והמכירות."),  # 5.1, 5.2
     "who_peace": ("What you get: peace of mind, and time to focus on your crop and on growing your business.", "מה אתם מקבלים: שקט, וזמן להתמקד בגידול ובפיתוח העסק."),  # q25, 4.6
-    "who_refs": ("Clients in Israel and Portugal are willing to give a reference. Ask, and we'll put you in touch.", "לקוחות בישראל ובפורטוגל מוכנים להמליץ עלינו. בקשו, ונפגיש ביניכם."),  # 3.5
+    "who_refs": ("Clients in Israel and around the world already recommend us. Ask, and we'll put you in touch.", "לקוחות בישראל ובעולם כבר ממליצים, בקשו ונפגיש ביניכם."),  # 3.5
     "who_go": ("About MIFTAH", "על מיפתח"),
     "inv_h": ("Investing in a farm abroad?", "משקיעים בחווה בחו״ל?"),
     "inv_p": ("A complete farm on your land, delivered by MIFTAH with business partners and growers.",
