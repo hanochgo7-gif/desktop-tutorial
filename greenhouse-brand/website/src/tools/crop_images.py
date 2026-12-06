@@ -20,7 +20,7 @@ for c in CROPS:
     print(c, im.size)
 
 # tab thumbnails (Hanoch, 6 Dec 2026): a close-up square where the whole picture is too small to read in a 40px circle
-THUMB = {"other": (0, 760, 440, 1200)}  # nectarines on the branch, from the left of other.png
+THUMB = {"other": (1540, 1140, 2000, 1600)}  # anemones close up (other.png is the real anemone net house photo since 6 Dec 2026)
 for c, box in THUMB.items():
     t = Image.open(SRC / f"{c}.png").convert("RGB").crop(box).resize((160, 160), Image.LANCZOS)
     t.save(OUT / f"crop-{c}-thumb.jpg", quality=82, optimize=True)

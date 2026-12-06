@@ -890,7 +890,7 @@ CROPS = [  # the crop selector; every row traces to the ledger. Four rows for ev
               (("Structure", "מבנה"), ("Galvanized poles from our plant. Abroad, we plan the work, train local crews and manage the build on site", "עמודים מגולוונים מהמפעל שלנו. בחו״ל אנחנו מתכננים את העבודה, מדריכים צוותים מקומיים ומנהלים את הביצוע בשטח")),
               (("Season", "עונה"), ("The net can fold away in winter and spread again in spring", "הרשת יכולה להתקפל בחורף ולהיפרס שוב באביב"))],
      "proj": ("Avocado net house, Portugal", "בית רשת לאבוקדו פורטוגל")},  # 2.3, 3.1, 3.5, 3.6 (the orchard page lists avocado among the orchard crops)
-    {"id": "other", "alt": ("Illustration: nectarine trees under a white net on galvanized poles", "הדמיה: עצי נקטרינה מתחת לרשת לבנה על עמודים מגולוונים"), "label": ("Other crops", "גידולים אחרים"),
+    {"id": "other", "alt": ("Anemones in a MIFTAH net house, under a white net on galvanized poles", "כלניות בבית רשת של מיפתח, מתחת לרשת לבנה על עמודים מגולוונים"), "label": ("Other crops", "גידולים אחרים"),  # real photo instead of the nectarine illustration (Hanoch, 6 Dec 2026)
      "say": ("Nectarine and more, plus shade solutions for work areas and windbreaks.", "נקטרינה ועוד, וגם פתרונות הצללה לאזורי תפעול ושוברי רוח."),  # Hanoch, 23 Nov 2026: nectarine instead of persimmon
      "rows": [(("Net", "רשת"), ("Chosen for the crop and the site", "נבחרת לפי הגידול והאתר")),
               (("Protection", "הגנה"), ("Tell us the crop and what it needs protecting from. We'll tell you honestly whether a net house fits.", "ספרו לנו מה הגידול וממה צריך להגן עליו. נגיד לכם בכנות אם בית רשת מתאים.")),
