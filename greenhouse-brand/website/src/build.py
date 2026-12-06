@@ -580,10 +580,10 @@ def p_index(L):
     sols = "".join(sol(x) for x in O["sols"])
     # countries with what was built there, without areas (Merav, 10 Nov 2026)
     told = {t(c, "en") for c, _ in O["world_more"]}
-    nets = [(en, he) for en, he, w, _ in C.PROJECT_ROWS if en not in told and t(w, "en") == "Net houses"]
+    nets = [(en, he) for en, he, w, _ in C.PROJECT_ROWS if en not in told and t(w, "en") == "Agricultural project and net houses"]
     names = [en if L == "en" else he for en, he in nets]
     joined = (", ".join(names[:-1]) + (" and " if L == "en" else " ו") + names[-1]) if len(names) > 1 else "".join(names)
-    bars = f'<li><b>{esc(joined)}</b><span>{esc(t(("Net houses", "בתי רשת"), L))}</span></li>' if names else ""
+    bars = f'<li><b>{esc(joined)}</b><span>{esc(t(("Agricultural project and net houses", "פרויקט חקלאי ובתי רשת"), L))}</span></li>' if names else ""
     more = "".join(f'<li><b>{esc(t(c, L))}</b><span>{esc(t(w, L))}</span></li>' for c, w in O["world_more"]) + bars
     # the 11 stages in their 4 phases (assess, design, build, operate), numbered across the phases
     path, n = [], 0

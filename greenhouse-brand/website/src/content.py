@@ -210,11 +210,11 @@ IL_REGIONS = {  # key: (en, he): regional or local council, north to south
 }
 
 PROJECT_ROWS = [  # projects table
-    ("Mexico", "מקסיקו", ("Net houses", "בתי רשת"), 150000),
-    ("India", "הודו", ("Net houses", "בתי רשת"), 80000),
-    ("Honduras", "הונדורס", ("Net houses", "בתי רשת"), 70000),
-    ("Spain", "ספרד", ("Net houses", "בתי רשת"), 60000),
-    ("Georgia", "גאורגיה", ("Net houses", "בתי רשת"), 50000),
+    ("Mexico", "מקסיקו", ("Agricultural project and net houses", "פרויקט חקלאי ובתי רשת"), 150000),
+    ("India", "הודו", ("Agricultural project and net houses", "פרויקט חקלאי ובתי רשת"), 80000),
+    ("Honduras", "הונדורס", ("Agricultural project and net houses", "פרויקט חקלאי ובתי רשת"), 70000),
+    ("Spain", "ספרד", ("Agricultural project and net houses", "פרויקט חקלאי ובתי רשת"), 60000),
+    ("Georgia", "גאורגיה", ("Agricultural project and net houses", "פרויקט חקלאי ובתי רשת"), 50000),
     ("Portugal", "פורטוגל", ("Agricultural farm and net houses", "חווה חקלאית ובתי רשת"), None),
     ("Belarus", "בלארוס", ("Advanced fish-farming systems", "מערכות מתקדמת לגידול דגים"), None),
     ("Greece", "יוון", ("Agricultural project", "פרויקט חקלאי"), None),  # Hanoch, 12 Nov 2026
