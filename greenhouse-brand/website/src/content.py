@@ -356,9 +356,6 @@ PAGES = {
         "profile_go": ("Company profile", "פרופיל החברה"),  # Hanoch, 23 Nov 2026
         "stages_p": ("Our professional team includes experts with long experience in agronomy, irrigation, livestock, agricultural engineering, aquaculture (fish farming) and economics. Bringing these fields together lets us look at every part of the project and ensure the best design for its success. A one-stop shop, under one roof!", "הצוות המקצועי שלנו כולל מומחים בעלי ניסיון רב בתחומי האגרונומיה, ההשקיה, משק החי, ההנדסה החקלאית, חקלאות המים (מדגה) והכלכלה. שילוב המומחיות הרב-תחומית מאפשר לנו לבחון את כלל מרכיבי הפרויקט ולהבטיח תכנון מיטבי המוביל להצלחתו. והכל תחת קורת גג אחת!"),
         # "What stays with you" and "The most common mistake" removed from the turnkey page (Merav via Hanoch, 23 Nov 2026)
-        "pt_h": ("Net houses in Portugal", "בתי רשת בפורטוגל"),
-        "pt_p": ("The client came to us on the recommendation of a long-standing client, and we led the project from design through to building the avocado farm and its net houses. It is another project that demonstrates our ability to deliver complete turnkey agricultural solutions for entrepreneurs and investors around the world.",
-                 "הלקוח הגיע אלינו בעקבות המלצה של לקוח ותיק, ואנו ליווינו את הפרויקט משלב התכנון ועד להקמת חוות האבוקדו ובתי הרשת בפועל. זהו פרויקט נוסף הממחיש את יכולתנו לספק פתרונות חקלאיים מלאים במתכונת \"עד מפתח\" עבור יזמים ומשקיעים ברחבי העולם."),  # 3.1, 3.5, 3.6
         "core_h": ("Structures at the core of the farm", "המבנים בלב החווה"),
         "core_p": ("The net houses, shade solutions and windbreaks of a turnkey farm are the same structures we design, make and build for growers.",
                    "בתי הרשת, פתרונות ההצללה ושוברי הרוח של חוות מפתח הם אותם מבנים שאנחנו מתכננים, מייצרים ומקימים לחקלאים."),
@@ -394,7 +391,7 @@ PAGES = {
         "th_country": ("Country", "מדינה"), "th_work": ("Project", "פרויקט"),
         # the Portugal avocado project with Atlantrees, the partner's own before-and-after video from YouTube (Hanoch, 24 Nov 2026)
         "atl_k": ("Portugal", "פורטוגל"),
-        "atl_h": ("Avocado net houses in Portugal, with Atlantrees", "בתי רשת למטע אבוקדו בפורטוגל, עם Atlantrees"),
+        "atl_h": ("An agricultural farm and avocado net houses in Portugal", "חווה חקלאית ובתי רשת לגידול אבוקדו בפורטוגל"),  # Hanoch, 6 Dec 2026
         "atl_p": ("An excellent partnership between MIFTAH and Atlantrees, an avocado grower in central Portugal. In the video: the field before, and the same field after, under the net houses.",
                   "שיתוף פעולה מעולה של מיפתח עם Atlantrees, מגדלת אבוקדו במרכז פורטוגל. בסרטון: השטח לפני, ואותו שטח אחרי, מתחת לבתי הרשת."),
         "atl_link": ("Atlantrees website", "לאתר של Atlantrees"),
