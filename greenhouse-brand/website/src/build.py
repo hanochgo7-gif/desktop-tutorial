@@ -438,8 +438,8 @@ def page_head(slug, L, img=None, lead_key="lead", extra=""):
     bg = cap = ""
     if img:
         name, c = img
-        bg = f'<div class="ph-media" aria-hidden="true">{picture(name, "", L, sizes="100vw", archive=True, eager=True)}</div>'
-        cap = f'<p class="ph-cap"><span>{esc(t(c, L))}</span>. <span>{esc(t(C.SITE["archive"], L))}</span>.</p>'
+        bg = f'<div class="ph-media" aria-hidden="true">{picture(name, "", L, sizes="100vw", archive=c is not None, eager=True)}</div>'
+        cap = f'<p class="ph-cap"><span>{esc(t(c, L))}</span>. <span>{esc(t(C.SITE["archive"], L))}</span>.</p>' if c is not None else ""
     return f'<section class="page-head{" has-img" if img else ""}">{bg}<div class="wrap ph-in">{crumbs}<h1>{esc(t(P["h1"], L))}</h1>{lead}{extra}{cap}</div></section>'
 
 
@@ -760,6 +760,19 @@ def p_sim(L):
 </main>"""
 
 
+def atl_section(L):
+    """The Atlantrees (Portugal) before-and-after video from YouTube: on the projects page, and since 6 Dec 2026 also on the turnkey page (Hanoch)."""
+    P = C.PAGES["projects"]
+    return f"""<section class="section atl" aria-labelledby="atl-h">
+  <div class="wrap split atl-in">
+    <div><span class="atl-k">{esc(t(P["atl_k"], L))}</span><h2 id="atl-h">{esc(t(P["atl_h"], L))}</h2><p class="lead" style="margin-top:14px">{esc(t(P["atl_p"], L))}</p>
+      <p style="margin-top:18px"><a class="btn btn-line" href="https://www.atlantrees.com/" target="_blank" rel="noopener" data-track="partner_click" data-label="atlantrees">{esc(t(P["atl_link"], L))}</a></p></div>
+    <div class="yt" data-yt="FZxSaZLNt_k" data-title="{esc(tm(P["atl_title"], L))}">{picture("atlantrees", "", L, sizes="(max-width: 960px) 100vw, 640px", widths=(640, 1024))}
+      <button type="button" class="yt-play" aria-label="{esc(tm(P["atl_play"], L))}"><svg width="28" height="28" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7.5 4.5L3 10.5z" fill="currentColor"/></svg></button></div>
+  </div>
+</section>"""
+
+
 def p_turnkey(L):
     P = C.PAGES["turnkey-farms"]
     n = 0; phases = []
@@ -771,7 +784,7 @@ def p_turnkey(L):
         phases.append(f'<div class="phase"><h3><span class="pn" aria-hidden="true">{len(phases) + 1}</span>{esc(t(ph, L))}</h3><ol start="{n - len(items) + 1}">{"".join(lis)}</ol></div>')
     return f"""
 <main id="main">
-{page_head("turnkey-farms", L, extra=f'<div class="actions ph-actions"><a class="btn btn-primary" href="contact.html{qs(need="turnkey")}" data-track="cta_click" data-label="turnkey-head">{esc(t(P["cta_tk"], L))}</a><a class="btn btn-line" href="profile.html" data-track="profile_open">{esc(t(P["profile_go"], L))}</a></div>')}
+{page_head("turnkey-farms", L, img=("farm-aerial", None), extra=f'<div class="actions ph-actions"><a class="btn btn-primary" href="contact.html{qs(need="turnkey")}" data-track="cta_click" data-label="turnkey-head">{esc(t(P["cta_tk"], L))}</a><a class="btn btn-line" href="profile.html" data-track="profile_open">{esc(t(P["profile_go"], L))}</a></div>')}
 <section class="section" aria-labelledby="honest-h">
   <div class="wrap split">
     <div>
@@ -782,10 +795,7 @@ def p_turnkey(L):
     </div>
   </div>
 </section>
-<section class="section farm-aerial" aria-labelledby="farm-h">
-  <div class="wrap"><div class="sec-head"><h2 id="farm-h">{esc(t(P["farm_h"], L))}</h2><p class="lead">{esc(t(P["farm_p"], L))}</p></div>
-    <figure class="farm-fig">{picture("farm-aerial", tm(P["farm_alt"], L), L, sizes="(max-width: 1240px) 100vw, 1240px")}</figure></div>
-</section>
+{atl_section(L)}
 <section class="section dark" aria-labelledby="stages-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="stages-h">{esc(t(P["stages_h"], L))}</h2><p class="lead">{esc(t(P["stages_p"], L))}</p></div>
@@ -811,14 +821,7 @@ def p_projects(L):
     <div class="proj-table">{projects_table(L)}</div>
   </div>
 </section>
-<section class="section atl" aria-labelledby="atl-h">
-  <div class="wrap split atl-in">
-    <div><span class="atl-k">{esc(t(P["atl_k"], L))}</span><h2 id="atl-h">{esc(t(P["atl_h"], L))}</h2><p class="lead" style="margin-top:14px">{esc(t(P["atl_p"], L))}</p>
-      <p style="margin-top:18px"><a class="btn btn-line" href="https://www.atlantrees.com/" target="_blank" rel="noopener" data-track="partner_click" data-label="atlantrees">{esc(t(P["atl_link"], L))}</a></p></div>
-    <div class="yt" data-yt="FZxSaZLNt_k" data-title="{esc(tm(P["atl_title"], L))}">{picture("atlantrees", "", L, sizes="(max-width: 960px) 100vw, 640px", widths=(640, 1024))}
-      <button type="button" class="yt-play" aria-label="{esc(tm(P["atl_play"], L))}"><svg width="28" height="28" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7.5 4.5L3 10.5z" fill="currentColor"/></svg></button></div>
-  </div>
-</section>
+{atl_section(L)}
 {il_sites(L)}
 <section class="section white" aria-labelledby="feat-h">
   <div class="wrap split">
