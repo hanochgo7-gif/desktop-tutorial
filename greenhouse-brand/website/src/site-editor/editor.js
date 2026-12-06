@@ -6,6 +6,10 @@
   var byId = {}; D.items.forEach(function (it) { byId[it.id] = it; });
   var $ = function (id) { return document.getElementById(id); };
   var frame = $("frame"), stage = $("stage");
+  // English pages are edited too (Hanoch, 6 Dec 2026: "Merav edits without limits, in whichever language she wants").
+  // English texts are items of their own (lang "en", number 10000 + the Hebrew twin's); LANG is the language of the page in the frame.
+  var LANG = "he";
+  function langOf(x) { return (x && x.lang) || "he"; }
 
   // ---- state (same shape as the text-review page, so both tools see the same work) ----
   var S = load();
@@ -26,6 +30,7 @@
       try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
     }
     s.todo = s.todo || {}; s.todoSent = s.todoSent || {};
+    LANG = s.lang === "en" ? "en" : "he";
     s.items = s.items || {}; s.notes = s.notes || {}; s.general = s.general || ""; s.enotes = s.enotes || {}; s.ed = s.ed || {}; s.adds = s.adds || {}; s.addSeq = s.addSeq || 0;
     return s;
   }
@@ -110,14 +115,21 @@
   var PAGES = D.groups.filter(function (g) { return ["upd", "site", "more"].indexOf(g.id) < 0; });
   // ?mfe=1: the pages the editor loads may be shown inside another window (the editor opened in the Claude app's panel);
   // the site itself, without it, still allows only its own pages to frame it (Hanoch, 12 Nov 2026)
-  function pathOf(slug) { return slug === "index" ? "/he/?mfe=1" : slug === "globe" ? "/globe/?lang=he&mfe=1" : "/he/" + slug + ".html?mfe=1"; }
+  function pathOf(slug) {
+    var r = LANG === "en" ? "/" : "/he/";
+    return slug === "index" ? r + "?mfe=1" : slug === "globe" ? "/globe/?lang=" + LANG + "&mfe=1" : r + slug + ".html?mfe=1";
+  }
+  function setLang(l) { LANG = l === "en" ? "en" : "he"; S.lang = LANG; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} langBtn(); }
+  function langBtn() { var b = $("b-lang"); if (b) { b.textContent = LANG === "en" ? "עברית" : "English"; b.lang = LANG === "en" ? "he" : "en"; b.setAttribute("aria-label", LANG === "en" ? "מעבר לעריכת העמודים בעברית" : "מעבר לעריכת העמודים באנגלית"); } document.documentElement.classList.toggle("ed-en", LANG === "en"); }
   function slugOf(loc) {
     var p = loc.pathname;
-    if (/^\/globe\//.test(p)) return "globe";
-    var m = /^\/he\/(?:([a-z0-9-]+)\.html)?$/.exec(p);
-    if (!m) return null;
-    return m[1] || "index";
+    if (/^\/globe\//.test(p)) { var gl = /[?&]lang=(he|en)/.exec(loc.search || ""); if (gl && gl[1] !== LANG) setLang(gl[1]); return "globe"; }
+    var m = /^\/(he\/)?(?:([a-z0-9-]+)\.html)?$/.exec(p);
+    if (!m || m[2] === "404") return null;
+    var l = m[1] ? "he" : "en"; if (l !== LANG) setLang(l);
+    return m[2] || "index";
   }
+  function pgLabel(x) { return pageName(x.page) + (langOf(x) === "en" ? " · באנגלית" : ""); }
   function pageName(slug) { var g = PAGES.filter(function (x) { return x.id === slug; })[0]; return g ? g.name : slug; }
   function groupName(g) { var x = D.groups.filter(function (y) { return y.id === g; })[0]; return x ? x.name : g; }
   var sel = $("page");
@@ -139,13 +151,16 @@
   var EXACT = {}, PHR = [];
   D.items.forEach(function (it) {
     var n = norm(it.he); if (n.length < 2) return;
+    var lang = langOf(it);
     if (it.ph && it.ph.length) {
       var parts = n.split(/(\{[a-z_]+\})/), re = "^", keys = [];
       parts.forEach(function (p) { if (/^\{[a-z_]+\}$/.test(p)) { re += "(.+?)"; keys.push(p); } else re += esc(p); });
-      PHR.push({ re: new RegExp(re + "$"), id: it.id, keys: keys });
+      PHR.push({ re: new RegExp(re + "$"), id: it.id, keys: keys, lang: lang });
     } else (EXACT[n] = EXACT[n] || []).push(it.id);
   });
   function pick(ids, slug) {  // the same text can belong to more than one place; prefer this page's own
+    ids = ids.filter(function (i) { return langOf(byId[i]) === LANG; });  // only texts in the language of the page
+    if (!ids.length) return null;
     if (ids.length === 1) return ids[0];
     var own = ids.filter(function (i) { return byId[i].g === slug; })[0];
     var site = ids.filter(function (i) { return byId[i].g === "site"; })[0];
@@ -209,7 +224,7 @@
     if (!doc || !doc.body) return;
     FX.doc = doc; FX.editing = null; FX.selected = null;
     var slug = slugOf(w.location);
-    $("en").hidden = !!slug || !/^\/[a-z0-9-]*(\.html)?$/.test(w.location.pathname);
+    $("en").hidden = true;
     if (slug) { cur = slug; S.cur = slug; sel.value = slug; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
     setup(doc, w);
     if (pendingThen) { var f = pendingThen; pendingThen = null; setTimeout(f, 250); }
@@ -310,7 +325,7 @@
       var id = null, vals = null;
       if (EXACT[t]) id = pick(EXACT[t], cur);
       else if (t.length > 4) {
-        for (var k = 0; k < PHR.length; k++) { var m = PHR[k].re.exec(t); if (m) { id = PHR[k].id; vals = {}; PHR[k].keys.forEach(function (key, j) { vals[key] = m[j + 1]; }); break; } }
+        for (var k = 0; k < PHR.length; k++) { if (PHR[k].lang !== LANG) continue; var m = PHR[k].re.exec(t); if (m) { id = PHR[k].id; vals = {}; PHR[k].keys.forEach(function (key, j) { vals[key] = m[j + 1]; }); break; } }
       }
       if (id == null) continue;
       if (e.querySelector("img,svg,picture,input,select,textarea,video,canvas,br")) {  // keep icons and pictures: put the text alone in its own box
@@ -323,7 +338,7 @@
       claimed.push(e);
     }
     // texts that share a paragraph with other texts: wrap each in its own box
-    var cand = D.items.filter(function (it) { return it.kind === "v" && !(it.ph && it.ph.length) && norm(it.he).length > 2 && (it.g === cur || it.g === "site" || it.page === cur || it.g === "more") && !doc.body.querySelector('[data-mfe="' + it.id + '"]'); });
+    var cand = D.items.filter(function (it) { return it.kind === "v" && langOf(it) === LANG && !(it.ph && it.ph.length) && norm(it.he).length > 2 && (it.g === cur || it.g === "site" || it.page === cur || it.g === "more") && !doc.body.querySelector('[data-mfe="' + it.id + '"]'); });
     if (cand.length) {
       var tw = doc.createTreeWalker(doc.body, 4, null), tn2, nodes = [];
       while ((tn2 = tw.nextNode())) { if (norm(tn2.nodeValue).length > 2 && !(tn2.parentNode.closest && tn2.parentNode.closest("[data-mfe],#mfe-bar")) && !skipped(tn2.parentNode)) nodes.push(tn2); }
@@ -472,7 +487,7 @@
     btn(sub, "🗑 להוריד מהאתר", "mfe-dan", function () { FX.cancel(); setItem(id, edited(id) ? txt(id) : null, noteOf(id), null, true); toast("סומן להורדה. לחיצה על הטקסט מחזירה אותו."); });
     btn(sub, "🔍 איפה עוד זה מופיע", "", function () { var t = norm(blockText(n)); FX.finish(t); openFind(byId[id].he.length > 40 ? "" : txt(id)); });
     counter(b, n, byId[id].he);
-    if (byId[id].en) b.appendChild(el("span", "mfe-p", "באנגלית: " + byId[id].en, FX.doc));
+    if (byId[id].en) b.appendChild(el("span", "mfe-p", (langOf(byId[id]) === "en" ? "בעברית: " : "באנגלית: ") + byId[id].en, FX.doc));
     place();
   }
   function counter(b, n, orig) {  // Merav likes numbers: the length now and on the site
@@ -559,8 +574,8 @@
   }
 
   function ekey(n) {
-    if (n.hasAttribute("data-mfe-img")) { var im = n.tagName === "IMG" ? n : n.querySelector("img"); if (!im) return null; var src = (im.currentSrc || im.getAttribute("src") || "").split("/").pop().split("?")[0]; return (cur || "") + "|img|" + src.replace(/-\d+\.(avif|webp|jpe?g|png)$/, ""); }
-    return (cur || "") + "|txt|" + norm(n.textContent).slice(0, 60);
+    if (n.hasAttribute("data-mfe-img")) { var im = n.tagName === "IMG" ? n : n.querySelector("img"); if (!im) return null; var src = (im.currentSrc || im.getAttribute("src") || "").split("/").pop().split("?")[0]; return (LANG === "en" ? "en:" : "") + (cur || "") + "|img|" + src.replace(/-\d+\.(avif|webp|jpe?g|png)$/, ""); }
+    return (LANG === "en" ? "en:" : "") + (cur || "") + "|txt|" + norm(n.textContent).slice(0, 60);
   }
   function noteOnly(n) {
     FX.selected = n; n.classList.add("mfe-sel"); hover(null);
@@ -575,7 +590,7 @@
     var altId = null;
     if (isImg && alt) { var ids = EXACT[alt]; if (ids) altId = pick(ids, cur); }
     function ok() {
-      setENote(key, { page: cur, what: isImg ? "תמונה" : "טקסט", snip: isImg ? (alt || key.split("|").pop()) : norm(n.textContent).slice(0, 120) }, ta.value);
+      setENote(key, { page: cur, lang: LANG, what: isImg ? "תמונה" : "טקסט", snip: isImg ? (alt || key.split("|").pop()) : norm(n.textContent).slice(0, 120) }, ta.value);
       closeBar();
     }
     ta.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closeBar(); } e.stopPropagation(); });
@@ -686,7 +701,7 @@
     inner.textContent = a.text || "";
     return e;
   }
-  function addsOf(page) { return Object.keys(S.adds).map(function (k) { return S.adds[k]; }).filter(function (a) { return a.page === page; }).sort(function (x, y) { return x.seq - y.seq; }); }
+  function addsOf(page) { return Object.keys(S.adds).map(function (k) { return S.adds[k]; }).filter(function (a) { return a.page === page && langOf(a) === LANG; }).sort(function (x, y) { return x.seq - y.seq; }); }
   function placeAdd(e, a) {
     var at = anchorEl(a), d = FX.doc;
     if (!at) { var m = d.querySelector("main") || d.body; m.appendChild(e); e.title = "לא מצאתי את המקום המקורי, אז התוספת בסוף העמוד"; return; }
@@ -715,7 +730,7 @@
   }
   function newAdd(type, b, pos) {
     var k = "a" + Date.now().toString(36) + Math.floor(Math.random() * 1e3).toString(36);
-    var a = { k: k, page: cur, anchor: anchorFor(b), pos: pos, type: type, text: "", n: "", seq: ++S.addSeq, at: Date.now() };
+    var a = { k: k, page: cur, lang: LANG, anchor: anchorFor(b), pos: pos, type: type, text: "", n: "", seq: ++S.addSeq, at: Date.now() };
     var e = makeAddEl(a, b); placeAdd(e, a);
     if (MODE === "add") setMode("edit");
     editAdd(e, null, a, true);
@@ -806,7 +821,8 @@
   function propose(id, was, now) {
     var d = seg(was, now);
     if (!d.o || !d.n || d.o === d.n || d.o.length < 2 || d.o.split(/\s+/).length > 6) return;
-    var list = where(d.o, id).filter(function (it) { return !it._auto; }); if (!list.length) return;
+    var lg = langOf(byId[id]), wre = lg === "en" ? new RegExp("(^|[^A-Za-z])" + esc(d.o) + "($|[^A-Za-z])") : null;  // English: whole words only ("us" is not in "business")
+    var list = where(d.o, id).filter(function (it) { return !it._auto && langOf(it) === lg && (!wre || wre.test(txt(it.id))); }); if (!list.length) return;
     var pg = pagesOf(list), box = $("prop");
     box.textContent = "";
     var p = el("p"); p.append(el("b", "", "«" + d.o + "»"), document.createTextNode(" מופיע עוד ב-" + list.length + (list.length === 1 ? " מקום" : " מקומות") + " באתר (" + pg.slice(0, 4).join(", ") + (pg.length > 4 ? " ועוד" : "") + "). לעדכן גם שם ל-"), el("b", "", "«" + d.n + "»"), document.createTextNode("?"));
@@ -992,11 +1008,13 @@
       var n = ns[0]; n.scrollIntoView({ block: "center" }); n.classList.add("mfe-flash"); setTimeout(function () { n.classList.remove("mfe-flash"); }, 1800);
       if (window.innerWidth <= 1000) closePanel();
     };
+    if (langOf(it) !== LANG) { setLang(langOf(it)); go(pg, doit); return; }
     if (pg === cur || (MAP[it.id] && MAP[it.id].length)) doit(); else go(pg, doit);
   }
 
   function jumpAdd(a) {
     var doit = function () { var e = FX.doc && FX.doc.querySelector('[data-mfe-add="' + a.k + '"]'); if (!e) return; e.scrollIntoView({ block: "center" }); e.classList.add("mfe-flash"); setTimeout(function () { e.classList.remove("mfe-flash"); }, 1800); if (window.innerWidth <= 1000) closePanel(); };
+    if (langOf(a) !== LANG) { setLang(langOf(a)); go(a.page, doit); return; }
     if (a.page === cur) doit(); else go(a.page, doit);
   }
   function renderPanel() {
@@ -1059,7 +1077,7 @@
     });
     ad.forEach(function (a) {
       var b = el("div", "chg add"), w = el("div", "wh");
-      w.appendChild(el("span", "", pageName(a.page) + " · ＋ " + typeOf(a.type).name + " חדשה"));
+      w.appendChild(el("span", "", pgLabel(a) + " · ＋ " + typeOf(a.type).name + " חדשה"));
       var g = el("button", "go", "לראות באתר"); g.type = "button"; g.addEventListener("click", function () { jumpAdd(a); }); w.appendChild(g);
       var r = el("button", "rm", "מחיקה"); r.type = "button"; r.addEventListener("click", function () { var prev = S.adds[a.k]; delete S.adds[a.k]; push({ k: "a", id: a.k, prev: prev, next: null }); save(); renderAdds(); toast("התוספת נמחקה. אפשר לשחזר עם ↶"); }); w.appendChild(r);
       b.append(w, el("div", "after", a.text), el("div", "before", (a.pos === "before" ? "לפני: " : "אחרי: ") + ((a.anchor && a.anchor.snip) || "")));
@@ -1068,7 +1086,7 @@
     });
     en.forEach(function (x) {
       var b = el("div", "chg"), w = el("div", "wh");
-      w.appendChild(el("span", "", pageName(x.page) + " · הערה על " + (x.what === "תמונה" ? "תמונה" : "טקסט")));
+      w.appendChild(el("span", "", pgLabel(x) + " · הערה על " + (x.what === "תמונה" ? "תמונה" : "טקסט")));
       var r = el("button", "rm", "מחיקה"); r.type = "button"; r.addEventListener("click", function () { setENote(x.key, x, ""); }); w.appendChild(r);
       b.append(w, el("div", "before", x.snip), el("div", "note", "💬 " + x.n.trim())); pb.appendChild(b);
     });
@@ -1192,7 +1210,7 @@
     if (ad.length) {
       lines.push("==== תוספות חדשות ====");
       ad.forEach(function (a) {
-        lines.push("[+] (" + pageName(a.page) + ") " + typeOf(a.type).name + ", " + (a.pos === "before" ? "לפני" : "אחרי") + " «" + ((a.anchor && a.anchor.snip) || "") + "»" + (a.anchor && a.anchor.id != null ? " [#" + a.anchor.id + "]" : ""));
+        lines.push("[+] (" + pgLabel(a) + ") " + typeOf(a.type).name + ", " + (a.pos === "before" ? "לפני" : "אחרי") + " «" + ((a.anchor && a.anchor.snip) || "") + "»" + (a.anchor && a.anchor.id != null ? " [#" + a.anchor.id + "]" : ""));
         lines.push("טקסט: " + a.text);
         if (a.n) lines.push("הערה: " + a.n);
         lines.push("");
@@ -1200,7 +1218,7 @@
     }
     if (en.length) {
       lines.push("==== הערות על תמונות ועל חלקים בעמודים ====");
-      en.forEach(function (x) { lines.push("(" + pageName(x.page) + ") " + x.what + ": " + x.snip); lines.push("  ↳ " + x.n.trim().replace(/\n/g, " ")); lines.push(""); });
+      en.forEach(function (x) { lines.push("(" + pgLabel(x) + ") " + x.what + ": " + x.snip); lines.push("  ↳ " + x.n.trim().replace(/\n/g, " ")); lines.push(""); });
     }
     if (pn.length) { lines.push("==== הערות כלליות לעמודים ===="); pn.forEach(function (g) { lines.push(groupName(g) + ": " + S.notes[g].trim()); }); lines.push(""); }
     var tn = todoNew();
@@ -1309,11 +1327,11 @@
     if (adds.length) {
       lines.push("==== תוספות חדשות ====");
       adds.sort(function (a, b) { return a.seq - b.seq; }).forEach(function (a) {
-        lines.push("[+] (" + pageName(a.page) + ") " + typeOf(a.type).name + ", " + (a.pos === "before" ? "לפני" : "אחרי") + " «" + ((a.anchor && a.anchor.snip) || "") + "»" + (a.anchor && a.anchor.id != null ? " [#" + a.anchor.id + "]" : ""));
+        lines.push("[+] (" + pgLabel(a) + ") " + typeOf(a.type).name + ", " + (a.pos === "before" ? "לפני" : "אחרי") + " «" + ((a.anchor && a.anchor.snip) || "") + "»" + (a.anchor && a.anchor.id != null ? " [#" + a.anchor.id + "]" : ""));
         lines.push("טקסט: " + a.text); if (a.n) lines.push("הערה: " + a.n); lines.push("");
       });
     }
-    if (en.length) { lines.push("==== הערות על תמונות ועל חלקים בעמודים ===="); en.forEach(function (x) { lines.push("(" + pageName(x.page) + ") " + (x.what || "") + ": " + (x.snip || "")); lines.push("  ↳ " + String(x.n).trim().replace(/\n/g, " ")); lines.push(""); }); }
+    if (en.length) { lines.push("==== הערות על תמונות ועל חלקים בעמודים ===="); en.forEach(function (x) { lines.push("(" + pgLabel(x) + ") " + (x.what || "") + ": " + (x.snip || "")); lines.push("  ↳ " + String(x.n).trim().replace(/\n/g, " ")); lines.push(""); }); }
     if (pn.length) { lines.push("==== הערות כלליות לעמודים ===="); pn.forEach(function (g) { lines.push(groupName(g) + ": " + String(S.notes[g]).trim()); }); lines.push(""); }
     var dn = Object.keys(S.done || {}).sort(function (a, b) { return a - b; });
     if (dn.length) {
@@ -1388,6 +1406,9 @@
   if (S.dev && S.dev !== "desk" && window.innerWidth > 1000) { var db = document.querySelector('[data-dev="' + S.dev + '"]'); if (db) db.click(); }
   var start = /(?:^|[#&])page=([a-z0-9-]+)/.exec(location.hash || "");
   var first = start && PAGES.some(function (g) { return g.id === start[1]; }) ? start[1] : (S.cur && PAGES.some(function (g) { return g.id === S.cur; }) ? S.cur : "index");
+  langBtn();
+  if (!S.seenEn) { S.seenEn = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} setTimeout(function () { toast("חדש: אפשר לערוך גם את האתר באנגלית. לוחצים על English למעלה, ליד בחירת העמוד.", 7000); }, 2500); }
+  $("b-lang").addEventListener("click", function () { setLang(LANG === "en" ? "he" : "en"); go(cur || "index"); toast(LANG === "en" ? "עכשיו עורכים את העמודים באנגלית. כל שינוי נשמר ונשלח לחנוך כמו בעברית." : "חזרנו לעמודים בעברית.", 4200); });
   sel.value = first; go(first);
   var nSync = sync();
   count(); undoBtns();

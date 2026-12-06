@@ -280,6 +280,24 @@ def reviews(since=None):
     return out
 
 
+# English texts in the editor (Hanoch, 6 Dec 2026: Merav edits in whichever language she likes). Each English text is its own
+# item, numbered EN_BASE + the number of its Hebrew twin, so the Hebrew numbers never move; "he" holds the text as the page shows it.
+EN_BASE = 10000
+
+
+def english_items(items):
+    out, seen = [], set()
+    for it in items:
+        en = it.get("en") or ""
+        if norm(en) and en not in seen and en != it["he"]:
+            seen.add(en)
+            out.append(dict(it, id=EN_BASE + it["id"], he=en, en=it["he"], lang="en", label=it["label"] + " (באנגלית)",
+                            v=hashlib.sha1(en.encode()).hexdigest()[:6], ph=sorted(set(re.findall(r"\{[a-z_]+\}", en)))))
+            for k in ("m", "sent", "note", "held", "reply", "nw", "was", "closed"):
+                out[-1].pop(k, None)
+    return out
+
+
 def flags(items):
     ids = json.loads(IDS.read_text(encoding="utf-8")) if IDS.exists() else {}
     if not ids and (OUT / "data.js").exists():  # first run: take the ids of the page the owners already use
@@ -296,9 +314,9 @@ def flags(items):
     import difflib
     prev = {}
     if (OUT / "data.js").exists():
-        prev = {it["id"]: it["he"] for it in json.loads((OUT / "data.js").read_text(encoding="utf-8")[len("window.TEXTS = "):].rstrip().rstrip(";"))["items"]}
+        prev = {it["id"]: it["he"] for it in json.loads((OUT / "data.js").read_text(encoding="utf-8")[len("window.TEXTS = "):].rstrip().rstrip(";"))["items"] if it["id"] < EN_BASE}
     hist_f = SRC / "data/text-review-history.json"
-    ever = set(ids.values()) | set(prev) | ({int(k) for k in json.loads(hist_f.read_text(encoding="utf-8"))} if hist_f.exists() else set())
+    ever = {i for i in set(ids.values()) | set(prev) | ({int(k) for k in json.loads(hist_f.read_text(encoding="utf-8"))} if hist_f.exists() else set()) if i < EN_BASE}
     nxt = max(list(ever) + [0]) + 1
     asked = {i: r["new"] for i, r in reviews().items() if r.get("new")}
     by_text = {}
@@ -409,6 +427,7 @@ def main():
                       "paths": paths, "count": len({h[4] for h in hits}), "kind": kind,
                       "ph": sorted(set(re.findall(r"\{[a-z_]+\}", s)))})
     flags(items)
+    items += english_items(items)
     groups = [("upd", "מה התעדכן בעקבות התשובות שלך", False), ("site", "בכל האתר: תפריט, תחתית ופס יצירת קשר", False)] + [(s, nm, s in OPTIONAL) for s, nm in PAGES] + \
              [("more", "הודעות ותוויות שמופיעות רק במצבים מסוימים (טופס, שגיאות)", True)]
     order = {g: i for i, (g, _, _) in enumerate(groups)}
