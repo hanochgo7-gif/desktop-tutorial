@@ -822,7 +822,7 @@ HOME3 = {
     "lead": ("We design, manufacture and build agricultural projects in Israel and around the world.",
              "אנחנו מתכננים, מייצרים ומקימים פרויקטים חקלאיים בישראל ובעולם כולו."),  # 1.6, 1.7, 2.1-2.3
     "cta2": ("Which net is right for you?", "איזו רשת מתאימה לכם?"),
-    "invest": ("Looking for an agricultural investment abroad? We initiate, develop, design and build turnkey farms and agricultural projects, with business partners and growers.", "מחפשים השקעה חקלאית בחו״ל? יזום, פיתוח, תכנון והקמת חוות ופרויקטים חקלאיים עד מפתח, יחד עם שותפים עסקיים וחקלאים."),  # 1.3, 1.4
+    "invest": ("Looking for an agricultural investment abroad? Complete farms, turnkey.", "מחפשים השקעה חקלאית בחו״ל? חוות שלמות עד מפתח."),  # shortened, the hero was crowded (Hanoch, 6 Dec 2026)
     "crop_h": ("Which net house for your crop?", "איזה בית רשת מתאים לגידול שלכם?"),
     # "crop_p" (the line under the heading) removed by Hanoch, 23 Nov 2026
     "crop_proj": ("On a MIFTAH project", "בפרויקט של מיפתח"),
