@@ -477,11 +477,11 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 
-/* Office hours, live (Hanoch, 16 Nov 2026): the office in Israel is open Sunday to Thursday, 8:00 to 16:00 Israel time.
+/* Office hours, live (Hanoch, 16 Nov 2026): the office in Israel is open Sunday to Thursday, 9:00 to 16:00 Israel time (opening moved from 8:00, 6 Dec 2026).
    Shows whether it is open right now and, when closed, when it opens; for a visitor in another time zone also their own time. */
 (function () {
   var els = document.querySelectorAll("[data-office]"); if (!els.length || !window.Intl) return;
-  var he = document.documentElement.lang === "he", OPEN = 8 * 60, CLOSE = 16 * 60, WORK = [0, 1, 2, 3, 4];  // Sun..Thu
+  var he = document.documentElement.lang === "he", OPEN = 9 * 60, CLOSE = 16 * 60, WORK = [0, 1, 2, 3, 4];  // Sun..Thu
   var DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   var fmt; try { fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }); } catch (e) { return; }
   function israelNow(d) {
@@ -508,8 +508,8 @@
                 : "The office is open now, until 16:00 Israel time" + (lu ? " (" + lu + " your time)" : "");
     }
     var la = local(s.at), when = s.ahead === 0 ? (he ? "היום" : "today") : s.ahead === 1 ? (he ? "מחר" : "tomorrow") : (he ? "ביום " + HE_DAY[s.day] : "on " + EN_DAY[s.day]);
-    return he ? "המשרד סגור עכשיו. נפתח " + when + " ב-8:00" + (la ? " (" + la + " אצלכם)" : "")
-              : "The office is closed now. It opens " + when + " at 8:00 Israel time" + (la ? " (" + la + " your time)" : "");
+    return he ? "המשרד סגור עכשיו. נפתח " + when + " ב-9:00" + (la ? " (" + la + " אצלכם)" : "")
+              : "The office is closed now. It opens " + when + " at 9:00 Israel time" + (la ? " (" + la + " your time)" : "");
   }
   function tick() {
     var s = state(new Date()), msg = text(s);

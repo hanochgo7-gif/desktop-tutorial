@@ -264,7 +264,7 @@ def jsonld(slug, L, crumbs):
         "knowsAbout": ["Agricultural net houses", "Anti-hail nets", "Banana net houses", "Orchard net houses", "Shade solutions for work areas", "Windbreaks", "Turnkey farms"],
         "employee": [{"@type": "Person", "name": "Merav Eyal Hasfel", "jobTitle": "CEO"}, {"@type": "Person", "name": "Yiftach Hasfel", "jobTitle": "Owner and Chairman"}],
         "image": f"{DOMAIN}/assets/img/og-miftah.jpg", "description": tm(C.PAGES["index"]["desc"], L),
-        "contactPoint": {"@type": "ContactPoint", "telephone": "+972-4-985-4404", "contactType": "sales", "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "16:00"}, "areaServed": ["IL", "PT", "ES", "MX", "IN", "HN", "GE", "BY", "GR"]},
+        "contactPoint": {"@type": "ContactPoint", "telephone": "+972-4-985-4404", "contactType": "sales", "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "16:00"}, "areaServed": ["IL", "PT", "ES", "MX", "IN", "HN", "GE", "BY", "GR"]},
     }
     graph = [org, {"@type": "WebSite", "@id": f"{DOMAIN}/#site", "url": DOMAIN + "/", "name": "MIFTAH Projects", "inLanguage": ["en", "he"], "publisher": {"@id": f"{DOMAIN}/#org"}},
              {"@type": "WebPage", "url": url(slug, L, True), "name": tm(C.PAGES[slug]["title"], L), "inLanguage": L, "isPartOf": {"@id": f"{DOMAIN}/#site"}, "about": {"@id": f"{DOMAIN}/#org"}}]
@@ -645,7 +645,7 @@ def p_index(L):
   <div class="wrap">
     <h2 id="who-h">{esc(t(H["who_h"], L))}</h2>
     <p class="big-quote">{esc(t(H["who_peace"], L))}</p>
-    <div class="owners-more"><p>{esc(t(H["who_p"], L))}</p><div><p>{esc(t(H["who_refs"], L))}</p><p class="more"><a href="about.html">{esc(t(H["who_go"], L))}</a></p></div></div>
+    <div class="owners-more"><div><p>{esc(t(H["who_refs"], L))}</p><p class="more"><a href="about.html">{esc(t(H["who_go"], L))}</a></p></div></div>
   </div>
 </section>
 

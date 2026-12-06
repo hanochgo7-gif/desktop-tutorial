@@ -1,7 +1,7 @@
 {
  "en/about": {
-  "date": "2026-11-23",
-  "hash": "86eceab5c7494f0f"
+  "date": "2026-12-06",
+  "hash": "a7b0b0e1f6bb558d"
  },
  "en/accessibility": {
   "date": "2026-11-11",
@@ -12,8 +12,8 @@
   "hash": "9bce3f5b4edb3039"
  },
  "en/contact": {
-  "date": "2026-11-18",
-  "hash": "2e9807ce711d2441"
+  "date": "2026-12-06",
+  "hash": "98a37c817e7b174a"
  },
  "en/how-we-build": {
   "date": "2026-11-25",
@@ -21,7 +21,7 @@
  },
  "en/index": {
   "date": "2026-12-06",
-  "hash": "ecae0d566728bd5e"
+  "hash": "ca3762b533643fe6"
  },
  "en/net-houses": {
   "date": "2026-11-25",
@@ -48,8 +48,8 @@
   "hash": "eda5c2dde1404b6a"
  },
  "he/about": {
-  "date": "2026-11-23",
-  "hash": "0da0feb36dc7db3e"
+  "date": "2026-12-06",
+  "hash": "b779f8c4c8867c12"
  },
  "he/accessibility": {
   "date": "2026-11-18",
@@ -60,8 +60,8 @@
   "hash": "79892e504c674d3a"
  },
  "he/contact": {
-  "date": "2026-11-18",
-  "hash": "e9eb07f9d8ea4f88"
+  "date": "2026-12-06",
+  "hash": "339d2d3259af43cd"
  },
  "he/how-we-build": {
   "date": "2026-11-25",
@@ -69,7 +69,7 @@
  },
  "he/index": {
   "date": "2026-12-06",
-  "hash": "72d0a653e5f362ce"
+  "hash": "a337c2b88a41f0ee"
  },
  "he/net-houses": {
   "date": "2026-11-25",

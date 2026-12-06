@@ -9,8 +9,8 @@ SITE = {
     "phone_display": ("+972\u00a04\u00a0985\u00a04404", "04\u20119854404"),  # 1.10
     "phone_tel": "+97249854404",
     "town": ("Kibbutz Kfar Masaryk", "קיבוץ כפר מסריק"),  # 1.10
-    # office hours (Hanoch, 16 Nov 2026: Sunday to Thursday, 8:00 to 16:00 Israel time); site.js shows whether it is open right now
-    "hours": ("Sunday to Thursday, 8:00 to 16:00 Israel time", "ראשון עד חמישי, 8:00 עד 16:00"),
+    # office hours (Hanoch, 16 Nov 2026: Sunday to Thursday, 8:00 to 16:00 Israel time; opening moved to 9:00 on 6 Dec 2026); site.js shows whether it is open right now
+    "hours": ("Sunday to Thursday, 9:00 to 16:00 Israel time", "ראשון עד חמישי, 9:00 עד 16:00"),
     "skip": ("Skip to content", "דילוג לתוכן"),
     "close": ("Close", "סגירה"),
     "menu": ("Menu", "תפריט"),
@@ -417,7 +417,7 @@ PAGES = {
         "h1": ("A family company for agricultural projects", "חברה משפחתית פרויקטים חקלאים"),
         "lead": ("Since 2003 we have designed, made and built agricultural projects: net houses for agricultural crops, shade solutions for work areas, windbreaks, and support and trellising solutions, in Israel and all around the world. Our office and plant are at Kibbutz Kfar Masaryk.",
                  "מאז 2003 אנחנו מתכננים, מייצרים ומקימים פרויקטים חקלאיים: בתי רשת לגידולים חקלאיים, פתרונות הצללה לאזורי תפעול, שוברי רוח ופתרונות תמיכה והדליה בישראל ובעולם כולו. המשרד והמפעל שלנו בקיבוץ כפר מסריק."),  # 1.6, 1.7, 1.10, 2.1-2.5
-        "people_h": ("Our management", "ההנהלה שלנו"),  # one management, a family company (Hanoch, 23 Nov 2026)
+        "people_h": ("Our team", "הצוות שלנו"),  # renamed from "our management" (Hanoch, 6 Dec 2026)
         "people_p": ("A family company since 2003.", "חברה משפחתית מאז 2003."),
         "yiftach": ("Yiftach Hasfel", "יפתח הספל"), "yiftach_r": ("Owner and Chairman", "בעלים ויו\"ר"),
         "yiftach_p": ("A Technion-trained construction technician (practical engineer), he heads engineering at the company. Responsible for mapping the client's needs, shaping the engineering solution, managing development, quality control, supervising manufacturing and leading the work on site. Many years of experience managing, integrating and leading complex projects in Israel and around the world, combining engineering thinking, precise design and end-to-end delivery, to the highest standards of professionalism and quality.", "הנדסאי בניין, בוגר הטכניון, ומוביל התחום ההנדסי בחברה. אחראי על מיפוי צורכי הלקוח, גיבוש הפתרון ההנדסי, ניהול הפיתוח, בקרת האיכות, הפיקוח על תהליכי הייצור והובלת הביצוע בשטח. בעל ניסיון רב שנים בניהול, תכלול והובלת פרויקטים מורכבים בארץ ובעולם, תוך שילוב בין חשיבה הנדסית, תכנון מדויק ויכולת ביצוע מקצה לקצה, בסטנדרטים הגבוהים ביותר של מקצועיות ואיכות."),  # 5.1
