@@ -623,7 +623,7 @@ def p_index(L):
 
 <section class="solutions" aria-labelledby="sol-h">
   <div class="wrap">
-    <div class="os-head"><h2 id="sol-h">{esc(t(O["sol_h"], L))}</h2><p class="lead">{esc(t(O["sol_p"], L))}</p></div>
+    <div class="os-head"><h2 id="sol-h">{esc(t(O["sol_h"], L))}</h2></div>
     <div class="sol-grid">{sols}</div>
   </div>
 </section>
