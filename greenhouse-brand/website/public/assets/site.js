@@ -604,8 +604,8 @@
 
 })();
 
-  // ---- background music (Hanoch, 7 Dec 2026): quiet, starts with the visitor's first tap or key (browsers block sound
-  // before that), fades in, carries on from the same moment on the next page, and the round button turns it off for good ----
+  // ---- background music (Hanoch, 7 Dec 2026): quiet, starts as the page opens where the browser allows sound, else with the first tap or key
+  // (browsers that block sound until the visitor acts), fades in, carries on from the same moment on the next page, and the round button turns it off for good ----
 (function () {
   "use strict";
     var btn = document.getElementById("music");
@@ -630,12 +630,19 @@
     function save(v) { try { localStorage.setItem(KEY, v); } catch (x) {} }
     label(false);
     btn.addEventListener("click", function () { if (au && !au.paused && btn.classList.contains("on")) { stop(); save("off"); } else { play(); save("on"); } });
+    // try to start the moment the page opens (Hanoch, 7 Dec 2026); a browser that blocks sound until the visitor acts
+    // rejects this, and then the first tap, click or key starts it
+    var EV = ["pointerdown", "touchend", "click", "keydown"];
     function first(e) {
-      if (btn.contains(e.target)) return;
-      ["pointerdown", "keydown"].forEach(function (n) { document.removeEventListener(n, first, true); });
-      if (want) play();
+      if (e && btn.contains(e.target)) return;
+      EV.forEach(function (n) { document.removeEventListener(n, first, true); });
+      if (want && (!au || au.paused)) play();
     }
-    ["pointerdown", "keydown"].forEach(function (n) { document.addEventListener(n, first, true); });
+    EV.forEach(function (n) { document.addEventListener(n, first, true); });
+    if (want) {
+      load(); var tryNow = au.play();
+      if (tryNow && tryNow.then) tryNow.then(function () { label(true); ramp(VOL, 2500); EV.forEach(function (n) { document.removeEventListener(n, first, true); }); }, function () {});
+    }
     document.addEventListener("visibilitychange", function () {
       if (!au) return;
       if (document.hidden) au.pause(); else if (btn.classList.contains("on")) au.play().catch(function () {});
