@@ -397,7 +397,9 @@ def office_hours(L, where):
             f'<span class="oh-now"></span></span><span class="oh-fixed">{esc(t(C.SITE["hours"], L))}</span></p>')
 
 
-def footer(L):
+def footer(L, slug=""):
+    music = ("" if slug != "index" else  # background music on the home page only (Hanoch, 7 Dec 2026)
+             f'''<button class="music" type="button" id="music" hidden data-src="{rel(L)}assets/audio/background.mp3?v={VER["audio"]}" data-on="{"Mute background music" if L == "en" else "השתקת מוזיקת הרקע"}" data-off="{"Play background music" if L == "en" else "הפעלת מוזיקת הרקע"}" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>''' + "\n")
     S = C.SITE
     nav = "".join(f'<li><a href="{s}.html">{esc(en if L == "en" else he)}</a></li>' for s, en, he in C.NAV)
     tb = "".join(f'<div><b>{esc(t(k, L))}</b>{esc(t(v, L))}</div>' for k, v in S["tb"])
@@ -426,8 +428,7 @@ def footer(L):
     <p class="small rights">{esc(t(S["rights"], L).format(y=YEAR))}</p>
   </div>
 </footer>
-<button class="music" type="button" id="music" hidden data-src="{rel(L)}assets/audio/background.mp3?v={VER["audio"]}" data-on="{"Mute background music" if L == "en" else "השתקת מוזיקת הרקע"}" data-off="{"Play background music" if L == "en" else "הפעלת מוזיקת הרקע"}" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-<script src="{rel(L)}assets/site.js?v={VER["js"]}" defer></script>
+{music}<script src="{rel(L)}assets/site.js?v={VER["js"]}" defer></script>
 </body>
 </html>
 """
@@ -1432,7 +1433,7 @@ def main():
     for L in LANGS:
         base = PUB if L == "en" else PUB / "he"
         for slug in PAGES:
-            html = head(slug, L, crumbs_for(slug, L), noindex=(slug == "profile")) + header(slug, L) + RENDER[slug](L) + footer(L)
+            html = head(slug, L, crumbs_for(slug, L), noindex=(slug == "profile")) + header(slug, L) + RENDER[slug](L) + footer(L, slug)
             write(base / ("index.html" if slug == "index" else f"{slug}.html"), html)
             built[f"{L}/{slug}"] = html
         write(base / "404.html", rootify(head("404", L, noindex=True) + header("404", L) + p_404(L) + footer(L), L))
