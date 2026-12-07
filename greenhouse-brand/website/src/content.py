@@ -772,8 +772,7 @@ SIM = {  # the 3D page; every line traces to the ledger (numbers in comments)
          ("Laid on the anchor cables, closing the structure.", "נפרסות על כבלי העיגון וסוגרות את המבנה.")),
         (("", ""), ("Irrigation and planting", "השקיה ושתילה"),  # label removed by Merav in the editor, 16 Nov 2026
          ("Drip lines first, then planting under the net.", "קווי טפטוף, ואחריהם שתילה מתחת לרשת.")),  # stages 5, 7
-        (("What the net does", "מה הרשת עושה"), ("Hail protection", "הגנה מברד"),
-         ("The net sheds the hail: no damage to the fruit, no load on the structure.", "הרשת פורקת את הברד: בלי פגיעה בפרי ובלי עומס על המבנה.")),  # 2.3 (wind: bananas only, 2.2)
+        # chapter "What the net does" (hail storm, exterior) removed with its picture: too close to the next one (Hanoch, 7 Dec 2026)
         (("Hail release", "פורק ברד"), ("Hail release", "פריקת ברד"),
          ("Hail rolls to the release lines between the rows and drops to the ground through dedicated fittings. Less load on the structure, the crop protected.",
           "הברד מתגלגל לקווי הפריקה שבין השורות ויורד לקרקע דרך אביזרי פריקה ייעודיים. פחות עומס על המבנה, הגידול מוגן.")),  # Hanoch 8 Nov 2026; Merav ch08 wording; for Yiftach to confirm
