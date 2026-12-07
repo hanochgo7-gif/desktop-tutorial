@@ -426,6 +426,7 @@ def footer(L):
     <p class="small rights">{esc(t(S["rights"], L).format(y=YEAR))}</p>
   </div>
 </footer>
+<button class="music" type="button" id="music" hidden data-src="{rel(L)}assets/audio/background.mp3?v={VER["audio"]}" data-on="{"Mute background music" if L == "en" else "השתקת מוזיקת הרקע"}" data-off="{"Play background music" if L == "en" else "הפעלת מוזיקת הרקע"}" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 <script src="{rel(L)}assets/site.js?v={VER["js"]}" defer></script>
 </body>
 </html>
@@ -1406,6 +1407,7 @@ def main():
     shutil.copy(SRC / "assets/site.css", A / "site.css")
     shutil.copy(SRC / "assets/site.js", A / "site.js")
     shutil.copy(SRC / "assets/build-sim.js", A / "build-sim.js")
+    shutil.copytree(SRC / "assets/audio", A / "audio", dirs_exist_ok=True)  # the background music (Hanoch, 7 Dec 2026)
     (A / "img").mkdir(exist_ok=True)
     for f in (SRC / "assets/posters").iterdir():
         shutil.copy(f, A / "img" / f.name)
@@ -1422,7 +1424,7 @@ def main():
     fc.write_text(re.sub(r"url\(\.\./fonts/([\w-]+\.woff2)\)", lambda m: f"url(../fonts/{m.group(1)}?v={FONTV[m.group(1)]})", fc.read_text()))
     # the @font-face rules go at the top of site.css, so pages load one stylesheet (fonts.css stays for the globe page)
     (A / "site.css").write_text(fc.read_text().replace("url(../fonts/", "url(fonts/") + "\n" + (A / "site.css").read_text())
-    VER.update(css=ver(A / "site.css"), js=ver(A / "site.js"), fonts=ver(fc), sim=ver(A / "build-sim.js"), three=ver(A / "vendor/three.min.js"))
+    VER.update(css=ver(A / "site.css"), js=ver(A / "site.js"), fonts=ver(fc), sim=ver(A / "build-sim.js"), three=ver(A / "vendor/three.min.js"), audio=ver(A / "audio/background.mp3"))
     from PIL import Image  # /favicon.ico for clients that ask for it by default
     Image.open(A / "favicon-32.png").convert("RGBA").save(PUB / "favicon.ico", sizes=[(16, 16), (32, 32)])
     globe_page()
@@ -1477,7 +1479,7 @@ def main():
             {"source": "/site-editor/(.*)", "headers": [{"key": "Content-Security-Policy", "value": csp.replace("; frame-ancestors 'self'", "")}]},
             {"source": "/(.*)", "has": [{"type": "query", "key": "mfe"}], "headers": [{"key": "Content-Security-Policy", "value": csp.replace("; frame-ancestors 'self'", "")}]},
             {"source": "/assets/(site.css|site.js|build-sim.js|vendor/.*|fonts/.*)", "headers": long_cache},
-            {"source": "/assets/(img|video)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
+            {"source": "/assets/(img|video|audio)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
             {"source": "/globe/globe.js", "headers": long_cache},  # versioned with ?v= like the other scripts
             {"source": "/text-review/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}, {"key": "Cache-Control", "value": "no-cache"}]},  # the owners' copy-review page
             {"source": "/site-editor/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}, {"key": "Cache-Control", "value": "no-cache"}]},  # the owners' live editor

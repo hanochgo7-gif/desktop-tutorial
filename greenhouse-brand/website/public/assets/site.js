@@ -601,4 +601,44 @@
   }
   window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
   window.addEventListener("resize", run); run();
+
+})();
+
+  // ---- background music (Hanoch, 7 Dec 2026): quiet, starts with the visitor's first tap or key (browsers block sound
+  // before that), fades in, carries on from the same moment on the next page, and the round button turns it off for good ----
+(function () {
+  "use strict";
+    var btn = document.getElementById("music");
+    if (!btn || !window.Audio || window.self !== window.top) return;
+    var KEY = "miftah-music", POS = "miftah-music-at", VOL = 0.16, au = null, fade = 0, want = true;
+    try { want = localStorage.getItem(KEY) !== "off"; } catch (x) {}
+    btn.hidden = false;
+    function label(on) { btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.setAttribute("aria-label", btn.getAttribute(on ? "data-on" : "data-off")); btn.title = btn.getAttribute("aria-label"); btn.classList.toggle("on", on); }
+    function ramp(to, ms, done) {
+      cancelAnimationFrame(fade); var from = au.volume, t0 = performance.now();
+      (function step(now) { var k = Math.min(1, (now - t0) / ms); au.volume = from + (to - from) * k; if (k < 1) fade = requestAnimationFrame(step); else if (done) done(); })(t0);
+    }
+    function load() {
+      if (au) return au;
+      au = new Audio(btn.getAttribute("data-src")); au.loop = true; au.preload = "auto"; au.volume = 0;
+      var at = 0; try { at = parseFloat(sessionStorage.getItem(POS)) || 0; } catch (x) {}
+      if (at) au.addEventListener("loadedmetadata", function () { try { au.currentTime = at % (au.duration || 1e9); } catch (x) {} }, { once: true });
+      return au;
+    }
+    function play() { load(); var p = au.play(); label(true); if (p && p.then) p.then(function () { ramp(VOL, 2500); }, function () { label(false); }); else ramp(VOL, 2500); }
+    function stop() { label(false); if (au) ramp(0, 600, function () { au.pause(); }); }
+    function save(v) { try { localStorage.setItem(KEY, v); } catch (x) {} }
+    label(false);
+    btn.addEventListener("click", function () { if (au && !au.paused && btn.classList.contains("on")) { stop(); save("off"); } else { play(); save("on"); } });
+    function first(e) {
+      if (btn.contains(e.target)) return;
+      ["pointerdown", "keydown"].forEach(function (n) { document.removeEventListener(n, first, true); });
+      if (want) play();
+    }
+    ["pointerdown", "keydown"].forEach(function (n) { document.addEventListener(n, first, true); });
+    document.addEventListener("visibilitychange", function () {
+      if (!au) return;
+      if (document.hidden) au.pause(); else if (btn.classList.contains("on")) au.play().catch(function () {});
+    });
+    window.addEventListener("pagehide", function () { if (au) try { sessionStorage.setItem(POS, String(au.currentTime)); } catch (x) {} });
 })();

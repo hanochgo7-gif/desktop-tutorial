@@ -842,7 +842,7 @@
    ]
   },
   {
-   "source": "/assets/(img|video)/(.*)",
+   "source": "/assets/(img|video|audio)/(.*)",
    "headers": [
     {
      "key": "Cache-Control",
