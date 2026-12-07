@@ -1010,7 +1010,6 @@ GALLERY = {
             ("s209", ("In an orchard in bloom, under the net", "במטע פורח, מתחת לרשת")),
         ]),
         (("From the outside", "מבחוץ"), [
-            ("s271", ("Side nets angled to the ground", "רשתות צד בשיפוע אל הקרקע")),
             ("s273", ("A long side net along a dirt road", "רשת צד ארוכה לאורך דרך עפר")),
             ("s277", ("Net house side wall, the Hermon behind", "דופן בית רשת, החרמון ברקע")),
             ("s268", ("A closed net house from the side", "בית רשת סגור, מבט מהצד")),

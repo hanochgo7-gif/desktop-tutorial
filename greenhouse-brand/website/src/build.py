@@ -827,12 +827,6 @@ def p_projects(L):
 </section>
 {atl_section(L)}
 {il_sites(L)}
-<section class="section white" aria-labelledby="feat-h">
-  <div class="wrap split">
-    <div><h2 id="feat-h">{esc(t(P["feat_h"], L))}</h2><p class="muted" style="margin-top:14px">{esc(t(P["feat_p"], L))}</p></div>
-    <div>{featured(L)}</div>
-  </div>
-</section>
 {gallery(L)}
 {cta_band(L, "projects")}
 </main>"""
