@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://ewddzunakbaxtonysgrd.supabase.co; form-action 'none'; base-uri 'none'">
+<title>תשובות · האסיפה הכללית</title>
+<link rel="icon" href="../assets/logo.webp">
+<style>
+@font-face{font-family:Assistant;src:url(../assets/assistant-f9805e7a.woff2) format('woff2');font-weight:300 900;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:Assistant;src:url(../assets/assistant-26b77cc3.woff2) format('woff2');font-weight:300 900;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Frank;src:url(../assets/frank-acdf9ed0.woff2) format('woff2');font-weight:300 900;unicode-range:U+0590-05FF,U+200C-2010,U+FB1D-FB4F}
+@font-face{font-family:Frank;src:url(../assets/frank-b8081e5e.woff2) format('woff2');font-weight:300 900;unicode-range:U+0000-00FF,U+2013-2026}
+:root{--night:#1c2612;--gold:#e9dca4;--gold-ink:#75682f;--ivory:#f6f4ec;--paper:#fffdf6;--ink:#1d2218;--muted:#5d6452;--line:#d9dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Assistant,system-ui,sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{background:var(--night);color:#fff;padding:20px 24px;display:flex;align-items:center;gap:16px}
+header img{width:64px}
+header h1{font-family:Frank,serif;font-weight:900;font-size:28px;line-height:1.1}
+header p{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.08em}
+main{max-width:1200px;margin:0 auto;padding:22px 18px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-family:Frank,serif;font-weight:900;font-size:40px;line-height:1;color:var(--night)}
+.stat span{font-weight:700;color:var(--muted);font-size:15px}
+.stat.hi{background:var(--night)}.stat.hi b{color:var(--gold)}.stat.hi span{color:#e7ecdb}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 12px}
+.bar input{flex:1;min-width:200px;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.bar select{font:inherit;font-size:16px;padding:11px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+button{font:inherit;font-weight:800;font-size:16px;padding:11px 18px;border:0;border-radius:12px;background:var(--night);color:var(--gold);cursor:pointer}
+.wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:#eef0e4;font-weight:800;white-space:nowrap}
+td.ph{direction:ltr;text-align:right;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+.yes{background:#dfe9cf;color:#2f4a12}.maybe{background:#f3ead0;color:#6b5a14}.no{background:#eee;color:#555}
+.join{background:#f6dcd2;color:#7a2e14}
+.msg{padding:40px;text-align:center;color:var(--muted);font-size:18px}
+.lock{max-width:420px;margin:40px auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px}
+.lock input{font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;direction:ltr}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><img src="../assets/logo.webp" alt=""><div><p>עמותת בוגרי סיירת נח״ל</p><h1>תשובות לשאלון · האסיפה הכללית 27.12</h1></div></header>
+<main>
+  <form class="lock hidden" id="lock" hidden>
+    <b>הקוד לצפייה בתשובות</b>
+    <input id="keyIn" type="password" autocomplete="off" placeholder="הדביקו את הקוד">
+    <button type="submit">כניסה</button>
+    <small>הקוד נשמר רק בדפדפן הזה.</small>
+  </form>
+  <div id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <input id="q" type="search" placeholder="חיפוש לפי שם, טלפון או נושא">
+      <select id="filt"><option value="">כולם</option><option value="yes">מגיעים</option><option value="maybe">אולי</option><option value="no">לא מגיעים</option><option value="join">רוצים להצטרף / לחדש</option><option value="unsure">לא בטוחים בחברות</option></select>
+      <button id="csv" type="button">הורדה לאקסל</button>
+      <button id="refresh" type="button">רענון</button>
+    </div>
+    <div class="wrap"><table><thead><tr><th>תאריך</th><th>שם</th><th>טלפון</th><th>מגיע/ה</th><th>כמה</th><th>חיבור</th><th>גיוס</th><th>חברות</th><th>נושא לאסיפה</th><th>מעורבות 2027</th><th>צרכים</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="msg" id="empty" hidden>עוד אין תשובות.</p>
+  </div>
+  <p class="msg" id="err" hidden></p>
+</main>
+<script>
+(function(){
+  var RPC='https://ewddzunakbaxtonysgrd.supabase.co/rest/v1/rpc/asefa_results';
+  var KEY='sb_publishable_gQV6w1bIQz5-84ZhsBrG9Q_gkKi341s';
+  var ATT={yes:'מגיע/ה',maybe:'אולי',no:'לא מגיע/ה'}, MEM={active:'בתוקף',unsure:'לא בטוח/ה',join:'רוצה להצטרף / לחדש'};
+  var data=[], k='';
+  try{var h=new URLSearchParams(location.hash.slice(1)); if(h.get('k')){k=h.get('k'); localStorage.setItem('asefaK',k); history.replaceState(null,'',location.pathname);} else k=localStorage.getItem('asefaK')||'';}catch(e){}
+  var $=function(id){return document.getElementById(id);};
+  function el(tag,txt,cls){var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e;}
+  function fmt(t){var d=new Date(t); return d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});}
+  function load(){
+    $('err').hidden=true;
+    fetch(RPC,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify({k:k})})
+      .then(function(r){if(r.status===400||r.status===401||r.status===403){throw 'denied';} if(!r.ok) throw 'net'; return r.json();})
+      .then(function(rows){data=rows||[]; $('lock').hidden=true; $('app').hidden=false; render();})
+      .catch(function(e){
+        if(e==='denied'||/denied/.test(String(e))){try{localStorage.removeItem('asefaK');}catch(_){} $('app').hidden=true; $('lock').hidden=false; if(k){$('err').textContent='הקוד לא נכון.'; $('err').hidden=false;}}
+        else {$('err').textContent='לא הצלחנו לטעון את התשובות. נסו לרענן.'; $('err').hidden=false;}
+      });
+  }
+  function render(){
+    var yes=data.filter(function(r){return r.attending==='yes';});
+    var people=yes.reduce(function(s,r){return s+(r.party_size||1);},0);
+    var S=[['hi',people,'צפויים להגיע (כולל מלווים)'],['',yes.length,'נרשמו כמגיעים'],['',data.filter(function(r){return r.attending==='maybe';}).length,'אולי'],['',data.filter(function(r){return r.attending==='no';}).length,'לא מגיעים'],['',data.filter(function(r){return r.membership==='join';}).length,'רוצים להצטרף / לחדש'],['',data.filter(function(r){return r.membership==='unsure';}).length,'לא בטוחים בחברות'],['',data.length,'סך הכול תשובות']];
+    var st=$('stats'); st.textContent='';
+    S.forEach(function(s){var d=el('div',null,'stat '+s[0]); d.appendChild(el('b',String(s[1]))); d.appendChild(el('span',s[2])); st.appendChild(d);});
+    var q=$('q').value.trim(), f=$('filt').value, tb=$('rows'); tb.textContent='';
+    var list=data.filter(function(r){
+      if(f&&r.attending!==f&&r.membership!==f) return false;
+      if(!q) return true; return [r.full_name,r.phone,r.topic,r.connection,r.needs].join(' ').indexOf(q)>=0;});
+    list.forEach(function(r){
+      var tr=el('tr');
+      tr.appendChild(el('td',fmt(r.created_at)));
+      tr.appendChild(el('td',r.full_name));
+      var ph=el('td',null,'ph'); var a=el('a',r.phone); a.href='https://wa.me/972'+String(r.phone).slice(1); a.rel='noopener'; a.target='_blank'; ph.appendChild(a); tr.appendChild(ph);
+      var at=el('td'); at.appendChild(el('span',ATT[r.attending]||r.attending,'pill '+r.attending)); tr.appendChild(at);
+      tr.appendChild(el('td',r.attending==='no'?'':String(r.party_size||'')));
+      tr.appendChild(el('td',r.connection||''));
+      tr.appendChild(el('td',r.enlist_year?String(r.enlist_year):''));
+      var m=el('td'); m.appendChild(el('span',MEM[r.membership]||'','pill '+(r.membership==='active'?'yes':r.membership==='join'?'join':'maybe'))); tr.appendChild(m);
+      tr.appendChild(el('td',r.topic||''));
+      tr.appendChild(el('td',(r.involvement||[]).join(', ')));
+      tr.appendChild(el('td',r.needs||''));
+      tb.appendChild(tr);
+    });
+    $('empty').hidden=list.length>0;
+  }
+  function csv(){
+    var H=['תאריך','שם','טלפון','מגיע/ה','כמה','חיבור','שנת גיוס','חברות','נושא לאסיפה','מעורבות 2027','צרכים'];
+    var esc=function(v){v=v==null?'':String(v); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"';};
+    var lines=[H.map(esc).join(',')].concat(data.map(function(r){return [fmt(r.created_at),r.full_name,r.phone,ATT[r.attending],r.attending==='no'?'':r.party_size,r.connection,r.enlist_year,MEM[r.membership],r.topic,(r.involvement||[]).join(' | '),r.needs].map(esc).join(',');}));
+    var b=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='asefa-2026-rsvp.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  $('q').addEventListener('input',render); $('filt').addEventListener('change',render);
+  $('csv').addEventListener('click',csv); $('refresh').addEventListener('click',load);
+  $('lock').addEventListener('submit',function(e){e.preventDefault(); k=$('keyIn').value.trim(); try{localStorage.setItem('asefaK',k);}catch(_){} load();});
+  if(k) load(); else {$('lock').hidden=false;}
+})();
+</script>
+</body>
+</html>

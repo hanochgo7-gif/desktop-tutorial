@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://ewddzunakbaxtonysgrd.supabase.co; form-action 'none'; base-uri 'none'">
+<title>האסיפה הכללית · עמותת בוגרי סיירת נח״ל</title>
+<meta property="og:title" content="האסיפה הכללית של חברי העמותה · 27.12">
+<meta property="og:description" content="מגיעים? שאלון קצר של דקה, כדי שנוכל להיערך.">
+<meta name="theme-color" content="#1c2612">
+<link rel="icon" href="assets/logo.webp">
+<style>
+@font-face{font-family:Assistant;src:url(assets/assistant-f9805e7a.woff2) format('woff2');font-weight:300 900;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:Assistant;src:url(assets/assistant-26b77cc3.woff2) format('woff2');font-weight:300 900;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC;font-display:swap}
+@font-face{font-family:Frank;src:url(assets/frank-acdf9ed0.woff2) format('woff2');font-weight:300 900;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:Frank;src:url(assets/frank-b8081e5e.woff2) format('woff2');font-weight:300 900;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC;font-display:swap}
+:root{--night:#1c2612;--deep:#253217;--olive:#3d4c29;--gold:#e9dca4;--gold-ink:#75682f;--ivory:#f6f4ec;--paper:#fffdf6;--ink:#1d2218;--muted:#5d6452;--line:#d9dccb;--err:#a3321f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Assistant,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.hero{position:relative;min-height:400px;background:var(--night) url(assets/team.webp) center 38%/cover;color:#fff;padding:22px 20px 34px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,38,18,.25),rgba(28,38,18,.15) 30%,rgba(28,38,18,.92) 82%,var(--night))}
+.hero>*{position:relative}
+.hero .logo{position:absolute;top:18px;right:18px;width:96px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.kick{font-weight:800;font-size:14px;letter-spacing:.14em;color:var(--gold)}
+h1{font-family:Frank,serif;font-weight:900;font-size:40px;line-height:1.02;margin-top:6px}
+h1 em{font-style:normal;color:var(--gold)}
+.when{display:flex;gap:14px;align-items:center;margin-top:16px}
+.date{font-family:Frank,serif;font-weight:900;font-size:50px;line-height:.85;color:var(--gold);direction:ltr}
+.when p{border-right:2px solid rgba(233,220,164,.5);padding-right:14px;font-size:15px;color:#e7ecdb}
+.when b{display:block;color:#fff;font-size:18px}
+.agenda{background:var(--night);color:#e7ecdb;padding:0 20px 26px}
+.agenda li{list-style:none;display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(233,220,164,.2);font-weight:700;color:#fff;font-size:17px}
+.agenda li i{font-family:Frank,serif;font-style:normal;font-weight:900;color:var(--gold);direction:ltr;min-width:26px}
+main{max-width:620px;margin:0 auto;padding:22px 18px 60px}
+.intro{font-size:17px;color:var(--muted);margin-bottom:6px}
+form{display:grid;gap:14px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.q>label,.q>legend{display:block;font-weight:800;font-size:18px;color:var(--ink);margin-bottom:10px}
+.q .hint{display:block;font-weight:500;font-size:14px;color:var(--muted);margin-top:2px}
+.req{color:var(--gold-ink)}
+fieldset{border:0;min-width:0}
+fieldset.q>legend{float:right;width:100%;padding:0}
+fieldset.q>legend+*{clear:both}
+input[type=text],input[type=tel],input[type=number],textarea,select{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(117,104,47,.35);border-color:var(--gold-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-block;padding:11px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:16px;cursor:pointer;transition:background .15s,border-color .15s}
+.chips input:checked+span{background:var(--night);border-color:var(--night);color:var(--gold)}
+.chips input:focus-visible+span{outline:3px solid rgba(117,104,47,.45)}
+.err{display:none;color:var(--err);font-weight:700;font-size:14px;margin-top:8px}
+.q.bad{border-color:var(--err)}.q.bad .err{display:block}
+.hidden{display:none}
+button{font:inherit;font-weight:800;font-size:19px;padding:16px;border:0;border-radius:14px;background:var(--night);color:var(--gold);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;color:var(--muted);text-align:center}
+.done{display:none;text-align:center;padding:40px 10px}
+.done h2{font-family:Frank,serif;font-weight:900;font-size:34px;color:var(--night)}
+.done p{font-size:18px;color:var(--muted);margin-top:10px}
+.done .join{display:inline-block;margin-top:22px;padding:14px 22px;border-radius:14px;background:var(--night);color:var(--gold);font-weight:800;text-decoration:none}
+.foot{text-align:center;color:var(--muted);font-size:14px;padding:10px 18px 40px}
+.foot b{color:var(--gold-ink)}
+@media(min-width:700px){.hero{min-height:460px;padding:40px calc(50% - 300px) 40px}.agenda{padding:0 calc(50% - 300px) 30px}h1{font-size:52px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="assets/logo.webp" alt="עמותת בוגרי סיירת נח״ל">
+  <p class="kick">עמותת בוגרי סיירת נח״ל · הזמנה</p>
+  <h1>האסיפה הכללית<br><em>של חברי העמותה</em></h1>
+  <div class="when"><span class="date">27.12</span><p><b>יום ראשון</b>במרכז הארץ · המיקום והשעה יישלחו למי שנרשם</p></div>
+</header>
+<section class="agenda" aria-label="סדר היום">
+  <ul><li><i>01</i>סיכום הפעילות של 2026</li><li><i>02</i>אישור התקציב ותוכנית הפעילות ל־2027</li></ul>
+</section>
+<main>
+  <div id="formWrap">
+    <p class="intro">מגיעים? ספרו לנו בדקה, כדי שנוכל להיערך.</p>
+    <form id="f" novalidate>
+      <div class="q" data-k="full_name"><label for="full_name">שם מלא <span class="req">*</span></label>
+        <input id="full_name" name="full_name" type="text" autocomplete="name" maxlength="80"><p class="err">נא למלא שם מלא</p></div>
+      <div class="q" data-k="phone"><label for="phone">טלפון נייד <span class="req">*</span><span class="hint">כדי שנוכל לשלוח את המיקום והשעה</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050-1234567" maxlength="16"><p class="err">נא להזין מספר נייד תקין, לדוגמה 050-1234567</p></div>
+      <fieldset class="q" data-k="attending"><legend>תגיע/י לאסיפה? <span class="req">*</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="attending" value="yes"><span>כן, אגיע</span></label>
+          <label><input type="radio" name="attending" value="maybe"><span>אולי</span></label>
+          <label><input type="radio" name="attending" value="no"><span>לא אוכל, אשמח לקבל את הסיכום</span></label>
+        </div><p class="err">נא לבחור תשובה</p></fieldset>
+      <fieldset class="q hidden" data-k="party_size" id="partyQ"><legend>כמה תהיו בסך הכול? <span class="hint">כולל אותך</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="party_size" value="1" checked><span>1</span></label>
+          <label><input type="radio" name="party_size" value="2"><span>2</span></label>
+          <label><input type="radio" name="party_size" value="3"><span>3</span></label>
+          <label><input type="radio" name="party_size" value="4"><span>4+</span></label>
+        </div></fieldset>
+      <fieldset class="q" data-k="connection"><legend>החיבור שלך לסיירת <span class="req">*</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="connection" value="בוגר/ת פלחה״ן"><span>בוגר/ת פלחה״ן</span></label>
+          <label><input type="radio" name="connection" value="בוגר/ת פלנ״ט-עורב"><span>בוגר/ת פלנ״ט-עורב</span></label>
+          <label><input type="radio" name="connection" value="בוגר/ת פלס״ר"><span>בוגר/ת פלס״ר</span></label>
+          <label><input type="radio" name="connection" value="משפחה שכולה"><span>משפחה שכולה</span></label>
+          <label><input type="radio" name="connection" value="משפחה של לוחם"><span>משפחה של לוחם</span></label>
+          <label><input type="radio" name="connection" value="מתנדב/ת"><span>מתנדב/ת</span></label>
+          <label><input type="radio" name="connection" value="אחר"><span>אחר</span></label>
+        </div><p class="err">נא לבחור</p></fieldset>
+      <div class="q" data-k="enlist_year"><label for="enlist_year">שנת גיוס <span class="hint">לא חובה</span></label>
+        <input id="enlist_year" name="enlist_year" type="number" inputmode="numeric" min="1960" max="2026" placeholder="למשל 2015" dir="ltr"><p class="err">שנה בין 1960 ל־2026</p></div>
+      <fieldset class="q" data-k="membership"><legend>האם דמי החבר שלך (150 ₪ לשנה) בתוקף? <span class="req">*</span><span class="hint">רק לבדיקה. מי שרוצה להצטרף או לחדש יקבל קישור.</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="membership" value="active"><span>כן, בתוקף</span></label>
+          <label><input type="radio" name="membership" value="unsure"><span>לא בטוח/ה, תבדקו בשבילי</span></label>
+          <label><input type="radio" name="membership" value="join"><span>עוד לא, רוצה להצטרף או לחדש</span></label>
+        </div><p class="err">נא לבחור</p></fieldset>
+      <div class="q" data-k="topic"><label for="topic">יש נושא או שאלה שחשוב לך שיעלו באסיפה? <span class="hint">לא חובה</span></label>
+        <textarea id="topic" name="topic" maxlength="1000"></textarea></div>
+      <fieldset class="q" data-k="involvement"><legend>רוצה לקחת חלק בעשייה ב־2027? <span class="hint">אפשר לבחור כמה</span></legend>
+        <div class="chips">
+          <label><input type="checkbox" name="involvement" value="התנדבות באירועים"><span>התנדבות באירועים</span></label>
+          <label><input type="checkbox" name="involvement" value="נציג/ת צוות או מחזור"><span>נציג/ת צוות או מחזור</span></label>
+          <label><input type="checkbox" name="involvement" value="מנטורינג לבוגרים צעירים"><span>מנטורינג לבוגרים צעירים</span></label>
+          <label><input type="checkbox" name="involvement" value="עזרה בגיוס משאבים"><span>עזרה בגיוס משאבים</span></label>
+        </div></fieldset>
+      <div class="q" data-k="needs"><label for="needs">משהו שנדע כדי לארח אותך טוב? <span class="hint">נגישות, טרמפ, תזונה. לא חובה</span></label>
+        <input id="needs" name="needs" type="text" maxlength="300"></div>
+      <button id="send" type="submit">שליחה</button>
+      <p class="note" id="status" role="status" aria-live="polite">הפרטים נשמרים רק לצורך ההיערכות לאסיפה ויצירת קשר מטעם העמותה.</p>
+    </form>
+  </div>
+  <div class="done" id="done" role="status">
+    <h2>תודה! קיבלנו.</h2>
+    <p id="doneMsg">המיקום והשעה יישלחו אליך בוואטסאפ בסמוך לאסיפה.<br>נתראה ב־27.12.</p>
+    <a class="join hidden" id="joinLink" href="https://swiy.co/RegToNahal" rel="noopener">להצטרפות או חידוש חברות · 150 ₪ לשנה</a>
+  </div>
+</main>
+<p class="foot">פעם משפחה – <b>תמיד משפחה</b> · עמותת בוגרי סיירת נח״ל · ע״ר 580218642</p>
+<script>
+(function(){
+  var URL_RPC='https://ewddzunakbaxtonysgrd.supabase.co/rest/v1/rpc/asefa_submit';
+  var KEY='sb_publishable_gQV6w1bIQz5-84ZhsBrG9Q_gkKi341s';
+  var f=document.getElementById('f'), btn=document.getElementById('send'), st=document.getElementById('status');
+  var partyQ=document.getElementById('partyQ');
+  f.addEventListener('change',function(e){
+    if(e.target.name==='attending'){partyQ.classList.toggle('hidden',e.target.value==='no');}
+    var q=e.target.closest('.q'); if(q) q.classList.remove('bad');
+  });
+  f.addEventListener('input',function(e){var q=e.target.closest('.q'); if(q) q.classList.remove('bad');});
+  function val(n){var el=f.querySelector('[name="'+n+'"]:checked'); return el?el.value:'';}
+  function normPhone(s){var d=(s||'').replace(/\D/g,''); if(/^9725\d{8}$/.test(d)) d='0'+d.slice(3); if(/^5\d{8}$/.test(d)) d='0'+d; return d;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var data={
+      full_name:f.full_name.value.trim(), phone:normPhone(f.phone.value), attending:val('attending'),
+      party_size:val('party_size'), connection:val('connection'), enlist_year:f.enlist_year.value.trim(),
+      membership:val('membership'), topic:f.topic.value.trim(),
+      involvement:[].map.call(f.querySelectorAll('[name=involvement]:checked'),function(x){return x.value;}),
+      needs:f.needs.value.trim()
+    };
+    var bad=[];
+    if(data.full_name.length<2) bad.push('full_name');
+    if(!/^05\d{8}$/.test(data.phone)) bad.push('phone');
+    if(!data.attending) bad.push('attending');
+    if(!data.connection) bad.push('connection');
+    if(!data.membership) bad.push('membership');
+    if(data.enlist_year && !(+data.enlist_year>=1960 && +data.enlist_year<=2026)) bad.push('enlist_year');
+    f.querySelectorAll('.q').forEach(function(q){q.classList.toggle('bad',bad.indexOf(q.getAttribute('data-k'))>=0);});
+    if(bad.length){var first=f.querySelector('.q.bad'); first.scrollIntoView({behavior:'smooth',block:'center'}); var i=first.querySelector('input,textarea'); if(i) i.focus({preventScroll:true}); return;}
+    btn.disabled=true; btn.textContent='שולח…';
+    fetch(URL_RPC,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify({p:data})})
+      .then(function(r){if(!r.ok) throw new Error(r.status); return r.json();})
+      .then(function(){
+        document.getElementById('formWrap').style.display='none';
+        var d=document.getElementById('done'); d.style.display='block';
+        if(data.attending==='no') document.getElementById('doneMsg').innerHTML='נשלח אליך את הסיכום אחרי האסיפה.<br>תודה שעדכנת.';
+        if(data.membership!=='active') document.getElementById('joinLink').classList.remove('hidden');
+        window.scrollTo({top:d.offsetTop-20,behavior:'smooth'});
+      })
+      .catch(function(){btn.disabled=false; btn.textContent='שליחה'; st.textContent='השליחה לא הצליחה. בדקו את החיבור ונסו שוב.'; st.style.color='#a3321f';});
+  });
+})();
+</script>
+</body>
+</html>
