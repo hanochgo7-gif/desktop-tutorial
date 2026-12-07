@@ -687,6 +687,11 @@
 "g": "index",
 "he": "Spans, heights and net type are set for each project, to the client's requirements and the crop's needs.",
 "label": "כיתוב מתחת לתמונה (באנגלית)"
+},
+"8e0c0c": {
+"g": "index",
+"he": "Spans, heights and net type are set per project, by the crop and the client's requirements.",
+"label": "כיתוב מתחת לתמונה (באנגלית)"
 }
 },
 "10114": {
@@ -749,6 +754,11 @@
 "79f6ea": {
 "g": "index",
 "he": "A sealed net house with an entrance door and insect-proof mesh",
+"label": "תווית (באנגלית)"
+},
+"ee47ee": {
+"g": "index",
+"he": "Insect-proof net house with an entrance door",
 "label": "תווית (באנגלית)"
 }
 },
@@ -1009,6 +1019,11 @@
 "g": "net-houses",
 "he": "A net house with a pine forest behind it, built by MIFTAH",
 "label": "תווית (באנגלית)"
+},
+"d27297": {
+"g": "net-houses",
+"he": "A MIFTAH net house by a pine forest",
+"label": "תווית (באנגלית)"
 }
 },
 "10178": {
@@ -1078,6 +1093,11 @@
 "5b274b": {
 "g": "net-houses",
 "he": "Illustration. Spans, heights and net type are set by each project's requirements.",
+"label": "תווית (באנגלית)"
+},
+"a8e29e": {
+"g": "net-houses",
+"he": "Illustration. Spans, heights and net type are set per project.",
 "label": "תווית (באנגלית)"
 }
 },
@@ -1320,6 +1340,11 @@
 }
 },
 "10226": {
+"c9a247": {
+"g": "index",
+"he": "Galvanized poles set out to the design",
+"label": "תווית (באנגלית)"
+},
 "e6b12c": {
 "g": "index",
 "he": "Round galvanized poles set on site to the design",
@@ -1334,6 +1359,11 @@
 }
 },
 "10228": {
+"4c9ba4": {
+"g": "banana-net-houses",
+"he": "A MIFTAH net house in the Galilee",
+"label": "תווית (באנגלית)"
+},
 "52207c": {
 "g": "banana-net-houses",
 "he": "A large net house in the Galilee, built by MIFTAH",
@@ -1639,6 +1669,11 @@
 "g": "how-we-build",
 "he": "Mapping the soil, the client's requirements and the crop's needs, drainage and the wind pattern, and then designing the structure.",
 "label": "פסקה (באנגלית)"
+},
+"fcea2f": {
+"g": "how-we-build",
+"he": "Soil, drainage, wind, the crop's needs and the client's requirements. The structure is designed from these.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10278": {
@@ -1660,6 +1695,11 @@
 "g": "how-we-build",
 "he": "Pole lines are marked from the engineering design, point by point.",
 "label": "פסקה (באנגלית)"
+},
+"c3b416": {
+"g": "how-we-build",
+"he": "Pole lines are staked out from the engineering design.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10281": {
@@ -1670,6 +1710,11 @@
 }
 },
 "10282": {
+"15bf12": {
+"g": "how-we-build",
+"he": "Made to the project in our plant, set at the design span and height.",
+"label": "פסקה (באנגלית)"
+},
 "4a8130": {
 "g": "how-we-build",
 "he": "Poles processed and adapted to the project's needs in our plant are set on site, at the span and height specified in the design.",
@@ -1695,6 +1740,11 @@
 "g": "how-we-build",
 "he": "Steel cables are tensioned between the poles. All our crews are trained to work at height, and we take care over quality and safety.",
 "label": "פסקה (באנגלית)"
+},
+"d71319": {
+"g": "how-we-build",
+"he": "Steel cables are tensioned between the poles and anchored to the ground. Crews trained for work at height.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10286": {
@@ -1705,6 +1755,11 @@
 }
 },
 "10287": {
+"5d8855": {
+"g": "how-we-build",
+"he": "Spreading the net",
+"label": "כותרת (באנגלית)"
+},
 "763b23": {
 "g": "how-we-build",
 "he": "Spread row by row",
@@ -1715,6 +1770,11 @@
 "c1c834": {
 "g": "how-we-build",
 "he": "The net is unrolled over the cables and fixed with dedicated connection fittings, one bay at a time.",
+"label": "פסקה (באנגלית)"
+},
+"eb46bf": {
+"g": "how-we-build",
+"he": "Unrolled over the cables and fixed with dedicated fittings, bay by bay.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -1733,6 +1793,11 @@
 }
 },
 "10291": {
+"b3903b": {
+"g": "how-we-build",
+"he": "Laid on the anchor cables, closing the structure.",
+"label": "פסקה (באנגלית)"
+},
 "cca030": {
 "g": "how-we-build",
 "he": "Side nets laid on the anchor cables close the structure.",
@@ -1740,6 +1805,11 @@
 }
 },
 "10292": {
+"00cde0": {
+"g": "how-we-build",
+"he": "Irrigation and planting",
+"label": "כותרת (באנגלית)"
+},
 "ec5531": {
 "g": "how-we-build",
 "he": "Irrigation, then planting",
@@ -1750,6 +1820,11 @@
 "09c415": {
 "g": "how-we-build",
 "he": "First the drip lines are installed, then the saplings are planted under the net.",
+"label": "פסקה (באנגלית)"
+},
+"0e8687": {
+"g": "how-we-build",
+"he": "Drip lines first, then planting under the net.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -1768,6 +1843,11 @@
 }
 },
 "10296": {
+"c744ef": {
+"g": "how-we-build",
+"he": "The net sheds the hail: no damage to the fruit, no load on the structure.",
+"label": "פסקה (באנגלית)"
+},
 "c969f3": {
 "g": "how-we-build",
 "he": "The net sheds the hail, so it doesn't damage the fruit or load the structure.",
@@ -1810,6 +1890,11 @@
 }
 },
 "10301": {
+"a4b94c": {
+"g": "how-we-build",
+"he": "Seasonal folding",
+"label": "כותרת (באנגלית)"
+},
 "c787d2": {
 "g": "how-we-build",
 "he": "Folded, then spread again",
@@ -1820,6 +1905,11 @@
 "9a58fa": {
 "g": "how-we-build",
 "he": "In orchards the net can fold away in winter and spread again in spring, or the other way round as the crop needs, by hand or automatically.",
+"label": "פסקה (באנגלית)"
+},
+"a564ea": {
+"g": "how-we-build",
+"he": "In orchards the net folds for winter and spreads again in spring, or the reverse, as the crop needs. Manual or automatic.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -2261,6 +2351,11 @@
 "834222": {
 "g": "index",
 "he": "Work starting on site and training the local crew, a project in India",
+"label": "תווית (באנגלית)"
+},
+"c81905": {
+"g": "index",
+"he": "Start of works and local crew training, India",
 "label": "תווית (באנגלית)"
 }
 },
@@ -2979,6 +3074,11 @@
 "g": "how-we-build",
 "he": "Design, manufacturing, installation and support, in Israel and all around the world.",
 "label": "פסקה (באנגלית)"
+},
+"f99ee8": {
+"g": "how-we-build",
+"he": "Design, manufacturing, installation and support, in Israel and worldwide.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10589": {
@@ -3095,6 +3195,11 @@
 }
 },
 "10602": {
+"00c851": {
+"g": "projects",
+"he": "Cable tensioning before the net, in a harness",
+"label": "פסקה (באנגלית)"
+},
 "96815b": {
 "g": "projects",
 "he": "A worker in a harness tensions a cable before the net goes on",
@@ -3113,9 +3218,19 @@
 "g": "projects",
 "he": "The lift and a field crew while the net is spread",
 "label": "פסקה (באנגלית)"
+},
+"a3b7c9": {
+"g": "projects",
+"he": "Field crew and lift during net spreading",
+"label": "פסקה (באנגלית)"
 }
 },
 "10605": {
+"602116": {
+"g": "projects",
+"he": "Lift basket work in a harness, by galvanized poles",
+"label": "פסקה (באנגלית)"
+},
 "c9c18d": {
 "g": "projects",
 "he": "A worker in a harness in the lift basket, by galvanized poles",
@@ -3407,6 +3522,11 @@
 "g": "orchard-hail-nets",
 "he": "Galvanized poles from our plant, set out on site to the design",
 "label": "תווית (באנגלית)"
+},
+"c0f2c7": {
+"g": "orchard-hail-nets",
+"he": "Galvanized poles from our plant, set out to the design",
+"label": "תווית (באנגלית)"
 }
 },
 "10679": {
@@ -3483,6 +3603,11 @@
 "b29dfd": {
 "g": "index",
 "he": "Open farmland before a net house goes up",
+"label": "תווית (באנגלית)"
+},
+"f928d6": {
+"g": "index",
+"he": "The site before construction",
 "label": "תווית (באנגלית)"
 }
 },
@@ -3753,6 +3878,11 @@
 "g": "projects",
 "he": "The net over a young orchard, with a wind turbine",
 "label": "פסקה (באנגלית)"
+},
+"ef0524": {
+"g": "projects",
+"he": "Net over a young orchard, wind turbine behind",
+"label": "פסקה (באנגלית)"
 }
 },
 "10807": {
@@ -3760,12 +3890,22 @@
 "g": "projects",
 "he": "A tree seen through the net",
 "label": "פסקה (באנגלית)"
+},
+"7604ff": {
+"g": "projects",
+"he": "A tree through the net",
+"label": "פסקה (באנגלית)"
 }
 },
 "10808": {
 "da1685": {
 "g": "projects",
 "he": "Sunlight through the net and the clips on the ridge",
+"label": "פסקה (באנגלית)"
+},
+"da7004": {
+"g": "projects",
+"he": "Ridge clips, sunlight through the net",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -3808,6 +3948,11 @@
 "1b81ba": {
 "g": "projects",
 "he": "The edge of the structure, with a wind turbine",
+"label": "פסקה (באנגלית)"
+},
+"693b08": {
+"g": "projects",
+"he": "Structure edge, wind turbine behind",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -3942,6 +4087,11 @@
 "g": "projects",
 "he": "Side nets sloping to the ground",
 "label": "פסקה (באנגלית)"
+},
+"dcd3b5": {
+"g": "projects",
+"he": "Side nets angled to the ground",
+"label": "פסקה (באנגלית)"
 }
 },
 "10835": {
@@ -3952,6 +4102,11 @@
 }
 },
 "10836": {
+"391c09": {
+"g": "projects",
+"he": "Net house side wall, the Hermon behind",
+"label": "פסקה (באנגלית)"
+},
 "aba2b9": {
 "g": "projects",
 "he": "The side of a net house, with the Hermon behind",
@@ -4005,6 +4160,11 @@
 "g": "how-we-build",
 "he": "A net house for anemones: a light, professionally built structure that is moved, put up and taken down with the seasons",
 "label": "כיתוב מתחת לתמונה (באנגלית)"
+},
+"7619c7": {
+"g": "how-we-build",
+"he": "Anemone net house: a light structure, put up and taken down by season",
+"label": "כיתוב מתחת לתמונה (באנגלית)"
 }
 },
 "10846": {
@@ -4036,6 +4196,11 @@
 }
 },
 "10854": {
+"5ad87a": {
+"g": "projects",
+"he": "Laying out galvanized poles with the local crew, India",
+"label": "פסקה (באנגלית)"
+},
 "d5794b": {
 "g": "projects",
 "he": "Laying out the galvanized poles with the local crew, a project in India",
@@ -4148,6 +4313,11 @@
 }
 },
 "10872": {
+"8e579e": {
+"g": "projects",
+"he": "Net houses and orchards, the Hermon behind",
+"label": "פסקה (באנגלית)"
+},
 "de4cc9": {
 "g": "projects",
 "he": "Net houses and orchards, with the Hermon behind",
@@ -4225,6 +4395,11 @@
 }
 },
 "10885": {
+"caa279": {
+"g": "projects",
+"he": "Work at a pole base in the orchard row",
+"label": "פסקה (באנגלית)"
+},
 "f75d27": {
 "g": "projects",
 "he": "Work at the foot of a pole in the orchard row",
@@ -4236,9 +4411,19 @@
 "g": "projects",
 "he": "At a pole between the rows",
 "label": "פסקה (באנגלית)"
+},
+"d8fbdb": {
+"g": "projects",
+"he": "Pole work between the rows",
+"label": "פסקה (באנגלית)"
 }
 },
 "10887": {
+"dd4907": {
+"g": "projects",
+"he": "Lift between the rows, net gathered on the cable",
+"label": "פסקה (באנגלית)"
+},
 "e09cec": {
 "g": "projects",
 "he": "The lift between the rows, the net gathered on the cable",
@@ -4246,6 +4431,11 @@
 }
 },
 "10889": {
+"18b985": {
+"g": "projects",
+"he": "Ridge cable work",
+"label": "פסקה (באנגלית)"
+},
 "1db635": {
 "g": "projects",
 "he": "Reaching for the cable at the ridge",
@@ -4253,6 +4443,11 @@
 }
 },
 "10890": {
+"7981f3": {
+"g": "projects",
+"he": "Lift work under a white net",
+"label": "פסקה (באנגלית)"
+},
 "dc3266": {
 "g": "projects",
 "he": "From the lift, under a white net",
@@ -4263,6 +4458,11 @@
 "56a0e5": {
 "g": "projects",
 "he": "Under the net, from the lift basket",
+"label": "פסקה (באנגלית)"
+},
+"f51c00": {
+"g": "projects",
+"he": "Net work from the lift basket",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -4295,6 +4495,11 @@
 }
 },
 "10897": {
+"04e3c8": {
+"g": "projects",
+"he": "Plant check on the pergola trellis",
+"label": "פסקה (באנגלית)"
+},
 "96e303": {
 "g": "projects",
 "he": "Checking the plants on the pergola trellis",
@@ -4305,6 +4510,11 @@
 "b8e981": {
 "g": "projects",
 "he": "Reaching for a branch on the pergola trellis",
+"label": "פסקה (באנגלית)"
+},
+"f3c8af": {
+"g": "projects",
+"he": "Branch work on the pergola trellis",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -4379,9 +4589,19 @@
 "g": "how-we-build",
 "he": "Net houses and orchards from the air, with the Hermon behind",
 "label": "כיתוב מתחת לתמונה (באנגלית)"
+},
+"9b74dc": {
+"g": "how-we-build",
+"he": "Net houses and orchards from the air, the Hermon behind",
+"label": "כיתוב מתחת לתמונה (באנגלית)"
 }
 },
 "10912": {
+"4a5f8a": {
+"g": "how-we-build",
+"he": "Ridge work from the lift, between the net walls",
+"label": "כיתוב מתחת לתמונה (באנגלית)"
+},
 "86f9a4": {
 "g": "how-we-build",
 "he": "Working at the ridge from the lift, between the net walls",
@@ -4435,12 +4655,22 @@
 "g": "projects",
 "he": "Along the alley between kiwi rows, the net folded along the rows",
 "label": "פסקה (באנגלית)"
+},
+"74ece9": {
+"g": "projects",
+"he": "Kiwi alley, net folded along the rows",
+"label": "פסקה (באנגלית)"
 }
 },
 "10920": {
 "6ab9a2": {
 "g": "projects",
 "he": "A galvanized pole with a T-support for the kiwi, the net folded above",
+"label": "פסקה (באנגלית)"
+},
+"f65edd": {
+"g": "projects",
+"he": "Galvanized pole with a kiwi T-support, net folded above",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -4626,6 +4856,20 @@
 "label": "פריט ברשימה (באנגלית)"
 }
 },
+"10950": {
+"02e1b6": {
+"g": "how-we-build",
+"he": "Hail protection",
+"label": "כותרת (באנגלית)"
+}
+},
+"10951": {
+"7f482b": {
+"g": "how-we-build",
+"he": "Hail rolls to the release lines between the rows and drops to the ground through dedicated fittings. Less load on the structure, the crop protected.",
+"label": "פסקה (באנגלית)"
+}
+},
 "11": {
 "4f50d9": {
 "g": "site",
@@ -4668,6 +4912,11 @@
 "2b8d73": {
 "g": "index",
 "he": "הדמיה שנוצרה בבינה מלאכותית, לא צילום של פרויקט אמיתי. המפתחים, הגבהים וסוג הרשת נקבעים לכל פרויקט.",
+"label": "כיתוב מתחת לתמונה"
+},
+"7e3191": {
+"g": "index",
+"he": "מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט לפי הגידול ודרישות הלקוח.",
 "label": "כיתוב מתחת לתמונה"
 },
 "e72645": {
@@ -4776,6 +5025,11 @@
 "g": "index",
 "he": "בית רשת סגור, עם דלת כניסה",
 "label": "כיתוב מתחת לתמונה"
+},
+"f95953": {
+"g": "index",
+"he": "בית רשת אטום לחרקים, עם דלת כניסה",
+"label": "תווית"
 }
 },
 "124": {
@@ -5365,6 +5619,11 @@
 }
 },
 "177": {
+"07bf74": {
+"g": "net-houses",
+"he": "בית רשת של מיפתח לצד יער אורנים",
+"label": "תווית"
+},
 "53f723": {
 "g": "net-houses",
 "he": "בית רשת על רקע יער אורנים, שהקימה מיפתח",
@@ -5525,6 +5784,11 @@
 "6f757d": {
 "g": "net-houses",
 "he": "סכמה, לא בקנה מידה. המפתחים, הגבהים וסוג הרשת נקבעים לכל פרויקט.",
+"label": "תווית"
+},
+"8e4cba": {
+"g": "net-houses",
+"he": "הדמיה. מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט.",
 "label": "תווית"
 },
 "b0ed98": {
@@ -5945,6 +6209,11 @@
 "he": "עמודים מגולוונים עגולים מוצבים בשטח לפי התכנון",
 "label": "תווית"
 },
+"863d91": {
+"g": "index",
+"he": "עמודים מגולוונים מוצבים לפי התכנון",
+"label": "תווית"
+},
 "dfaf99": {
 "g": "net-houses",
 "he": "עמודים מגולוונים מהמפעל שלנו, מוצבים בשטח לפי התכנון",
@@ -5983,6 +6252,11 @@
 "g": "banana-net-houses",
 "he": "בית רשת גדול בגליל, שהקימה מיפתח",
 "label": "פסקה"
+},
+"d235f1": {
+"g": "banana-net-houses",
+"he": "בית רשת של מיפתח בגליל",
+"label": "תווית"
 }
 },
 "229": {
@@ -6447,6 +6721,11 @@
 "he": "ממפים את הגידול, הקרקע, הניקוז, הגישה והרוח, ואז מתכננים את המבנה ואת כתב הכמויות.",
 "label": "פסקה"
 },
+"a7acf1": {
+"g": "how-we-build",
+"he": "קרקע, ניקוז, משטר רוחות, צורכי הגידול ודרישות הלקוח. על בסיסם מתוכנן המבנה.",
+"label": "פסקה"
+},
 "c0c01b": {
 "g": "how-we-build",
 "he": "ממפים את הקרקע, צורכי הגידול והמגדל, הניקוז, הגישה וכיווני הרוח, ואז מתכננים את המבנה ואת כתב הכמויות.",
@@ -6489,6 +6768,11 @@
 "g": "how-we-build",
 "he": "קווי העמודים מסומנים לפי התכנון ההנדסי, נקודה אחרי נקודה.",
 "label": "פסקה"
+},
+"79e8c7": {
+"g": "how-we-build",
+"he": "קווי העמודים מסומנים בשטח לפי התכנון ההנדסי.",
+"label": "פסקה"
 }
 },
 "281": {
@@ -6502,6 +6786,11 @@
 "7e4a80": {
 "g": "how-we-build",
 "he": "עמודים שעברו עיבוד והתאמה לצרכי הפרויקט ויצאו מהמפעל שלנו מוצבים בשטח, במפתח ובגובה בהתאם לתכנון.",
+"label": "פסקה"
+},
+"b298aa": {
+"g": "how-we-build",
+"he": "מיוצרים לפרויקט במפעל שלנו ומוצבים במפתח ובגובה שנקבעו בתכנון.",
 "label": "פסקה"
 },
 "cf5233": {
@@ -6535,6 +6824,11 @@
 "he": "כבלי פלדה נמתחים בין העמודים. כל הצוותים שלנו בעלי הכשרה לעבודה בגובה ואנו מקפידים על איכות ובטיחות.",
 "label": "פסקה"
 },
+"231518": {
+"g": "how-we-build",
+"he": "כבלי פלדה נמתחים בין העמודים ומעוגנים לקרקע. צוותים בעלי הכשרה לעבודה בגובה.",
+"label": "פסקה"
+},
 "4f48d2": {
 "g": "how-we-build",
 "he": "כבלי פלדה נמתחים בין ראשי העמודים, והשוליים מעוגנים מול הרוח. הצוותים שלנו בעלי הכשרה לעבודה בגובה.",
@@ -6558,12 +6852,22 @@
 "g": "how-we-build",
 "he": "נפרסת שורה אחרי שורה",
 "label": "כותרת"
+},
+"f570f9": {
+"g": "how-we-build",
+"he": "פריסת הרשת",
+"label": "כותרת"
 }
 },
 "288": {
 "0db01b": {
 "g": "how-we-build",
 "he": "הרשת נפרסת מעל הכבלים ומחוברת באמצעות אביזרי חיבור ייעודיים, מפתח אחרי מפתח.",
+"label": "פסקה"
+},
+"77b65f": {
+"g": "how-we-build",
+"he": "נפרסת מעל הכבלים ומחוברת באביזרי חיבור ייעודיים, מפתח אחרי מפתח.",
 "label": "פסקה"
 },
 "9ca764": {
@@ -6618,6 +6922,11 @@
 "g": "how-we-build",
 "he": "רשתות הצד נפרסות על כבלי העיגון וסוגרות את המבנה.",
 "label": "פסקה"
+},
+"975e8a": {
+"g": "how-we-build",
+"he": "נפרסות על כבלי העיגון וסוגרות את המבנה.",
+"label": "פסקה"
 }
 },
 "292": {
@@ -6630,9 +6939,19 @@
 "g": "how-we-build",
 "he": "השקיה, ואז עצים",
 "label": "כותרת"
+},
+"e031f9": {
+"g": "how-we-build",
+"he": "השקיה ושתילה",
+"label": "כותרת"
 }
 },
 "293": {
+"622643": {
+"g": "how-we-build",
+"he": "קווי טפטוף, ואחריהם שתילה מתחת לרשת.",
+"label": "פסקה"
+},
 "62e733": {
 "g": "how-we-build",
 "he": "בחוות מפתח, קווי הטפטוף מותקנים קודם, ואחר כך שותלים את המטע מתחת לרשת.",
@@ -6669,6 +6988,11 @@
 }
 },
 "296": {
+"4d08c2": {
+"g": "how-we-build",
+"he": "הרשת פורקת את הברד: בלי פגיעה בפרי ובלי עומס על המבנה.",
+"label": "פסקה"
+},
 "574c87": {
 "g": "how-we-build",
 "he": "הרשת עוצרת את הברד לפני שהוא מגיע לפרי.",
@@ -6711,6 +7035,11 @@
 "aafc95": {
 "g": "how-we-build",
 "he": "איך הברד יורד מהרשת",
+"label": "כותרת"
+},
+"b20cde": {
+"g": "how-we-build",
+"he": "פריקת ברד",
 "label": "כותרת"
 }
 },
@@ -6802,6 +7131,11 @@
 "g": "how-we-build",
 "he": "מהתכנון ועד ההקמה",
 "label": "כותרת"
+},
+"e1b9ff": {
+"g": "how-we-build",
+"he": "קיפול עונתי",
+"label": "כותרת"
 }
 },
 "302": {
@@ -6813,6 +7147,11 @@
 "b6ad4b": {
 "g": "how-we-build",
 "he": "במטעים הרשת יכולה להתקפל בחורף ולהיפרס שוב בקיץ, או הפוך בהתאם לצורך הגידול, ידנית או אוטומטית.",
+"label": "פסקה"
+},
+"d93bbd": {
+"g": "how-we-build",
+"he": "במטעים הרשת מתקפלת לחורף ונפרסת באביב, או להפך לפי הגידול. ידנית או אוטומטית.",
 "label": "פסקה"
 },
 "e0979e": {
@@ -7888,6 +8227,11 @@
 }
 },
 "397": {
+"95232d": {
+"g": "index",
+"he": "תחילת עבודות והדרכת הצוות המקומי, הודו",
+"label": "תווית"
+},
 "a55543": {
 "g": "about",
 "he": "סימון קווי העמודים לפי התכנון, עם הצוות המקומי",
@@ -10067,6 +10411,11 @@
 }
 },
 "602": {
+"79f379": {
+"g": "projects",
+"he": "מתיחת כבל לפני פריסת הרשת, ברתמה",
+"label": "פסקה"
+},
 "8272ac": {
 "g": "projects",
 "he": "עובד ברתמה מותח כבל לפני פריסת הרשת",
@@ -10081,6 +10430,11 @@
 }
 },
 "604": {
+"2df633": {
+"g": "projects",
+"he": "צוות שטח ובמת הרמה בפריסת רשת",
+"label": "פסקה"
+},
 "943ae8": {
 "g": "projects",
 "he": "במת ההרמה וצוות השטח בזמן פריסת הרשת",
@@ -10092,6 +10446,11 @@
 "g": "projects",
 "he": "עובד ברתמה בסל במת ההרמה, ליד עמודים מגולוונים",
 "label": "כיתוב מתחת לתמונה"
+},
+"4c99cd": {
+"g": "projects",
+"he": "עבודה מסל במת הרמה, ברתמה, ליד עמודים מגולוונים",
+"label": "פסקה"
 }
 },
 "606": {
@@ -10818,6 +11177,11 @@
 }
 },
 "678": {
+"9f235e": {
+"g": "orchard-hail-nets",
+"he": "עמודים מגולוונים מהמפעל שלנו, מוצבים לפי התכנון",
+"label": "תווית"
+},
 "dfaf99": {
 "g": "orchard-hail-nets",
 "he": "עמודים מגולוונים מהמפעל שלנו, מוצבים בשטח לפי התכנון",
@@ -10953,6 +11317,11 @@
 "ba6543": {
 "g": "index",
 "he": "שטח חקלאי פתוח, לפני הקמת בית רשת",
+"label": "תווית"
+},
+"fb5fc2": {
+"g": "index",
+"he": "השטח לפני ההקמה",
 "label": "תווית"
 }
 },
@@ -11918,9 +12287,19 @@
 "g": "projects",
 "he": "הרשת מעל מטע צעיר, וטורבינת רוח ברקע",
 "label": "כיתוב מתחת לתמונה"
+},
+"9f96e5": {
+"g": "projects",
+"he": "רשת מעל מטע צעיר, טורבינת רוח ברקע",
+"label": "פסקה"
 }
 },
 "807": {
+"64d6f4": {
+"g": "projects",
+"he": "עץ מבעד לרשת",
+"label": "פסקה"
+},
 "8be948": {
 "g": "projects",
 "he": "עץ שנראה מבעד לרשת",
@@ -11932,6 +12311,11 @@
 "g": "projects",
 "he": "אור השמש מבעד לרשת והתפסים על הרכס",
 "label": "כיתוב מתחת לתמונה"
+},
+"8578a9": {
+"g": "projects",
+"he": "תפסים ברכס, אור שמש מבעד לרשת",
+"label": "פסקה"
 }
 },
 "809": {
@@ -11993,6 +12377,11 @@
 "g": "projects",
 "he": "שולי המבנה, וטורבינת רוח ברקע",
 "label": "כיתוב מתחת לתמונה"
+},
+"ca76bf": {
+"g": "projects",
+"he": "שולי המבנה, טורבינת רוח ברקע",
+"label": "פסקה"
 }
 },
 "816": {
@@ -12145,6 +12534,11 @@
 "g": "projects",
 "he": "רשתות צד יורדות באלכסון אל הקרקע",
 "label": "כיתוב מתחת לתמונה"
+},
+"545aeb": {
+"g": "projects",
+"he": "רשתות צד בשיפוע אל הקרקע",
+"label": "פסקה"
 }
 },
 "835": {
@@ -12155,6 +12549,11 @@
 }
 },
 "836": {
+"5b7cd1": {
+"g": "projects",
+"he": "דופן בית רשת, החרמון ברקע",
+"label": "פסקה"
+},
 "bb0543": {
 "g": "projects",
 "he": "דופן בית רשת, והחרמון ברקע",
@@ -12221,6 +12620,11 @@
 "0786b7": {
 "g": "how-we-build",
 "he": "בית רשת לכלניות, בניה קלה לתת מקצועי. מזיזים אותו, בונים ומפרקים אותו לפי עונות",
+"label": "כיתוב מתחת לתמונה"
+},
+"e05061": {
+"g": "how-we-build",
+"he": "בית רשת לכלניות: מבנה קל, מוקם ומפורק לפי העונה",
 "label": "כיתוב מתחת לתמונה"
 }
 },
@@ -12300,6 +12704,11 @@
 }
 },
 "854": {
+"98f1f7": {
+"g": "projects",
+"he": "פריסת עמודים מגולוונים עם הצוות המקומי, הודו",
+"label": "פסקה"
+},
 "bb0dbb": {
 "g": "projects",
 "he": "פריסת העמודים המגולוונים עם צוות העובדים המקומי, פרויקט בהודו",
@@ -12445,6 +12854,11 @@
 }
 },
 "872": {
+"0473d3": {
+"g": "projects",
+"he": "בתי רשת ומטעים, החרמון ברקע",
+"label": "פסקה"
+},
 "31856f": {
 "g": "projects",
 "he": "בתי רשת ומטעים, והחרמון ברקע",
@@ -12543,6 +12957,11 @@
 }
 },
 "885": {
+"a07859": {
+"g": "projects",
+"he": "עבודה בבסיס עמוד בשורת המטע",
+"label": "פסקה"
+},
 "a1fe18": {
 "g": "projects",
 "he": "עבודה בבסיס העמוד בשורת המטע",
@@ -12554,9 +12973,19 @@
 "g": "projects",
 "he": "ליד עמוד בין השורות",
 "label": "כיתוב מתחת לתמונה"
+},
+"ee7a1b": {
+"g": "projects",
+"he": "עבודה בעמוד בין השורות",
+"label": "פסקה"
 }
 },
 "887": {
+"730c88": {
+"g": "projects",
+"he": "במת הרמה בין השורות, הרשת אסופה על הכבל",
+"label": "פסקה"
+},
 "ee551f": {
 "g": "projects",
 "he": "במת ההרמה בין השורות, והרשת אסופה על הכבל",
@@ -12571,6 +13000,11 @@
 }
 },
 "889": {
+"118550": {
+"g": "projects",
+"he": "עבודה בכבל הרכס",
+"label": "פסקה"
+},
 "8c3f3d": {
 "g": "projects",
 "he": "יד אל הכבל ברכס",
@@ -12585,6 +13019,11 @@
 }
 },
 "890": {
+"1ed08f": {
+"g": "projects",
+"he": "עבודה מבמת הרמה מתחת לרשת לבנה",
+"label": "פסקה"
+},
 "f7f28c": {
 "g": "projects",
 "he": "מבמת ההרמה, מתחת לרשת לבנה",
@@ -12603,6 +13042,11 @@
 "g": "projects",
 "he": "מתחת לרשת, מסל במת ההרמה",
 "label": "כיתוב מתחת לתמונה"
+},
+"488565": {
+"g": "projects",
+"he": "עבודה על הרשת מסל במת ההרמה",
+"label": "פסקה"
 }
 },
 "893": {
@@ -12634,6 +13078,11 @@
 }
 },
 "897": {
+"c1d7b7": {
+"g": "projects",
+"he": "בדיקת צמחים בהדליית סוכה",
+"label": "פסקה"
+},
 "cecef9": {
 "g": "projects",
 "he": "בדיקת הצמחים בהדליית הסוכה",
@@ -12648,6 +13097,11 @@
 }
 },
 "899": {
+"8b7254": {
+"g": "projects",
+"he": "עבודה בענף בהדליית סוכה",
+"label": "פסקה"
+},
 "98b7b4": {
 "g": "projects",
 "he": "יד אל ענף בהדליית הסוכה",
@@ -12768,6 +13222,11 @@
 }
 },
 "911": {
+"76cce3": {
+"g": "how-we-build",
+"he": "בתי רשת ומטעים ממבט אוויר, החרמון ברקע",
+"label": "כיתוב מתחת לתמונה"
+},
 "cee08e": {
 "g": "how-we-build",
 "he": "בתי רשת ומטעים מהאוויר, והחרמון ברקע",
@@ -12778,6 +13237,11 @@
 "2b9647": {
 "g": "how-we-build",
 "he": "עבודה ברכס מבמת ההרמה, בין דפנות הרשת",
+"label": "כיתוב מתחת לתמונה"
+},
+"ff91bf": {
+"g": "how-we-build",
+"he": "עבודה ברכס מבמת הרמה, בין דפנות הרשת",
 "label": "כיתוב מתחת לתמונה"
 }
 },
@@ -12833,6 +13297,11 @@
 "g": "projects",
 "he": "לאורך המעבר בין שורות הקיווי, והרשת מקופלת לאורך השורות",
 "label": "כיתוב מתחת לתמונה"
+},
+"d70c45": {
+"g": "projects",
+"he": "מעבר בין שורות קיווי, הרשת מקופלת לאורך השורות",
+"label": "פסקה"
 }
 },
 "92": {
@@ -12847,6 +13316,11 @@
 "g": "projects",
 "he": "עמוד מגולוון עם תומכת T לקיווי, והרשת מקופלת מעליו",
 "label": "כיתוב מתחת לתמונה"
+},
+"d0a925": {
+"g": "projects",
+"he": "עמוד מגולוון עם תומכת T לקיווי, רשת מקופלת מעל",
+"label": "פסקה"
 }
 },
 "921": {
@@ -13086,6 +13560,20 @@
 "g": "index",
 "he": "הדליה בצורת סוכה, שנבנית יחד עם המבנה",
 "label": "תוכן שורה"
+}
+},
+"950": {
+"cc4673": {
+"g": "how-we-build",
+"he": "הגנה מברד",
+"label": "כותרת"
+}
+},
+"951": {
+"346949": {
+"g": "how-we-build",
+"he": "הברד מתגלגל לקווי הפריקה שבין השורות ויורד לקרקע דרך אביזרי פריקה ייעודיים. פחות עומס על המבנה, הגידול מוגן.",
+"label": "פסקה"
 }
 },
 "96": {

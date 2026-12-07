@@ -59,19 +59,19 @@ STEPS = [  # OS consult (2.8), one real photo each
     ("p-site", ("Site visit and needs assessment", "מיפוי צרכים בשטח"),
      ("We meet on site, map the crop's needs and examine the soil conditions, drainage, access roads and wind regime, so the project can be designed optimally.",
       "אנו נפגשים בשטח, ממפים את צורכי הגידול ובוחנים את תנאי הקרקע, הניקוז, דרכי הגישה ומשטר הרוחות לצורך תכנון מיטבי של הפרויקט."),
-     ("Open farmland before a net house goes up", "שטח חקלאי פתוח, לפני הקמת בית רשת")),
+     ("The site before construction", "השטח לפני ההקמה")),
     ("p-marking", ("Engineering design", "תכנון הנדסי"),
      ("Our engineering department is responsible for the static calculations, the structural design and the construction plans, drawings and bills of quantities.",
       "מחלקת ההנדסה שלנו אחראית על חישובים סטטיים, תכנון קונסטרוקטיבי והפקת תוכניות ביצוע, שרטוטים וכתבי כמויות."),
-     ("Work starting on site and training the local crew, a project in India", "תחילת העבודות בשטח והדרכת צוות העובדים המקומי פרויקט בהודו")),
+     ("Start of works and local crew training, India", "תחילת עבודות והדרכת הצוות המקומי, הודו")),
     ("f-poles", ("Manufacturing in our plant", "ייצור במפעל שלנו"),
      ("Once the order is approved, every part of the system is made and fitted to the project in our plant, ready for installation on site.",
       "לאחר אישור ההזמנה, כל רכיבי המערכת מיוצרים ומותאמים לפרויקט במפעלנו לקראת ההתקנה בשטח."),
-     ("Round galvanized poles set on site to the design", "עמודים מגולוונים עגולים מוצבים בשטח לפי התכנון")),
+     ("Galvanized poles set out to the design", "עמודים מגולוונים מוצבים לפי התכנון")),
     ("p-closed", ("Installation and handover", "הקמה ומסירה"),
      ("Our installation crews, trained for work at height and with long experience in building projects, carry out the installation with care for safety, quality and professionalism, through to handing over the finished project.",
       "צוותי ההקמה שלנו, בעלי הכשרה לעבודה בגובה וניסיון רב בהקמת בפרויקטים, מבצעים את ההתקנה תוך הקפדה על בטיחות, איכות ומקצועיות עד למסירת הפרויקט המושלם ללקוח."),
-     ("A sealed net house with an entrance door and insect-proof mesh", "בית רשת אטום עם דלת כניסה ורשת מש למניעת כניסת חרקים")),
+     ("Insect-proof net house with an entrance door", "בית רשת אטום לחרקים, עם דלת כניסה")),
 ]
 
 DRAWING = {  # labels for the signature section drawing; numbers match the legend
@@ -84,7 +84,7 @@ DRAWING = {  # labels for the signature section drawing; numbers match the legen
         (("Trellising and support", "הדליה ותמיכה"), ("Trellising and support are built together with the structure, to suit the crop and the grower's requirements: pergola or T-support trellising for kiwi, trellising in orchards, fruit walls, support for bananas.", "ההדליה והתמיכה מוקמות יחד עם המבנה בהתאם לסוג הגידול ולדרישות המגדל: הדליה בשיטת סוכה או תומכות T לקיווי, הדליה במטעים, קיר פירותי, תמיכה לבננות.")),  # 2.2, 3.1
         (("Folding", "קיפול"), ("In orchards the net can fold away in winter and spread again in spring, by hand or automatically.", "במטעים הרשת יכולה להתקפל בחורף ולהיפרס באביב, ידנית או אוטומטית.")),  # 2.3
     ],
-    "caption": ("Illustration. Spans, heights and net type are set by each project's requirements.", "הדמיה. המפתחים, הגבהים וסוג הרשת נקבעים לפי דרישות כל פרויקט."),  # photoreal illustration in place of the schematic (Hanoch, 25 Nov 2026)
+    "caption": ("Illustration. Spans, heights and net type are set per project.", "הדמיה. מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט."),  # photoreal illustration in place of the schematic (Hanoch, 25 Nov 2026)
     "alt": ("Illustration of a MIFTAH net house over a young orchard: the net over steel cables, galvanized poles on concrete blocks, anchored perimeter poles, trellis wires and a bay folded for winter", "הדמיה של בית רשת של מיפתח מעל מטע צעיר: הרשת מעל כבלי הפלדה, עמודים מגולוונים על בלוקי בטון, עמודי שוליים מעוגנים, חוטי הדליה ומפתח שהרשת בו מקופלת לחורף"),
     "span": ("span, set per design", "מפתח, לפי התכנון"),
     "height": ("height, set per crop", "גובה, לפי הגידול"),
@@ -280,7 +280,7 @@ TYPES = [  # Net houses page, organized by crop (market research implication 1)
          (("Net", "רשת"), ("11% shade net: light and airy.", "רשת צל 11%: קלה ואוורירית.")),
          (("Protects against", "מגן מפני"), ("Wind, hail and other weather damage in winter. In summer it saves water by reducing evaporation, and gives the plants better growing conditions.", "רוח, ברד ופגעי מזג האויר בחורף. בקיץ חוסך מים כי הוא מפחית התאדות, ונותן לצמחים תנאי גידול טובים יותר.")),
          (("Structure", "מבנה"), ("Large spans between poles. Trellising and plant support are part of the structure.", "מפתחים גדולים בין העמודים. ההדליה ומערכת התמיכה לשתילים הן חלק מהמבנה.")),
-     ], "cap": ("A large net house in the Galilee, built by MIFTAH", "בית רשת גדול בגליל, שהקימה מיפתח")},  # 2.2
+     ], "cap": ("A MIFTAH net house in the Galilee", "בית רשת של מיפתח בגליל")},  # 2.2
     {"id": "orchard", "img": "forest",
      "h": ("Orchard net houses", "בתי רשת למטעים"), "crops": ("Apple, pear, cherry, peach, nectarine, apricot, lemon, kiwi, avocado, persimmon", "תפוח, אגס, דובדבן, אפרסק, נקטרינה, משמש, לימון, קיווי, אבוקדו, אפרסמון"),
      "rows": [
@@ -288,7 +288,7 @@ TYPES = [  # Net houses page, organized by crop (market research implication 1)
          (("Protects against", "מגן מפני"), ("Hail and sunburn during flowering and fruit set, when trees are most sensitive and extreme weather can seriously damage the yield.", "ברד וכוויות שמש בפריחה ובחנטה, כשהעצים הכי רגישים ומזג אוויר קיצוני עלול לפגוע משמעותית ביבול.")),
          (("Structure", "מבנה"), ("Built so the nets fold away in winter and spread in spring. Automatic folding systems can be added.", "בנוי כך שהרשת מתקפלת בחורף ונפרסת באביב. אפשר להוסיף מערכת פריסה וקיפול אוטומטית.")),
          (("Trellising", "הדליה"), ("Support systems for the crop, such as a pergola-shaped trellis for kiwi.", "מערכות תמיכה לגידול, כמו הדליה בצורת סוכה לקיווי.")),
-     ], "cap": ("A net house with a pine forest behind it, built by MIFTAH", "בית רשת על רקע יער אורנים, שהקימה מיפתח")},  # 2.3, 3.1
+     ], "cap": ("A MIFTAH net house by a pine forest", "בית רשת של מיפתח לצד יער אורנים")},  # 2.3, 3.1
     {"id": "sheds", "img": None,
      "h": ("Shade solutions for work areas", "פתרונות הצללה לאזורי תפעול"), "crops": ("Shade for work areas", "יצירת הצללה לאזורי תפעול"),
      "rows": [
@@ -514,7 +514,7 @@ PAGES = {
 
 CROP_PAGES = {  # one page per search intent; every line traces to the ledger
     "banana-net-houses": {
-        "crop": "banana", "prefill": "banana", "img": "valley", "cap": ("A large net house in the Galilee, built by MIFTAH", "בית רשת גדול בגליל, שהקימה מיפתח"),
+        "crop": "banana", "prefill": "banana", "img": "valley", "cap": ("A MIFTAH net house in the Galilee", "בית רשת של מיפתח בגליל"),
         "spec_h": ("The net house, in short", "בית הרשת, בקצרה"),
         "rows": [(("Net", "רשת"), ("11% shade net, light and airy", "רשת צל 11%, קלה ואוורירית")),
                  (("Protection", "הגנה"), ("From wind, hail and other weather damage, and it saves water in the hot season by reducing evaporation. Better growing conditions for the plants.", "מפני רוח, ברד ופגעי מזג האויר, ובעונה החמה חוסכת מים כי היא מפחיתה התאדות. תנאי גידול טובים יותר לצמחים.")),
@@ -528,7 +528,7 @@ CROP_PAGES = {  # one page per search intent; every line traces to the ledger
                 (("Does the net save water?", "הרשת חוסכת מים?"), ("Yes. In the hot season it reduces evaporation, so the plantation needs less water.", "כן. בעונה החמה היא מפחיתה התאדות, כך שהמטע צריך פחות מים."))],  # 2.2
     },
     "orchard-hail-nets": {
-        "crop": "apple", "prefill": "", "img": "p-poles", "cap": ("Galvanized poles from our plant, set out on site to the design", "עמודים מגולוונים מהמפעל שלנו, מוצבים בשטח לפי התכנון"),
+        "crop": "apple", "prefill": "", "img": "p-poles", "cap": ("Galvanized poles from our plant, set out to the design", "עמודים מגולוונים מהמפעל שלנו, מוצבים לפי התכנון"),
         "spec_h": ("The net house, in short", "בית הרשת, בקצרה"),
         "rows": [(("Net", "רשת"), ("10% to 30% shade, chosen for the crop", "10% עד 30% צל, לפי הגידול")),
                  (("Crops", "גידולים"), ("Apples, pears, cherries, peaches, nectarines, apricots, lemons, kiwi and more", "תפוחים, אגסים, דובדבנים, אפרסקים, נקטרינות, משמשים, לימונים, קיווי ועוד")),  # Hanoch, 12 Nov 2026
@@ -751,36 +751,36 @@ SIM = {  # the 3D page; every line traces to the ledger (numbers in comments)
              "הדמיה שנוצרה בבינה מלאכותית מהמודל התלת-ממדי שלנו, לא צילום של פרויקט אמיתי. המידות, המרווחים והגובה אינם מפרט: כל פרויקט מתוכנן לפי הגידול, צרכי המגדל, הקרקע והניקוז, משטרי הרוחות באתר."),  # Merav #304, approved by Hanoch 17 Nov 2026
     "field_h": ("From the field", "מהשטח"),
     "field_p": ("Photos from our projects.", "צילומים מהפרויקטים שלנו."),
-    "field": [("a25", ("Net houses and orchards from the air, with the Hermon behind", "בתי רשת ומטעים מהאוויר, והחרמון ברקע")),
-              ("s043", ("Working at the ridge from the lift, between the net walls", "עבודה ברכס מבמת ההרמה, בין דפנות הרשת")),
-              ("f-flowers", ("A net house for anemones: a light, professionally built structure that is moved, put up and taken down with the seasons", "בית רשת לכלניות, בניה קלה לתת מקצועי. מזיזים אותו, בונים ומפרקים אותו לפי עונות")),
+    "field": [("a25", ("Net houses and orchards from the air, the Hermon behind", "בתי רשת ומטעים ממבט אוויר, החרמון ברקע")),
+              ("s043", ("Ridge work from the lift, between the net walls", "עבודה ברכס מבמת הרמה, בין דפנות הרשת")),
+              ("f-flowers", ("Anemone net house: a light structure, put up and taken down by season", "בית רשת לכלניות: מבנה קל, מוקם ומפורק לפי העונה")),
               ("s075", ("A long alley under the net", "מעבר ארוך מתחת לרשת"))],  # Hanoch, 23 Nov 2026: stronger real photos from the Drive; the anemones stay, poles and net straightened
     "nogl": ("This browser can't show the 3D illustration, so here is the section drawing instead.", "הדפדפן הזה לא מציג את ההדמיה התלת-ממדית, אז הנה שרטוט החתך במקומה."),
     "go": ("See how a net house is built, step by step", "ראו איך בונים בית רשת, שלב אחרי שלב"),
     "chapters": [
         (("Design", "תכנון"), ("Site planning", "תכנון השטח"),
-         ("Mapping the soil, the client's requirements and the crop's needs, drainage and the wind pattern, and then designing the structure.", "מיפוי הקרקע, דרישות הלקוח וצרכי הגידול, הניקוז, משטר הרוחות ולאחר מכן תכנון המבנה.")),  # 2.8, steps
+         ("Soil, drainage, wind, the crop's needs and the client's requirements. The structure is designed from these.", "קרקע, ניקוז, משטר רוחות, צורכי הגידול ודרישות הלקוח. על בסיסם מתוכנן המבנה.")),  # 2.8, steps
         (("On site", "בשטח"), ("Marking out", "סימון"),
-         ("Pole lines are marked from the engineering design, point by point.", "קווי העמודים מסומנים לפי התכנון ההנדסי, נקודה אחרי נקודה.")),
+         ("Pole lines are staked out from the engineering design.", "קווי העמודים מסומנים בשטח לפי התכנון ההנדסי.")),
         (("From our plant", "מהמפעל שלנו"), ("Galvanized poles", "עמודים מגולוונים"),
-         ("Poles processed and adapted to the project's needs in our plant are set on site, at the span and height specified in the design.", "עמודים שעברו עיבוד והתאמה לצרכי הפרויקט ויצאו מהמפעל שלנו מוצבים בשטח, במפתח ובגובה בהתאם לתכנון.")),  # 1.7
+         ("Made to the project in our plant, set at the design span and height.", "מיוצרים לפרויקט במפעל שלנו ומוצבים במפתח ובגובה שנקבעו בתכנון.")),  # 1.7
         (("At height", "עבודה בגובה"), ("Cables and anchoring", "כבלים ועיגון"),
-         ("Steel cables are tensioned between the poles. All our crews are trained to work at height, and we take care over quality and safety.", "כבלי פלדה נמתחים בין העמודים. כל הצוותים שלנו בעלי הכשרה לעבודה בגובה ואנו מקפידים על איכות ובטיחות.")),  # 2.8
-        (("The net", "הרשת"), ("Spread row by row", "נפרסת שורה אחרי שורה"),
-         ("The net is unrolled over the cables and fixed with dedicated connection fittings, one bay at a time.", "הרשת נפרסת מעל הכבלים ומחוברת באמצעות אביזרי חיבור יעודיים, מפתח אחרי מפתח.")),
+         ("Steel cables are tensioned between the poles and anchored to the ground. Crews trained for work at height.", "כבלי פלדה נמתחים בין העמודים ומעוגנים לקרקע. צוותים בעלי הכשרה לעבודה בגובה.")),  # 2.8
+        (("The net", "הרשת"), ("Spreading the net", "פריסת הרשת"),
+         ("Unrolled over the cables and fixed with dedicated fittings, bay by bay.", "נפרסת מעל הכבלים ומחוברת באביזרי חיבור ייעודיים, מפתח אחרי מפתח.")),
         (("Closing", "סגירה"), ("Side nets", "רשתות צד"),  # Merav 15 Nov 2026 (#290): no door; the wall net lies on the anchor cables
-         ("Side nets laid on the anchor cables close the structure.", "רשתות הצד נפרסות על כבלי העיגון וסוגרות את המבנה.")),
-        (("", ""), ("Irrigation, then planting", "השקיה, ואז שתילה"),  # label removed by Merav in the editor, 16 Nov 2026
-         ("First the drip lines are installed, then the saplings are planted under the net.", "תחילה מותקנים קווי הטפטוף, ולאחר מכן שותלים את השתילים מתחת לרשת.")),  # stages 5, 7
-        (("What the net does", "מה הרשת עושה"), ("Hail falls between the nets, through special hail-release fittings", "הברד נופל בין הרשתות עם אביזרים מיוחדים לפריקת ברד"),
-         ("The net sheds the hail, so it doesn't damage the fruit or load the structure.", "הרשת פורקת את הברד כך שהוא לא פוגע בפרי ולא יוצר עומס על המבנה.")),  # 2.3 (wind: bananas only, 2.2)
-        (("Hail release", "פורק ברד"), ("How the hail comes off the net", "איך הברד יורד מהרשת"),
-         ("The net is designed so hail rolls into the release areas between the crop rows, where dedicated hail-release fittings let it drop to the ground between the tree rows. This reduces the weight load on the system and protects the crop.",
-          "תכנון הרשת מאפשר לברד להתגלגל אל אזורי הפריקה שבין שורות הגידול, שם הוא משתחרר באמצעות אביזרי פריקת ברד ייעודיים ונופל לקרקע בין שורות העצים. מנגנון זה מסייע בהפחתת עומסי משקל על המערכת ובשמירה על הגידול.")),  # Hanoch 8 Nov 2026; Merav ch08 wording; for Yiftach to confirm
-        (("Autumn", "סתיו"), ("Folded, then spread again", "מתקפלת ונפרסת מחדש"),
-         ("In orchards the net can fold away in winter and spread again in spring, or the other way round as the crop needs, by hand or automatically.", "במטעים הרשת יכולה להתקפל בחורף ולהיפרס שוב באביב, או הפוך בהתאם לצורך הגידול, ידנית או אוטומטית.")),  # 2.3
+         ("Laid on the anchor cables, closing the structure.", "נפרסות על כבלי העיגון וסוגרות את המבנה.")),
+        (("", ""), ("Irrigation and planting", "השקיה ושתילה"),  # label removed by Merav in the editor, 16 Nov 2026
+         ("Drip lines first, then planting under the net.", "קווי טפטוף, ואחריהם שתילה מתחת לרשת.")),  # stages 5, 7
+        (("What the net does", "מה הרשת עושה"), ("Hail protection", "הגנה מברד"),
+         ("The net sheds the hail: no damage to the fruit, no load on the structure.", "הרשת פורקת את הברד: בלי פגיעה בפרי ובלי עומס על המבנה.")),  # 2.3 (wind: bananas only, 2.2)
+        (("Hail release", "פורק ברד"), ("Hail release", "פריקת ברד"),
+         ("Hail rolls to the release lines between the rows and drops to the ground through dedicated fittings. Less load on the structure, the crop protected.",
+          "הברד מתגלגל לקווי הפריקה שבין השורות ויורד לקרקע דרך אביזרי פריקה ייעודיים. פחות עומס על המבנה, הגידול מוגן.")),  # Hanoch 8 Nov 2026; Merav ch08 wording; for Yiftach to confirm
+        (("Autumn", "סתיו"), ("Seasonal folding", "קיפול עונתי"),
+         ("In orchards the net folds for winter and spreads again in spring, or the reverse, as the crop needs. Manual or automatic.", "במטעים הרשת מתקפלת לחורף ונפרסת באביב, או להפך לפי הגידול. ידנית או אוטומטית.")),  # 2.3
         (("One address", "כתובת אחת"), ("From design to handover", "מהתכנון ועד המסירה"),
-         ("Design, manufacturing, installation and support, in Israel and all around the world.", "תכנון, ייצור, הקמה וליווי, בישראל ובעולם כולו.")),
+         ("Design, manufacturing, installation and support, in Israel and worldwide.", "תכנון, ייצור, הקמה וליווי, בישראל ובעולם.")),
     ],
 }
 
@@ -838,7 +838,7 @@ HOME3 = {
     "crop_cta": ("Discuss a project for this crop", "דברו איתנו על פרויקט לגידול הזה"),
     "crop_ask": ("Ask about your crop", "שאלו על הגידול שלכם"),
     "crop_ill": ("Illustration", "הדמיה"),
-    "crop_note": ("Spans, heights and net type are set for each project, to the client's requirements and the crop's needs.", "המפתחים, הגבהים וסוג הרשת נקבעים לכל פרויקט בהתאם לדרישות הלקוח ולצרכי הגידול."),
+    "crop_note": ("Spans, heights and net type are set per project, by the crop and the client's requirements.", "מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט לפי הגידול ודרישות הלקוח."),
     "proof_h": ("Net houses on three continents.", "בתי רשת בשלוש יבשות."),  # 3.2
     "proof_p": ("Abroad, we find the land, design the project and see it built on site.", "בחו״ל אנחנו מאתרים את השטח מתכננים את הפרויקט, ודואגים לביצוע בשטח."),  # 3.2, 3.3
     "proof_go": ("All projects, on the globe", "כל הפרויקטים, על הגלובוס"),
@@ -913,13 +913,13 @@ GALLERY = {
         (("From the air", "מהאוויר"), [  # drone stills, Drive folder "סטילס רחפן מיפתח 4:25" (Merav, 22 Nov 2026)
             ("a04", ("A white net house between orchards and forest, along a dirt road", "בית רשת לבן בין מטעים ויער, לאורך דרך עפר")),
             ("a23", ("A large net house among orchards", "בית רשת גדול בין המטעים")),
-            ("a25", ("Net houses and orchards, with the Hermon behind", "בתי רשת ומטעים, והחרמון ברקע")),
+            ("a25", ("Net houses and orchards, the Hermon behind", "בתי רשת ומטעים, החרמון ברקע")),
             ("a26", ("Fields of net houses, wind turbines and the Hermon", "שדות של בתי רשת, טורבינות רוח והחרמון")),
             ("a27", ("Net houses and a wind turbine, from the air", "בתי רשת וטורבינת רוח, מבט מהאוויר")),
         ]),
         (("Kiwi under the net", "קיווי מתחת לרשת"), [  # Hanoch's photos, 24 Nov 2026, placed near the top of the gallery
-            ("k02", ("Along the alley between kiwi rows, the net folded along the rows", "לאורך המעבר בין שורות הקיווי, והרשת מקופלת לאורך השורות")),
-            ("k03", ("A galvanized pole with a T-support for the kiwi, the net folded above", "עמוד מגולוון עם תומכת T לקיווי, והרשת מקופלת מעליו")),
+            ("k02", ("Kiwi alley, net folded along the rows", "מעבר בין שורות קיווי, הרשת מקופלת לאורך השורות")),
+            ("k03", ("Galvanized pole with a kiwi T-support, net folded above", "עמוד מגולוון עם תומכת T לקיווי, רשת מקופלת מעל")),
             ("k01", ("Kiwi leaves in the sun, under the net", "עלי קיווי בשמש, מתחת לרשת")),
         ]),
         (("Net houses", "בתי רשת"), [
@@ -935,15 +935,15 @@ GALLERY = {
         ]),
         (("Installation in the field", "הקמה בשטח"), [
             ("g-lift-net", ("Spreading white net from a lift over young plants", "פריסת רשת לבנה מבמת הרמה מעל שתילים צעירים")),
-            ("g-cable", ("A worker in a harness tensions a cable before the net goes on", "עובד ברתמה מותח כבל לפני פריסת הרשת")),
+            ("g-cable", ("Cable tensioning before the net, in a harness", "מתיחת כבל לפני פריסת הרשת, ברתמה")),
             ("g-drape", ("Anti-hail net going up between the poles", "רשת נגד ברד עולה בין העמודים")),
-            ("g-lift-field", ("The lift and a field crew while the net is spread", "במת ההרמה וצוות השטח בזמן פריסת הרשת")),
-            ("g-basket", ("A worker in a harness in the lift basket, by galvanized poles", "עובד ברתמה בסל במת ההרמה, ליד עמודים מגולוונים")),
+            ("g-lift-field", ("Field crew and lift during net spreading", "צוות שטח ובמת הרמה בפריסת רשת")),
+            ("g-basket", ("Lift basket work in a harness, by galvanized poles", "עבודה מסל במת הרמה, ברתמה, ליד עמודים מגולוונים")),
             ("g-team", ("Our field crew", "מצוות השטח שלנו")),
-            ("g-india", ("Laying out the galvanized poles with the local crew, a project in India", "פריסת העמודים המגולוונים עם צוות העובדים המקומי, פרויקט בהודו")),  # Hanoch, 16 Nov 2026
-            ("s008", ("Work at the foot of a pole in the orchard row", "עבודה בבסיס העמוד בשורת המטע")),  # stills chosen by Hanoch and Merav, 22 Nov 2026
-            ("s009", ("At a pole between the rows", "ליד עמוד בין השורות")),
-            ("s016", ("The lift between the rows, the net gathered on the cable", "במת ההרמה בין השורות, והרשת אסופה על הכבל")),
+            ("g-india", ("Laying out galvanized poles with the local crew, India", "פריסת עמודים מגולוונים עם הצוות המקומי, הודו")),  # Hanoch, 16 Nov 2026
+            ("s008", ("Work at a pole base in the orchard row", "עבודה בבסיס עמוד בשורת המטע")),  # stills chosen by Hanoch and Merav, 22 Nov 2026
+            ("s009", ("Pole work between the rows", "עבודה בעמוד בין השורות")),
+            ("s016", ("Lift between the rows, net gathered on the cable", "במת הרמה בין השורות, הרשת אסופה על הכבל")),
         ]),
         (("Working on the net", "עבודה על הרשת"), [  # stills chosen by Hanoch and Merav, 22 Nov 2026
             ("s018", ("Working on the gathered net at the ridge cable", "עבודה על הרשת האסופה בכבל הרכס")),
@@ -953,9 +953,9 @@ GALLERY = {
             ("s024", ("Guiding the net strip from the basket", "הכוונת רצועת הרשת מהסל")),
             ("s043", ("The lift between the net walls", "במת ההרמה בין דפנות הרשת")),
             ("s044", ("Up at the ridge, between two net walls", "למעלה ברכס, בין שתי דפנות רשת")),
-            ("s046", ("Reaching for the cable at the ridge", "יד אל הכבל ברכס")),
-            ("s047", ("From the lift, under a white net", "מבמת ההרמה, מתחת לרשת לבנה")),
-            ("s059", ("Under the net, from the lift basket", "מתחת לרשת, מסל במת ההרמה")),
+            ("s046", ("Ridge cable work", "עבודה בכבל הרכס")),
+            ("s047", ("Lift work under a white net", "עבודה מבמת הרמה מתחת לרשת לבנה")),
+            ("s059", ("Net work from the lift basket", "עבודה על הרשת מסל במת ההרמה")),
         ]),
         (("Shading for work areas", "הצללה לאזורי תפעול"), [
             ("g-shade-op", ("A work-area shade structure with green shade net", "סככת תפעול עם רשת הצללה ירוקה")),  # Merav: "סככת תפעול"
@@ -968,9 +968,9 @@ GALLERY = {
             ("s117", ("The ridge line between two strips", "קו הרכס בין שתי רצועות")),
             ("s095", ("A young orchard under the net", "מטע צעיר מתחת לרשת")),
             ("s001", ("A wide view under the net", "מבט רחב מתחת לרשת")),
-            ("s005", ("The net over a young orchard, with a wind turbine", "הרשת מעל מטע צעיר, וטורבינת רוח ברקע")),
-            ("s124", ("A tree seen through the net", "עץ שנראה מבעד לרשת")),
-            ("s143", ("Sunlight through the net and the clips on the ridge", "אור השמש מבעד לרשת והתפסים על הרכס")),
+            ("s005", ("Net over a young orchard, wind turbine behind", "רשת מעל מטע צעיר, טורבינת רוח ברקע")),
+            ("s124", ("A tree through the net", "עץ מבעד לרשת")),
+            ("s143", ("Ridge clips, sunlight through the net", "תפסים ברכס, אור שמש מבעד לרשת")),
             ("s110", ("Vines climbing under the net", "גפנים מטפסות מתחת לרשת")),
             ("s075", ("A long alley under the net", "מעבר ארוך מתחת לרשת")),
         ]),
@@ -978,7 +978,7 @@ GALLERY = {
             ("s099", ("A galvanized brace (nesbach)", "נסבך מגולוון")),  # Hanoch, 23 Nov 2026: this pole is called a נסבך
             ("s101", ("The cable bolted through a galvanized frame", "הכבל מוברג דרך מסגרת מגולוונת")),
             ("s216", ("Perimeter poles leaning outward, with guy cables", "עמודי שוליים נוטים החוצה, עם כבלי עיגון")),
-            ("s250", ("The edge of the structure, with a wind turbine", "שולי המבנה, וטורבינת רוח ברקע")),
+            ("s250", ("Structure edge, wind turbine behind", "שולי המבנה, טורבינת רוח ברקע")),
             ("s242", ("The cable grid over the rows", "רשת הכבלים מעל השורות")),
             ("s104", ("Pole rows along an orchard alley", "שורות עמודים לאורך מעבר במטע")),
             ("s105", ("Galvanized poles along the orchard track", "עמודים מגולוונים לאורך דרך המטע")),
@@ -1004,15 +1004,15 @@ GALLERY = {
             ("s147", ("A trellised plot under the net", "חלקה מודלית מתחת לרשת")),
         ]),
         (("In the orchards", "במטעים"), [  # stills chosen by Hanoch and Merav, 22 Nov 2026
-            ("s168", ("Checking the plants on the pergola trellis", "בדיקת הצמחים בהדליית הסוכה")),
-            ("s174", ("Reaching for a branch on the pergola trellis", "יד אל ענף בהדליית הסוכה")),
+            ("s168", ("Plant check on the pergola trellis", "בדיקת צמחים בהדליית סוכה")),
+            ("s174", ("Branch work on the pergola trellis", "עבודה בענף בהדליית סוכה")),
             ("s084", ("Between the orchard rows", "בין שורות המטע")),
             ("s209", ("In an orchard in bloom, under the net", "במטע פורח, מתחת לרשת")),
         ]),
         (("From the outside", "מבחוץ"), [
-            ("s271", ("Side nets sloping to the ground", "רשתות צד יורדות באלכסון אל הקרקע")),
+            ("s271", ("Side nets angled to the ground", "רשתות צד בשיפוע אל הקרקע")),
             ("s273", ("A long side net along a dirt road", "רשת צד ארוכה לאורך דרך עפר")),
-            ("s277", ("The side of a net house, with the Hermon behind", "דופן בית רשת, והחרמון ברקע")),
+            ("s277", ("Net house side wall, the Hermon behind", "דופן בית רשת, החרמון ברקע")),
             ("s268", ("A closed net house from the side", "בית רשת סגור, מבט מהצד")),
             ("s280", ("A net house corner and a wind turbine", "פינת בית רשת וטורבינת רוח")),
             ("s235", ("The corner of a net house, side net closed", "פינת בית רשת עם רשת צד סגורה")),
