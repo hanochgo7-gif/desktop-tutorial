@@ -82,6 +82,8 @@ textarea:focus, input[type=text]:focus { border-color: rgba(237, 232, 222, .55);
 .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 .box { border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 18px 0; background: rgba(20, 20, 22, .6); }
 .box h4 { margin: 0 0 6px; font: 500 17px/1.4 var(--body); }
+.box.promise { border-color: rgba(255, 79, 26, .45); border-inline-start: 3px solid var(--signal); }
+.box.promise h4 { font-size: 18px; color: var(--fg); }
 .box p { margin: 0; color: var(--dim); font-size: 15px; }
 .box ul { margin: 6px 0 0; padding-inline-start: 20px; color: var(--dim); font-size: 15px; }
 .foot { color: var(--dim); font-size: 13px; margin-top: 56px; }
@@ -249,6 +251,7 @@ function welcome() {
   m.append(el('h1', { html: 'שלום ליאל.<em>בוא נתחיל.</em>' }),
     el('p', { class: 'lead' }, 'כמה שאלות קצרות, כדי שאבין איפה אתה היום, לאן אתה רוצה להגיע, ומה האתר והאינסטגרם צריכים לעשות בשבילך בדרך.'),
     el('ul', { class: 'facts' }, el('li', {}, 'כ-6 דקות'), el('li', {}, 'רוב השאלות בלחיצה'), el('li', {}, 'הכול נשמר לבד')),
+    el('div', { class: 'box promise' }, el('h4', {}, 'מה שנסגור, באוויר תוך שבוע עד שבועיים.'), el('p', {}, 'לפי המורכבות. על זה אני מתחייב.')),
     el('div', { class: 'box' }, el('ul', {},
       el('li', {}, 'אפשר לעצור ולחזור לאותו קישור מתי שנוח, מהטלפון או מהמחשב.'),
       el('li', {}, 'אין תשובות נכונות. עדיף להשאיר ריק מאשר לנחש.'),
@@ -283,6 +286,7 @@ function thanks() {
   const m = $('#main'); m.textContent = '';
   m.append(el('h2', { html: 'תודה, ליאל.<em>קיבלתי.</em>' }),
     el('p', { class: 'lead' }, 'אעבור על התשובות, ואחזור אליך עם כיוון מסודר: מה הייתי בונה, באיזה סדר, ולמה. אם יעלו לי שאלות, אשלח אותן קודם בוואטסאפ.'),
+    el('p', { class: 'lead' }, 'ומה שנסגור יחד יהיה באוויר תוך שבוע עד שבועיים, לפי המורכבות.'),
     el('p', { class: 'lead' }, 'רוצה לשנות משהו? אפשר לחזור לקישור הזה בכל זמן.'));
   const back = el('button', { type: 'button', class: 'btn ghost small' }, 'חזרה לשאלות'); back.addEventListener('click', () => go(1));
   m.append(el('div', { style: 'margin-top:24px' }, back));
