@@ -913,7 +913,6 @@ GALLERY = {
             ("a04", ("A white net house between orchards and forest, along a dirt road", "בית רשת לבן בין מטעים ויער, לאורך דרך עפר")),
             ("a23", ("A large net house among orchards", "בית רשת גדול בין המטעים")),
             ("a25", ("Net houses and orchards, the Hermon behind", "בתי רשת ומטעים, החרמון ברקע")),
-            ("a26", ("Fields of net houses, wind turbines and the Hermon", "שדות של בתי רשת, טורבינות רוח והחרמון")),
             ("a27", ("Net houses and a wind turbine, from the air", "בתי רשת וטורבינת רוח, מבט מהאוויר")),
         ]),
         (("Kiwi under the net", "קיווי מתחת לרשת"), [  # Hanoch's photos, 24 Nov 2026, placed near the top of the gallery
@@ -922,38 +921,29 @@ GALLERY = {
             ("k01", ("Kiwi leaves in the sun, under the net", "עלי קיווי בשמש, מתחת לרשת")),
         ]),
         (("Net houses", "בתי רשת"), [
-            ("g-air-forest", ("A white net house between forest and orchards", "בית רשת לבן בין יער למטעים")),
             ("g-air-valley", ("Large net houses in a valley, next to farm buildings", "בתי רשת גדולים בעמק, ליד מבני משק")),
             ("g-air-rows", ("Net houses and crop rows, from above", "בתי רשת ושורות גידול, מבט מלמעלה")),
-            ("g-air-wide", ("A field of white net houses", "שדה של בתי רשת לבנים")),
             ("g-tunnels", ("Arched net houses with a service building", "בתי רשת מקושתים עם מבנה שירות")),
             ("g-tunnel-arch", ("An arched net house with an open front", "בית רשת מקושת עם חזית פתוחה")),
             ("g-dark-house", ("A long net house with dark net side walls", "בית רשת ארוך עם דפנות רשת כהות")),
-            ("g-road", ("Net houses along a farm road", "בתי רשת לאורך דרך שדה")),
             ("g-tunnel-colour", ("An arched structure with net and colored covers", "מבנה מקושת עם רשת ויריעות צבעוניות")),
         ]),
         (("Installation in the field", "הקמה בשטח"), [
             ("g-lift-net", ("Spreading white net from a lift over young plants", "פריסת רשת לבנה מבמת הרמה מעל שתילים צעירים")),
             ("g-cable", ("Cable tensioning before the net, in a harness", "מתיחת כבל לפני פריסת הרשת, ברתמה")),
             ("g-drape", ("Anti-hail net going up between the poles", "רשת נגד ברד עולה בין העמודים")),
-            ("g-lift-field", ("Field crew and lift during net spreading", "צוות שטח ובמת הרמה בפריסת רשת")),
             ("g-basket", ("Lift basket work in a harness, by galvanized poles", "עבודה מסל במת הרמה, ברתמה, ליד עמודים מגולוונים")),
             ("g-team", ("Our field crew", "מצוות השטח שלנו")),
             ("g-india", ("Laying out galvanized poles with the local crew, India", "פריסת עמודים מגולוונים עם הצוות המקומי, הודו")),  # Hanoch, 16 Nov 2026
             ("s008", ("Work at a pole base in the orchard row", "עבודה בבסיס עמוד בשורת המטע")),  # stills chosen by Hanoch and Merav, 22 Nov 2026
-            ("s009", ("Pole work between the rows", "עבודה בעמוד בין השורות")),
             ("s016", ("Lift between the rows, net gathered on the cable", "במת הרמה בין השורות, הרשת אסופה על הכבל")),
         ]),
         (("Working on the net", "עבודה על הרשת"), [  # stills chosen by Hanoch and Merav, 22 Nov 2026
             ("s018", ("Working on the gathered net at the ridge cable", "עבודה על הרשת האסופה בכבל הרכס")),
-            ("s020", ("Handling the net from the lift basket", "טיפול ברשת מסל במת ההרמה")),
             ("s022", ("The lift moving along the row", "במת ההרמה נעה לאורך השורה")),
             ("s023", ("Net strips running from the lift", "רצועות הרשת יוצאות מבמת ההרמה")),
-            ("s024", ("Guiding the net strip from the basket", "הכוונת רצועת הרשת מהסל")),
             ("s043", ("The lift between the net walls", "במת ההרמה בין דפנות הרשת")),
-            ("s044", ("Up at the ridge, between two net walls", "למעלה ברכס, בין שתי דפנות רשת")),
             ("s046", ("Ridge cable work", "עבודה בכבל הרכס")),
-            ("s047", ("Lift work under a white net", "עבודה מבמת הרמה מתחת לרשת לבנה")),
             ("s059", ("Net work from the lift basket", "עבודה על הרשת מסל במת ההרמה")),
         ]),
         (("Shading for work areas", "הצללה לאזורי תפעול"), [
@@ -964,8 +954,6 @@ GALLERY = {
         ]),
         (("Under the net", "מתחת לרשת"), [  # stills from the Drive folder "סטילס מצלמה", Hanoch 12 Nov 2026
             ("s089", ("Net strips meeting over the rows, from below", "רצועות הרשת נפגשות מעל השורות, מבט מלמטה")),
-            ("s117", ("The ridge line between two strips", "קו הרכס בין שתי רצועות")),
-            ("s095", ("A young orchard under the net", "מטע צעיר מתחת לרשת")),
             ("s001", ("A wide view under the net", "מבט רחב מתחת לרשת")),
             ("s005", ("Net over a young orchard, wind turbine behind", "רשת מעל מטע צעיר, טורבינת רוח ברקע")),
             ("s124", ("A tree through the net", "עץ מבעד לרשת")),
@@ -975,42 +963,34 @@ GALLERY = {
         ]),
         (("Structure and poles", "המבנה והעמודים"), [
             ("s099", ("A galvanized brace (nesbach)", "נסבך מגולוון")),  # Hanoch, 23 Nov 2026: this pole is called a נסבך
-            ("s101", ("The cable bolted through a galvanized frame", "הכבל מוברג דרך מסגרת מגולוונת")),
             ("s216", ("Perimeter poles leaning outward, with guy cables", "עמודי שוליים נוטים החוצה, עם כבלי עיגון")),
             ("s250", ("Structure edge, wind turbine behind", "שולי המבנה, טורבינת רוח ברקע")),
             ("s242", ("The cable grid over the rows", "רשת הכבלים מעל השורות")),
             ("s104", ("Pole rows along an orchard alley", "שורות עמודים לאורך מעבר במטע")),
-            ("s105", ("Galvanized poles along the orchard track", "עמודים מגולוונים לאורך דרך המטע")),
             ("s109", ("A galvanized pole and cables over a young orchard", "עמוד מגולוון וכבלים מעל מטע צעיר")),
             ("s226", ("A net house over a young orchard", "בית רשת מעל מטע צעיר")),
         ]),
         (("Folded for winter", "מקופלת לחורף"), [
             ("s128", ("Nets gathered on the ridge cables", "הרשתות אסופות על כבלי הרכס")),
-            ("s130", ("Rows of folded net, from the side", "שורות של רשת מקופלת, מבט מהצד")),
             ("s136", ("Folded nets above a blooming field", "רשתות מקופלות מעל שדה פורח")),
             ("s131", ("Nets tied up between the poles", "רשתות קשורות בין העמודים")),
-            ("s138", ("Tied net bundles at the pole tops", "צרורות רשת קשורים בראשי העמודים")),
         ]),
         (("Orchards in bloom", "מטעים בפריחה"), [
             ("s199", ("An orchard in bloom under the net", "מטע בפריחה מתחת לרשת")),
-            ("s211", ("Blossom rows and a wind turbine", "שורות בפריחה וטורבינת רוח")),
             ("s202", ("Blossom close up, under the net", "פריחה מקרוב, מתחת לרשת")),
             ("s259", ("A blossoming branch under the net", "ענף פורח מתחת לרשת")),
         ]),
         (("Trellising", "הדליה"), [
-            ("s154", ("Plants on a pergola trellis under the net", "צמחים על הדליית סוכה מתחת לרשת")),
             ("s160", ("The pergola wires under the net", "חוטי הסוכה מתחת לרשת")),
             ("s147", ("A trellised plot under the net", "חלקה מודלית מתחת לרשת")),
         ]),
         (("In the orchards", "במטעים"), [  # stills chosen by Hanoch and Merav, 22 Nov 2026
             ("s168", ("Plant check on the pergola trellis", "בדיקת צמחים בהדליית סוכה")),
-            ("s174", ("Branch work on the pergola trellis", "עבודה בענף בהדליית סוכה")),
             ("s084", ("Between the orchard rows", "בין שורות המטע")),
             ("s209", ("In an orchard in bloom, under the net", "במטע פורח, מתחת לרשת")),
         ]),
         (("From the outside", "מבחוץ"), [
             ("s273", ("A long side net along a dirt road", "רשת צד ארוכה לאורך דרך עפר")),
-            ("s277", ("Net house side wall, the Hermon behind", "דופן בית רשת, החרמון ברקע")),
             ("s268", ("A closed net house from the side", "בית רשת סגור, מבט מהצד")),
             ("s280", ("A net house corner and a wind turbine", "פינת בית רשת וטורבינת רוח")),
             ("s235", ("The corner of a net house, side net closed", "פינת בית רשת עם רשת צד סגורה")),
