@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0a0b">
+<title>ליאל · כמה שאלות לפני שמתחילים</title>
+<link rel="preload" href="/fonts/handjet-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/g/rubik-hebrew-423ede.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* שאלון קצר לליאל טל (אימון אישי): אתר ואינסטגרם. התשובות נשמרות אוטומטית (Supabase, פרויקט hg-forms) לפי המפתח שבקישור. */
+@font-face { font-family: "HG Mark"; src: url("/fonts/hg-mark.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+20, U+2E, U+44, U+47-49, U+4F-50, U+52-55, U+64, U+67-69, U+6F-70, U+72-75, U+B7; }
+@font-face { font-family: "HG Handjet"; src: url("/fonts/handjet-hebrew.woff2") format("woff2"); font-weight: 750; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "HG Handjet"; src: url("/fonts/handjet-ascii.woff2") format("woff2"); font-weight: 750; font-display: swap; unicode-range: U+0020-007E, U+00A0, U+00AB, U+00BB, U+00D7, U+2010-2027; }
+@font-face { font-family: "Rubik"; src: url("/fonts/g/rubik-hebrew-423ede.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Rubik"; src: url("/fonts/g/rubik-latin-f673d8.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+
+:root {
+  --ink: #0a0a0b; --ink2: #141416; --ink3: #1d1d20;
+  --fg: #ede8de; --dim: rgba(237, 232, 222, .62); --faint: rgba(237, 232, 222, .14); --line: rgba(237, 232, 222, .16);
+  --signal: #ff4f1a;
+  --display: "HG Handjet", "Rubik", sans-serif; --body: "Rubik", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--ink); }
+body { margin: 0; background: var(--ink); color: var(--fg); font: 400 18px/1.6 var(--body); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(var(--faint) 1px, transparent 1px), linear-gradient(90deg, var(--faint) 1px, transparent 1px); background-size: 48px 48px; opacity: .28; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000, transparent 75%); mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000, transparent 75%); }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: var(--fg); text-underline-offset: 3px; text-decoration-color: rgba(237, 232, 222, .35); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+header.top { position: sticky; top: 0; z-index: 20; background: rgba(10, 10, 11, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top .in { max-width: 680px; margin: 0 auto; padding: 14px 20px 0; display: flex; align-items: center; gap: 14px; }
+.mark { font: 800 17px/1 "HG Mark", var(--body); letter-spacing: .02em; direction: ltr; }
+.mark b { color: var(--signal); }
+.save { margin-inline-start: auto; font-size: 13px; color: var(--dim); display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.save i { width: 7px; height: 7px; border-radius: 50%; background: rgba(237, 232, 222, .45); }
+.save.busy i { background: #d6a54a; } .save.off i { background: var(--signal); }
+.prog { max-width: 680px; margin: 12px auto 0; padding: 0 20px; }
+.prog div { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.prog span { display: block; height: 100%; width: 0; background: var(--signal); transition: width .5s cubic-bezier(.2, .7, .2, 1); }
+
+main { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 0 20px 150px; }
+.step-no { font-size: 14px; color: var(--dim); margin: 44px 0 6px; }
+h1, h2 { font: 750 clamp(46px, 11vw, 76px)/.95 var(--display); margin: 40px 0 18px; letter-spacing: -.005em; text-wrap: balance; }
+h2 { font-size: clamp(40px, 9vw, 60px); margin-top: 6px; }
+h1 em, h2 em { font-style: normal; color: var(--signal); display: block; }
+.lead { color: var(--dim); font-size: 19px; line-height: 1.6; margin: 0 0 8px; max-width: 34em; text-wrap: pretty; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+.facts li { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 15px; color: var(--dim); }
+
+.q { padding: 30px 0 26px; border-top: 1px solid var(--line); }
+.q:first-of-type { border-top: 0; }
+.qt { font: 500 20px/1.45 var(--body); margin: 0; text-wrap: pretty; }
+.qw { font-size: 15px; color: var(--dim); margin: 6px 0 0; }
+.qb { margin-top: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 10px 17px; cursor: pointer; font-size: 16px; line-height: 1.3; color: var(--fg); transition: background .18s, border-color .18s, color .18s; -webkit-tap-highlight-color: transparent; }
+.chip:hover { border-color: rgba(237, 232, 222, .45); }
+.chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--ink); }
+textarea, input[type=text] { width: 100%; border: 1px solid var(--line); border-radius: 14px; background: var(--ink2); padding: 13px 15px; font-size: 17px; line-height: 1.5; outline: none; resize: none; transition: border-color .15s, box-shadow .15s; }
+textarea { min-height: 84px; }
+textarea:focus, input[type=text]:focus { border-color: rgba(237, 232, 222, .55); box-shadow: 0 0 0 3px rgba(255, 79, 26, .18); }
+::placeholder { color: rgba(237, 232, 222, .35); }
+.other { margin-top: 12px; }
+.hint { font-size: 13px; color: var(--dim); margin: 10px 0 0; }
+.qf { margin-top: 12px; }
+.talkbtn { border: 0; background: none; color: var(--dim); font-size: 13px; cursor: pointer; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.q.talk .talkbtn { color: var(--signal); text-decoration-color: currentColor; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 15px 30px; font: 500 17px/1 var(--body); cursor: pointer; background: var(--signal); color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.btn.small { padding: 11px 20px; font-size: 15px; }
+.btn:disabled { opacity: .6; cursor: default; }
+.navbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 20; background: rgba(10, 10, 11, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); }
+.navbar .in { max-width: 680px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
+.navbar .sp { flex: 1; font-size: 13px; color: var(--dim); text-align: center; }
+.toast { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--fg); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-size: 15px; opacity: 0; transition: all .25s; pointer-events: none; z-index: 30; }
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.box { border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 18px 0; background: rgba(20, 20, 22, .6); }
+.box h4 { margin: 0 0 6px; font: 500 17px/1.4 var(--body); }
+.box p { margin: 0; color: var(--dim); font-size: 15px; }
+.box ul { margin: 6px 0 0; padding-inline-start: 20px; color: var(--dim); font-size: 15px; }
+.foot { color: var(--dim); font-size: 13px; margin-top: 56px; }
+.privacy { position: relative; z-index: 1; max-width: 680px; margin: 0 auto 120px; padding: 0 20px; font-size: 12.5px; color: rgba(237, 232, 222, .45); line-height: 1.6; }
+.privacy a { color: inherit; }
+.view .ans { white-space: pre-wrap; background: var(--ink2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin-top: 10px; font-size: 16px; }
+.view .none { color: rgba(237, 232, 222, .35); font-style: italic; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <span class="mark" aria-label="HG Studio">HG<b>·</b>STUDIO</span>
+    <div class="save" id="save" aria-live="polite"><i></i><span>נשמר</span></div>
+  </div>
+  <div class="prog" aria-hidden="true"><div><span id="bar"></span></div></div>
+</header>
+<main id="main"></main>
+<p class="privacy">התשובות נשמרות אצל HG Studio במסד נתונים באיחוד האירופי (Supabase, פרנקפורט), רק כדי לעבוד על האתר והאינסטגרם שלך, ונגישות רק דרך הקישור האישי הזה. אל תשתף את הקישור. פרטים ב<a href="/privacy.html">מדיניות הפרטיות</a>.</p>
+<div class="navbar" id="navbar"><div class="in">
+  <button class="btn ghost small" id="prev" type="button">הקודם</button>
+  <div class="sp" id="navinfo"></div>
+  <button class="btn small" id="next" type="button">הבא</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const SB = 'https://ewddzunakbaxtonysgrd.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_gQV6w1bIQz5-84ZhsBrG9Q_gkKi341s';
+const FORM = 'liel-2026';
+const params = new URLSearchParams(location.search);
+const TOKEN = (params.get('k') || '').replace(/[^A-Za-z0-9_-]/g, '');
+const VIEW = params.get('view') === '1';
+const LS = 'liel-q-' + TOKEN;
+
+// ---------- השאלות ----------
+// סוגים: p טקסט חופשי, t שורה קצרה, c בחירה אחת, m בחירה מרובה
+const STEPS = [
+ { title: 'איפה אתה היום', sub: 'אתה <em>היום.</em>', qs: [
+  { id: 'now_what', type: 'm', other: true, t: 'איך אתה עובד היום עם מתאמנים?', w: 'אפשר לבחור כמה.', opts: ['תהליך אישי, אחד על אחד', 'פגישות אונליין', 'פגישות פנים מול פנים', 'סדנאות או קבוצות', 'עבודה עם נוער'] },
+  { id: 'now_clients', type: 'c', t: 'כמה מתאמנים נמצאים איתך בתהליך עכשיו, בערך?', opts: ['עדיין מתחיל', '1 עד 3', '4 עד 8', 'יותר מ-8'] },
+  { id: 'now_when', type: 'c', t: 'מתי היית רוצה שהאימון יהיה ההכנסה העיקרית שלך?', opts: ['כבר בשנה הקרובה', 'תוך שנה או שנתיים', 'זה כיוון, עוד לא קבעתי מתי'] } ] },
+ { title: 'המתאמנים', sub: 'מי <em>מגיע אליך.</em>', qs: [
+  { id: 'who_ideal', type: 'm', max: 2, other: true, t: 'עם מי היית רוצה לעבוד יותר?', w: 'עד שניים. ככה האתר ידבר בדיוק אליהם.', opts: ['משתחררים טריים', 'צעירים שמחפשים כיוון', 'סטודנטים לפני בחירה', 'אנשים בשינוי קריירה', 'בני נוער והורים'] },
+  { id: 'who_from', type: 'm', t: 'מאיפה מגיעים אליך מתאמנים היום?', opts: ['חברים והמלצות', 'אינסטגרם', 'מהסביבה הקרובה ומהעבודה', 'קבוצות וואטסאפ ופייסבוק', 'גוגל או האתר', 'עדיין לא ממש מגיעים'] },
+  { id: 'who_why', type: 'p', t: 'למה מתאמן בוחר להמשיך איתך אחרי שיחת ההיכרות?', w: 'משפט או שניים מספיקים. מה שמתאמנים אומרים לך, לא מה שנשמע טוב. אם הדרך שעברת אחרי השחרור, או העבודה כמחנך, עוזרות לך איתם, גם זה חשוב.', ph: 'בכמה מילים…' } ] },
+ { title: 'האתר והאינסטגרם', sub: 'מה <em>צריך לקרות.</em>', qs: [
+  { id: 'web_goal', type: 'm', max: 2, t: 'מה הכי חשוב שהאתר והאינסטגרם יעשו בשבילך?', w: 'עד שניים.', opts: ['יותר שיחות היכרות', 'להיראות מקצועי ואמין', 'למכור סדנאות או תוכניות', 'לחסוך לי זמן בתיאום ובתשלומים', 'לבנות שם ומותג משלי'] },
+  { id: 'web_parts', type: 'm', other: true, t: 'מה מתוך זה היית רוצה באתר?', w: 'סמן מה שנשמע לך נכון. אם אתה לא בטוח, אפשר לבחור באפשרות האחרונה.', opts: ['פנייה בוואטסאפ', 'קביעת שיחת היכרות ביומן', 'תשלום באתר על תהליך', 'סיפורים של מתאמנים', 'שאלון קצר לפני שיחת היכרות', 'מאמרים ותוכן', 'סדנה או קורס דיגיטלי', 'לא בטוח, תמליץ לי'] },
+  { id: 'web_now', type: 'c', t: 'מה אתה מרגיש לגבי האתר הנוכחי?', opts: ['אוהב את הכיוון, רוצה לשדרג', 'רוצה להתחיל מחדש', 'לא בטוח'] },
+  { id: 'web_insta', type: 'm', t: 'באינסטגרם, במה היית רוצה עזרה?', opts: ['לסדר את הפרופיל: תמונה, ביו והיילייטס', 'מראה קבוע ומזוהה לפוסטים', 'עריכת רילס', 'רעיונות ותכנון תוכן', 'ליווי שוטף', 'כרגע רק האתר'] },
+  { id: 'web_mode', type: 'c', t: 'איך אתה רואה את העבודה איתי?', opts: ['תבנה לי הכול, אני רק אאשר', 'תקים את הבסיס, ואמשיך לבד עם הדרכה', 'הקמה, ועזרה שוטפת גם אחר כך'] } ] },
+ { title: 'מה כבר קיים', sub: 'מה <em>כבר יש.</em>', qs: [
+  { id: 'has_assets', type: 'm', t: 'מה מתוך זה כבר יש לך?', opts: ['לוגו', 'תמונות טובות שלי', 'סרטונים שלי מדבר למצלמה', 'המלצות ממתאמנים', 'תעודת הסמכה', 'כמעט כלום, מתחילים מאפס'] },
+  { id: 'has_site', type: 'c', t: 'איך נבנה האתר הנוכחי?', opts: ['בניתי לבד, בכלי בנייה או בעזרת AI', 'חבר או מכר עזר לי', 'שילמתי למישהו שיבנה'] },
+  { id: 'has_domain', type: 'c', t: 'יש לך כתובת אתר משלך? למשל lieltal.co.il', opts: ['כן', 'עוד לא', 'לא בטוח מה זה'] },
+  { id: 'has_when', type: 'c', t: 'מתי היית רוצה שזה יעלה?', opts: ['כמה שיותר מהר', 'תוך חודש', 'תוך חודשיים או שלושה', 'אין לחץ'] },
+  { id: 'has_more', type: 'p', opt: true, t: 'משהו נוסף שחשוב לך שאדע?', w: 'לא חובה.', ph: '' } ] }
+];
+
+// ---------- מצב ושמירה ----------
+let D = {};
+let pending = {}; let timer = null;
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v === null || v === undefined) continue; if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const c of kids) if (c !== null && c !== undefined) e.append(c); return e; };
+function lsGet() { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { return {}; } }
+function lsSet() { try { localStorage.setItem(LS, JSON.stringify({ D, pending })); } catch (e) {} }
+function setSave(state, txt) { const s = $('#save'); s.className = 'save ' + state; s.querySelector('span').textContent = txt; }
+async function rpc(fn, body) {
+  const r = await fetch(SB + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(await r.text()); return r.json();
+}
+function put(key, val) {
+  D[key] = val; pending[key] = val; lsSet(); refreshMeta();
+  setSave('busy', 'שומר…'); clearTimeout(timer); timer = setTimeout(flush, 700);
+}
+async function flush(submit = false) {
+  const body = Object.assign({}, pending, { _ts: new Date().toISOString() });
+  const sent = Object.keys(pending);
+  try {
+    await rpc('save_response', { p_form: FORM, p_token: TOKEN, p_data: body, p_submit: submit });
+    for (const k of sent) if (pending[k] === body[k]) delete pending[k];
+    lsSet(); setSave('', 'נשמר');
+    return true;
+  } catch (e) {
+    setSave('off', 'אין חיבור, נשמר במכשיר'); clearTimeout(timer); timer = setTimeout(flush, 5000);
+    return false;
+  }
+}
+window.addEventListener('beforeunload', () => { if (Object.keys(pending).length) flush(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && Object.keys(pending).length) flush(); });
+
+const filled = v => {
+  if (v === undefined || v === null) return false;
+  if (typeof v === 'string') return v.trim().length > 0;
+  if (Array.isArray(v)) return v.some(filled);
+  if (typeof v === 'object') return Object.values(v).some(filled);
+  return !!v;
+};
+const allQs = () => STEPS.flatMap(s => s.qs);
+const answered = q => filled(D[q.id]) || !!(D._talk || {})[q.id];
+function refreshMeta() {
+  const qs = allQs().filter(q => !q.opt);
+  $('#bar').style.width = Math.round(100 * qs.filter(answered).length / qs.length) + '%';
+  for (const q of allQs()) { const c = document.getElementById('c-' + q.id); if (c) c.classList.toggle('talk', !!(D._talk || {})[q.id] && !filled(D[q.id])); }
+}
+
+// ---------- רכיבים ----------
+function autosize(t) { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 2, 84) + 'px'; }
+function textInput(type, value, onInput, ph, label) {
+  if (type === 'p') { const t = el('textarea', { rows: 3, placeholder: ph || '', 'aria-label': label }); t.value = value || ''; t.addEventListener('input', () => { autosize(t); onInput(t.value); }); requestAnimationFrame(() => autosize(t)); return t; }
+  const i = el('input', { type: 'text', placeholder: ph || '', 'aria-label': label }); i.value = value || ''; i.addEventListener('input', () => onInput(i.value)); return i;
+}
+function chips(opts, isSel, onTap, label) {
+  const box = el('div', { class: 'chips', role: 'group', 'aria-label': label });
+  for (const o of opts) { const b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(isSel(o)) }, o); b.addEventListener('click', () => onTap(o, box)); box.append(b); }
+  return box;
+}
+function renderQ(q) {
+  const card = el('section', { class: 'q', id: 'c-' + q.id });
+  card.append(el('p', { class: 'qt' }, q.t));
+  if (q.w) card.append(el('p', { class: 'qw' }, q.w));
+  const body = el('div', { class: 'qb' });
+  const v = D[q.id];
+  if (q.type === 'p' || q.type === 't') body.append(textInput(q.type, v, x => put(q.id, x), q.ph, q.t));
+  else {
+    const cur = Object.assign({ sel: [], other: '' }, v || {});
+    const multi = q.type === 'm';
+    body.append(chips(q.opts, o => cur.sel.includes(o), (o, box) => {
+      if (multi) {
+        if (cur.sel.includes(o)) cur.sel = cur.sel.filter(x => x !== o);
+        else { if (q.max && cur.sel.length >= q.max) { toast('אפשר לבחור עד ' + (q.max === 2 ? 'שניים' : q.max)); return; } cur.sel = cur.sel.concat(o); }
+      } else cur.sel = cur.sel.includes(o) ? [] : [o];
+      box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(cur.sel.includes(c.textContent))));
+      put(q.id, { sel: cur.sel.slice(), other: cur.other });
+    }, q.t));
+    if (q.other) { const o = textInput('t', cur.other, x => { cur.other = x; put(q.id, { sel: cur.sel.slice(), other: x }); }, 'משהו אחר? כתוב כאן', q.t + ' (אחר)'); o.classList.add('other'); body.append(o); }
+  }
+  card.append(body);
+  if (!q.opt) {
+    const tb = el('button', { type: 'button', class: 'talkbtn' });
+    const sync = () => { tb.textContent = (D._talk || {})[q.id] ? 'סומן לשיחה. לביטול לחץ שוב' : 'נדבר על זה בטלפון'; };
+    tb.addEventListener('click', () => { const t = Object.assign({}, D._talk || {}); t[q.id] = !t[q.id]; if (!t[q.id]) delete t[q.id]; put('_talk', t); sync(); });
+    sync(); card.append(el('div', { class: 'qf' }, tb));
+  }
+  return card;
+}
+
+// ---------- מסכים ----------
+let cur = 0; // 0 פתיחה, 1..STEPS.length חלקים, STEPS.length+1 סיום
+const LAST = STEPS.length + 1;
+function nav() {
+  refreshMeta();
+  $('#prev').hidden = cur === 0;
+  $('#next').hidden = cur === LAST;
+  $('#next').textContent = cur === 0 ? 'מתחילים' : cur === LAST - 1 ? 'לסיום' : 'הבא';
+  $('#navinfo').textContent = cur >= 1 && cur <= STEPS.length ? cur + ' מתוך ' + STEPS.length : '';
+}
+function go(i) { cur = Math.max(0, Math.min(LAST, i)); render(); window.scrollTo(0, 0); try { sessionStorage.setItem(LS + '-step', cur); } catch (e) {} const h = $('#main h1, #main h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur + 1));
+
+function welcome() {
+  const m = $('#main'); m.textContent = '';
+  m.append(el('h1', { html: 'שלום ליאל.<em>בוא נתחיל.</em>' }),
+    el('p', { class: 'lead' }, 'כמה שאלות קצרות, כדי שאבין איפה אתה היום, לאן אתה רוצה להגיע, ומה האתר והאינסטגרם צריכים לעשות בשבילך בדרך.'),
+    el('ul', { class: 'facts' }, el('li', {}, 'כ-6 דקות'), el('li', {}, 'רוב השאלות בלחיצה'), el('li', {}, 'הכול נשמר לבד')),
+    el('div', { class: 'box' }, el('ul', {},
+      el('li', {}, 'אפשר לעצור ולחזור לאותו קישור מתי שנוח, מהטלפון או מהמחשב.'),
+      el('li', {}, 'אין תשובות נכונות. עדיף להשאיר ריק מאשר לנחש.'),
+      el('li', {}, 'שאלה שעדיף לדבר עליה? לוחצים "נדבר על זה בטלפון".'))),
+    el('p', { class: 'foot' }, 'חנוך, HG Studio · שאלות בוואטסאפ: ', el('a', { href: 'https://wa.me/972545522053', target: '_blank', rel: 'noopener' }, '054-5522053')));
+}
+function stepView(i) {
+  const s = STEPS[i], m = $('#main'); m.textContent = '';
+  m.append(el('p', { class: 'step-no' }, (i + 1) + ' מתוך ' + STEPS.length + ' · ' + s.title), el('h2', { html: s.sub }));
+  for (const q of s.qs) m.append(renderQ(q));
+}
+function finish() {
+  const m = $('#main'); m.textContent = '';
+  const left = allQs().filter(q => !q.opt && !answered(q));
+  m.append(el('h2', { html: 'זהו.<em>כמעט.</em>' }));
+  if (left.length) {
+    const ul = el('ul', {});
+    for (const q of left) { const a = el('a', { href: '#' }, q.t); a.addEventListener('click', e => { e.preventDefault(); go(STEPS.findIndex(s => s.qs.includes(q)) + 1); setTimeout(() => { const c = document.getElementById('c-' + q.id); if (c) c.scrollIntoView({ block: 'center' }); }, 60); }); ul.append(el('li', {}, a)); }
+    m.append(el('div', { class: 'box' }, el('h4', {}, 'נשארו כמה שאלות פתוחות'), el('p', {}, 'אפשר לשלוח גם ככה.'), ul));
+  } else m.append(el('p', { class: 'lead' }, 'ענית על הכול. תודה.'));
+  const send = el('button', { type: 'button', class: 'btn' }, D._submitted ? 'עדכון ושליחה' : 'שליחה לחנוך');
+  send.addEventListener('click', async () => {
+    send.disabled = true; send.textContent = 'שולח…';
+    D._submitted = new Date().toISOString(); pending._submitted = D._submitted; lsSet();
+    const ok = await flush(true);
+    send.disabled = false;
+    if (ok) thanks(); else { send.textContent = 'לנסות שוב'; toast('אין חיבור כרגע. התשובות שמורות במכשיר.'); }
+  });
+  m.append(el('div', { style: 'margin-top:28px' }, send));
+}
+function thanks() {
+  const m = $('#main'); m.textContent = '';
+  m.append(el('h2', { html: 'תודה, ליאל.<em>קיבלתי.</em>' }),
+    el('p', { class: 'lead' }, 'אעבור על התשובות, ואחזור אליך עם כיוון מסודר: מה הייתי בונה, באיזה סדר, ולמה. אם יעלו לי שאלות, אשלח אותן קודם בוואטסאפ.'),
+    el('p', { class: 'lead' }, 'רוצה לשנות משהו? אפשר לחזור לקישור הזה בכל זמן.'));
+  const back = el('button', { type: 'button', class: 'btn ghost small' }, 'חזרה לשאלות'); back.addEventListener('click', () => go(1));
+  m.append(el('div', { style: 'margin-top:24px' }, back));
+  $('#next').hidden = true;
+}
+function render() { nav(); if (cur === 0) welcome(); else if (cur === LAST) finish(); else stepView(cur - 1); }
+
+// ---------- תצוגת סיכום לחנוך: ?view=1 ----------
+function fmt(q, v) {
+  if (!filled(v)) return null;
+  if (q.type === 'p' || q.type === 't') return v;
+  return [v.sel && v.sel.join(', '), v.other].filter(Boolean).join(' · ');
+}
+function viewAll(meta) {
+  document.body.classList.add('view'); $('#navbar').hidden = true;
+  const m = $('#main'); m.textContent = '';
+  m.append(el('h2', { html: 'ליאל<em>תשובות</em>' }), el('p', { class: 'lead' }, (meta.status === 'submitted' ? 'נשלח' : 'טיוטה') + (meta.updated_at ? ', עודכן ' + new Date(meta.updated_at).toLocaleString('he-IL') : '')));
+  for (const s of STEPS) {
+    m.append(el('p', { class: 'step-no' }, s.title));
+    for (const q of s.qs) { const a = fmt(q, D[q.id]); const talk = (D._talk || {})[q.id]; m.append(el('section', { class: 'q' }, el('p', { class: 'qt' }, q.t), el('div', { class: 'ans' + (a ? '' : ' none') }, a || (talk ? 'סומן לשיחה' : 'אין תשובה')))); }
+  }
+}
+function toast(t) { const x = $('#toast'); x.textContent = t; x.classList.add('on'); clearTimeout(x._t); x._t = setTimeout(() => x.classList.remove('on'), 2600); }
+
+// ---------- טעינה ----------
+(async function init() {
+  if (!/^[A-Za-z0-9_-]{20,64}$/.test(TOKEN)) { $('#navbar').hidden = true; $('#main').append(el('h2', { html: 'הקישור<em>לא שלם.</em>' }), el('p', { class: 'lead' }, 'נראה שחסר חלק מהקישור. פתח שוב את הקישור המלא שקיבלת, או כתוב לחנוך בוואטסאפ.')); setSave('off', ''); return; }
+  const local = lsGet(); let meta = {};
+  setSave('busy', 'טוען…');
+  try { meta = (await rpc('get_response', { p_form: FORM, p_token: TOKEN })) || {}; D = Object.assign({}, meta.data || {}); setSave('', 'נשמר'); }
+  catch (e) { D = Object.assign({}, local.D || {}); setSave('off', 'אין חיבור, עובדים מהמכשיר'); }
+  if (local.pending && Object.keys(local.pending).length) { Object.assign(D, local.pending); pending = Object.assign({}, local.pending); flush(); }
+  if (VIEW) { viewAll(meta); return; }
+  let s = 0; try { s = +sessionStorage.getItem(LS + '-step') || 0; } catch (e) {}
+  cur = s; render();
+})();
+</script>
+</body>
+</html>
