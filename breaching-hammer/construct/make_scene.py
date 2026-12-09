@@ -20,7 +20,7 @@ X_B = -0.55         # segment-1 / segment-2 joint
 X_END = -0.845      # pommel end face
 FOLD_Z = 0.056      # segment-1 offset beside the neck when folded
 FOLD_Y = 0.044      # segment-2 offset under segment 1 when folded
-LEVER_SWING = 35  # degrees the cam lever stands open when unlocked (clears the stand when folded)
+LEVER_SWING = 10  # degrees the cam lever stands ajar when unlocked (stays inside the bundle)
 
 
 # ---------------------------------------------------------------- matrix helpers
@@ -219,11 +219,11 @@ strap = [[PX1 + 0.017, TOP + 0.004, 0.0], [PX1 + 0.05, TOP + 0.002, 0.02], [PX1 
          [PX1 + 0.10, TOP + 0.001, 0.09]]
 curve("pouch-strap", strap, role="detail", stage=5, look={"weight": 0.9, "alpha": 0.7}, label="Retention strap")
 
-# the head's own rest: a cup whose rim meets the pyramid's facets, leaving the tip and its buttons free
-CUP_H = H - 0.056 - TOP
-add("head-rest-pad", "structure", {"type": "lathe", "segments": 40, "meridians": 8, "profile": [
-    [0.0155, 0.0], [0.0245, 0.0], [0.0245, CUP_H - 0.004], [0.0190, CUP_H], [0.0155, CUP_H - 0.002]]},
-    (0, TOP, 0), stage=1, look=STRUCT, label="Head rest cup")
+# the head's own rest: a slim post meeting only the tip button, so the pyramid and its buttons stand clear
+add("head-rest-pad", "structure", {"type": "cylinder", "radius": 0.0075, "height": H - 0.0825 - 0.004 - TOP,
+    "segments": 20, "rings": 2}, (0, TOP, 0), stage=1, look=STRUCT, label="Head rest post")
+add("head-rest-foot", "structure", {"type": "cylinder", "radius": 0.016, "height": 0.004, "segments": 32},
+    (0, TOP, 0), stage=1, look=STRUCT, label="Head rest foot")
 
 # dimension lines on the plinth's front edge (ground): assembled length, and the folded bundle
 yd = TOP + 0.001
@@ -279,9 +279,16 @@ add("eye-cap", "structure", {"type": "cylinder", "radius": 0.014, "height": 0.01
     (0.047, H, 0), ALONG_NEG_X, stage=3, look=STRUCT, label="Eye retaining cap")
 add("eye-cap-bolt", "detail", {"type": "cylinder", "radius": 0.005, "height": 0.003, "segments": 6},
     (0.050, H, 0), ALONG_NEG_X, stage=5, look=DETAIL, label="Cap bolt (hex)")
-add("head-nameplate", "identity", {"type": "plane", "size": [0.034, 0.02]},
-    (0, H + 0.0, 0.0366), stage=5, look={"weight": 0.9, "alpha": 0.8}, label="Machined name flat",
+add("head-nameplate", "identity", {"type": "plane", "size": [0.030, 0.016]},
+    (0, H + 0.047, 0.0316), stage=5, look={"weight": 0.9, "alpha": 0.8}, label="Machined name flat",
     certainty="decorative")
+
+for k, sz in enumerate([1, -1]):
+    add("cross-pin-" + str(k), "structure", {"type": "cylinder", "radius": 0.0052, "height": 0.003, "segments": 20,
+        "rings": 1}, (0, H, sz * 0.0362), (90, 0, 0) if sz > 0 else (-90, 0, 0), stage=5, look={"weight": 1.0},
+        label="Eye cross-pin head", basis=HB)
+    add("cross-pin-hex-" + str(k), "detail", {"type": "cylinder", "radius": 0.0026, "height": 0.0012, "segments": 6},
+        (0, H, sz * 0.0392), (90, 0, 0) if sz > 0 else (-90, 0, 0), stage=5, look=DETAIL, label="Pin hex socket")
 
 # ---------------- neck (fixed): Ti-6Al-4V with steel overstrike sleeve ----------------
 NB = ["neck-length", "neck-requirement"]
@@ -296,6 +303,14 @@ add("overstrike-sleeve", "structure", {"type": "lathe", "segments": 40, "meridia
 for k in range(5):
     add("sleeve-groove-" + str(k), "detail", {"type": "torus", "major": 0.0214, "minor": 0.0006, "segments": 32,
         "sides": 4}, (-0.057 - 0.018 * k, H, 0), (0, 0, 90), stage=5, look=DETAIL, label="Sleeve groove")
+arc = [[round(r * math.sin(math.radians(a)), 5), round(r * math.cos(math.radians(a)), 5)]
+       for r, rng in [(0.0244, range(-72, 73, 8)), (0.0213, range(72, -73, -8))] for a in rng]
+add("sleeve-wear-plate", "structure", {"type": "extrude", "profile": arc, "height": 0.07, "axis": "x"},
+    (-0.135, H, 0), stage=4, look={"fill": "dark", "weight": 0.9, "alpha": 0.8}, label="Steel wear plate (overstrike)",
+    basis=NB)
+for k, x in enumerate([-0.075, -0.125]):
+    add("wear-plate-rivet-" + str(k), "detail", {"type": "sphere", "radius": 0.0022, "lat": 4, "lon": 8},
+        (x, H + 0.0244, 0), stage=5, look=DETAIL, label="Wear plate rivet")
 add("cable-anchor", "structure", {"type": "cylinder", "radius": 0.0075, "height": 0.022, "segments": 16},
     (-0.055, H, 0), ALONG_NEG_X, stage=3, look={"line": "dashed", "weight": 0.7, "alpha": 0.6},
     label="Cable anchor (inside neck)", basis=["cable"])
@@ -554,7 +569,7 @@ annotations = [
      "offset": [0, 0.002, 0]},
     {"id": "n-joint", "text": "Tri-lobe taper joint + latch", "part": "collar-a", "offset": [0, 0.002, 0]},
     {"id": "n-lever", "text": "Cam lever tensions the cable", "part": "cam-lever", "offset": [0, 0.002, 0]},
-    {"id": "n-grip", "text": "Anti-slip grip, choke-up zone", "part": "choke-up-zone", "offset": [0, 0.002, 0]},
+    {"id": "n-grip", "text": "Anti-slip grip, choke-up zone", "part": "grip-sleeve", "offset": [0, 0.002, 0]},
 ]
 
 scene = {
@@ -617,7 +632,7 @@ scene = {
 
 COLORS = [("red-band", "#c62828"), ("segment-1-tube", "#1c1e21"), ("segment-2-tube", "#1c1e21"),
           ("plug-", "#5a5e66"), ("collar-", "#8c9096"), ("latch-", "#8c9096"), ("neck-tube", "#8c9096"),
-          ("overstrike-sleeve", "#4b4f55"), ("head-bolster", "#4b4f55"), ("head-body", "#4b4f55"),
+          ("overstrike-sleeve", "#4b4f55"), ("sleeve-wear-plate", "#5c6068"), ("cross-pin", "#6a6e75"), ("head-bolster", "#4b4f55"), ("head-body", "#4b4f55"),
           ("face-b-pyramid", "#4b4f55"), ("face-a-cap", "#a9adb2"), ("eye-cap", "#6a6e75"),
           ("choke-up-zone", "#303236"), ("grip-sleeve", "#262626"), ("grip-ring", "#262626"),
           ("pommel", "#3a4a5a"), ("cam-", "#3a4a5a"), ("carbide-", "#6f6f73"), ("tungsten-core", "#9a9aa2"),

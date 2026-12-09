@@ -3,32 +3,32 @@
   "version": 2,
   "scene": "scene.json",
   "tier": "masterpiece",
-  "round": 5,
+  "round": 6,
   "step": "packet",
-  "active_seconds": 4028.5,
-  "critic_seconds": 849.9,
-  "last_step_at": 1796824688.662479,
+  "active_seconds": 4948.6,
+  "critic_seconds": 1101.9,
+  "last_step_at": 1796825860.629035,
   "limit_seconds": 7200,
   "max_rounds": 12,
-  "best_round": 3,
-  "no_gain": 1,
+  "best_round": 5,
+  "no_gain": 0,
   "status": "running",
   "changes": [
     {
-      "ledger": "D25",
-      "change": "cam lever is a long curved blade (1.2x pommel dia) flush in a slot along the top of pommel and grip, finger tab, cross pin and eccentric cam discs; stands 35 deg open when unlocked"
+      "ledger": "D29",
+      "change": "slim post meets only the tip button; Face B pyramid and its buttons stand clear"
     },
     {
-      "ledger": "D26",
-      "change": "dropped the red-band callout from the locked hero; grip callout anchored on the choke-up zone"
+      "ledger": "D30",
+      "change": "cam lever only 10 deg ajar when unlocked: stays inside the bundle outline"
     },
     {
-      "ledger": "D22",
-      "change": "carbide half-domes 8 mm seated on each facet and the tip; display cup meets the facets so the pyramid tip stays free"
+      "ledger": "D28",
+      "change": "grip callout anchored on the grip sleeve itself"
     },
     {
-      "ledger": "D9",
-      "change": "segment 1: 8-turn crossing carbon layup, ferrules at both ends, etched ID band"
+      "ledger": "D8",
+      "change": "eye cross-pin heads both sides of the boss, steel wear plate with rivets on the overstrike sleeve"
     }
   ],
   "history": [
@@ -307,17 +307,94 @@
         "assembly": "1->2 (noise: no defect added or fixed)"
       },
       "answer_sha256": "ad06d78daca78d33d6ab6b3eed858ec1687cf520b2e9a65c9205aaf3460926c0"
+    },
+    {
+      "round": 5,
+      "kept": true,
+      "baseline": false,
+      "minutes": 15.4,
+      "critic_minutes": 4.2,
+      "finish_cap": "finish not started (D29 major identity; D30 major silhouette; D3 major identity open)",
+      "medium": [],
+      "active_minutes": 67.1,
+      "scores": {
+        "silhouette": 2,
+        "proportions": 2,
+        "identity": 2,
+        "depth": 2,
+        "composition": 2,
+        "assembly": 2,
+        "motion": 2,
+        "density": 2,
+        "honesty": 3
+      },
+      "verdict": "good",
+      "against": 3,
+      "changes": [
+        {
+          "ledger": "D25",
+          "change": "cam lever is a long curved blade (1.2x pommel dia) flush in a slot along the top of pommel and grip, finger tab, cross pin and eccentric cam discs; stands 35 deg open when unlocked"
+        },
+        {
+          "ledger": "D26",
+          "change": "dropped the red-band callout from the locked hero; grip callout anchored on the choke-up zone"
+        },
+        {
+          "ledger": "D22",
+          "change": "carbide half-domes 8 mm seated on each facet and the tip; display cup meets the facets so the pyramid tip stays free"
+        },
+        {
+          "ledger": "D9",
+          "change": "segment 1: 8-turn crossing carbon layup, ferrules at both ends, etched ID band"
+        }
+      ],
+      "requests": [
+        "The folded bundle is not compact: in still-side and sheet-views SIDE the three tubes stack in a diagonal column off the left flank of the head, the lowest (grip",
+        "Face B, the hammer's signature second face, is sunk into the stand's cylindrical cup: in hero, still-front and view-head the pyramid and carbide buttons read on",
+        "In the folded pose the joint ends are open tri-lobe mouths with nothing joining them; the internal cable that holds the segments together when folded and pulls "
+      ],
+      "tie": false,
+      "hash_slip": false,
+      "improvements": [
+        "A shows a ribbed cam lever at the pommel in solid, still-front, view-head and view-pommel; in B the pommel is a plain flare with no lever visible anywhere.",
+        "B still-reduced-motion clips 'Red band = joint not se...' at the right frame edge and stacks six callouts on the right; A's callouts all sit inside the frame.",
+        "B hero (deployed, locked) still labels a seated collar 'Red band = joint not seated'; A drops that false callout."
+      ],
+      "regressions": [
+        "B view-joint/view-head: Face B pyramid and its button cluster stand clear above a low puck; A sinks Face B into a tall cylindrical cup so the buttons read as do",
+        "A still-front: the lever hangs down from the pommel to about y 475, below the bundle's outline; B's folded bundle outline is clean and compact.",
+        "B view-head and view-pommel show small link/ferrule pieces between adjacent fold ends (about x 290 y 420; x 750 y 390); A's fold ends are bare open tri-lobe mou"
+      ],
+      "ledger": [
+        "D25 regressed -> fixed",
+        "D26 regressed -> open",
+        "D2 open -> fixed",
+        "D18 open -> fixed"
+      ],
+      "added": [
+        "D27",
+        "D28",
+        "D29",
+        "D30",
+        "D31"
+      ],
+      "moved": {
+        "assembly": "1->2 (noise: no defect added or fixed)",
+        "honesty": "2->3"
+      },
+      "answer_sha256": "1dbca64e4d04444775ff281f4587d7ac9c6cfa6a50f841fd028ba81a3cec83f3"
     }
   ],
   "request": "The user's words (Hebrew, translated): Design a foldable / telescopic / modular 5 kg breaching sledgehammer for soldiers in war: breaking walls to pass between houses, and opening doors. Understand materials, joints and structure; keep the strike's shape and momentum; make it as comfortable as possible for the soldier. Then make a very high-level hologram to offer to companies.\nFollow-up answers: the whole hammer may weigh up to 6 kg; the target is blocks and concrete; the goal is comfortable carry and a relatively fast draw, however that is achieved; the first version cheap, the final one a premium product; every improvement is welcome as long as it doesn't hurt the main goal.\nLatest: \"I want you to make the hologram with the skill we downloaded; I want a hologram at the highest level.\"\n(The construct shows the premium design: built folded for carry, then it unfolds at two joints and a cam lever locks it.)",
-  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-05",
-  "packet_sha256": "e8a2e2910aa7f3e305927ade8d9a2ddbb45b2255815a3a8438b4a1a751a6ea1b",
+  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-06",
+  "packet_sha256": "299e1315e93a68606dffef2df66aaff38e6152ba3012ac724a0a239112fec5e0",
   "answered": [
     "1:8c3474ccea78ea631795a366685c2c0c3f641e0c99f91cb5f0f779ded5aa40ef",
     "2:ea97e3b7b7bc881ecbcfc299bfbdfabef4c4a0069cf3d3d6320554d0068a12af",
     "3:98dc4871550b80fa24752f63eea800612ba8297c0a6d7618a12517f2c7f9cf0a",
-    "4:808e4c71074b6df7a55e3df0709138cc36c1a5ae6ef557f0a7e683528e3f5b7b"
+    "4:808e4c71074b6df7a55e3df0709138cc36c1a5ae6ef557f0a7e683528e3f5b7b",
+    "5:e8a2e2910aa7f3e305927ade8d9a2ddbb45b2255815a3a8438b4a1a751a6ea1b"
   ],
-  "round_started_active": 3106.6,
-  "packet_at": 1796824688.662479
+  "round_started_active": 4028.5,
+  "packet_at": 1796825860.629035
 }

@@ -43,3 +43,14 @@ Worse than the best: In view-open and hero, A's head stands both above and below
 Ledger: no status changed
 Asks about the medium (not worked on): none
 Would a 4-round finish cap stop here? finish not started (D25 major identity; D3 major identity; D21 major proportions open) (log only)
+
+## Round 05 · kept (won against round 3) · 15.4 min · 67.1 min active · critic 4.2 min
+Scores: silhouette 2, proportions 2, identity 2, depth 2, composition 2, assembly 2 (1->2 (noise: no defect added or fixed)), motion 2, density 2, honesty 3 (2->3)
+Verdict: good
+Changed: [D25] cam lever is a long curved blade (1.2x pommel dia) flush in a slot along the top of pommel and grip, finger tab, cross pin and eccentric cam discs; stands 35 deg open when unlocked; [D26] dropped the red-band callout from the locked hero; grip callout anchored on the choke-up zone; [D22] carbide half-domes 8 mm seated on each facet and the tip; display cup meets the facets so the pyramid tip stays free; [D9] segment 1: 8-turn crossing carbon layup, ferrules at both ends, etched ID band
+Critic asks: The folded bundle is not compact: in still-side and sheet-views SIDE the three tubes stack in a diagonal column off the left flank of the head, the lowest (grip | Face B, the hammer's signature second face, is sunk into the stand's cylindrical cup: in hero, still-front and view-head the pyramid and carbide buttons read on | In the folded pose the joint ends are open tri-lobe mouths with nothing joining them; the internal cable that holds the segments together when folded and pulls 
+Better than the best: A shows a ribbed cam lever at the pommel in solid, still-front, view-head and view-pommel; in B the pommel is a plain flare with no lever visible anywhere. | B still-reduced-motion clips 'Red band = joint not se...' at the right frame edge and stacks six callouts on the right; A's callouts all sit inside the frame. | B hero (deployed, locked) still labels a seated collar 'Red band = joint not seated'; A drops that false callout.
+Worse than the best: B view-joint/view-head: Face B pyramid and its button cluster stand clear above a low puck; A sinks Face B into a tall cylindrical cup so the buttons read as do | A still-front: the lever hangs down from the pommel to about y 475, below the bundle's outline; B's folded bundle outline is clean and compact. | B view-head and view-pommel show small link/ferrule pieces between adjacent fold ends (about x 290 y 420; x 750 y 390); A's fold ends are bare open tri-lobe mou
+Ledger: D25 regressed -> fixed; D26 regressed -> open; D2 open -> fixed; D18 open -> fixed; new D27, D28, D29, D30, D31
+Asks about the medium (not worked on): none
+Would a 4-round finish cap stop here? finish not started (D29 major identity; D30 major silhouette; D3 major identity open) (log only)
