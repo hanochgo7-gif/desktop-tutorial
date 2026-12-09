@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Heebo;font-weight:400;src:url(fonts/heebo-400-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400;src:url(fonts/heebo-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215}
+@font-face{font-family:Heebo;font-weight:500;src:url(fonts/heebo-500-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:500;src:url(fonts/heebo-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215}
+@font-face{font-family:Heebo;font-weight:700;src:url(fonts/heebo-700-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:700;src:url(fonts/heebo-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0c0e11;font-family:Heebo,'DejaVu Sans',sans-serif;color:#e9ecef}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 65% at 50% 46%,#262a30 0%,#16191d 55%,#0a0b0d 100%)}
+#grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#9aa4b1 1px,transparent 1px),linear-gradient(90deg,#9aa4b1 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 60% 55% at 50% 50%,#000 30%,transparent 80%)}
+canvas{position:absolute;inset:0}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 80% at 50% 50%,transparent 60%,rgba(0,0,0,.55) 100%)}
+svg#lines{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.co{position:absolute;padding:8px 14px 9px;background:rgba(14,16,19,.86);border:1px solid rgba(255,140,40,.35);border-top:3px solid #ff7a1a;border-radius:4px;white-space:nowrap;text-align:right}
+.co b{display:block;font-size:24px;font-weight:700;color:#fff;line-height:1.2}
+.co span{display:block;font-size:18px;color:#b9c0c8;line-height:1.3;margin-top:2px}
+#hdr{position:absolute;top:44px;right:56px;text-align:right}
+#hdr .k{font:500 18px Heebo;letter-spacing:.18em;color:#ff8a2a}
+#hdr .n{font:700 64px/1 Heebo;color:#ff7a1a;display:inline-block;margin-left:18px;vertical-align:middle}
+#hdr .t{font:700 40px/1.15 Heebo;display:inline-block;vertical-align:middle;max-width:900px}
+#prog{display:flex;gap:6px;margin-top:14px;justify-content:flex-start}
+#prog i{display:block;width:44px;height:4px;background:#3a3f46;border-radius:2px}
+#prog i.on{background:#ff7a1a}
+#prog i.done{background:#8a5a33}
+#cap{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);width:1500px;text-align:center}
+#cap .box{display:inline-block;background:rgba(10,12,15,.80);border-right:5px solid #ff7a1a;border-radius:4px;padding:16px 34px 18px;max-width:1500px}
+#cap .m{font:700 40px/1.3 Heebo;color:#fff}
+#cap .s{font:400 27px/1.4 Heebo;color:#c3c9d0;margin-top:6px}
+#stat{position:absolute;top:44px;left:52px;width:430px;background:rgba(12,14,17,.82);border:1px solid #2c3138;border-radius:6px;padding:16px 20px 14px;direction:rtl}
+#stat h4{margin:0 0 10px;font:500 17px Heebo;letter-spacing:.12em;color:#8d96a1}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #262b31}
+.row .l{font:500 21px Heebo;color:#dfe3e7}
+.badge{font:500 18px Heebo;padding:3px 11px;border-radius:3px;white-space:nowrap}
+.g{background:rgba(46,170,90,.20);color:#6fe39b;border:1px solid rgba(70,200,110,.5)}
+.r{background:rgba(220,50,50,.18);color:#ff8080;border:1px solid rgba(240,80,80,.5)}
+.a{background:rgba(240,160,30,.18);color:#ffc35c;border:1px solid rgba(240,170,40,.5)}
+.n0{background:rgba(120,130,140,.18);color:#aab2bb;border:1px solid rgba(140,150,160,.4)}
+#gauge{margin-top:10px}
+#gauge .lb{display:flex;justify-content:space-between;font:500 19px Heebo;color:#dfe3e7}
+#gauge .val{font:700 26px Heebo;color:#ffb21a;direction:ltr}
+#gauge .bar{height:10px;background:#252a30;border-radius:5px;margin-top:6px;overflow:hidden;direction:ltr}
+#gauge .fill{height:100%;background:linear-gradient(90deg,#ff7a1a,#ffd04a);width:0}
+#xs{position:absolute;top:300px;right:70px;width:360px;text-align:center}
+#xs .ttl{font:700 24px Heebo;margin-bottom:6px}
+#xs .sub{font:400 19px/1.35 Heebo;color:#b9c0c8;margin-top:6px}
+#loads{position:absolute;top:170px;right:60px;width:660px}
+.ld{background:rgba(12,14,17,.86);border:1px solid #2c3138;border-right:4px solid #3a3f46;border-radius:4px;padding:10px 16px;margin-bottom:10px}
+.ld.on{border-right-color:#ff7a1a;background:rgba(40,26,14,.9)}
+.ld b{font:700 23px Heebo;color:#fff}
+.ld span{display:block;font:400 19px/1.35 Heebo;color:#c3c9d0;margin-top:2px}
+.ld em{font-style:normal;color:#ffb21a;font-weight:500}
+#click{position:absolute;pointer-events:none}
+#click .ring{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border:3px solid #ffd04a;border-radius:50%}
+#click .tx{position:absolute;left:30px;top:-70px;font:700 34px Heebo;color:#ffd04a;white-space:nowrap;text-shadow:0 2px 8px #000}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:90px;pointer-events:none}
+#title .a{font:500 22px Heebo;letter-spacing:.35em;color:#ff8a2a}
+#title .b{font:700 96px/1.05 Heebo;margin:10px 0 8px}
+#title .c{font:400 32px Heebo;color:#c3c9d0}
+#sum{position:absolute;top:200px;right:70px;width:780px}
+#sum .it{display:flex;gap:16px;align-items:baseline;background:rgba(12,14,17,.86);border:1px solid #2c3138;border-radius:4px;padding:12px 18px;margin-bottom:10px}
+#sum .k{font:700 26px Heebo;color:#ff7a1a;min-width:150px}
+#sum .v{font:400 23px/1.35 Heebo;color:#e3e7eb}
+#foot{position:absolute;bottom:14px;left:52px;font:400 15px Heebo;color:#6f7782}
+</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="bg"></div><div id="grid"></div>
+<div id="vig"></div>
+<svg id="lines"></svg>
+<div id="labels"></div>
+<div id="hdr"><div class="k">P-5 · מערכת נעילה</div><div style="margin-top:8px"><span class="n" id="hn">01</span><span class="t" id="ht"></span></div><div id="prog"></div></div>
+<div id="stat"><h4>מצב המערכת</h4>
+ <div class="row"><span class="l">מפרק A</span><span class="badge" id="sA"></span></div>
+ <div class="row"><span class="l">מפרק B</span><span class="badge" id="sB"></span></div>
+ <div class="row"><span class="l">וו העגלה</span><span class="badge" id="sH"></span></div>
+ <div class="row"><span class="l">ידית נעילה (Cam)</span><span class="badge" id="sL"></span></div>
+ <div id="gauge"><div class="lb"><span>מתיחת הכבל</span><span class="val" id="gv"></span></div><div class="bar"><div class="fill" id="gf"></div></div></div>
+</div>
+<div id="xs"><div class="ttl">חתך רוחב במפרק</div><svg id="xsvg" width="300" height="300" viewBox="-150 -150 300 300"></svg><div class="sub">3 אונות בתוך שקע תואם:<br>הסיבוב חסום מכנית, ויש רק מצב הרכבה אחד</div></div>
+<div id="loads"></div>
+<div id="sum"></div>
+<div id="click"><div class="ring"></div><div class="tx">קליק</div></div>
+<div id="title"><div class="a">P-5 · הדמיה הנדסית</div><div class="b">מערכת הנעילה</div><div class="c">מה ננעל, מתי, איפה, ואיך פותחים</div></div>
+<div id="cap"><div class="box"><div class="m" id="cm"></div><div class="s" id="cs"></div></div></div>
+<div id="foot">הדמיה ממוחשבת של התכן המוצע: חתך הנדסי בהילוך איטי. המידות והכוחות הם הערכות תכנון.</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from './three/examples/jsm/environments/RoomEnvironment.js';
+
+const W=1920,H=1080;
+const X_A=-0.25, X_B=-0.55, X_END=-0.845, FOLD_Z=0.064, FOLD_Y=0.044, PULL=0.045;
+const R_NECK=0.0155, R_SEG=0.0165, R_COL=0.0212, R_GRIP=0.0195;
+const PLUG_L=0.032;
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.localClippingEnabled=true;
+document.body.insertBefore(renderer.domElement,document.getElementById('vig'));
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=0.85;
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-1,2,2.2);scene.add(key);
+const rim=new THREE.DirectionalLight(0x9fc4ff,1.4);rim.position.set(1.5,1,-2);scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffe2c4,0.5);fill.position.set(0.5,-1,1);scene.add(fill);
+const camera=new THREE.PerspectiveCamera(30,W/H,0.004,20);
+
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const sm=(a,b,t)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
+function track(t,k){if(t<=k[0][0])return k[0][1];for(let i=0;i<k.length-1;i++){const[t0,v0]=k[i],[t1,v1]=k[i+1];if(t<=t1){return v0+(v1-v0)*ease((t-t0)/(t1-t0))}}return k[k.length-1][1]}
+function latheX(pts,seg=64){const g=new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);g.rotateZ(-Math.PI/2);return g}
+// lathe maps profile y -> x after rotateZ(-90): x'=y, y'=-x. Good.
+const cutPlane=new THREE.Plane(new THREE.Vector3(0,0,-1),1);
+const shellMats=[];
+function shell(m){m.side=THREE.DoubleSide;m.transparent=true;m.clippingPlanes=[cutPlane];shellMats.push(m);return m}
+
+// carbon twill texture
+function carbonTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#16171a';x.fillRect(0,0,256,256);
+ const n=16,s=256/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const on=((i+j)>>1)%2===0;const gr=x.createLinearGradient(i*s,j*s,on?(i+1)*s:i*s,on?j*s:(j+1)*s);gr.addColorStop(0,on?'#2b2e33':'#1d1f23');gr.addColorStop(.5,on?'#3a3e44':'#26292e');gr.addColorStop(1,on?'#24262a':'#1a1c1f');x.fillStyle=gr;x.fillRect(i*s+.5,j*s+.5,s-1,s-1)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(10,3);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const CARBON=carbonTex();
+
+// materials
+const M={
+ head:new THREE.MeshPhysicalMaterial({color:0x4f555c,metalness:1,roughness:.38}),
+ face:new THREE.MeshPhysicalMaterial({color:0x9ea4aa,metalness:1,roughness:.22}),
+ carbide:new THREE.MeshPhysicalMaterial({color:0x6c7178,metalness:.9,roughness:.3}),
+ polymer:new THREE.MeshPhysicalMaterial({color:0x17181a,metalness:0,roughness:.7}),
+ ti:shell(new THREE.MeshPhysicalMaterial({color:0x8d9196,metalness:1,roughness:.36})),
+ carbon1:shell(new THREE.MeshPhysicalMaterial({map:CARBON,color:0xffffff,metalness:.25,roughness:.32,clearcoat:1,clearcoatRoughness:.12})),
+ carbon2:shell(new THREE.MeshPhysicalMaterial({map:CARBON,color:0xffffff,metalness:.25,roughness:.32,clearcoat:1,clearcoatRoughness:.12})),
+ rubber:shell(new THREE.MeshPhysicalMaterial({color:0x1d1e21,metalness:0,roughness:.88})),
+ collarA:shell(new THREE.MeshPhysicalMaterial({color:0x3d4249,metalness:.85,roughness:.42,emissive:0xff7a1a,emissiveIntensity:0})),
+ collarB:shell(new THREE.MeshPhysicalMaterial({color:0x3d4249,metalness:.85,roughness:.42,emissive:0xff7a1a,emissiveIntensity:0})),
+ cap:shell(new THREE.MeshPhysicalMaterial({color:0x3d4249,metalness:.85,roughness:.42})),
+ plug:new THREE.MeshPhysicalMaterial({color:0xb9bdc2,metalness:1,roughness:.25,emissive:0xff7a1a,emissiveIntensity:0}),
+ shoulder:new THREE.MeshPhysicalMaterial({color:0x9da2a8,metalness:1,roughness:.3,emissive:0xff7a1a,emissiveIntensity:0}),
+ red:new THREE.MeshPhysicalMaterial({color:0xe2262b,metalness:.1,roughness:.4,emissive:0xff1010,emissiveIntensity:.35}),
+ orange:new THREE.MeshPhysicalMaterial({color:0xff6a12,metalness:.2,roughness:.38,clearcoat:.6,emissive:0xff5500,emissiveIntensity:.05}),
+ pawl:new THREE.MeshPhysicalMaterial({color:0xc8ccd1,metalness:1,roughness:.28,emissive:0xff7a1a,emissiveIntensity:0}),
+ cable:new THREE.MeshPhysicalMaterial({color:0xffb21a,metalness:.7,roughness:.3,emissive:0xff9a00,emissiveIntensity:.25}),
+ spring:new THREE.MeshPhysicalMaterial({color:0x6fb6ff,metalness:.8,roughness:.3,emissive:0x2a7cff,emissiveIntensity:.15}),
+ steel:new THREE.MeshPhysicalMaterial({color:0xaeb3b9,metalness:1,roughness:.3}),
+ belle:new THREE.MeshPhysicalMaterial({color:0x7ed3a0,metalness:.8,roughness:.32,emissive:0x2fa864,emissiveIntensity:.1,side:THREE.DoubleSide}),
+ dark:new THREE.MeshPhysicalMaterial({color:0x2a2e33,metalness:.8,roughness:.45}),
+};
+M.carbon1.color.set(0xffffff);
+function mesh(g,m,parent){const o=new THREE.Mesh(g,m);parent&&parent.add(o);return o}
+
+// tri-lobe surface along x. rFn(u,th) returns radius. u in [0,1]
+function triLobe(x0,x1,rFn,nx=48,nt=96,caps=true){
+ const pos=[],idx=[];
+ for(let i=0;i<=nx;i++){const u=i/nx,x=x0+(x1-x0)*u;for(let j=0;j<=nt;j++){const th=j/nt*Math.PI*2;const r=rFn(u,th);pos.push(x,r*Math.cos(th),r*Math.sin(th))}}
+ const row=nt+1;for(let i=0;i<nx;i++)for(let j=0;j<nt;j++){const a=i*row+j,b=a+row;idx.push(a,a+1,b,b,a+1,b+1)}
+ if(caps){for(const [i,x,f] of [[0,x0,1],[nx,x1,0]]){const c=pos.length/3;pos.push(x,0,0);for(let j=0;j<nt;j++){const a=i*row+j;f?idx.push(c,a,a+1):idx.push(c,a+1,a)}}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+const AMP=0.0024;
+const plugBase=u=>0.0128-0.0016*u;
+function plugR(u,th){const x=u*PLUG_L;let r=plugBase(u)+AMP*Math.cos(3*th);
+ if(x>0.027)r-=(x-0.027)*0.55; // nose chamfer
+ const gc=0.012,gw=0.0022;const d=Math.abs(x-gc);if(d<gw)r-=0.0012*(1-sm(0.55*gw,gw,d)); // latch groove
+ return r}
+function sockR(u,th){return plugBase(clamp(u*0.036/PLUG_L))+AMP*Math.cos(3*th)+0.0004}
+function annulus(x,outerR,innerFn,nt=96){ // ring in YZ plane at x, inner boundary defined by function of th
+ const pos=[],idx=[];for(let j=0;j<=nt;j++){const th=j/nt*Math.PI*2;const ri=innerFn(th);pos.push(x,ri*Math.cos(th),ri*Math.sin(th),x,outerR*Math.cos(th),outerR*Math.sin(th))}
+ for(let j=0;j<nt;j++){const a=2*j;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+
+// collar (socket) at joint X, mouth facing -x
+function buildCollar(X,mat,parent){
+ const grp=new THREE.Group();parent.add(grp);
+ mesh(latheX([[0.0172,X],[0.0172,X-0.007],[0.0196,X-0.007],[R_COL,X-0.0045],[R_COL,X+0.0335],[0.0196,X+0.036],[0.0163,X+0.036]],96),mat,grp);
+ mesh(annulus(X,0.0172,th=>sockR(0,th)),mat,grp);
+ mesh(triLobe(X,X+0.036,(u,th)=>sockR(u,th),24,96,false),mat,grp);
+ mesh(annulus(X+0.036,0.0163,th=>sockR(1,th)),mat,grp);
+ // pawl slot boss on top
+ const boss=mesh(new THREE.BoxGeometry(0.03,0.004,0.012),mat,grp);boss.position.set(X+0.019,R_COL+0.0005,0);
+ // pawl
+ const piv=new THREE.Group();piv.position.set(X+0.020,R_COL+0.0035,0);grp.add(piv);
+ const arm=mesh(new THREE.BoxGeometry(0.026,0.0024,0.0055),M.pawl,piv);arm.position.set(0.001,0,0);
+ const tooth=mesh(new THREE.BoxGeometry(0.0034,0.0098,0.0055),M.pawl,piv);tooth.position.set(-0.008,-0.0055,0);
+ const btn=mesh(new THREE.CylinderGeometry(0.0034,0.0034,0.0045,32),M.orange,piv);btn.position.set(0.0105,0.0032,0);
+ const pin=mesh(new THREE.CylinderGeometry(0.0012,0.0012,0.008,16).rotateX(Math.PI/2),M.steel,piv);
+ return {grp,piv};
+}
+// plug at joint X (protrudes +x from X), shoulder ring behind it with red band
+function buildPlug(X,parent){
+ const g=new THREE.Group();parent.add(g);
+ mesh(triLobe(X,X+PLUG_L,plugR,64,96,true),M.plug,g);
+ mesh(latheX([[0.006,X-0.009],[0.0166,X-0.009],[0.0168,X-0.0075],[0.0168,X-0.0005],[0.0150,X],[0.006,X]],96),M.shoulder,g);
+ const band=mesh(latheX([[0.01695,X-0.0068],[0.01695,X-0.0022]],96),M.red,g);
+ return {g,band};
+}
+
+// ---------- build hammer ----------
+const root=new THREE.Group();scene.add(root);
+// head (axis y)
+const head=new THREE.Group();root.add(head);
+mesh(new THREE.LatheGeometry([[0,-0.0875],[0.026,-0.0875],[0.031,-0.083],[0.0325,-0.076],[0.0325,0.076],[0.031,0.083],[0.026,0.0875],[0,0.0875]].map(p=>new THREE.Vector2(p[0],p[1])),96),M.head,head);
+mesh(new THREE.CylinderGeometry(0.0262,0.0262,0.002,96),M.face,head).position.y=0.0885;
+mesh(new THREE.CylinderGeometry(0.0262,0.0262,0.002,96),M.face,head).position.y=-0.0885;
+for(let i=0;i<7;i++){const a=i/6*Math.PI*2,r=i?0.0135:0;const b=mesh(new THREE.SphereGeometry(0.0042,24,12,0,Math.PI*2,0,Math.PI/2),M.carbide,head);b.position.set(r*Math.cos(a),0.0895,r*Math.sin(a))}
+for(const y of [-0.045,0.045]){mesh(new THREE.TorusGeometry(0.0327,0.0012,8,96).rotateX(Math.PI/2),M.dark,head).position.y=y}
+// neck (fixed)
+const neck=new THREE.Group();root.add(neck);
+mesh(latheX([[0.022,-0.056],[0.0225,-0.03],[0.017,-0.022],[0.006,-0.022]],96),M.polymer,neck); // bolster
+mesh(latheX([[0.0138,-0.035],[R_NECK,-0.035],[R_NECK,X_A+0.0365],[0.0138,X_A+0.0365]],64),M.ti,neck);
+const anchor=mesh(new THREE.CylinderGeometry(0.0045,0.0045,0.014,24).rotateZ(Math.PI/2),M.steel,neck);anchor.position.x=-0.058;
+const colA=buildCollar(X_A,M.collarA,neck);
+
+// seg1 (fold about joint A)
+const pivA=new THREE.Vector3(X_A-0.010,0,FOLD_Z/2);
+const gA=new THREE.Group();gA.position.copy(pivA);root.add(gA);
+const seg1=new THREE.Group();gA.add(seg1);
+const plugA=buildPlug(X_A,seg1);
+mesh(latheX([[0.0145,X_B+0.03],[R_SEG,X_B+0.03],[R_SEG,X_A-0.009],[0.0145,X_A-0.009]],64),M.carbon1,seg1);
+const colB=buildCollar(X_B,M.collarB,seg1);
+
+// seg2 (fold about joint B)
+const pivB=new THREE.Vector3(X_B-0.010,-FOLD_Y/2,0);
+const gB=new THREE.Group();gB.position.copy(pivB);seg1.add(gB);
+const seg2=new THREE.Group();gB.add(seg2);
+const plugB=buildPlug(X_B,seg2);
+mesh(latheX([[0.0145,X_END+0.008],[R_SEG,X_END+0.008],[R_SEG,X_B-0.009],[0.0145,X_B-0.009]],64),M.carbon2,seg2);
+{ // rubber overmold with ribs
+ const pts=[[R_SEG,X_B-0.038]];const x0=X_B-0.040,x1=X_END+0.016;const n=220;
+ for(let i=0;i<=n;i++){const u=i/n,x=x0+(x1-x0)*u;let r=R_GRIP+0.0009*Math.sin(u*Math.PI*44)*sm(0,0.04,u)*sm(0,0.04,1-u);r-=0.003*(1-sm(0,0.03,u));pts.push([r,x])}
+ pts.push([R_SEG,X_END+0.014]);
+ mesh(latheX(pts,96),M.rubber,seg2);
+}
+mesh(latheX([[0.0,X_END-0.004],[0.019,X_END-0.004],[0.0212,X_END-0.001],[0.0212,X_END+0.014],[0.0165,X_END+0.016],[0.012,X_END+0.016],[0.012,X_END+0.012],[0.0,X_END+0.012]],96),M.cap,seg2);
+// lever brackets
+for(const z of [-0.0085,0.0085]){const b=mesh(new THREE.BoxGeometry(0.014,0.012,0.0022),M.dark,seg2);b.position.set(X_END+0.005,R_GRIP+0.004,z)}
+// cam lever
+const levPiv=new THREE.Group();levPiv.position.set(X_END+0.005,R_GRIP+0.0065,0);seg2.add(levPiv);
+{const s=new THREE.Shape();s.moveTo(-0.006,-0.0045);s.lineTo(0.014,-0.0035);s.quadraticCurveTo(0.06,-0.0012,0.104,-0.0012);s.lineTo(0.116,0.003);s.lineTo(0.118,0.0095);s.lineTo(0.111,0.0102);s.lineTo(0.104,0.0042);s.quadraticCurveTo(0.06,0.0042,0.014,0.0048);s.lineTo(-0.004,0.0055);s.absarc(-0.002,0,0.0062,Math.PI*0.55,Math.PI*1.45,false);
+ const g=new THREE.ExtrudeGeometry(s,{depth:0.0136,bevelEnabled:true,bevelSize:0.0008,bevelThickness:0.0008,bevelSegments:3,curveSegments:24});g.translate(0,0,-0.0068);mesh(g,M.orange,levPiv);
+ mesh(new THREE.CylinderGeometry(0.0016,0.0016,0.02,16).rotateX(Math.PI/2),M.steel,levPiv);}
+const ecc=new THREE.Group();levPiv.add(ecc); // eccentric pin
+ecc.position.set(-0.0035,-0.0055,0);
+mesh(new THREE.CylinderGeometry(0.0013,0.0013,0.016,12).rotateX(Math.PI/2),M.steel,ecc);
+const link=mesh(new THREE.CylinderGeometry(0.0011,0.0011,1,12),M.steel,seg2);
+// internals in grip
+const belle=[];for(let i=0;i<6;i++){const g=latheX([[0.0042,-0.001],[0.0105,0.001]],48);const m=mesh(g,M.belle,seg2);belle.push(m)}
+const dbar=mesh(new THREE.CylinderGeometry(0.0024,0.0024,1,16).rotateZ(Math.PI/2),M.steel,seg2);
+const dhead=mesh(new THREE.CylinderGeometry(0.0095,0.0095,0.003,32).rotateZ(Math.PI/2),M.steel,seg2);
+const hookPiv=new THREE.Group();seg2.add(hookPiv);
+{const s=new THREE.Shape();s.moveTo(0,-0.002);s.lineTo(0.016,-0.002);s.lineTo(0.016,-0.0085);s.lineTo(0.0125,-0.0085);s.lineTo(0.0125,0.0015);s.lineTo(0,0.0015);
+ const g=new THREE.ExtrudeGeometry(s,{depth:0.004,bevelEnabled:false});g.translate(0,0,-0.002);mesh(g,M.pawl,hookPiv);}
+const carriage=new THREE.Group();seg2.add(carriage);
+mesh(latheX([[0.004,-0.009],[0.0046,-0.009],[0.0046,-0.0035],[0.0035,-0.003],[0.0035,-0.0015],[0.0108,-0.0015],[0.0112,0.0],[0.0112,0.011],[0.0105,0.0125],[0.003,0.0125]],48),M.steel,carriage);
+mesh(new THREE.CylinderGeometry(0.0145,0.0145,0.004,40).rotateZ(Math.PI/2),M.dark,seg2).position.x=X_END+0.262; // bulkhead
+let springMesh=null,cableMesh=null;
+
+// ---------- cross-section svg ----------
+{const sv=document.getElementById('xsvg');const S=8500;let p='',q='';
+ for(let j=0;j<=180;j++){const th=j/180*Math.PI*2;const r=(0.0128+AMP*Math.cos(3*th))*S;const r2=r+4;p+=(j?'L':'M')+(r*Math.sin(th)).toFixed(1)+' '+(-r*Math.cos(th)).toFixed(1);q+=(j?'L':'M')+(r2*Math.sin(th)).toFixed(1)+' '+(-r2*Math.cos(th)).toFixed(1)}
+ sv.innerHTML=`<defs><pattern id="hx" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#3d4249"/><line x1="0" y1="0" x2="0" y2="8" stroke="#5a616a" stroke-width="2"/></pattern></defs>
+ <circle r="${(R_COL*S).toFixed(1)}" fill="url(#hx)" stroke="#8d96a1" stroke-width="2"/><path d="${q}Z" fill="#111317"/><path id="xplug" d="${p}Z" fill="#b9bdc2" stroke="#fff" stroke-width="1.5"/><circle r="${(0.0025*S).toFixed(1)}" fill="#ffb21a"/>
+ <g id="xarr" fill="none" stroke="#ff5a5a" stroke-width="4"><path d="M 60 -95 A 112 112 0 0 1 100 -50"/><path d="M 100 -50 l -2 -16 M 100 -50 l -15 -4"/></g><g id="xx" stroke="#ff5a5a" stroke-width="7" stroke-linecap="round"><line x1="110" y1="-115" x2="132" y2="-93"/><line x1="132" y1="-115" x2="110" y2="-93"/></g>
+ <text x="0" y="140" fill="#ffb21a" font-size="16" text-anchor="middle" font-family="Heebo">כבל במרכז</text>`;}
+
+// ---------- timeline ----------
+const T_END=132;
+const K={
+ foldA:[[0,1],[17,1],[22.5,0],[118.5,0],[122,1]],
+ foldB:[[0,1],[23,1],[28.5,0],[111.5,0],[115,1]],
+ pullA:[[0,1],[49.5,1],[54.5,0],[116,0],[118,1]],
+ pullB:[[0,1],[35,1],[42,0],[105.5,0],[109,1]],
+ btnA:[[0,0],[115,0],[116,1],[117.8,1],[118.4,0]],
+ btnB:[[0,0],[104,0],[105,1],[108.6,1],[109.4,0]],
+ lever:[[0,1],[64,1],[71,0],[97,0],[100,1]],
+ hook:[[0,0],[61,0],[63,1],[99.5,1],[101,0]],
+ xray:[[0,0],[8,0],[10.5,1],[30.5,1],[32,0],[77,0],[78.5,1],[95,1],[96.5,0],[109.5,0],[111,1],[122,1],[124.5,0]],
+ cut:[[0,0],[31,0],[33,1],[77,1],[78.5,0],[95.5,0],[97,1],[109.5,1],[111,0]],
+ title:[[0,1],[6,1],[7.5,0]],
+};
+const CH=[[0,'מצב נשיאה'],[16,'פריסה'],[30,'מפרק B: הכנסה ונעילה'],[47,'מפרק A'],[57,'ידית הנעילה: דריכת הכבל'],[77,'מה מחזיק מה'],[95,'פתיחה וקיפול'],[122,'סיכום']];
+const CAP=[
+ [0,8,'',''],
+ [8,16,'בתוך הידית עובר כבל פלדה רציף','הכבל מעוגן בצוואר, ובקצהו השני מחובר לעגלה שקפיץ דוחף לעבר הקת. גם במצב מקופל הוא קושר את כל החלקים: שום חלק לא משתחרר.'],
+ [16,23,'פריסה: מניפים את מקטע 1 לקו אחד עם הצוואר','הכבל נשאר מתוח לאורך כל התנועה ומנחה את המקטע למקומו'],
+ [23,30,'ואחריו את מקטע האחיזה','שלושת המקטעים בקו ישר, אבל התקעים עדיין כ-4.5 ס״מ מחוץ לשקעים'],
+ [30,35,'מפרק B בחתך','שקע (שרוול אלומיניום 7075) בצד אחד, תקע טיטניום בצד השני'],
+ [35,40,'הקפיץ מותח את הכבל, והכבל גורר את התקע פנימה','תנועה צירית ישרה בלבד: אין סיבוב, אין הברגה ואין כידון'],
+ [40,44,'שלוש אונות וחרוט: אפשרות הרכבה אחת בלבד','האונות חוסמות סיבוב, והחרוט ממרכז את התקע ומבטל מרווח רדיאלי'],
+ [44,47,'"קליק": התפס הקפיצי נופל לחריץ','הפס האדום נבלע בשרוול. זה האישור החזותי שהמפרק נעול'],
+ [47,57,'אותו תהליך במפרק A','שני המפרקים נעולים מכנית והתפס מונע שליפה. עדיין נותר חופש צירי זעיר'],
+ [57,61,'ידית הנעילה (Cam) בקת: פתוחה','בשלב הזה הכבל מתוח רק בכוח הקפיץ, כ-80 N'],
+ [61,64,'הוו נתפס בעגלת הכבל','זה קורה רק כששני התקעים יושבים עד הסוף. נעילה הדדית: אם מפרק לא יושב, הידית לא נסגרת'],
+ [64,71,'סוגרים את הידית','מוט המשיכה מושך את הכבל 3 מ״מ, ערמת דיסקיות הבלוויל נדחסת והמתיחה עולה ל-4 kN'],
+ [71,77,'נעילה מעבר לנקודה המתה (over-centre)','מכות ורעידות רק דוחפות את הידית חזק יותר למצב סגור. המפרקים דחוסים, אפס חופש'],
+ [77,95,'מה מחזיק מה','כל עומס עובר דרך רכיב אחר, ואין רכיב יחיד שנושא הכול'],
+ [95,101,'פתיחה, שלב 1: מרימים את לשונית הידית','המתיחה משתחררת (מ-4 kN ל-80 N) והוו משתחרר מהעגלה'],
+ [101,105.5,'שלב 2: לוחצים על לחצן התפס','השן יוצאת מהחריץ והתקע משתחרר צירית'],
+ [105.5,111,'שלב 3: מושכים 4.5 ס״מ החוצה','כנגד כוח הקפיץ. הפס האדום מופיע, כלומר המפרק פתוח'],
+ [111,115,'שלב 4: מקפלים לצד המקטע','הכבל נשאר מחובר ויוצר לולאה במפרק'],
+ [115,122,'חוזרים על שלבים 2 עד 4 במפרק A','קיפול מלא: כ-6 שניות. פריסה מלאה: כ-2 שניות'],
+ [122,133,'אין שום נעילה בסיבוב','כל החיבורים הם בדחיפה צירית. הכבל מושך ודורך, התקע נושא, התפס נועל והידית מאפסת את החופש'],
+];
+const LOADS=[
+ [79,'פיתול','הראש מסתובב סביב הידית במכה לא מרכזית','<em>נושא:</em> שלוש האונות של התקע בתוך השקע'],
+ [82,'כיפוף','מומנט הכיפוף ברגע הפגיעה','<em>נושא:</em> חפיפה חרוטית של 32 מ״מ בתוך שרוול 7075'],
+ [85,'משיכה החוצה','כוח צנטריפוגלי בתנופה, עד כ-2 kN','<em>נושא:</em> הכבל הדרוך ל-4 kN, והתפסים כגיבוי'],
+ [88,'לחיצה צירית','המכה עצמה דוחפת את המקטעים זה לתוך זה','<em>נושא:</em> כתף התקע, שנשענת על פני השרוול'],
+ [91,'חופש ורעידות','מרווחים שגורמים לנקישות ולאובדן אנרגיה','<em>מבטל:</em> הדריכה המוקדמת של הכבל, אפס מרווח'],
+];
+const SUM=[['כבל + קפיץ','מחזיקים את החלקים יחד ומושכים כל תקע לשקע שלו'],['תקע 3 אונות','נושא פיתול, כיפוף ולחיצה ומכוון את ההרכבה'],['תפס קפיצי','נעילה מכנית נגד שליפה, עם "קליק" ופס אדום'],['ידית Cam','דורכת את הכבל ל-4 kN: אפס חופש, נעולה מעבר לנקודה המתה'],['פתיחה','ידית ← לחצן ← משיכה ← קיפול']];
+document.getElementById('sum').innerHTML=SUM.map(s=>`<div class="it"><span class="k">${s[0]}</span><span class="v">${s[1]}</span></div>`).join('');
+document.getElementById('loads').innerHTML=LOADS.map((l,i)=>`<div class="ld" id="ld${i}"><b>${l[1]}</b> · <span style="display:inline;color:#c3c9d0;font-size:19px">${l[2]}</span><span>${l[3]}</span></div>`).join('');
+document.getElementById('prog').innerHTML=CH.map(()=>'<i></i>').join('');
+
+// world-point helpers
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const wp=(obj,x,y=0,z=0)=>{obj.updateWorldMatrix(true,false);return obj.localToWorld(V(x,y,z))};
+const VIEWS={
+ FOLD_A:()=>({p:V(0.30,0.24,0.66),t:V(-0.12,0.05,0.035)}),
+ FOLD_B:()=>({p:V(-0.02,0.11,0.66),t:V(-0.12,-0.015,0.035)}),
+ FOLD_C:()=>({p:V(0.68,0.22,0.64),t:V(0.28,0.0,0.035)}),
+ FOLD_C2:()=>({p:V(0.58,0.28,0.66),t:V(0.28,0.0,0.035)}),
+ FULL_HIGH:()=>({p:V(-0.16,0.36,1.18),t:V(-0.30,0,0.08)}),
+ FULL:()=>({p:V(-0.36,0.20,1.22),t:V(-0.43,0,0)}),
+ JB:()=>{const a=wp(seg1,X_B);return {p:a.clone().add(V(0.036,0.05,0.22)),t:a.clone().add(V(0.014,0.012,0))}},
+ JA:()=>{const a=wp(neck,X_A);return {p:a.clone().add(V(0.036,0.05,0.22)),t:a.clone().add(V(0.014,0.012,0))}},
+ GRIP:()=>{const a=wp(seg2,X_END);return {p:a.clone().add(V(0.09,0.075,0.30)),t:a.clone().add(V(0.075,0.03,0))}},
+ V34:()=>({p:V(-0.06,0.40,1.04),t:V(-0.43,0.12,0)}),
+ V34b:()=>({p:V(-0.78,0.37,1.0),t:V(-0.43,0.12,0)}),
+ FULL_MID:()=>({p:V(-0.40,0.22,0.86),t:V(-0.50,-0.01,0.02)}),
+ JA_WIDE:()=>({p:V(-0.06,0.20,0.78),t:V(-0.20,-0.01,0.05)}),
+};
+const CAM=[[0,'FOLD_A'],[8,'FOLD_B'],[16.5,'FOLD_B'],[22.5,'FULL_HIGH'],[29.5,'FULL'],[33,'JB'],[46.5,'JB'],[49.5,'JA'],[56.5,'JA'],[60,'GRIP'],[76.5,'GRIP'],[80.5,'V34'],[93.5,'V34b'],[96.5,'GRIP'],[101,'GRIP'],[103.5,'JB'],[109.5,'JB'],[111.8,'FULL_MID'],[115,'JA_WIDE'],[121.5,'FOLD_B'],[124.8,'FOLD_C'],[133,'FOLD_C2']];
+
+// callouts: [t0,t1,title,sub,anchorFn,dx,dy]
+const CO=[
+ [1.5,7,'ראש 5 ק״ג','פני פגיעה עם כפתורי קרביד',()=>wp(head,0,0.07,0),-300,-40],
+ [1.5,7,'ידית נעילה (Cam)','פתוחה במצב נשיאה',()=>wp(levPiv,0.06,0.008,0),120,-110],
+ [9,16,'כבל פלדה 4 מ״מ','מעוגן בצוואר',()=>wp(neck,-0.12,0,0),-260,-150],
+ [9.5,16,'לולאת הכבל במפרק','החלקים נשארים קשורים',()=>wp(neck,X_A-0.02,0,0.03),330,-170],
+ [10,16,'קפיץ דריכה','דוחף את העגלה ומותח את הכבל',()=>wp(seg2,X_END+0.18,0,0),380,140],
+ [27.5,30,'התקעים עדיין בחוץ','4.5 ס״מ לפני ההכנסה',()=>wp(plugB.g,X_B+0.016,0.01,0),-120,-160],
+ [33.5,41,'שרוול (שקע)','פרופיל פנימי בעל 3 אונות',()=>wp(seg1,X_B+0.03,0.02,0),-40,-200],
+ [34,40.5,'תקע טיטניום','3 אונות + חרוט',()=>wp(plugB.g,X_B+0.02,-0.012,0),250,170],
+ [34,40.8,'פס אדום','גלוי = לא נעול',()=>wp(plugB.g,X_B-0.0045,0.017,0),320,-120],
+ [37,44,'תפס קפיצי','השן נכנסת לחריץ בתקע',()=>wp(colB.piv,-0.008,-0.004,0),-260,-120],
+ [38,44,'חריץ נעילה','',()=>wp(plugB.g,X_B+0.012,-0.012,0),-300,150],
+ [44.5,47,'פס אדום מוסתר','המפרק נעול',()=>wp(seg1,X_B-0.006,0.021,0),320,-110],
+ [50,56.5,'שן התפס','',()=>wp(colA.piv,-0.008,-0.004,0),-260,-120],
+ [58,63.5,'עגלת הכבל','',()=>wp(carriage,0.005,0.011,0),260,-180],
+ [61,64,'וו','נתפס רק אם המפרקים יושבים',()=>wp(hookPiv,0.012,0.003,0),-80,-230],
+ [64,76.5,'דיסקיות בלוויל','אוגרות את הדריכה',()=>wp(seg2,X_END+0.022,-0.009,0),-200,-40],
+ [64.5,76.5,'מוט משיכה','',()=>wp(seg2,X_END+0.045,-0.002,0),90,105],
+ [58,76.5,'ידית Cam','',()=>wp(levPiv,0.09,0.006,0),180,-110],
+ [97,100.5,'מרימים כאן','',()=>wp(levPiv,0.115,0.009,0),150,-150],
+ [104,108.6,'לוחצים כאן','לחצן התפס',()=>wp(colB.piv,0.0105,0.006,0),240,-90],
+ [106.5,110,'פס אדום גלוי','המפרק פתוח',()=>wp(plugB.g,X_B-0.0045,0.017,0),340,-90],
+];
+document.getElementById('labels').innerHTML=CO.map((c,i)=>`<div class="co" id="co${i}"><b>${c[2]}</b>${c[3]?`<span>${c[3]}</span>`:''}</div>`).join('');
+const coEls=CO.map((c,i)=>document.getElementById('co'+i));
+const lines=document.getElementById('lines');
+
+// click times: when pull crosses 0.015 downward
+const CLICKS=[];
+for(const [k,obj] of [['pullB','B'],['pullA','A']]){let prev=1;for(let t=0;t<T_END;t+=0.01){const v=track(t,K[k]);if(prev>0.015&&v<=0.015)CLICKS.push([t,obj]);prev=v}}
+
+function proj(v){const p=v.clone().project(camera);return [(p.x+1)/2*W,(1-p.y)/2*H,p.z]}
+function setBadge(el,txt,cls){el.textContent=txt;el.className='badge '+cls}
+function jointState(fold,pull,lift){if(fold>0.02)return['מקופל','n0'];if(pull>0.97)return['פתוח, 4.5 ס״מ בחוץ','r'];if(pull>0.012)return['נכנס…','a'];if(lift>0.5)return['יושב, התפס פתוח','a'];return['נעול: תפס בחריץ','g']}
+
+function cableCurve(pts){return new THREE.CatmullRomCurve3(pts,false,'centripetal')}
+function bez(a,da,b,db,n,out){const L=Math.max(0.012,a.distanceTo(b)*0.55);const c1=a.clone().addScaledVector(da,L),c2=b.clone().addScaledVector(db,L);const c=new THREE.CubicBezierCurve3(a,c1,c2,b);for(let i=1;i<n;i++)out.push(c.getPoint(i/n))}
+function line(a,b,n,out){for(let i=0;i<=n;i++)out.push(a.clone().lerp(b,i/n))}
+
+function renderAt(t){
+ const S={};for(const k in K)S[k]=track(t,K[k]);
+ // kinematics
+ gA.rotation.y=Math.PI*S.foldA;
+ seg1.position.set(-pivA.x-PULL*S.pullA,-pivA.y,-pivA.z);
+ gB.rotation.z=Math.PI*S.foldB;
+ seg2.position.set(-pivB.x-PULL*S.pullB,-pivB.y,-pivB.z);
+ // latch pawls
+ for(const [c,pull,btn] of [[colA,S.pullA,S.btnA],[colB,S.pullB,S.btnB]]){const s=1-pull;let lift=sm(0.70,0.78,s)*(1-sm(0.968,0.985,s));lift=Math.max(lift,btn);c.piv.rotation.z=-0.24*lift;c.lift=lift}
+ plugA.band.visible=S.pullA>0.012;plugB.band.visible=S.pullB>0.012;
+ // lever & internals
+ const lev=S.lever,hook=S.hook;
+ levPiv.rotation.z=1.72*lev;
+ const lock=(1-lev)*hook; // amount of preload stroke
+ const pre=hook>0.5?Math.pow(clamp(1-lev),1.6):0;
+ const tension=80+20*(S.pullA+S.pullB)+3920*pre;
+ const comp=0.003*lock;
+ const L=0.016-comp;
+ const xHead=X_END+0.012+L;
+ belle.forEach((b,i)=>{b.position.x=X_END+0.013+i*(L-0.002)/5;b.scale.set(1-0.45*(comp/0.003),1,1);b.rotation.x=0;b.scale.x*=(i%2?-1:1)});
+ dbar.scale.set(1,1,1);const dx0=X_END+0.002,dx1=xHead+0.030;dbar.scale.set(dx1-dx0,1,1);dbar.position.x=(dx0+dx1)/2;
+ // CylinderGeometry rotated to x: its length is along x so scale.x is length
+ dhead.position.x=xHead;
+ hookPiv.position.set(xHead+0.030,0.0035,0);hookPiv.rotation.z=0.9*(1-hook);
+ const xc=X_END+0.070-0.003*lock*0+PULL*(S.pullA+S.pullB)+0.03*(S.foldA+S.foldB)-comp;
+ carriage.position.x=xc+0.0;
+ // link from eccentric to drawbar tail
+ { levPiv.updateWorldMatrix(true,true);const e=seg2.worldToLocal(ecc.getWorldPosition(V(0,0,0)));const d=V(dx0,0.0,0);const mid=e.clone().add(d).multiplyScalar(0.5);link.position.copy(mid);const len=e.distanceTo(d);link.scale.set(1,len,1);link.quaternion.setFromUnitVectors(V(0,1,0),e.clone().sub(d).normalize()) }
+ // spring (compression) from carriage front to bulkhead
+ { if(springMesh){springMesh.geometry.dispose();seg2.remove(springMesh)}
+   const x0=xc+0.0125,x1=X_END+0.260,coils=15,R=0.0088;const pts=[];const n=coils*24;for(let i=0;i<=n;i++){const u=i/n,a=u*coils*Math.PI*2;pts.push(V(x0+(x1-x0)*u,R*Math.cos(a),R*Math.sin(a)))}
+   springMesh=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),n,0.00095,8,false),M.spring,seg2) }
+ // cable path
+ root.updateMatrixWorld(true);
+ { const pts=[];const dirN=V(-1,0,0);
+   const a0=wp(neck,-0.051),aOut=wp(neck,X_A+0.002);line(a0,aOut,6,pts);
+   const s1in=wp(seg1,X_A+PLUG_L-0.002),s1dirOut=wp(seg1,X_A+PLUG_L+1).sub(wp(seg1,X_A+PLUG_L)).normalize();
+   bez(aOut,dirN,s1in,s1dirOut,24,pts);
+   const s1out=wp(seg1,X_B+0.002);line(s1in,s1out,10,pts);
+   const s1dir=wp(seg1,X_B-1).sub(wp(seg1,X_B)).normalize();
+   const s2in=wp(seg2,X_B+PLUG_L-0.002),s2dirOut=wp(seg2,X_B+PLUG_L+1).sub(wp(seg2,X_B+PLUG_L)).normalize();
+   bez(s1out,s1dir,s2in,s2dirOut,24,pts);
+   const cEnd=wp(seg2,xc+0.0125);line(s2in,cEnd,10,pts);
+   // dedupe
+   const clean=[pts[0]];for(const p of pts){if(p.distanceTo(clean[clean.length-1])>0.0015)clean.push(p)}
+   if(cableMesh){cableMesh.geometry.dispose();scene.remove(cableMesh)}
+   cableMesh=new THREE.Mesh(new THREE.TubeGeometry(cableCurve(clean),Math.min(900,clean.length*6),0.002,10,false),M.cable);scene.add(cableMesh) }
+ // materials: xray & cut
+ const xr=S.xray;for(const m of shellMats){m.opacity=1-0.86*xr;m.depthWrite=xr<0.4}
+ cutPlane.constant=S.cut>0.001?0.03*(1-S.cut)-0.0001:1;
+ // highlights
+ const hl=k=>{const L=LOADS.findIndex((l,i)=>t>=l[0]&&(i==LOADS.length-1?t<95:t<LOADS[i+1][0]));return L};
+ const li=(t>=79&&t<95)?hl():-1;
+ const pulse=0.55+0.45*Math.sin(t*5);
+ M.plug.emissiveIntensity=(li===0||li===3)?0.55*pulse:0;
+ M.collarA.emissiveIntensity=M.collarB.emissiveIntensity=(li===1)?0.5*pulse:0;
+ M.shoulder.emissiveIntensity=(li===3)?0.7*pulse:0;
+ M.pawl.emissiveIntensity=(li===2)?0.6*pulse:0;
+ const tf=(tension-80)/3920;
+ M.cable.emissiveIntensity=0.22+0.9*tf+((li===2||li===4)?0.8*pulse:0);
+ M.cable.emissive.setHSL(0.09-0.05*tf,1,0.5);
+ M.belle.emissiveIntensity=0.1+0.6*pre;
+ // camera
+ let i=0;while(i<CAM.length-1&&t>CAM[i+1][0])i++;
+ const [ta,va]=CAM[i],[tb,vb]=CAM[Math.min(i+1,CAM.length-1)];
+ const A=VIEWS[va](),B=VIEWS[vb]();const u=tb>ta?ease(clamp((t-ta)/(tb-ta))):0;
+ const cp=A.p.clone().lerp(B.p,u),ct=A.t.clone().lerp(B.t,u);
+ const dist=cp.distanceTo(ct);cp.add(V(Math.sin(t*0.23)*0.03*dist,Math.sin(t*0.17)*0.02*dist,0));
+ camera.position.copy(cp);camera.lookAt(ct);camera.updateMatrixWorld();
+ renderer.render(scene,camera);
+
+ // ---------- overlay ----------
+ let ci=0;for(let k=0;k<CH.length;k++)if(t>=CH[k][0])ci=k;
+ document.getElementById('hn').textContent=String(ci+1).padStart(2,'0');
+ document.getElementById('ht').textContent=CH[ci][1];
+ [...document.querySelectorAll('#prog i')].forEach((e,k)=>e.className=k<ci?'done':k===ci?'on':'');
+ const hdrO=1-S.title;document.getElementById('hdr').style.opacity=hdrO;
+ const tt=document.getElementById('title');tt.style.opacity=S.title;
+ const c=CAP.find(c=>t>=c[0]&&t<c[1]);const capEl=document.getElementById('cap');
+ if(c&&c[2]){const fo=sm(c[0],c[0]+0.5,t)*(1-sm(c[1]-0.4,c[1],t));capEl.style.opacity=fo;document.getElementById('cm').textContent=c[2];document.getElementById('cs').textContent=c[3]}else capEl.style.opacity=0;
+ // status
+ const so=sm(7,8,t);document.getElementById('stat').style.opacity=so*(1-sm(121.5,122.5,t));
+ setBadge(document.getElementById('sA'),...jointState(S.foldA,S.pullA,colA.lift));
+ setBadge(document.getElementById('sB'),...jointState(S.foldB,S.pullB,colB.lift));
+ setBadge(document.getElementById('sH'),...(hook>0.95?['מחובר לעגלה','g']:hook>0.05?['…','a']:['מנותק','n0']));
+ setBadge(document.getElementById('sL'),...(lev>0.97?['פתוחה, ללא דריכה','r']:lev>0.03?[(t<80?'נסגרת…':'נפתחת…'),'a']:['סגורה, over-centre','g']));
+ document.getElementById('gv').textContent=tension>=1000?(tension/1000).toFixed(1)+' kN':Math.round(tension)+' N';
+ document.getElementById('gf').style.width=(tension/4000*100).toFixed(1)+'%';
+ // cross-section
+ const xsO=sm(39.5,40.3,t)*(1-sm(45.5,46.3,t));document.getElementById('xs').style.opacity=xsO;
+ const wob=Math.sin(t*3)*0.035*(t>40.3?1:0);document.getElementById('xplug').setAttribute('transform',`rotate(${(wob*57.3).toFixed(2)})`);
+ // loads
+ const lo=sm(78.5,79.3,t)*(1-sm(94.3,95,t));document.getElementById('loads').style.opacity=lo;
+ LOADS.forEach((l,k)=>{const e=document.getElementById('ld'+k);e.style.opacity=sm(l[0]-0.2,l[0]+0.5,t);e.className='ld'+(k===li?' on':'')});
+ // summary
+ const suo=sm(124.5,125.5,t);document.getElementById('sum').style.opacity=suo;
+ [...document.querySelectorAll('#sum .it')].forEach((e,k)=>e.style.opacity=sm(125+k*0.9,125.6+k*0.9,t));
+ // callouts
+ let svg='';
+ CO.forEach((co,k)=>{const el=coEls[k];const o=sm(co[0],co[0]+0.5,t)*(1-sm(co[1]-0.4,co[1],t));if(o<=0.001){el.style.opacity=0;return}
+   const [x,y,z]=proj(co[4]());if(z>1){el.style.opacity=0;return}
+   const bx=x+co[5],by=y+co[6];el.style.opacity=o;const w=el.offsetWidth,h=el.offsetHeight;
+   const left=co[5]<0?bx-w:bx;el.style.left=left+'px';el.style.top=(by-h/2)+'px';
+   const ex=co[5]<0?bx:bx;svg+=`<g opacity="${o.toFixed(3)}"><line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#ffb21a" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#ffb21a"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="none" stroke="#ffb21a" stroke-opacity=".5"/></g>`});
+ lines.innerHTML=svg;
+ // click flash
+ const ck=document.getElementById('click');let shown=false;
+ for(const [tc,j] of CLICKS){const d=t-tc;if(d>=0&&d<1.3){const piv=j==='A'?colA.piv:colB.piv;const [x,y]=proj(wp(piv,-0.008,-0.004,0));ck.style.left=x+'px';ck.style.top=y+'px';ck.style.opacity=1-sm(0.8,1.3,d);const r=ck.querySelector('.ring');const s=0.4+d*1.6;r.style.transform=`scale(${s})`;r.style.opacity=1-sm(0.2,1.0,d);shown=true}}
+ if(!shown)ck.style.opacity=0;
+}
+window.renderAt=renderAt;window.T_END=T_END;
+document.fonts.ready.then(()=>{renderAt(0);window.READY=true});
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P-5 פטיש פריצה מתקפל</title>
-<meta name="claude:search" content="A product presentation page for a folding modular breaching sledgehammer concept. Realistic studio photographs of each part, the folded carry bundle and the deployment sequence, plus short videos of the joints locking, the cam lever closing and a wall breach. Dark industrial catalogue look, like a premium tool launch page.">
+<meta name="claude:search" content="A Hebrew product presentation for a folding modular breaching sledgehammer concept. It opens with a slow engineering cutaway video of the locking system (cable, tri-lobe plugs, spring latches, over-centre cam lever) and a direct explanation of what holds what, then shows realistic studio photographs of each part, the folding sequence, field videos, and a comparison of a cheapest and a premium version with costs. Dark industrial catalogue look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,30 @@ td.n{white-space:nowrap}
 .vid{position:relative}
 .vid .miss{display:none;padding:40px 16px;text-align:center;color:var(--dim);border:1px dashed var(--line);border-radius:6px}
 footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
+.answer{background:linear-gradient(180deg,#22180f,#1c1e21);border:1px solid #4a3420;border-inline-start:4px solid var(--or);border-radius:8px;padding:18px 20px;margin-top:20px}
+.answer h3{color:#fff;margin-bottom:6px;font-size:24px}
+.answer p{max-width:none;margin:.4em 0}
+.answer ul{margin:.4em 0 0;padding-inline-start:20px;color:#cfd2d6}.answer li{margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card .no{font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--or)}
+.card h3{color:#fff}
+.card dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14.5px}
+.card dt{color:var(--dim)}.card dd{margin:0;color:#dfe2e5}
+.tbl{overflow-x:auto}
+.tbl table th{width:auto}
+.tbl td,.tbl th{font-size:15px}
+.tbl thead th{color:#fff;font-weight:500;background:#1a1c1f;border-bottom:2px solid var(--or)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.opt{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.opt.pr{border-color:#5a3c20;background:linear-gradient(180deg,#221a12,#1c1e21 40%)}
+.opt .price{font:700 40px/1 "Barlow Condensed",sans-serif;color:#fff;margin:10px 0 2px}
+.opt .price small{font-size:16px;color:var(--dim);font-family:Heebo}
+.opt h4{margin:16px 0 6px;font-size:15px;color:var(--or);font-weight:500;letter-spacing:.04em}
+.opt ul{margin:0;padding-inline-start:20px;color:#d6d9dd}.opt li{margin:4px 0}
+.opt .minus li::marker{color:#ff6a58}.opt .plus li::marker{color:#6fe39b}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
 @media(max-width:900px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){th{width:40%}}
 @media(prefers-reduced-motion:reduce){video{animation:none}}
@@ -57,32 +81,100 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
 <header class="wrap hero">
   <div class="t">
     <div>
-      <span class="tag">קונספט · דור פרימיום</span>
-      <h1>P-5 · פטיש פריצה מתקפל<br><span class="acc">5 ק״ג ראש, 40 ס״מ בנשיאה</span></h1>
+      <span class="tag">קונספט הנדסי · תצורת פרימיום</span>
+      <h1>P-5 · פטיש פריצה מתקפל<br><span class="acc">ראש 5 ק״ג, 40 ס״מ במצב נשיאה</span></h1>
     </div>
-    <p>מתקפל לצרור קומפקטי, נשלף ונפתח בשנייה אחת,<br>וננעל קשיח למכה בבלוקים, בטון ודלתות.</p>
+    <p>מתקפל לצרור קומפקטי, נפרס בכ-2 שניות וננעל לידית<br>קשיחה אחת, ללא חופש, לפריצת בלוקים, בטון ודלתות.</p>
   </div>
-  <img src="hero.jpg" alt="פטיש הפריצה המורכב, מבט צד בסטודיו כהה: ראש פלדה גלילי, צוואר טיטניום, קולרים מכסף עם פסים אדומים, מקטע קרבון, ידית גומי ופומל כחול עם ידית נעילה כתומה" width="2000" height="1116">
+  <img src="hero.jpg" alt="פטיש הפריצה במצב פרוס, מבט צד בסטודיו כהה: ראש פלדה גלילי, צוואר טיטניום, שרוולי מפרק עם פסי חיווי אדומים, מקטע קרבון, אחיזת גומי וידית נעילה כתומה" width="2000" height="1116">
   <div class="kpis">
-    <div class="kpi"><b>88 ס״מ</b><span>אורך פתוח ונעול</span></div>
+    <div class="kpi"><b>88 ס״מ</b><span>אורך פרוס ונעול</span></div>
     <div class="kpi"><b>40 ס״מ</b><span>אורך מקופל</span></div>
-    <div class="kpi"><b>‎≈5.9 ק״ג</b><span>משקל כולל (ראש 5 ק״ג)</span></div>
-    <div class="kpi"><b>2 מפרקים</b><span>טרי-לוב + כבל פלדה</span></div>
+    <div class="kpi"><b>‎≈5.9 ק״ג</b><span>משקל כולל, מתוכו ראש 5 ק״ג</span></div>
+    <div class="kpi"><b>4 kN</b><span>דריכה מוקדמת במפרקים: אפס חופש</span></div>
   </div>
 </header>
 
+<section class="band" id="lock"><div class="wrap">
+  <span class="tag">החלק החשוב</span>
+  <h2>מערכת הנעילה: מה ננעל, מתי, איפה ואיך פותחים</h2>
+  <p>הסרטון הבא הוא הדמיה הנדסית בחתך, בהילוך איטי. הוא מציג את כל רכיבי הנעילה בפעולה: פריסה, הכנסת התקעים, "קליק" התפסים, סגירת ידית ה-Cam ודריכת הכבל, ולבסוף פתיחה וקיפול. בפינה מוצג בכל רגע מצב כל מפרק ומתיחת הכבל.</p>
+  <figure style="margin-top:18px" class="vid"><video src="mechanism.mp4" poster="mech-poster.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
+    <figcaption><b>הדמיה הנדסית, 2:12 דקות:</b> אנימציית חתך שחושבה מגאומטריית התכן (לא וידאו AI). הכבל מסומן בצהוב, קפיץ הדריכה בכחול ודיסקיות הבלוויל בירוק.</figcaption></figure>
+
+  <div class="answer">
+    <h3>תשובה ישירה: האם הכבל רק "מהדק" את המוט, והנעילות הן בסיבוב?</h3>
+    <p><b>לא, ולא.</b> אין במערכת שום נעילה בסיבוב: אין הברגה, אין כידון ואין רבע-סיבוב. כל מפרק נסגר בדחיפה צירית ישרה של תקע לתוך שקע. לכבל שני תפקידים, ואף אחד מהם אינו נשיאת העומס של המכה:</p>
+    <ul>
+      <li><b>לפני הנעילה, הוא מושך ומרכיב.</b> קפיץ הדריכה בקת מותח אותו בכ-80 N. הכבל מחזיק את כל החלקים קשורים גם במצב מקופל, ובפריסה גורר כל תקע לתוך השקע שלו, בדומה למוטות של אוהל.</li>
+      <li><b>אחרי הנעילה, הוא דורך.</b> סגירת ידית ה-Cam מושכת אותו עוד 3 מ״מ ל-4 kN. המפרקים נדחסים זה לתוך זה וכל מרווח נעלם, כך שאין נקישות ואין אובדן אנרגיה.</li>
+    </ul>
+    <p>את העומסים עצמם נושאים התקעים והשרוולים: הפיתול נבלם בשלוש האונות, הכיפוף נבלם בחפיפה החרוטית, ושליפה נחסמת בכבל הדרוך ובתפסים הקפיציים כגיבוי מכני. גם אם הכבל ייקרע, התפסים ימשיכו להחזיק את המפרקים סגורים.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><span class="no">1</span><h3>כבל פלדה + קפיץ דריכה</h3>
+      <dl><dt>איפה</dt><dd>לאורך כל הידית: עיגון בצוואר, עגלה וקפיץ בתוך מקטע האחיזה</dd><dt>מתי</dt><dd>תמיד: מקופל, בפריסה ובשימוש</dd><dt>תפקיד</dt><dd>שומר שהחלקים יישארו מחוברים, מושך את התקעים פנימה, ולאחר הנעילה נושא את הדריכה המוקדמת</dd></dl></div>
+    <div class="card"><span class="no">2</span><h3>תקע 3 אונות ושקע חרוטי</h3>
+      <dl><dt>איפה</dt><dd>בכל אחד משני המפרקים (A ו-B)</dd><dt>מתי</dt><dd>מהרגע שהתקע נכנס לשקע</dd><dt>תפקיד</dt><dd>נושא פיתול, כיפוף ולחיצה. החרוט ממרכז, והאונות מאפשרות כיוון הרכבה אחד בלבד</dd></dl></div>
+    <div class="card"><span class="no">3</span><h3>תפס קפיצי ופס אדום</h3>
+      <dl><dt>איפה</dt><dd>בשרוול של כל מפרק, עם לחצן שחרור כתום</dd><dt>מתי</dt><dd>אוטומטית, בסוף מהלך ההכנסה ("קליק")</dd><dt>תפקיד</dt><dd>נעילה מכנית נגד שליפה. הפס האדום מוסתר רק כשהתקע יושב עד הסוף</dd></dl></div>
+    <div class="card"><span class="no">4</span><h3>ידית Cam עם דיסקיות בלוויל</h3>
+      <dl><dt>איפה</dt><dd>בקצה הקת</dd><dt>מתי</dt><dd>אחרון, לאחר ששני המפרקים יושבים</dd><dt>תפקיד</dt><dd>דורכת את הכבל ל-4 kN ומאפסת את החופש. ננעלת מעבר לנקודה המתה, כך שמכות לא פותחות אותה</dd></dl></div>
+  </div>
+
+  <h3 style="margin-top:34px">רצף הנעילה, שלב אחר שלב</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>שלב</th><th>פעולת המשתמש</th><th>מה קורה במנגנון</th><th>מה ננעל</th><th>איך יודעים</th></tr></thead>
+    <tr><td class="n">0 · מקופל</td><td>נשיאה בנרתיק</td><td>הכבל עובר בלולאות דרך המפרקים, וידית ה-Cam פתוחה</td><td>דבר. החלקים קשורים בכבל ולא נופלים</td><td>פסים אדומים גלויים, ידית פתוחה</td></tr>
+    <tr><td class="n">1 · פריסה</td><td>מניפים את המקטעים לקו ישר</td><td>הקפיץ (כ-80 N) מותח את הכבל ומושך כל תקע לשקע</td><td>התקעים מתיישרים ונכנסים</td><td>התנגדות קלה ומשיכה פנימה</td></tr>
+    <tr><td class="n">2 · הכנסה</td><td>אין צורך בפעולה (אפשר לדחוף קלות)</td><td>האונות מכוונות, והחרוט ממרכז ומבטל מרווח רדיאלי</td><td>פיתול וכיפוף</td><td>התקע יושב עד הכתף</td></tr>
+    <tr><td class="n">3 · קליק</td><td>אין</td><td>שן התפס הקפיצי נופלת לחריץ שבתקע</td><td>שליפה (נעילה מכנית)</td><td>"קליק" נשמע ומורגש, הפס האדום נעלם</td></tr>
+    <tr><td class="n">4 · דריכה</td><td>סוגרים את הידית הכתומה</td><td>הוו נתפס בעגלה, הכבל נמשך 3 מ״מ, הבלוויל נדחס ל-4 kN</td><td>חופש צירי ורעידות</td><td>הידית שוכבת צמודה לקת. אם מפרק לא יושב, היא לא נסגרת</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:34px">מה מחזיק מה</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>עומס</th><th>מקור</th><th>נושא ראשי</th><th>גיבוי</th></tr></thead>
+    <tr><td>פיתול</td><td>מכה לא מרכזית מסובבת את הראש סביב הידית</td><td>3 אונות התקע בתוך השקע</td><td>החרוט (חיכוך תחת דריכה)</td></tr>
+    <tr><td>כיפוף</td><td>מומנט ברגע הפגיעה ובהחטאה</td><td>חפיפה חרוטית של 32 מ״מ בתוך שרוול אלומיניום 7075</td><td>דריכת הכבל, שמונעת פתיחת מרווח</td></tr>
+    <tr><td>משיכה החוצה</td><td>כוח צנטריפוגלי בתנופה, עד כ-2 kN</td><td>הכבל הדרוך ל-4 kN</td><td>התפסים הקפיציים</td></tr>
+    <tr><td>לחיצה צירית</td><td>המכה דוחפת את המקטעים זה לתוך זה</td><td>כתף התקע שנשענת על פני השרוול</td><td>—</td></tr>
+    <tr><td>חופש ונקישות</td><td>מרווחי ייצור ובלאי</td><td>הדריכה המוקדמת, שמבטלת את המרווח</td><td>דיסקיות הבלוויל מפצות על שחיקה</td></tr>
+  </table></div>
+
+  <div class="grid">
+    <div class="s6 lead">
+      <h3>פתיחה וקיפול</h3>
+      <ol>
+        <li><b>מרימים את לשונית הידית הכתומה.</b> הדריכה משתחררת (מ-4 kN ל-80 N) והוו משתחרר מהעגלה.</li>
+        <li><b>לוחצים על לחצן התפס</b> של מפרק B. השן יוצאת מהחריץ.</li>
+        <li><b>מושכים את המקטע כ-4.5 ס״מ החוצה</b> כנגד הקפיץ. הפס האדום מופיע.</li>
+        <li><b>מקפלים לצד המקטע.</b> הכבל נשאר מחובר ויוצר לולאה. חוזרים על שלבים 2 עד 4 במפרק A.</li>
+      </ol>
+      <p>זמן קיפול כ-6 שניות, זמן פריסה כ-2 שניות. כל הפעולות אפשריות בכפפות.</p>
+    </div>
+    <div class="s6 lead">
+      <h3>בטיחות ותרחישי כשל</h3>
+      <p><b>נעילה הדדית:</b> הוו של ידית ה-Cam מגיע לעגלת הכבל רק כששני התקעים יושבים עד הסוף. לכן לא ניתן "לנעול" כלי שמפרק שלו חצי פתוח.</p>
+      <p><b>אם הכבל נקרע:</b> התפסים ממשיכים לחסום שליפה, והתקעים ממשיכים לשאת פיתול וכיפוף. הכלי נשאר שמיש עם חופש קל, ויש להחליף כבל.</p>
+      <p><b>אם הידית נפתחה:</b> בזכות מעבר הנקודה המתה, מכות ורעידות רק דוחפות אותה לסגירה. פתיחה דורשת הרמה מכוונת של הלשונית.</p>
+    </div>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap">
   <h2>כל חלק בנפרד</h2>
-  <p>ארבעה חלקים ראשיים וכבל אחד. הצוואר קבוע לראש, ושני המקטעים מתחברים במפרקים חרוטיים בעלי שלוש אונות.</p>
+  <p>ארבעה חלקים ראשיים וכבל אחד. הצוואר קבוע לראש באופן תמידי, כך שהאזור שסופג את הזעזוע הגדול ביותר אינו מפרק. שני המקטעים מתחברים בשני מפרקים חרוטיים בעלי שלוש אונות.</p>
   <div class="grid">
     <figure class="s12"><img src="parts.jpg" alt="פריסת כל החלקים בנפרד: ראש, צוואר טיטניום עם שרוול, מקטע קרבון, מקטע ידית עם פומל, פין רוחבי, כפתורי קרביד וכבל פלדה" loading="lazy" width="2000" height="1116">
       <figcaption><b>פריסה מלאה:</b> ראש · צוואר טיטניום עם שרוול הגנה · מקטע קרבון · מקטע אחיזה עם פומל וידית Cam · פין רוחבי, כפתורי קרביד רזרביים וכבל פלדה 4 מ״מ.</figcaption></figure>
     <figure class="s4"><img src="head.jpg" alt="ראש הפטיש לבד: פן B פירמידלי עם חמישה כפתורי קרביד, גוף מותן, חור העין והפין הרוחבי" loading="lazy" width="2000" height="2000">
       <figcaption><b>הראש:</b> פן A שטוח ומעוגל לדלתות ומנעולים, פן B פירמידה עם 5 כפתורי קרביד לבטון ובלוקים.</figcaption></figure>
     <figure class="s4"><img src="joint.jpg" alt="מפרק פתוח: תקע טרי-לוב של מקטע הקרבון יוצא מהקולר, כבל פלדה עובר במרכז" loading="lazy" width="2000" height="2000">
-      <figcaption><b>המפרק:</b> תקע חרוטי בעל שלוש אונות נכנס לשקע תואם; הפס האדום נראה רק כשהמפרק לא נעול.</figcaption></figure>
+      <figcaption><b>המפרק:</b> תקע חרוטי בעל שלוש אונות נכנס צירית לשקע תואם, ללא סיבוב. הפס האדום גלוי רק כשהמפרק אינו נעול.</figcaption></figure>
     <figure class="s4"><img src="cam-lever.jpg" alt="פומל כחול עם ידית Cam כתומה פתוחה, פין ציר ודיסק אקסצנטרי, הכבל בתוך החריץ" loading="lazy" width="2000" height="2000">
-      <figcaption><b>ידית ה-Cam:</b> סגירה מעבר למרכז מותחת את הכבל ונועלת את שני המפרקים בבת אחת.</figcaption></figure>
+      <figcaption><b>ידית ה-Cam:</b> סגירה מעבר לנקודה המתה דורכת את הכבל ל-4 kN ומבטלת את החופש בשני המפרקים בפעולה אחת.</figcaption></figure>
   </div>
 </div></section>
 
@@ -92,63 +184,131 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
     <figure class="s12"><img src="deploy-sequence.jpg" alt="שלושה שלבים: מקופל לצרור, באמצע הפתיחה עם הכבל בין החלקים, ופתוח ונעול" loading="lazy" width="2000" height="857">
       <figcaption><b>שלושה מצבים:</b> מקופל · באמצע הפתיחה, הכבל מחזיק את החלקים יחד · נעול וישר.</figcaption></figure>
     <figure class="s7 vid"><video src="deploy.mp4" poster="folded.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
-      <figcaption><b>פתיחה:</b> מרימים את הצרור, ניעור אחד והחלקים נשלפים לקו אחד; הכבל מושך כל תקע לקולר שלו, ולחיצה על הידית הכתומה נועלת.</figcaption></figure>
+      <figcaption><b>פריסה (המחשה ריאליסטית, AI):</b> החלקים מסתדרים בקו אחד והכבל מושך כל תקע לשקע. בסרטון ה-AI התנועה נראית טלסקופית יותר מבתכן האמיתי; התנועה המדויקת מוצגת בהדמיה ההנדסית למעלה.</figcaption></figure>
     <div class="s5 lead">
-      <h3>הרצף, בשלוש פעולות</h3>
+      <h3>פריסה בשלוש פעולות</h3>
       <ol>
-        <li>שולפים את הצרור מהנרתיק (הראש והידית הכתומה בחוץ).</li>
-        <li>מנערים: המקטעים מסתדרים בקו, הכבל מושך כל תקע לשקע, ונשמע קליק בכל מפרק.</li>
-        <li>לוחצים את ידית ה-Cam עד הסוף: הכבל נמתח והפסים <span class="red">האדומים</span> נעלמים. נעול.</li>
+        <li>שולפים את הצרור מהנרתיק. הראש וידית הנעילה הכתומה פונים החוצה.</li>
+        <li>מניפים את המקטעים לקו ישר. הכבל מושך כל תקע לשקע שלו, ונשמע "קליק" בכל מפרק.</li>
+        <li>סוגרים את ידית ה-Cam עד הסוף. הכבל נדרך והפסים <span class="red">האדומים</span> מוסתרים: הכלי נעול.</li>
       </ol>
-      <p>לקיפול: פותחים את הידית, לוחצים על כפתורי הנעילה ומקפלים לצרור.</p>
+      <p>לקיפול: מרימים את הידית, לוחצים על לחצן התפס, מושכים ומקפלים. פירוט מלא נמצא בסעיף מערכת הנעילה.</p>
     </div>
     <figure class="s6"><img src="folded.jpg" alt="הפטיש מקופל לצרור של שלוש שורות ליד הראש, לולאות כבל בקיפולים, ולידו נרתיק MOLLE פתוח" loading="lazy" width="2000" height="1116">
-      <figcaption><b>מצב נשיאה:</b> צרור של כ-40 ס״מ, לולאות כבל קצרות בכל קיפול, ונרתיק MOLLE בדיוק במידה.</figcaption></figure>
+      <figcaption><b>מצב נשיאה:</b> צרור של כ-40 ס״מ. הכבל יוצר לולאה קצרה בכל מפרק, ונרתיק MOLLE מותאם למידה.</figcaption></figure>
     <figure class="s6"><img src="carry.jpg" alt="לוחם מושיט יד לפטיש המקופל בנרתיק על צד התיק, הראש בחוץ לשליפה מהירה" loading="lazy" width="1600" height="2000">
-      <figcaption><b>שליפה מהירה:</b> הנרתיק על צד התיק או האפוד, הראש בחוץ ליד אחת.</figcaption></figure>
+      <figcaption><b>שליפה מהירה:</b> הנרתיק מותקן על צד התיק או האפוד, והראש בחוץ לשליפה ביד אחת.</figcaption></figure>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>המנגנונים בעבודה</h2>
+  <h2>המנגנונים: המחשה ריאליסטית</h2>
+  <p>סרטונים פוטו-ריאליסטיים קצרים (AI) שמראים את המראה והתחושה של הרכיבים. התנועה המכנית המדויקת מוצגת בהדמיה ההנדסית שבסעיף מערכת הנעילה.</p>
   <div class="grid">
     <figure class="s6 vid"><video src="joint.mp4" poster="joint.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
-      <figcaption><b>נעילת מפרק:</b> הכבל מושך את התקע, שלוש האונות מתיישרות, התקע יושב והתפס קופץ.</figcaption></figure>
+      <figcaption><b>נעילת מפרק:</b> הכבל מושך את התקע, שלוש האונות מתיישרות, התקע מתיישב והתפס ננעל.</figcaption></figure>
     <figure class="s6 vid"><video src="lever.mp4" poster="cam-lever.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
-      <figcaption><b>ידית ה-Cam:</b> הידית עוברת מעבר למרכז, הדיסק האקסצנטרי מותח את הכבל, והידית ננעלת בחריץ.</figcaption></figure>
+      <figcaption><b>ידית ה-Cam:</b> הידית נסגרת מעבר לנקודה המתה ודורכת את הכבל.</figcaption></figure>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>בשטח: מכה בקיר בטון</h2>
+  <h2>בשטח: פריצה בבטון</h2>
   <div class="grid">
     <figure class="s8 vid"><video src="breach.mp4" poster="breach.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
-      <figcaption><b>מהגב לקיר:</b> שליפת הצרור מהתיק, פתיחה ונעילה, ומכות ממעל שמבקעות את הבטון.</figcaption></figure>
+      <figcaption><b>מהתיק לקיר:</b> שליפת הצרור, פריסה ונעילה, ומכות עליונות בבטון. בסרטון ה-AI המטרה היא גושי מחסום בטון, שנסדקים אך לא נפרצים.</figcaption></figure>
     <div class="s4 lead">
       <h3>למה זה עובד</h3>
-      <p>5 ק״ג בקצה ידית של 88 ס״מ נותנים מכה של פטיש פריצה מלא. פן B הפירמידלי מרכז את האנרגיה על כפתורי הקרביד, ומבקע בטון ובלוקים.</p>
-      <p>הצוואר מטיטניום קבוע לראש, כך שאין מפרק במקום שסופג את הזעזוע הגדול. שרוול הפלדה מגן עליו ממכה שמחטיאה.</p>
+      <p>ראש של 5 ק״ג בקצה זרוע של 88 ס״מ מספק אנרגיית מכה של פטיש פריצה בגודל מלא. פן B הפירמידלי מרכז את האנרגיה בכפתורי הקרביד ומבקע בטון ובלוקים.</p>
+      <p>מכיוון שהמפרקים דרוכים ל-4 kN ואין בהם חופש, האנרגיה עוברת לראש ולא "נבלעת" בנקישות. צוואר הטיטניום קבוע לראש ומוגן בשרוול פלדה מפני מכות מוחטאות.</p>
     </div>
   </div>
 </div></section>
 
+<section class="band" id="options"><div class="wrap">
+  <h2>שתי תצורות: הזולה ביותר והמתקדמת ביותר</h2>
+  <p>אותו רעיון של פטיש מתקפל, בשתי רמות ייצור. המחירים הם הערכת עלות ייצור ליחידה בסדרה של כמה מאות יחידות, לא מחיר לצרכן.</p>
+  <div class="opts">
+    <div class="opt">
+      <span class="tag">תצורה A · חסכונית</span>
+      <h3 style="font-size:28px">P-5 Basic</h3>
+      <div class="price"><span dir="ltr">250–450 ₪</span> <small>ליחידה (הערכה)</small></div>
+      <h4>מה בתוכה</h4>
+      <ul>
+        <li>ראש פלדה 4140 מחושל, פני פגיעה מוקשים באינדוקציה. ללא טונגסטן וללא קרביד</li>
+        <li>מקטעי צינור פלדה 4130 (או פיברגלס)</li>
+        <li>מפרקים: פין משושה בתוך שרוול, עם לחצן קפיצי שנכנס לחור (כמו במקל הליכה)</li>
+        <li>חבל גומי פנימי (shock cord) במקום כבל פלדה, וללא ידית Cam</li>
+        <li>ראש כ-4.5 ק״ג כדי לעמוד ב-6 ק״ג בסך הכול</li>
+      </ul>
+      <h4>היתרונות</h4>
+      <ul class="plus">
+        <li>זולה פי 5 עד 8 מתצורת הפרימיום</li>
+        <li>פשוטה מאוד: מעט חלקים וכמעט שום דבר שיכול להתקלקל</li>
+        <li>תיקון בשטח בחלקים סטנדרטיים (פין, קפיץ, חבל גומי)</li>
+        <li>פלדה סובלת שריטות, חול והתעללות בלי בדיקות מיוחדות</li>
+        <li>מתאימה לאב-טיפוס ראשון ולבדיקת ארגונומיה</li>
+      </ul>
+      <h4>החסרונות</h4>
+      <ul class="minus">
+        <li>יש חופש במפרקים, והוא גדל עם השחיקה: נקישות, אובדן אנרגיה ויותר זעזוע ליד</li>
+        <li>ידית כבדה יותר, ולכן ראש קל יותר ומכה חלשה בכ-10%</li>
+        <li>פריסה איטית יותר, כ-6 עד 8 שניות: לחיצה על לחצן בכל מפרק</li>
+        <li>אין חיווי נעילה ואין נעילה הדדית</li>
+      </ul>
+    </div>
+    <div class="opt pr">
+      <span class="tag">תצורה B · פרימיום (המוצגת בדף)</span>
+      <h3 style="font-size:28px">P-5 Pro</h3>
+      <div class="price"><span dir="ltr">1,800–3,500 ₪</span> <small>ליחידה (הערכה)</small></div>
+      <h4>מה בתוכה</h4>
+      <ul>
+        <li>ראש 4340 מחושל עם ליבות טונגסטן ו-5 כפתורי קרביד בפן B</li>
+        <li>צוואר Ti-6Al-4V, שני מקטעי קרבון, שרוולי מפרק מאלומיניום 7075</li>
+        <li>תקעים בעלי 3 אונות, תפסים קפיציים עם פס חיווי אדום</li>
+        <li>כבל פלדה 4 מ״מ, קפיץ דריכה, ידית Cam מעבר לנקודה המתה עם דיסקיות בלוויל</li>
+        <li>נרתיק MOLLE ורתמת QD</li>
+      </ul>
+      <h4>היתרונות</h4>
+      <ul class="plus">
+        <li>הידית הקלה ביותר, כך שמרב המשקל מוקצה לראש: ראש 5 ק״ג בתוך 6 ק״ג</li>
+        <li>אפס חופש (דריכה של 4 kN): כל האנרגיה עוברת למכה, בלי נקישות</li>
+        <li>פריסה בכ-2 שניות וידית אחת לנעילה, מתאים לעבודה בכפפות</li>
+        <li>החלקים קשורים תמיד בכבל: אין חלק שנופל או הולך לאיבוד</li>
+        <li>חיווי חזותי ונעילה הדדית: אי אפשר לעבוד עם מפרק חצי נעול</li>
+        <li>קרבון וגומי מרסנים רעידות ומפחיתים זעזוע לידיים</li>
+      </ul>
+      <h4>החסרונות</h4>
+      <ul class="minus">
+        <li>עלות גבוהה בהרבה</li>
+        <li>הכבל והבלוויל הם חלקי תחזוקה: בדיקה תקופתית והחלפה לפי מחזורי שימוש</li>
+        <li>הקרבון דורש בדיקה אחרי מכה מוחטאת קשה (השרוול מגן על האזור הרגיש)</li>
+        <li>יותר חלקים וטולרנסים הדוקים יותר בייצור</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px"><b>המלצה:</b> לבנות את אב-הטיפוס הראשון בתצורה החסכונית, כדי לאמת אורך, איזון ואחיזה בעלות נמוכה, ולעבור לתצורת הפרימיום לייצור סדרתי. אפשרות ביניים: לשלב את ארכיטקטורת הנעילה של הפרימיום (כבל, תקע 3 אונות וידית Cam) עם מקטעי פלדה במקום קרבון, בכ-700 עד 1,200 ₪ ליחידה.</div>
+</div></section>
+
 <section class="band"><div class="wrap">
-  <h2>מפרט</h2>
+  <h2>מפרט: תצורת Pro</h2>
   <table>
     <tr><th>ראש</th><td>פלדה 4340 מחושלת, Ø65 × 175 מ״מ, ליבות טונגסטן, 5 ק״ג</td></tr>
-    <tr><th>פן A</th><td>שטוח, מעוגל ומשופע, לדלתות ומנעולים</td></tr>
-    <tr><th>פן B</th><td>פירמידה עם 5 כפתורי קרביד מולחמים, לבטון ובלוקים</td></tr>
-    <tr><th>צוואר</th><td>Ti-6Al-4V קבוע, Ø35 מ״מ, שרוול הגנה מפלדה</td></tr>
-    <tr><th>מקטעים</th><td>2 צינורות קרבון, מפרקים חרוטיים טרי-לוב עם קולרים מאלומיניום ותפסי קפיץ</td></tr>
-    <tr><th>נעילה</th><td>כבל פלדה פנימי 4 מ״מ, ידית Cam מעבר-למרכז בפומל</td></tr>
-    <tr><th>אורך</th><td class="n">88 ס״מ פתוח · 40 ס״מ מקופל</td></tr>
+    <tr><th>פן A</th><td>שטוח עם שוליים מעוגלים, לדלתות ולמנעולים</td></tr>
+    <tr><th>פן B</th><td>פירמידלי עם 5 כפתורי קרביד מולחמים, לבטון ולבלוקים</td></tr>
+    <tr><th>צוואר</th><td>Ti-6Al-4V, קבוע לראש, שרוול הגנה מפלדה</td></tr>
+    <tr><th>מקטעים</th><td>2 צינורות קרבון, שרוולי מפרק מאלומיניום 7075, תקעי טיטניום בעלי 3 אונות</td></tr>
+    <tr><th>נעילת מפרק</th><td>הכנסה צירית (ללא סיבוב), תפס קפיצי אוטומטי, לחצן שחרור, פס חיווי אדום</td></tr>
+    <tr><th>דריכה</th><td>כבל פלדה 4 מ״מ, קפיץ דריכה כ-80 N, ידית Cam מעבר לנקודה המתה, דיסקיות בלוויל: 4 kN</td></tr>
+    <tr><th>אורך</th><td class="n">88 ס״מ פרוס · 40 ס״מ מקופל</td></tr>
+    <tr><th>זמנים</th><td class="n">פריסה כ-2 שניות · קיפול כ-6 שניות</td></tr>
     <tr><th>משקל</th><td class="n">‎≈5.9 ק״ג</td></tr>
-    <tr><th>נשיאה</th><td>נרתיק MOLLE, רתמת QD בפומל</td></tr>
+    <tr><th>נשיאה</th><td>נרתיק MOLLE, רתמת QD בקת</td></tr>
   </table>
 </div></section>
 
 <footer class="wrap">
-  <div class="note">זו הדמיה פוטו-ריאליסטית של קונספט, לא צילום של מוצר שיוצר. כל התמונות והסרטונים נוצרו ב-AI מאותו תיאור מוצר, ופרטים קטנים יכולים להשתנות בין תמונה לתמונה. המידות והמשקל הם יעדי התכנון.</div>
+  <div class="note">התמונות והסרטונים הריאליסטיים נוצרו ב-AI מאותו תיאור מוצר, ולכן פרטים קטנים יכולים להשתנות בין תמונה לתמונה. ההדמיה ההנדסית בסעיף מערכת הנעילה היא אנימציה ממוחשבת של התכן עצמו. כל המידות, המשקלים, הכוחות והעלויות הם יעדי תכנון והערכות, לא מדידות של מוצר שיוצר.</div>
 </footer>
 <script>
 {
