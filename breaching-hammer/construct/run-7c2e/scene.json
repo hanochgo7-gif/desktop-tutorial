@@ -1,0 +1,7450 @@
+{
+ "format": "construct-scene",
+ "version": 2,
+ "id": "p5-modular-breaching-hammer",
+ "title": "P-5 Modular Breaching Hammer · premium concept",
+ "subject": {
+  "category": "machine",
+  "accuracy": "original",
+  "synthetic": false,
+  "summary": "An original design for a 5 kg breaching sledgehammer that folds into a compact carry bundle and deploys in seconds: fixed titanium neck under a steel and tungsten head, two carbon segments on tri-lobe taper joints, tensioned by an internal cable and an over-centre cam lever in the pommel."
+ },
+ "units": "m",
+ "seed": 5,
+ "sources": [
+  {
+   "id": "request",
+   "kind": "user_request",
+   "title": "The user's request (Hebrew), with follow-up answers",
+   "rights": "user_private",
+   "ref": "A collapsible or modular 5 kg breaching sledgehammer for soldiers; up to 6 kg in all; blocks and concrete; comfortable carry, fast draw; cheap first version, premium final product."
+  },
+  {
+   "id": "design",
+   "kind": "generated",
+   "title": "Concept engineering in this conversation",
+   "rights": "synthetic",
+   "ref": "Materials, joints and load estimates worked out for this concept; not tested hardware."
+  }
+ ],
+ "facts": [
+  {
+   "key": "designation",
+   "value": "P-5 MODULAR BREACHING HAMMER",
+   "certainty": "decorative",
+   "note": "Working name for the concept."
+  },
+  {
+   "key": "tagline",
+   "value": "ORIGINAL DESIGN · FOLDS FOR CARRY · LOCKS RIGID FOR THE STRIKE",
+   "certainty": "decorative"
+  },
+  {
+   "key": "head-requirement",
+   "value": "Sledgehammer with a 5 kg head",
+   "certainty": "user_supplied",
+   "source": "request",
+   "requirement": true
+  },
+  {
+   "key": "head-mass",
+   "value": 5.0,
+   "unit": "kg",
+   "certainty": "user_supplied",
+   "source": "request"
+  },
+  {
+   "key": "mass-limit",
+   "value": 6.0,
+   "unit": "kg",
+   "certainty": "user_supplied",
+   "source": "request",
+   "requirement": true,
+   "note": "Whole tool may weigh up to 6 kg."
+  },
+  {
+   "key": "target",
+   "value": "Breach walls (hollow blocks, concrete) and doors",
+   "certainty": "user_supplied",
+   "source": "request",
+   "requirement": true
+  },
+  {
+   "key": "carry-requirement",
+   "value": "Comfortable carry for a soldier, folding or modular",
+   "certainty": "user_supplied",
+   "source": "request",
+   "requirement": true
+  },
+  {
+   "key": "deploy-requirement",
+   "value": "Fast draw: deploys quickly from the carry pose",
+   "certainty": "user_supplied",
+   "source": "request",
+   "requirement": true
+  },
+  {
+   "key": "neck-requirement",
+   "value": "Keep strike shape and momentum: no joint near the head",
+   "certainty": "user_supplied",
+   "source": "request",
+   "requirement": true
+  },
+  {
+   "key": "joint-requirement",
+   "value": "Joints that lock rigid and show when they are not seated",
+   "certainty": "inferred",
+   "source": "design",
+   "note": "Design answer to the request's demand for strength and safety."
+  },
+  {
+   "key": "head-length",
+   "value": 0.175,
+   "unit": "m",
+   "certainty": "inferred",
+   "source": "design"
+  },
+  {
+   "key": "head-diameter",
+   "value": 0.065,
+   "unit": "m",
+   "certainty": "inferred",
+   "source": "design"
+  },
+  {
+   "key": "tungsten-core-mass",
+   "value": 1.5,
+   "unit": "kg",
+   "certainty": "inferred",
+   "source": "design",
+   "note": "Dense core shortens the head for the same 5 kg."
+  },
+  {
+   "key": "neck-length",
+   "value": 0.25,
+   "unit": "m",
+   "certainty": "inferred",
+   "source": "design"
+  },
+  {
+   "key": "segment-length",
+   "value": 0.3,
+   "unit": "m",
+   "certainty": "inferred",
+   "source": "design"
+  },
+  {
+   "key": "segment-od",
+   "value": 0.034,
+   "unit": "m",
+   "certainty": "inferred",
+   "source": "design"
+  },
+  {
+   "key": "joint-engagement",
+   "value": 0.048,
+   "unit": "m",
+   "certainty": "inferred",
+   "source": "design"
+  },
+  {
+   "key": "cable",
+   "value": "4 mm steel cable, 3-5 kN preload from the cam lever",
+   "certainty": "inferred",
+   "source": "design"
+  },
+  {
+   "key": "folded-length",
+   "value": 0.4,
+   "unit": "m",
+   "certainty": "inferred",
+   "source": "design",
+   "note": "Measured on this construct: plug tip to plug tip of the carry bundle."
+  },
+  {
+   "key": "assembled-length",
+   "value": 0.88,
+   "unit": "m",
+   "certainty": "inferred",
+   "source": "design",
+   "note": "Measured on this construct, head face to cam lever."
+  },
+  {
+   "key": "total-mass",
+   "value": 5.9,
+   "unit": "kg",
+   "certainty": "inferred",
+   "source": "design",
+   "note": "Estimate from the parts list; under the 6 kg limit."
+  }
+ ],
+ "assets": [],
+ "parts": [
+  {
+   "id": "display-plinth",
+   "label": "Display stand",
+   "role": "mass",
+   "certainty": "inferred",
+   "stage": 0,
+   "shape": {
+    "type": "box",
+    "size": [
+     1.16,
+     0.04,
+     0.26
+    ],
+    "ribs": 6,
+    "anchor": "base"
+   },
+   "at": [
+    -0.38,
+    0.0,
+    0.0
+   ],
+   "note": "Designed display stand for the concept; not part of the tool.",
+   "look": {
+    "fill": "dark",
+    "weight": 0.45,
+    "alpha": 0.5,
+    "color": "#24272c"
+   }
+  },
+  {
+   "id": "plinth-plate",
+   "label": "Stand name plate",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.62,
+     0.026,
+     0.002
+    ],
+    "anchor": "center"
+   },
+   "at": [
+    -0.38,
+    0.02,
+    0.131
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.9,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "cradle-neck-post",
+   "label": "Neck cradle post",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.016,
+     0.08099999999999999,
+     0.03
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    -0.115,
+    0.04,
+    0.0
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.85,
+    "alpha": 0.75,
+    "color": "#3a3d43"
+   }
+  },
+  {
+   "id": "cradle-neck",
+   "label": "Neck cradle",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "shape": {
+    "type": "extrude",
+    "profile": [
+     [
+      -0.028,
+      0.0
+     ],
+     [
+      0.028,
+      0.0
+     ],
+     [
+      0.028,
+      0.028999999999999998
+     ],
+     [
+      0.021,
+      0.029
+     ],
+     [
+      0.02028,
+      0.02356
+     ],
+     [
+      0.01819,
+      0.0185
+     ],
+     [
+      0.01485,
+      0.01415
+     ],
+     [
+      0.0105,
+      0.01081
+     ],
+     [
+      0.00544,
+      0.00872
+     ],
+     [
+      0.0,
+      0.008
+     ],
+     [
+      -0.00544,
+      0.00872
+     ],
+     [
+      -0.0105,
+      0.01081
+     ],
+     [
+      -0.01485,
+      0.01415
+     ],
+     [
+      -0.01819,
+      0.0185
+     ],
+     [
+      -0.02028,
+      0.02356
+     ],
+     [
+      -0.021,
+      0.029
+     ],
+     [
+      -0.028,
+      0.028999999999999998
+     ]
+    ],
+    "height": 0.034,
+    "axis": "x"
+   },
+   "at": [
+    -0.132,
+    0.121,
+    0.0
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.85,
+    "alpha": 0.75,
+    "color": "#3a3d43"
+   }
+  },
+  {
+   "id": "cradle-grip-post",
+   "label": "Grip cradle post",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.016,
+     0.08149999999999999,
+     0.03
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    -0.76,
+    0.04,
+    0.0
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.85,
+    "alpha": 0.75,
+    "color": "#3a3d43"
+   }
+  },
+  {
+   "id": "cradle-grip",
+   "label": "Grip cradle",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "shape": {
+    "type": "extrude",
+    "profile": [
+     [
+      -0.028,
+      0.0
+     ],
+     [
+      0.028,
+      0.0
+     ],
+     [
+      0.028,
+      0.028499999999999998
+     ],
+     [
+      0.0205,
+      0.0285
+     ],
+     [
+      0.0198,
+      0.02319
+     ],
+     [
+      0.01775,
+      0.01825
+     ],
+     [
+      0.0145,
+      0.014
+     ],
+     [
+      0.01025,
+      0.01075
+     ],
+     [
+      0.00531,
+      0.0087
+     ],
+     [
+      0.0,
+      0.008
+     ],
+     [
+      -0.00531,
+      0.0087
+     ],
+     [
+      -0.01025,
+      0.01075
+     ],
+     [
+      -0.0145,
+      0.014
+     ],
+     [
+      -0.01775,
+      0.01825
+     ],
+     [
+      -0.0198,
+      0.02319
+     ],
+     [
+      -0.0205,
+      0.0285
+     ],
+     [
+      -0.028,
+      0.028499999999999998
+     ]
+    ],
+    "height": 0.034,
+    "axis": "x"
+   },
+   "at": [
+    -0.777,
+    0.1215,
+    0.0
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.85,
+    "alpha": 0.75,
+    "color": "#3a3d43"
+   }
+  },
+  {
+   "id": "carry-pouch",
+   "label": "Carry pouch (MOLLE, quick-release)",
+   "role": "mass",
+   "certainty": "inferred",
+   "stage": 1,
+   "shape": {
+    "type": "loft",
+    "round": 0.7,
+    "sections": [
+     [
+      0.0,
+      0.07,
+      0.0,
+      0.034
+     ],
+     [
+      0.035,
+      0.095,
+      0.0,
+      0.052
+     ],
+     [
+      0.365,
+      0.095,
+      0.0,
+      0.052
+     ],
+     [
+      0.4,
+      0.07,
+      0.0,
+      0.034
+     ]
+    ]
+   },
+   "at": [
+    -0.735,
+    0.04,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "basis": [
+    "carry-requirement",
+    "deploy-requirement",
+    "folded-length"
+   ],
+   "note": "Sized for the folded bundle; worn on the back or the side of a plate carrier.",
+   "look": {
+    "fill": "dark",
+    "weight": 0.5,
+    "alpha": 0.6,
+    "color": "#3b3f2e"
+   }
+  },
+  {
+   "id": "pouch-molle-0",
+   "label": "MOLLE webbing row",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.022,
+     0.003,
+     0.17
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    -0.66,
+    0.0915,
+    0.0
+   ],
+   "look": {
+    "weight": 0.7,
+    "alpha": 0.6,
+    "color": "#4a4f39"
+   }
+  },
+  {
+   "id": "pouch-molle-1",
+   "label": "MOLLE webbing row",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.022,
+     0.003,
+     0.17
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    -0.575,
+    0.0915,
+    0.0
+   ],
+   "look": {
+    "weight": 0.7,
+    "alpha": 0.6,
+    "color": "#4a4f39"
+   }
+  },
+  {
+   "id": "pouch-molle-2",
+   "label": "MOLLE webbing row",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.022,
+     0.003,
+     0.17
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    -0.49,
+    0.0915,
+    0.0
+   ],
+   "look": {
+    "weight": 0.7,
+    "alpha": 0.6,
+    "color": "#4a4f39"
+   }
+  },
+  {
+   "id": "pouch-molle-3",
+   "label": "MOLLE webbing row",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.022,
+     0.003,
+     0.17
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    -0.405,
+    0.0915,
+    0.0
+   ],
+   "look": {
+    "weight": 0.7,
+    "alpha": 0.6,
+    "color": "#4a4f39"
+   }
+  },
+  {
+   "id": "pouch-zip",
+   "label": "Pouch zip (two-way)",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.705,
+      0.09,
+      0.083
+     ],
+     [
+      -0.6965,
+      0.09,
+      0.083
+     ],
+     [
+      -0.688,
+      0.09,
+      0.083
+     ],
+     [
+      -0.6795,
+      0.09,
+      0.083
+     ],
+     [
+      -0.671,
+      0.09,
+      0.083
+     ],
+     [
+      -0.6625,
+      0.09,
+      0.083
+     ],
+     [
+      -0.654,
+      0.09,
+      0.083
+     ],
+     [
+      -0.6455,
+      0.09,
+      0.083
+     ],
+     [
+      -0.637,
+      0.09,
+      0.083
+     ],
+     [
+      -0.6285,
+      0.09,
+      0.083
+     ],
+     [
+      -0.62,
+      0.09,
+      0.083
+     ],
+     [
+      -0.6115,
+      0.09,
+      0.083
+     ],
+     [
+      -0.603,
+      0.09,
+      0.083
+     ],
+     [
+      -0.5945,
+      0.09,
+      0.083
+     ],
+     [
+      -0.586,
+      0.09,
+      0.083
+     ],
+     [
+      -0.5775,
+      0.09,
+      0.083
+     ],
+     [
+      -0.569,
+      0.09,
+      0.083
+     ],
+     [
+      -0.5605,
+      0.09,
+      0.083
+     ],
+     [
+      -0.552,
+      0.09,
+      0.083
+     ],
+     [
+      -0.5435,
+      0.09,
+      0.083
+     ],
+     [
+      -0.535,
+      0.09,
+      0.083
+     ],
+     [
+      -0.5265,
+      0.09,
+      0.083
+     ],
+     [
+      -0.518,
+      0.09,
+      0.083
+     ],
+     [
+      -0.5095,
+      0.09,
+      0.083
+     ],
+     [
+      -0.501,
+      0.09,
+      0.083
+     ],
+     [
+      -0.4925,
+      0.09,
+      0.083
+     ],
+     [
+      -0.484,
+      0.09,
+      0.083
+     ],
+     [
+      -0.4755,
+      0.09,
+      0.083
+     ],
+     [
+      -0.467,
+      0.09,
+      0.083
+     ],
+     [
+      -0.4585,
+      0.09,
+      0.083
+     ],
+     [
+      -0.45,
+      0.09,
+      0.083
+     ],
+     [
+      -0.4415,
+      0.09,
+      0.083
+     ],
+     [
+      -0.433,
+      0.09,
+      0.083
+     ],
+     [
+      -0.4245,
+      0.09,
+      0.083
+     ],
+     [
+      -0.416,
+      0.09,
+      0.083
+     ],
+     [
+      -0.4075,
+      0.09,
+      0.083
+     ],
+     [
+      -0.399,
+      0.09,
+      0.083
+     ],
+     [
+      -0.3905,
+      0.09,
+      0.083
+     ],
+     [
+      -0.382,
+      0.09,
+      0.083
+     ],
+     [
+      -0.3735,
+      0.09,
+      0.083
+     ],
+     [
+      -0.365,
+      0.09,
+      0.083
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "deploy-requirement"
+   ],
+   "look": {
+    "weight": 1.1,
+    "glow": 0.35
+   }
+  },
+  {
+   "id": "pouch-zip-pull",
+   "label": "Quick-pull tab",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.012,
+     0.003,
+     0.008
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    -0.365,
+    0.089,
+    0.088
+   ],
+   "basis": [
+    "deploy-requirement"
+   ],
+   "look": {
+    "weight": 1.2,
+    "glow": 0.45
+   }
+  },
+  {
+   "id": "pouch-buckle",
+   "label": "Quick-release buckle",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.026,
+     0.008,
+     0.042
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    -0.331,
+    0.04,
+    0.0
+   ],
+   "basis": [
+    "deploy-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.1,
+    "glow": 0.35
+   }
+  },
+  {
+   "id": "pouch-strap",
+   "label": "Retention strap",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.318,
+      0.044,
+      0.0
+     ],
+     [
+      -0.285,
+      0.042,
+      0.02
+     ],
+     [
+      -0.255,
+      0.041,
+      0.05
+     ],
+     [
+      -0.235,
+      0.041,
+      0.09
+     ]
+    ],
+    "smooth": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.9,
+    "alpha": 0.7
+   }
+  },
+  {
+   "id": "head-rest-pad",
+   "label": "Head rest pad",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.022,
+    "height": 0.024299999999999995,
+    "segments": 32,
+    "rings": 2
+   },
+   "at": [
+    0.0,
+    0.04,
+    0.0
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.85,
+    "alpha": 0.75,
+    "color": "#3a3d43"
+   }
+  },
+  {
+   "id": "dim-assembled",
+   "label": "Assembled length",
+   "role": "ground",
+   "certainty": "inferred",
+   "stage": 7,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.851,
+      0.041,
+      0.118
+     ],
+     [
+      0.047,
+      0.041,
+      0.118
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "assembled-length"
+   ],
+   "look": {
+    "weight": 0.7,
+    "alpha": 0.6,
+    "line": "dashed"
+   }
+  },
+  {
+   "id": "dim-assembled-tick-0",
+   "label": "Assembled length tick",
+   "role": "ground",
+   "certainty": "inferred",
+   "stage": 7,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.851,
+      0.041,
+      0.108
+     ],
+     [
+      -0.851,
+      0.041,
+      0.128
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.8,
+    "alpha": 0.7
+   }
+  },
+  {
+   "id": "dim-assembled-tick-1",
+   "label": "Assembled length tick",
+   "role": "ground",
+   "certainty": "inferred",
+   "stage": 7,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.047,
+      0.041,
+      0.108
+     ],
+     [
+      0.047,
+      0.041,
+      0.128
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.8,
+    "alpha": 0.7
+   }
+  },
+  {
+   "id": "dim-folded",
+   "label": "Folded length",
+   "role": "ground",
+   "certainty": "inferred",
+   "stage": 7,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.298,
+      0.041,
+      0.094
+     ],
+     [
+      0.098,
+      0.041,
+      0.094
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "folded-length"
+   ],
+   "look": {
+    "weight": 0.7,
+    "alpha": 0.6,
+    "line": "dashed"
+   }
+  },
+  {
+   "id": "dim-folded-tick-0",
+   "label": "Folded length tick",
+   "role": "ground",
+   "certainty": "inferred",
+   "stage": 7,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.298,
+      0.041,
+      0.084
+     ],
+     [
+      -0.298,
+      0.041,
+      0.104
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.8,
+    "alpha": 0.7
+   }
+  },
+  {
+   "id": "dim-folded-tick-1",
+   "label": "Folded length tick",
+   "role": "ground",
+   "certainty": "inferred",
+   "stage": 7,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.098,
+      0.041,
+      0.084
+     ],
+     [
+      0.098,
+      0.041,
+      0.104
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.8,
+    "alpha": 0.7
+   }
+  },
+  {
+   "id": "head-body",
+   "label": "Head body (4340 steel)",
+   "role": "mass",
+   "certainty": "inferred",
+   "stage": 2,
+   "shape": {
+    "type": "lathe",
+    "segments": 48,
+    "meridians": 12,
+    "profile": [
+     [
+      0.0,
+      -0.045
+     ],
+     [
+      0.0292,
+      -0.045
+     ],
+     [
+      0.033,
+      -0.0415
+     ],
+     [
+      0.033,
+      -0.038
+     ],
+     [
+      0.0312,
+      -0.033
+     ],
+     [
+      0.0312,
+      -0.0335
+     ],
+     [
+      0.0346,
+      -0.0305
+     ],
+     [
+      0.0364,
+      -0.026
+     ],
+     [
+      0.0364,
+      0.026
+     ],
+     [
+      0.0346,
+      0.0305
+     ],
+     [
+      0.0312,
+      0.035
+     ],
+     [
+      0.0312,
+      0.062
+     ],
+     [
+      0.0325,
+      0.066
+     ],
+     [
+      0.0325,
+      0.07
+     ],
+     [
+      0.0,
+      0.07
+     ]
+    ]
+   },
+   "at": [
+    0.0,
+    0.15,
+    0.0
+   ],
+   "basis": [
+    "head-mass",
+    "head-length",
+    "head-diameter",
+    "head-requirement"
+   ],
+   "note": "Forged round head: 65 mm faces, waisted, with an eye boss around the neck.",
+   "look": {
+    "fill": "dark",
+    "weight": 0.5,
+    "alpha": 0.62,
+    "color": "#4b4f55"
+   }
+  },
+  {
+   "id": "face-a-cap",
+   "label": "Face A: flat, crowned, chamfered",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "lathe",
+    "segments": 48,
+    "meridians": 12,
+    "profile": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0325,
+      0.0
+     ],
+     [
+      0.0325,
+      0.006
+     ],
+     [
+      0.0285,
+      0.012
+     ],
+     [
+      0.022,
+      0.0158
+     ],
+     [
+      0.012,
+      0.0172
+     ],
+     [
+      0.0,
+      0.0175
+     ]
+    ]
+   },
+   "at": [
+    0.0,
+    0.22,
+    0.0
+   ],
+   "basis": [
+    "head-mass",
+    "head-length",
+    "head-diameter",
+    "target"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.2,
+    "alpha": 0.9,
+    "glow": 0.35,
+    "color": "#a9adb2"
+   }
+  },
+  {
+   "id": "face-a-chamfer-ring",
+   "label": "Face A chamfer edge",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "torus",
+    "major": 0.0305,
+    "minor": 0.0012,
+    "segments": 48,
+    "sides": 6
+   },
+   "at": [
+    0.0,
+    0.229,
+    0.0
+   ],
+   "basis": [
+    "head-mass",
+    "head-length",
+    "head-diameter"
+   ],
+   "look": {
+    "weight": 1.5,
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "face-a-crown-0",
+   "label": "Face A crown line",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.0205,
+      0.2359,
+      0.0
+     ],
+     [
+      0.02032,
+      0.2359,
+      0.00268
+     ],
+     [
+      0.0198,
+      0.2359,
+      0.00531
+     ],
+     [
+      0.01894,
+      0.2359,
+      0.00785
+     ],
+     [
+      0.01775,
+      0.2359,
+      0.01025
+     ],
+     [
+      0.01626,
+      0.2359,
+      0.01248
+     ],
+     [
+      0.0145,
+      0.2359,
+      0.0145
+     ],
+     [
+      0.01248,
+      0.2359,
+      0.01626
+     ],
+     [
+      0.01025,
+      0.2359,
+      0.01775
+     ],
+     [
+      0.00785,
+      0.2359,
+      0.01894
+     ],
+     [
+      0.00531,
+      0.2359,
+      0.0198
+     ],
+     [
+      0.00268,
+      0.2359,
+      0.02032
+     ],
+     [
+      0.0,
+      0.2359,
+      0.0205
+     ],
+     [
+      -0.00268,
+      0.2359,
+      0.02032
+     ],
+     [
+      -0.00531,
+      0.2359,
+      0.0198
+     ],
+     [
+      -0.00785,
+      0.2359,
+      0.01894
+     ],
+     [
+      -0.01025,
+      0.2359,
+      0.01775
+     ],
+     [
+      -0.01248,
+      0.2359,
+      0.01626
+     ],
+     [
+      -0.0145,
+      0.2359,
+      0.0145
+     ],
+     [
+      -0.01626,
+      0.2359,
+      0.01248
+     ],
+     [
+      -0.01775,
+      0.2359,
+      0.01025
+     ],
+     [
+      -0.01894,
+      0.2359,
+      0.00785
+     ],
+     [
+      -0.0198,
+      0.2359,
+      0.00531
+     ],
+     [
+      -0.02032,
+      0.2359,
+      0.00268
+     ],
+     [
+      -0.0205,
+      0.2359,
+      0.0
+     ],
+     [
+      -0.02032,
+      0.2359,
+      -0.00268
+     ],
+     [
+      -0.0198,
+      0.2359,
+      -0.00531
+     ],
+     [
+      -0.01894,
+      0.2359,
+      -0.00785
+     ],
+     [
+      -0.01775,
+      0.2359,
+      -0.01025
+     ],
+     [
+      -0.01626,
+      0.2359,
+      -0.01248
+     ],
+     [
+      -0.0145,
+      0.2359,
+      -0.0145
+     ],
+     [
+      -0.01248,
+      0.2359,
+      -0.01626
+     ],
+     [
+      -0.01025,
+      0.2359,
+      -0.01775
+     ],
+     [
+      -0.00785,
+      0.2359,
+      -0.01894
+     ],
+     [
+      -0.00531,
+      0.2359,
+      -0.0198
+     ],
+     [
+      -0.00268,
+      0.2359,
+      -0.02032
+     ],
+     [
+      0.0,
+      0.2359,
+      -0.0205
+     ],
+     [
+      0.00268,
+      0.2359,
+      -0.02032
+     ],
+     [
+      0.00531,
+      0.2359,
+      -0.0198
+     ],
+     [
+      0.00785,
+      0.2359,
+      -0.01894
+     ],
+     [
+      0.01025,
+      0.2359,
+      -0.01775
+     ],
+     [
+      0.01248,
+      0.2359,
+      -0.01626
+     ],
+     [
+      0.0145,
+      0.2359,
+      -0.0145
+     ],
+     [
+      0.01626,
+      0.2359,
+      -0.01248
+     ],
+     [
+      0.01775,
+      0.2359,
+      -0.01025
+     ],
+     [
+      0.01894,
+      0.2359,
+      -0.00785
+     ],
+     [
+      0.0198,
+      0.2359,
+      -0.00531
+     ],
+     [
+      0.02032,
+      0.2359,
+      -0.00268
+     ]
+    ],
+    "smooth": true,
+    "closed": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "head-mass",
+    "head-length",
+    "head-diameter"
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.5
+   }
+  },
+  {
+   "id": "face-a-crown-1",
+   "label": "Face A crown line",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.011,
+      0.2373,
+      0.0
+     ],
+     [
+      0.01091,
+      0.2373,
+      0.00144
+     ],
+     [
+      0.01063,
+      0.2373,
+      0.00285
+     ],
+     [
+      0.01016,
+      0.2373,
+      0.00421
+     ],
+     [
+      0.00953,
+      0.2373,
+      0.0055
+     ],
+     [
+      0.00873,
+      0.2373,
+      0.0067
+     ],
+     [
+      0.00778,
+      0.2373,
+      0.00778
+     ],
+     [
+      0.0067,
+      0.2373,
+      0.00873
+     ],
+     [
+      0.0055,
+      0.2373,
+      0.00953
+     ],
+     [
+      0.00421,
+      0.2373,
+      0.01016
+     ],
+     [
+      0.00285,
+      0.2373,
+      0.01063
+     ],
+     [
+      0.00144,
+      0.2373,
+      0.01091
+     ],
+     [
+      0.0,
+      0.2373,
+      0.011
+     ],
+     [
+      -0.00144,
+      0.2373,
+      0.01091
+     ],
+     [
+      -0.00285,
+      0.2373,
+      0.01063
+     ],
+     [
+      -0.00421,
+      0.2373,
+      0.01016
+     ],
+     [
+      -0.0055,
+      0.2373,
+      0.00953
+     ],
+     [
+      -0.0067,
+      0.2373,
+      0.00873
+     ],
+     [
+      -0.00778,
+      0.2373,
+      0.00778
+     ],
+     [
+      -0.00873,
+      0.2373,
+      0.0067
+     ],
+     [
+      -0.00953,
+      0.2373,
+      0.0055
+     ],
+     [
+      -0.01016,
+      0.2373,
+      0.00421
+     ],
+     [
+      -0.01063,
+      0.2373,
+      0.00285
+     ],
+     [
+      -0.01091,
+      0.2373,
+      0.00144
+     ],
+     [
+      -0.011,
+      0.2373,
+      0.0
+     ],
+     [
+      -0.01091,
+      0.2373,
+      -0.00144
+     ],
+     [
+      -0.01063,
+      0.2373,
+      -0.00285
+     ],
+     [
+      -0.01016,
+      0.2373,
+      -0.00421
+     ],
+     [
+      -0.00953,
+      0.2373,
+      -0.0055
+     ],
+     [
+      -0.00873,
+      0.2373,
+      -0.0067
+     ],
+     [
+      -0.00778,
+      0.2373,
+      -0.00778
+     ],
+     [
+      -0.0067,
+      0.2373,
+      -0.00873
+     ],
+     [
+      -0.0055,
+      0.2373,
+      -0.00953
+     ],
+     [
+      -0.00421,
+      0.2373,
+      -0.01016
+     ],
+     [
+      -0.00285,
+      0.2373,
+      -0.01063
+     ],
+     [
+      -0.00144,
+      0.2373,
+      -0.01091
+     ],
+     [
+      0.0,
+      0.2373,
+      -0.011
+     ],
+     [
+      0.00144,
+      0.2373,
+      -0.01091
+     ],
+     [
+      0.00285,
+      0.2373,
+      -0.01063
+     ],
+     [
+      0.00421,
+      0.2373,
+      -0.01016
+     ],
+     [
+      0.0055,
+      0.2373,
+      -0.00953
+     ],
+     [
+      0.0067,
+      0.2373,
+      -0.00873
+     ],
+     [
+      0.00778,
+      0.2373,
+      -0.00778
+     ],
+     [
+      0.00873,
+      0.2373,
+      -0.0067
+     ],
+     [
+      0.00953,
+      0.2373,
+      -0.0055
+     ],
+     [
+      0.01016,
+      0.2373,
+      -0.00421
+     ],
+     [
+      0.01063,
+      0.2373,
+      -0.00285
+     ],
+     [
+      0.01091,
+      0.2373,
+      -0.00144
+     ]
+    ],
+    "smooth": true,
+    "closed": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "head-mass",
+    "head-length",
+    "head-diameter"
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.5
+   }
+  },
+  {
+   "id": "head-seam-0",
+   "label": "Head forging line",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0366,
+    "minor": 0.0004,
+    "segments": 48,
+    "sides": 4
+   },
+   "at": [
+    0.0,
+    0.124,
+    0.0
+   ],
+   "look": {
+    "weight": 0.55,
+    "alpha": 0.4
+   }
+  },
+  {
+   "id": "head-seam-1",
+   "label": "Head forging line",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0366,
+    "minor": 0.0004,
+    "segments": 48,
+    "sides": 4
+   },
+   "at": [
+    0.0,
+    0.176,
+    0.0
+   ],
+   "look": {
+    "weight": 0.55,
+    "alpha": 0.4
+   }
+  },
+  {
+   "id": "head-seam-2",
+   "label": "Head forging line",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0314,
+    "minor": 0.0004,
+    "segments": 48,
+    "sides": 4
+   },
+   "at": [
+    0.0,
+    0.198,
+    0.0
+   ],
+   "look": {
+    "weight": 0.55,
+    "alpha": 0.4
+   }
+  },
+  {
+   "id": "head-seam-3",
+   "label": "Head forging line",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0314,
+    "minor": 0.0004,
+    "segments": 48,
+    "sides": 4
+   },
+   "at": [
+    0.0,
+    0.114,
+    0.0
+   ],
+   "look": {
+    "weight": 0.55,
+    "alpha": 0.4
+   }
+  },
+  {
+   "id": "face-b-pyramid",
+   "label": "Face B: blunt pyramid point",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "loft",
+    "round": 0,
+    "sections": [
+     [
+      0.0,
+      0.0225,
+      -0.0225,
+      0.0225
+     ],
+     [
+      0.0375,
+      0.011,
+      -0.011,
+      0.011
+     ]
+    ]
+   },
+   "at": [
+    0.0,
+    0.105,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "head-mass",
+    "head-length",
+    "head-diameter",
+    "target"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.2,
+    "alpha": 0.9,
+    "glow": 0.35,
+    "color": "#4b4f55"
+   }
+  },
+  {
+   "id": "carbide-tip-0",
+   "label": "Carbide button",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "sphere",
+    "radius": 0.0032,
+    "lat": 6,
+    "lon": 10
+   },
+   "at": [
+    0.0,
+    0.0675,
+    0.0
+   ],
+   "basis": [
+    "target"
+   ],
+   "look": {
+    "glow": 0.7,
+    "weight": 0.9,
+    "color": "#6f6f73"
+   }
+  },
+  {
+   "id": "carbide-tip-1",
+   "label": "Carbide button",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "sphere",
+    "radius": 0.0032,
+    "lat": 6,
+    "lon": 10
+   },
+   "at": [
+    0.0065,
+    0.0675,
+    0.0
+   ],
+   "basis": [
+    "target"
+   ],
+   "look": {
+    "glow": 0.7,
+    "weight": 0.9,
+    "color": "#6f6f73"
+   }
+  },
+  {
+   "id": "carbide-tip-2",
+   "label": "Carbide button",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "sphere",
+    "radius": 0.0032,
+    "lat": 6,
+    "lon": 10
+   },
+   "at": [
+    -0.0065,
+    0.0675,
+    0.0
+   ],
+   "basis": [
+    "target"
+   ],
+   "look": {
+    "glow": 0.7,
+    "weight": 0.9,
+    "color": "#6f6f73"
+   }
+  },
+  {
+   "id": "carbide-tip-3",
+   "label": "Carbide button",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "sphere",
+    "radius": 0.0032,
+    "lat": 6,
+    "lon": 10
+   },
+   "at": [
+    0.0,
+    0.0675,
+    0.0065
+   ],
+   "basis": [
+    "target"
+   ],
+   "look": {
+    "glow": 0.7,
+    "weight": 0.9,
+    "color": "#6f6f73"
+   }
+  },
+  {
+   "id": "carbide-tip-4",
+   "label": "Carbide button",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "sphere",
+    "radius": 0.0032,
+    "lat": 6,
+    "lon": 10
+   },
+   "at": [
+    0.0,
+    0.0675,
+    -0.0065
+   ],
+   "basis": [
+    "target"
+   ],
+   "look": {
+    "glow": 0.7,
+    "weight": 0.9,
+    "color": "#6f6f73"
+   }
+  },
+  {
+   "id": "carbide-facet-0",
+   "label": "Carbide button (facet)",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "sphere",
+    "radius": 0.003,
+    "lat": 6,
+    "lon": 10
+   },
+   "at": [
+    0.0168,
+    0.086,
+    0.0
+   ],
+   "basis": [
+    "target"
+   ],
+   "look": {
+    "glow": 0.6,
+    "weight": 0.8,
+    "color": "#6f6f73"
+   }
+  },
+  {
+   "id": "carbide-facet-1",
+   "label": "Carbide button (facet)",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "sphere",
+    "radius": 0.003,
+    "lat": 6,
+    "lon": 10
+   },
+   "at": [
+    -0.0168,
+    0.086,
+    0.0
+   ],
+   "basis": [
+    "target"
+   ],
+   "look": {
+    "glow": 0.6,
+    "weight": 0.8,
+    "color": "#6f6f73"
+   }
+  },
+  {
+   "id": "carbide-facet-2",
+   "label": "Carbide button (facet)",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "sphere",
+    "radius": 0.003,
+    "lat": 6,
+    "lon": 10
+   },
+   "at": [
+    0.0,
+    0.086,
+    0.0168
+   ],
+   "basis": [
+    "target"
+   ],
+   "look": {
+    "glow": 0.6,
+    "weight": 0.8,
+    "color": "#6f6f73"
+   }
+  },
+  {
+   "id": "carbide-facet-3",
+   "label": "Carbide button (facet)",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "sphere",
+    "radius": 0.003,
+    "lat": 6,
+    "lon": 10
+   },
+   "at": [
+    0.0,
+    0.086,
+    -0.0168
+   ],
+   "basis": [
+    "target"
+   ],
+   "look": {
+    "glow": 0.6,
+    "weight": 0.8,
+    "color": "#6f6f73"
+   }
+  },
+  {
+   "id": "tungsten-core-0",
+   "label": "Tungsten core slug",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0205,
+    "height": 0.032,
+    "segments": 32,
+    "rings": 3
+   },
+   "at": [
+    0.0,
+    0.172,
+    0.0
+   ],
+   "basis": [
+    "tungsten-core-mass",
+    "mass-limit"
+   ],
+   "note": "Core split into two slugs above and below the eye; 2 x 0.75 kg.",
+   "look": {
+    "fill": "glass",
+    "glow": 0.45,
+    "weight": 0.8,
+    "line": "dashed",
+    "color": "#9a9aa2"
+   }
+  },
+  {
+   "id": "tungsten-core-1",
+   "label": "Tungsten core slug",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0205,
+    "height": 0.032,
+    "segments": 32,
+    "rings": 3
+   },
+   "at": [
+    0.0,
+    0.096,
+    0.0
+   ],
+   "basis": [
+    "tungsten-core-mass",
+    "mass-limit"
+   ],
+   "note": "Core split into two slugs above and below the eye; 2 x 0.75 kg.",
+   "look": {
+    "fill": "glass",
+    "glow": 0.45,
+    "weight": 0.8,
+    "line": "dashed",
+    "color": "#9a9aa2"
+   }
+  },
+  {
+   "id": "eye-cap",
+   "label": "Eye retaining cap",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.014,
+    "height": 0.0115,
+    "segments": 32,
+    "rings": 1
+   },
+   "at": [
+    0.047,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.85,
+    "alpha": 0.75,
+    "color": "#6a6e75"
+   }
+  },
+  {
+   "id": "eye-cap-bolt",
+   "label": "Cap bolt (hex)",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.005,
+    "height": 0.003,
+    "segments": 6
+   },
+   "at": [
+    0.05,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.45,
+    "color": "#6a6e75"
+   }
+  },
+  {
+   "id": "head-nameplate",
+   "label": "Machined name flat",
+   "role": "identity",
+   "certainty": "decorative",
+   "stage": 5,
+   "shape": {
+    "type": "plane",
+    "size": [
+     0.034,
+     0.02
+    ]
+   },
+   "at": [
+    0.0,
+    0.15,
+    0.0366
+   ],
+   "look": {
+    "weight": 0.9,
+    "alpha": 0.8
+   }
+  },
+  {
+   "id": "neck-tube",
+   "label": "Neck (Ti-6Al-4V, fixed)",
+   "role": "mass",
+   "certainty": "inferred",
+   "stage": 2,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0175,
+    "height": 0.28400000000000003,
+    "segments": 32,
+    "rings": 4
+   },
+   "at": [
+    0.034,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "basis": [
+    "neck-length",
+    "neck-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.5,
+    "alpha": 0.6,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "head-bolster",
+   "label": "Head bolster",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "lathe",
+    "segments": 40,
+    "meridians": 8,
+    "profile": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0265,
+      0.0
+     ],
+     [
+      0.0258,
+      0.004
+     ],
+     [
+      0.0225,
+      0.01
+     ],
+     [
+      0.0212,
+      0.013
+     ],
+     [
+      0.0,
+      0.013
+     ]
+    ]
+   },
+   "at": [
+    -0.0335,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "basis": [
+    "neck-length",
+    "neck-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.85,
+    "alpha": 0.75,
+    "color": "#4b4f55"
+   }
+  },
+  {
+   "id": "overstrike-sleeve",
+   "label": "Steel overstrike sleeve",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "lathe",
+    "segments": 40,
+    "meridians": 8,
+    "profile": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0212,
+      0.0
+     ],
+     [
+      0.0212,
+      0.092
+     ],
+     [
+      0.0195,
+      0.104
+     ],
+     [
+      0.0178,
+      0.108
+     ],
+     [
+      0.0,
+      0.108
+     ]
+    ]
+   },
+   "at": [
+    -0.0465,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "basis": [
+    "neck-length",
+    "neck-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.85,
+    "alpha": 0.75,
+    "color": "#4b4f55"
+   }
+  },
+  {
+   "id": "sleeve-groove-0",
+   "label": "Sleeve groove",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0214,
+    "minor": 0.0006,
+    "segments": 32,
+    "sides": 4
+   },
+   "at": [
+    -0.057,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.45
+   }
+  },
+  {
+   "id": "sleeve-groove-1",
+   "label": "Sleeve groove",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0214,
+    "minor": 0.0006,
+    "segments": 32,
+    "sides": 4
+   },
+   "at": [
+    -0.075,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.45
+   }
+  },
+  {
+   "id": "sleeve-groove-2",
+   "label": "Sleeve groove",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0214,
+    "minor": 0.0006,
+    "segments": 32,
+    "sides": 4
+   },
+   "at": [
+    -0.093,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.45
+   }
+  },
+  {
+   "id": "sleeve-groove-3",
+   "label": "Sleeve groove",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0214,
+    "minor": 0.0006,
+    "segments": 32,
+    "sides": 4
+   },
+   "at": [
+    -0.111,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.45
+   }
+  },
+  {
+   "id": "sleeve-groove-4",
+   "label": "Sleeve groove",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0214,
+    "minor": 0.0006,
+    "segments": 32,
+    "sides": 4
+   },
+   "at": [
+    -0.129,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.45
+   }
+  },
+  {
+   "id": "cable-anchor",
+   "label": "Cable anchor (inside neck)",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0075,
+    "height": 0.022,
+    "segments": 16
+   },
+   "at": [
+    -0.055,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "basis": [
+    "cable"
+   ],
+   "look": {
+    "line": "dashed",
+    "weight": 0.7,
+    "alpha": 0.6
+   }
+  },
+  {
+   "id": "collar-a",
+   "label": "Joint A collar (female tri-lobe)",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "lathe",
+    "segments": 40,
+    "meridians": 6,
+    "profile": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0198,
+      0.0
+     ],
+     [
+      0.0215,
+      0.004
+     ],
+     [
+      0.0215,
+      0.031
+     ],
+     [
+      0.0205,
+      0.036
+     ],
+     [
+      0.0,
+      0.036
+     ]
+    ]
+   },
+   "at": [
+    -0.214,
+    0.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "basis": [
+    "joint-engagement",
+    "joint-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.2,
+    "alpha": 0.9,
+    "glow": 0.35,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "cable-neck",
+   "label": "Internal steel cable",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.066,
+      0.15,
+      0.0
+     ],
+     [
+      -0.25,
+      0.15,
+      0.0
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "cable"
+   ],
+   "look": {
+    "weight": 0.8,
+    "alpha": 0.75,
+    "line": "dashed",
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "latch-a",
+   "label": "Latch housing A",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.018,
+     0.0016,
+     0.01
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    -0.232,
+    0.1706,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.0,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "latch-a-button",
+   "label": "Latch press button A",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "sphere",
+    "radii": [
+     0.0042,
+     0.0022,
+     0.0034
+    ],
+    "lat": 6,
+    "lon": 14
+   },
+   "at": [
+    -0.229,
+    0.1722,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.2,
+    "glow": 0.5,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "latch-a-pin",
+   "label": "Latch hinge pin",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0011,
+    "height": 0.012,
+    "segments": 8
+   },
+   "at": [
+    -0.2385,
+    0.172,
+    -0.006
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.8,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "latch-a-spring",
+   "label": "Latch coil spring",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.236,
+      0.1732,
+      0.0
+     ],
+     [
+      -0.23587,
+      0.17305,
+      0.00055
+     ],
+     [
+      -0.23573,
+      0.17265,
+      0.00095
+     ],
+     [
+      -0.2356,
+      0.1721,
+      0.0011
+     ],
+     [
+      -0.23547,
+      0.17155,
+      0.00095
+     ],
+     [
+      -0.23533,
+      0.17115,
+      0.00055
+     ],
+     [
+      -0.2352,
+      0.171,
+      0.0
+     ],
+     [
+      -0.23507,
+      0.17115,
+      -0.00055
+     ],
+     [
+      -0.23493,
+      0.17155,
+      -0.00095
+     ],
+     [
+      -0.2348,
+      0.1721,
+      -0.0011
+     ],
+     [
+      -0.23467,
+      0.17265,
+      -0.00095
+     ],
+     [
+      -0.23453,
+      0.17305,
+      -0.00055
+     ],
+     [
+      -0.2344,
+      0.1732,
+      0.0
+     ],
+     [
+      -0.23427,
+      0.17305,
+      0.00055
+     ],
+     [
+      -0.23413,
+      0.17265,
+      0.00095
+     ],
+     [
+      -0.234,
+      0.1721,
+      0.0011
+     ],
+     [
+      -0.23387,
+      0.17155,
+      0.00095
+     ],
+     [
+      -0.23373,
+      0.17115,
+      0.00055
+     ],
+     [
+      -0.2336,
+      0.171,
+      0.0
+     ],
+     [
+      -0.23347,
+      0.17115,
+      -0.00055
+     ],
+     [
+      -0.23333,
+      0.17155,
+      -0.00095
+     ],
+     [
+      -0.2332,
+      0.1721,
+      -0.0011
+     ],
+     [
+      -0.23307,
+      0.17265,
+      -0.00095
+     ],
+     [
+      -0.23293,
+      0.17305,
+      -0.00055
+     ],
+     [
+      -0.2328,
+      0.1732,
+      0.0
+     ],
+     [
+      -0.23267,
+      0.17305,
+      0.00055
+     ],
+     [
+      -0.23253,
+      0.17265,
+      0.00095
+     ],
+     [
+      -0.2324,
+      0.1721,
+      0.0011
+     ],
+     [
+      -0.23227,
+      0.17155,
+      0.00095
+     ],
+     [
+      -0.23213,
+      0.17115,
+      0.00055
+     ],
+     [
+      -0.232,
+      0.171,
+      0.0
+     ],
+     [
+      -0.23187,
+      0.17115,
+      -0.00055
+     ],
+     [
+      -0.23173,
+      0.17155,
+      -0.00095
+     ],
+     [
+      -0.2316,
+      0.1721,
+      -0.0011
+     ],
+     [
+      -0.23147,
+      0.17265,
+      -0.00095
+     ],
+     [
+      -0.23133,
+      0.17305,
+      -0.00055
+     ],
+     [
+      -0.2312,
+      0.1732,
+      0.0
+     ],
+     [
+      -0.23107,
+      0.17305,
+      0.00055
+     ],
+     [
+      -0.23093,
+      0.17265,
+      0.00095
+     ],
+     [
+      -0.2308,
+      0.1721,
+      0.0011
+     ],
+     [
+      -0.23067,
+      0.17155,
+      0.00095
+     ],
+     [
+      -0.23053,
+      0.17115,
+      0.00055
+     ],
+     [
+      -0.2304,
+      0.171,
+      0.0
+     ],
+     [
+      -0.23027,
+      0.17115,
+      -0.00055
+     ],
+     [
+      -0.23013,
+      0.17155,
+      -0.00095
+     ],
+     [
+      -0.23,
+      0.1721,
+      -0.0011
+     ],
+     [
+      -0.22987,
+      0.17265,
+      -0.00095
+     ],
+     [
+      -0.22973,
+      0.17305,
+      -0.00055
+     ],
+     [
+      -0.2296,
+      0.1732,
+      0.0
+     ],
+     [
+      -0.22947,
+      0.17305,
+      0.00055
+     ],
+     [
+      -0.22933,
+      0.17265,
+      0.00095
+     ],
+     [
+      -0.2292,
+      0.1721,
+      0.0011
+     ],
+     [
+      -0.22907,
+      0.17155,
+      0.00095
+     ],
+     [
+      -0.22893,
+      0.17115,
+      0.00055
+     ],
+     [
+      -0.2288,
+      0.171,
+      0.0
+     ],
+     [
+      -0.22867,
+      0.17115,
+      -0.00055
+     ],
+     [
+      -0.22853,
+      0.17155,
+      -0.00095
+     ],
+     [
+      -0.2284,
+      0.1721,
+      -0.0011
+     ],
+     [
+      -0.22827,
+      0.17265,
+      -0.00095
+     ],
+     [
+      -0.22813,
+      0.17305,
+      -0.00055
+     ],
+     [
+      -0.228,
+      0.1732,
+      0.0
+     ]
+    ],
+    "smooth": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.7
+   }
+  },
+  {
+   "id": "socket-a-mouth",
+   "label": "Tri-lobe socket mouth",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.2503,
+      0.15,
+      0.01602
+     ],
+     [
+      -0.2503,
+      0.15206,
+      0.01567
+     ],
+     [
+      -0.2503,
+      0.15394,
+      0.01471
+     ],
+     [
+      -0.2503,
+      0.15549,
+      0.01325
+     ],
+     [
+      -0.2503,
+      0.15666,
+      0.01153
+     ],
+     [
+      -0.2503,
+      0.15748,
+      0.00974
+     ],
+     [
+      -0.2503,
+      0.15806,
+      0.00806
+     ],
+     [
+      -0.2503,
+      0.15858,
+      0.00658
+     ],
+     [
+      -0.2503,
+      0.15918,
+      0.0053
+     ],
+     [
+      -0.2503,
+      0.15999,
+      0.00414
+     ],
+     [
+      -0.2503,
+      0.16101,
+      0.00295
+     ],
+     [
+      -0.2503,
+      0.16217,
+      0.0016
+     ],
+     [
+      -0.2503,
+      0.16331,
+      0.0
+     ],
+     [
+      -0.2503,
+      0.16423,
+      -0.00187
+     ],
+     [
+      -0.2503,
+      0.16471,
+      -0.00394
+     ],
+     [
+      -0.2503,
+      0.1646,
+      -0.00605
+     ],
+     [
+      -0.2503,
+      0.16387,
+      -0.00801
+     ],
+     [
+      -0.2503,
+      0.16254,
+      -0.00962
+     ],
+     [
+      -0.2503,
+      0.16076,
+      -0.01076
+     ],
+     [
+      -0.2503,
+      0.15874,
+      -0.01138
+     ],
+     [
+      -0.2503,
+      0.15666,
+      -0.01153
+     ],
+     [
+      -0.2503,
+      0.1547,
+      -0.01135
+     ],
+     [
+      -0.2503,
+      0.15295,
+      -0.01101
+     ],
+     [
+      -0.2503,
+      0.15141,
+      -0.01072
+     ],
+     [
+      -0.2503,
+      0.15,
+      -0.01061
+     ],
+     [
+      -0.2503,
+      0.14859,
+      -0.01072
+     ],
+     [
+      -0.2503,
+      0.14705,
+      -0.01101
+     ],
+     [
+      -0.2503,
+      0.1453,
+      -0.01135
+     ],
+     [
+      -0.2503,
+      0.14334,
+      -0.01153
+     ],
+     [
+      -0.2503,
+      0.14126,
+      -0.01138
+     ],
+     [
+      -0.2503,
+      0.13924,
+      -0.01076
+     ],
+     [
+      -0.2503,
+      0.13746,
+      -0.00962
+     ],
+     [
+      -0.2503,
+      0.13613,
+      -0.00801
+     ],
+     [
+      -0.2503,
+      0.1354,
+      -0.00605
+     ],
+     [
+      -0.2503,
+      0.13529,
+      -0.00394
+     ],
+     [
+      -0.2503,
+      0.13577,
+      -0.00187
+     ],
+     [
+      -0.2503,
+      0.13669,
+      0.0
+     ],
+     [
+      -0.2503,
+      0.13783,
+      0.0016
+     ],
+     [
+      -0.2503,
+      0.13899,
+      0.00295
+     ],
+     [
+      -0.2503,
+      0.14001,
+      0.00414
+     ],
+     [
+      -0.2503,
+      0.14082,
+      0.0053
+     ],
+     [
+      -0.2503,
+      0.14142,
+      0.00658
+     ],
+     [
+      -0.2503,
+      0.14194,
+      0.00806
+     ],
+     [
+      -0.2503,
+      0.14252,
+      0.00974
+     ],
+     [
+      -0.2503,
+      0.14334,
+      0.01153
+     ],
+     [
+      -0.2503,
+      0.14451,
+      0.01325
+     ],
+     [
+      -0.2503,
+      0.14606,
+      0.01471
+     ],
+     [
+      -0.2503,
+      0.14794,
+      0.01567
+     ]
+    ],
+    "smooth": true,
+    "closed": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.4,
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "plug-a",
+   "label": "Tri-lobe taper plug A",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "extrude",
+    "profile": [
+     [
+      0.0154,
+      0.0
+     ],
+     [
+      0.01414,
+      0.00379
+     ],
+     [
+      0.01109,
+      0.0064
+     ],
+     [
+      0.00775,
+      0.00775
+     ],
+     [
+      0.0051,
+      0.00883
+     ],
+     [
+      0.00284,
+      0.01059
+     ],
+     [
+      0.0,
+      0.0128
+     ],
+     [
+      -0.00379,
+      0.01414
+     ],
+     [
+      -0.0077,
+      0.01334
+     ],
+     [
+      -0.01035,
+      0.01035
+     ],
+     [
+      -0.01109,
+      0.0064
+     ],
+     [
+      -0.01059,
+      0.00284
+     ],
+     [
+      -0.0102,
+      0.0
+     ],
+     [
+      -0.01059,
+      -0.00284
+     ],
+     [
+      -0.01109,
+      -0.0064
+     ],
+     [
+      -0.01035,
+      -0.01035
+     ],
+     [
+      -0.0077,
+      -0.01334
+     ],
+     [
+      -0.00379,
+      -0.01414
+     ],
+     [
+      -0.0,
+      -0.0128
+     ],
+     [
+      0.00284,
+      -0.01059
+     ],
+     [
+      0.0051,
+      -0.00883
+     ],
+     [
+      0.00775,
+      -0.00775
+     ],
+     [
+      0.01109,
+      -0.0064
+     ],
+     [
+      0.01414,
+      -0.00379
+     ]
+    ],
+    "height": 0.048,
+    "axis": "x"
+   },
+   "at": [
+    -0.25,
+    0.15,
+    0.056
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    180.0
+   ],
+   "basis": [
+    "joint-engagement",
+    "joint-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.3,
+    "alpha": 0.95,
+    "glow": 0.45,
+    "color": "#5a5e66"
+   }
+  },
+  {
+   "id": "plug-a-crest-0",
+   "label": "Tri-lobe crest",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.267,
+      0.15,
+      0.0403
+     ],
+     [
+      -0.298,
+      0.15,
+      0.0428
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.5,
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "plug-a-crest-1",
+   "label": "Tri-lobe crest",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.267,
+      0.1636,
+      0.06385
+     ],
+     [
+      -0.298,
+      0.16143,
+      0.0626
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.5,
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "plug-a-crest-2",
+   "label": "Tri-lobe crest",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.267,
+      0.1364,
+      0.06385
+     ],
+     [
+      -0.298,
+      0.13857,
+      0.0626
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.5,
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "plug-a-face",
+   "label": "Tri-lobe end face",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.2982,
+      0.15,
+      0.04276
+     ],
+     [
+      -0.2982,
+      0.1517,
+      0.04304
+     ],
+     [
+      -0.2982,
+      0.15326,
+      0.04384
+     ],
+     [
+      -0.2982,
+      0.15454,
+      0.04504
+     ],
+     [
+      -0.2982,
+      0.1555,
+      0.04646
+     ],
+     [
+      -0.2982,
+      0.15618,
+      0.04794
+     ],
+     [
+      -0.2982,
+      0.15666,
+      0.04934
+     ],
+     [
+      -0.2982,
+      0.15709,
+      0.05056
+     ],
+     [
+      -0.2982,
+      0.15759,
+      0.05161
+     ],
+     [
+      -0.2982,
+      0.15826,
+      0.05258
+     ],
+     [
+      -0.2982,
+      0.15911,
+      0.05356
+     ],
+     [
+      -0.2982,
+      0.16006,
+      0.05468
+     ],
+     [
+      -0.2982,
+      0.16101,
+      0.056
+     ],
+     [
+      -0.2982,
+      0.16176,
+      0.05755
+     ],
+     [
+      -0.2982,
+      0.16216,
+      0.05926
+     ],
+     [
+      -0.2982,
+      0.16207,
+      0.06101
+     ],
+     [
+      -0.2982,
+      0.16147,
+      0.06262
+     ],
+     [
+      -0.2982,
+      0.16037,
+      0.06396
+     ],
+     [
+      -0.2982,
+      0.1589,
+      0.0649
+     ],
+     [
+      -0.2982,
+      0.15722,
+      0.06541
+     ],
+     [
+      -0.2982,
+      0.1555,
+      0.06554
+     ],
+     [
+      -0.2982,
+      0.15389,
+      0.06538
+     ],
+     [
+      -0.2982,
+      0.15244,
+      0.06511
+     ],
+     [
+      -0.2982,
+      0.15117,
+      0.06487
+     ],
+     [
+      -0.2982,
+      0.15,
+      0.06477
+     ],
+     [
+      -0.2982,
+      0.14883,
+      0.06487
+     ],
+     [
+      -0.2982,
+      0.14756,
+      0.06511
+     ],
+     [
+      -0.2982,
+      0.14611,
+      0.06538
+     ],
+     [
+      -0.2982,
+      0.1445,
+      0.06554
+     ],
+     [
+      -0.2982,
+      0.14278,
+      0.06541
+     ],
+     [
+      -0.2982,
+      0.1411,
+      0.0649
+     ],
+     [
+      -0.2982,
+      0.13963,
+      0.06396
+     ],
+     [
+      -0.2982,
+      0.13853,
+      0.06262
+     ],
+     [
+      -0.2982,
+      0.13793,
+      0.06101
+     ],
+     [
+      -0.2982,
+      0.13784,
+      0.05926
+     ],
+     [
+      -0.2982,
+      0.13824,
+      0.05755
+     ],
+     [
+      -0.2982,
+      0.13899,
+      0.056
+     ],
+     [
+      -0.2982,
+      0.13994,
+      0.05468
+     ],
+     [
+      -0.2982,
+      0.14089,
+      0.05356
+     ],
+     [
+      -0.2982,
+      0.14174,
+      0.05258
+     ],
+     [
+      -0.2982,
+      0.14241,
+      0.05161
+     ],
+     [
+      -0.2982,
+      0.14291,
+      0.05056
+     ],
+     [
+      -0.2982,
+      0.14333,
+      0.04934
+     ],
+     [
+      -0.2982,
+      0.14382,
+      0.04794
+     ],
+     [
+      -0.2982,
+      0.1445,
+      0.04646
+     ],
+     [
+      -0.2982,
+      0.14546,
+      0.04504
+     ],
+     [
+      -0.2982,
+      0.14674,
+      0.04384
+     ],
+     [
+      -0.2982,
+      0.1483,
+      0.04304
+     ]
+    ],
+    "smooth": true,
+    "closed": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.6,
+    "glow": 0.55
+   }
+  },
+  {
+   "id": "red-band-a",
+   "label": "Red unlocked band A",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0153,
+    "height": 0.007,
+    "segments": 32
+   },
+   "at": [
+    -0.26,
+    0.15,
+    0.056
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    -90.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "note": "Visible only when the joint is not fully seated.",
+   "look": {
+    "glow": 0.5,
+    "weight": 1.0,
+    "alpha": 0.6,
+    "color": "#c62828"
+   }
+  },
+  {
+   "id": "segment-1-tube",
+   "label": "Segment 1 (carbon, glass outer)",
+   "role": "mass",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.017,
+    "height": 0.265,
+    "segments": 32,
+    "rings": 6
+   },
+   "at": [
+    -0.25,
+    0.15,
+    0.056
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    90.0
+   ],
+   "basis": [
+    "segment-length",
+    "segment-od",
+    "carry-requirement",
+    "mass-limit"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.5,
+    "alpha": 0.6,
+    "color": "#1c1e21"
+   }
+  },
+  {
+   "id": "weave-s1-0",
+   "label": "Carbon weave line",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.244,
+      0.1673,
+      0.056
+     ],
+     [
+      -0.24116,
+      0.16692,
+      0.0524
+     ],
+     [
+      -0.23831,
+      0.1658,
+      0.04896
+     ],
+     [
+      -0.23547,
+      0.164,
+      0.04583
+     ],
+     [
+      -0.23262,
+      0.16158,
+      0.04314
+     ],
+     [
+      -0.22978,
+      0.15865,
+      0.04102
+     ],
+     [
+      -0.22693,
+      0.15535,
+      0.03955
+     ],
+     [
+      -0.22409,
+      0.15181,
+      0.03879
+     ],
+     [
+      -0.22124,
+      0.14819,
+      0.03879
+     ],
+     [
+      -0.2184,
+      0.14465,
+      0.03955
+     ],
+     [
+      -0.21556,
+      0.14135,
+      0.04102
+     ],
+     [
+      -0.21271,
+      0.13842,
+      0.04314
+     ],
+     [
+      -0.20987,
+      0.136,
+      0.04583
+     ],
+     [
+      -0.20702,
+      0.1342,
+      0.04896
+     ],
+     [
+      -0.20418,
+      0.13308,
+      0.0524
+     ],
+     [
+      -0.20133,
+      0.1327,
+      0.056
+     ],
+     [
+      -0.19849,
+      0.13308,
+      0.0596
+     ],
+     [
+      -0.19564,
+      0.1342,
+      0.06304
+     ],
+     [
+      -0.1928,
+      0.136,
+      0.06617
+     ],
+     [
+      -0.18996,
+      0.13842,
+      0.06886
+     ],
+     [
+      -0.18711,
+      0.14135,
+      0.07098
+     ],
+     [
+      -0.18427,
+      0.14465,
+      0.07245
+     ],
+     [
+      -0.18142,
+      0.14819,
+      0.07321
+     ],
+     [
+      -0.17858,
+      0.15181,
+      0.07321
+     ],
+     [
+      -0.17573,
+      0.15535,
+      0.07245
+     ],
+     [
+      -0.17289,
+      0.15865,
+      0.07098
+     ],
+     [
+      -0.17004,
+      0.16158,
+      0.06886
+     ],
+     [
+      -0.1672,
+      0.164,
+      0.06617
+     ],
+     [
+      -0.16436,
+      0.1658,
+      0.06304
+     ],
+     [
+      -0.16151,
+      0.16692,
+      0.0596
+     ],
+     [
+      -0.15867,
+      0.1673,
+      0.056
+     ],
+     [
+      -0.15582,
+      0.16692,
+      0.0524
+     ],
+     [
+      -0.15298,
+      0.1658,
+      0.04896
+     ],
+     [
+      -0.15013,
+      0.164,
+      0.04583
+     ],
+     [
+      -0.14729,
+      0.16158,
+      0.04314
+     ],
+     [
+      -0.14444,
+      0.15865,
+      0.04102
+     ],
+     [
+      -0.1416,
+      0.15535,
+      0.03955
+     ],
+     [
+      -0.13876,
+      0.15181,
+      0.03879
+     ],
+     [
+      -0.13591,
+      0.14819,
+      0.03879
+     ],
+     [
+      -0.13307,
+      0.14465,
+      0.03955
+     ],
+     [
+      -0.13022,
+      0.14135,
+      0.04102
+     ],
+     [
+      -0.12738,
+      0.13842,
+      0.04314
+     ],
+     [
+      -0.12453,
+      0.136,
+      0.04583
+     ],
+     [
+      -0.12169,
+      0.1342,
+      0.04896
+     ],
+     [
+      -0.11884,
+      0.13308,
+      0.0524
+     ],
+     [
+      -0.116,
+      0.1327,
+      0.056
+     ],
+     [
+      -0.11316,
+      0.13308,
+      0.0596
+     ],
+     [
+      -0.11031,
+      0.1342,
+      0.06304
+     ],
+     [
+      -0.10747,
+      0.136,
+      0.06617
+     ],
+     [
+      -0.10462,
+      0.13842,
+      0.06886
+     ],
+     [
+      -0.10178,
+      0.14135,
+      0.07098
+     ],
+     [
+      -0.09893,
+      0.14465,
+      0.07245
+     ],
+     [
+      -0.09609,
+      0.14819,
+      0.07321
+     ],
+     [
+      -0.09324,
+      0.15181,
+      0.07321
+     ],
+     [
+      -0.0904,
+      0.15535,
+      0.07245
+     ],
+     [
+      -0.08756,
+      0.15865,
+      0.07098
+     ],
+     [
+      -0.08471,
+      0.16158,
+      0.06886
+     ],
+     [
+      -0.08187,
+      0.164,
+      0.06617
+     ],
+     [
+      -0.07902,
+      0.1658,
+      0.06304
+     ],
+     [
+      -0.07618,
+      0.16692,
+      0.0596
+     ],
+     [
+      -0.07333,
+      0.1673,
+      0.056
+     ],
+     [
+      -0.07049,
+      0.16692,
+      0.0524
+     ],
+     [
+      -0.06764,
+      0.1658,
+      0.04896
+     ],
+     [
+      -0.0648,
+      0.164,
+      0.04583
+     ],
+     [
+      -0.06196,
+      0.16158,
+      0.04314
+     ],
+     [
+      -0.05911,
+      0.15865,
+      0.04102
+     ],
+     [
+      -0.05627,
+      0.15535,
+      0.03955
+     ],
+     [
+      -0.05342,
+      0.15181,
+      0.03879
+     ],
+     [
+      -0.05058,
+      0.14819,
+      0.03879
+     ],
+     [
+      -0.04773,
+      0.14465,
+      0.03955
+     ],
+     [
+      -0.04489,
+      0.14135,
+      0.04102
+     ],
+     [
+      -0.04204,
+      0.13842,
+      0.04314
+     ],
+     [
+      -0.0392,
+      0.136,
+      0.04583
+     ],
+     [
+      -0.03636,
+      0.1342,
+      0.04896
+     ],
+     [
+      -0.03351,
+      0.13308,
+      0.0524
+     ],
+     [
+      -0.03067,
+      0.1327,
+      0.056
+     ],
+     [
+      -0.02782,
+      0.13308,
+      0.0596
+     ],
+     [
+      -0.02498,
+      0.1342,
+      0.06304
+     ],
+     [
+      -0.02213,
+      0.136,
+      0.06617
+     ],
+     [
+      -0.01929,
+      0.13842,
+      0.06886
+     ],
+     [
+      -0.01644,
+      0.14135,
+      0.07098
+     ],
+     [
+      -0.0136,
+      0.14465,
+      0.07245
+     ],
+     [
+      -0.01076,
+      0.14819,
+      0.07321
+     ],
+     [
+      -0.00791,
+      0.15181,
+      0.07321
+     ],
+     [
+      -0.00507,
+      0.15535,
+      0.07245
+     ],
+     [
+      -0.00222,
+      0.15865,
+      0.07098
+     ],
+     [
+      0.00062,
+      0.16158,
+      0.06886
+     ],
+     [
+      0.00347,
+      0.164,
+      0.06617
+     ],
+     [
+      0.00631,
+      0.1658,
+      0.06304
+     ],
+     [
+      0.00916,
+      0.16692,
+      0.0596
+     ],
+     [
+      0.012,
+      0.1673,
+      0.056
+     ]
+    ],
+    "smooth": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.45,
+    "alpha": 0.3
+   }
+  },
+  {
+   "id": "weave-s1-1",
+   "label": "Carbon weave line",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.244,
+      0.1673,
+      0.056
+     ],
+     [
+      -0.24116,
+      0.16692,
+      0.0596
+     ],
+     [
+      -0.23831,
+      0.1658,
+      0.06304
+     ],
+     [
+      -0.23547,
+      0.164,
+      0.06617
+     ],
+     [
+      -0.23262,
+      0.16158,
+      0.06886
+     ],
+     [
+      -0.22978,
+      0.15865,
+      0.07098
+     ],
+     [
+      -0.22693,
+      0.15535,
+      0.07245
+     ],
+     [
+      -0.22409,
+      0.15181,
+      0.07321
+     ],
+     [
+      -0.22124,
+      0.14819,
+      0.07321
+     ],
+     [
+      -0.2184,
+      0.14465,
+      0.07245
+     ],
+     [
+      -0.21556,
+      0.14135,
+      0.07098
+     ],
+     [
+      -0.21271,
+      0.13842,
+      0.06886
+     ],
+     [
+      -0.20987,
+      0.136,
+      0.06617
+     ],
+     [
+      -0.20702,
+      0.1342,
+      0.06304
+     ],
+     [
+      -0.20418,
+      0.13308,
+      0.0596
+     ],
+     [
+      -0.20133,
+      0.1327,
+      0.056
+     ],
+     [
+      -0.19849,
+      0.13308,
+      0.0524
+     ],
+     [
+      -0.19564,
+      0.1342,
+      0.04896
+     ],
+     [
+      -0.1928,
+      0.136,
+      0.04583
+     ],
+     [
+      -0.18996,
+      0.13842,
+      0.04314
+     ],
+     [
+      -0.18711,
+      0.14135,
+      0.04102
+     ],
+     [
+      -0.18427,
+      0.14465,
+      0.03955
+     ],
+     [
+      -0.18142,
+      0.14819,
+      0.03879
+     ],
+     [
+      -0.17858,
+      0.15181,
+      0.03879
+     ],
+     [
+      -0.17573,
+      0.15535,
+      0.03955
+     ],
+     [
+      -0.17289,
+      0.15865,
+      0.04102
+     ],
+     [
+      -0.17004,
+      0.16158,
+      0.04314
+     ],
+     [
+      -0.1672,
+      0.164,
+      0.04583
+     ],
+     [
+      -0.16436,
+      0.1658,
+      0.04896
+     ],
+     [
+      -0.16151,
+      0.16692,
+      0.0524
+     ],
+     [
+      -0.15867,
+      0.1673,
+      0.056
+     ],
+     [
+      -0.15582,
+      0.16692,
+      0.0596
+     ],
+     [
+      -0.15298,
+      0.1658,
+      0.06304
+     ],
+     [
+      -0.15013,
+      0.164,
+      0.06617
+     ],
+     [
+      -0.14729,
+      0.16158,
+      0.06886
+     ],
+     [
+      -0.14444,
+      0.15865,
+      0.07098
+     ],
+     [
+      -0.1416,
+      0.15535,
+      0.07245
+     ],
+     [
+      -0.13876,
+      0.15181,
+      0.07321
+     ],
+     [
+      -0.13591,
+      0.14819,
+      0.07321
+     ],
+     [
+      -0.13307,
+      0.14465,
+      0.07245
+     ],
+     [
+      -0.13022,
+      0.14135,
+      0.07098
+     ],
+     [
+      -0.12738,
+      0.13842,
+      0.06886
+     ],
+     [
+      -0.12453,
+      0.136,
+      0.06617
+     ],
+     [
+      -0.12169,
+      0.1342,
+      0.06304
+     ],
+     [
+      -0.11884,
+      0.13308,
+      0.0596
+     ],
+     [
+      -0.116,
+      0.1327,
+      0.056
+     ],
+     [
+      -0.11316,
+      0.13308,
+      0.0524
+     ],
+     [
+      -0.11031,
+      0.1342,
+      0.04896
+     ],
+     [
+      -0.10747,
+      0.136,
+      0.04583
+     ],
+     [
+      -0.10462,
+      0.13842,
+      0.04314
+     ],
+     [
+      -0.10178,
+      0.14135,
+      0.04102
+     ],
+     [
+      -0.09893,
+      0.14465,
+      0.03955
+     ],
+     [
+      -0.09609,
+      0.14819,
+      0.03879
+     ],
+     [
+      -0.09324,
+      0.15181,
+      0.03879
+     ],
+     [
+      -0.0904,
+      0.15535,
+      0.03955
+     ],
+     [
+      -0.08756,
+      0.15865,
+      0.04102
+     ],
+     [
+      -0.08471,
+      0.16158,
+      0.04314
+     ],
+     [
+      -0.08187,
+      0.164,
+      0.04583
+     ],
+     [
+      -0.07902,
+      0.1658,
+      0.04896
+     ],
+     [
+      -0.07618,
+      0.16692,
+      0.0524
+     ],
+     [
+      -0.07333,
+      0.1673,
+      0.056
+     ],
+     [
+      -0.07049,
+      0.16692,
+      0.0596
+     ],
+     [
+      -0.06764,
+      0.1658,
+      0.06304
+     ],
+     [
+      -0.0648,
+      0.164,
+      0.06617
+     ],
+     [
+      -0.06196,
+      0.16158,
+      0.06886
+     ],
+     [
+      -0.05911,
+      0.15865,
+      0.07098
+     ],
+     [
+      -0.05627,
+      0.15535,
+      0.07245
+     ],
+     [
+      -0.05342,
+      0.15181,
+      0.07321
+     ],
+     [
+      -0.05058,
+      0.14819,
+      0.07321
+     ],
+     [
+      -0.04773,
+      0.14465,
+      0.07245
+     ],
+     [
+      -0.04489,
+      0.14135,
+      0.07098
+     ],
+     [
+      -0.04204,
+      0.13842,
+      0.06886
+     ],
+     [
+      -0.0392,
+      0.136,
+      0.06617
+     ],
+     [
+      -0.03636,
+      0.1342,
+      0.06304
+     ],
+     [
+      -0.03351,
+      0.13308,
+      0.0596
+     ],
+     [
+      -0.03067,
+      0.1327,
+      0.056
+     ],
+     [
+      -0.02782,
+      0.13308,
+      0.0524
+     ],
+     [
+      -0.02498,
+      0.1342,
+      0.04896
+     ],
+     [
+      -0.02213,
+      0.136,
+      0.04583
+     ],
+     [
+      -0.01929,
+      0.13842,
+      0.04314
+     ],
+     [
+      -0.01644,
+      0.14135,
+      0.04102
+     ],
+     [
+      -0.0136,
+      0.14465,
+      0.03955
+     ],
+     [
+      -0.01076,
+      0.14819,
+      0.03879
+     ],
+     [
+      -0.00791,
+      0.15181,
+      0.03879
+     ],
+     [
+      -0.00507,
+      0.15535,
+      0.03955
+     ],
+     [
+      -0.00222,
+      0.15865,
+      0.04102
+     ],
+     [
+      0.00062,
+      0.16158,
+      0.04314
+     ],
+     [
+      0.00347,
+      0.164,
+      0.04583
+     ],
+     [
+      0.00631,
+      0.1658,
+      0.04896
+     ],
+     [
+      0.00916,
+      0.16692,
+      0.0524
+     ],
+     [
+      0.012,
+      0.1673,
+      0.056
+     ]
+    ],
+    "smooth": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.45,
+    "alpha": 0.3
+   }
+  },
+  {
+   "id": "collar-b",
+   "label": "Joint B collar (female tri-lobe)",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "lathe",
+    "segments": 40,
+    "meridians": 6,
+    "profile": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0198,
+      0.0
+     ],
+     [
+      0.0212,
+      0.004
+     ],
+     [
+      0.0212,
+      0.031
+     ],
+     [
+      0.0185,
+      0.036
+     ],
+     [
+      0.0,
+      0.036
+     ]
+    ]
+   },
+   "at": [
+    0.05,
+    0.15,
+    0.056
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    -90.0
+   ],
+   "basis": [
+    "joint-engagement",
+    "joint-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.2,
+    "alpha": 0.9,
+    "glow": 0.35,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "latch-b",
+   "label": "Latch housing B",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "box",
+    "size": [
+     0.018,
+     0.0016,
+     0.01
+    ],
+    "anchor": "base"
+   },
+   "at": [
+    0.032,
+    0.1706,
+    0.056
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    180.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.0,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "latch-b-button",
+   "label": "Latch press button B",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "sphere",
+    "radii": [
+     0.0042,
+     0.0022,
+     0.0034
+    ],
+    "lat": 6,
+    "lon": 14
+   },
+   "at": [
+    0.029,
+    0.1722,
+    0.056
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    180.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.2,
+    "glow": 0.5,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "latch-b-pin",
+   "label": "Latch hinge pin",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0011,
+    "height": 0.012,
+    "segments": 8
+   },
+   "at": [
+    0.0385,
+    0.172,
+    0.062
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    180.0
+   ],
+   "look": {
+    "weight": 0.8,
+    "color": "#8c9096"
+   }
+  },
+  {
+   "id": "latch-b-spring",
+   "label": "Latch coil spring",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.036,
+      0.1732,
+      0.056
+     ],
+     [
+      0.03587,
+      0.17305,
+      0.05545
+     ],
+     [
+      0.03573,
+      0.17265,
+      0.05505
+     ],
+     [
+      0.0356,
+      0.1721,
+      0.0549
+     ],
+     [
+      0.03547,
+      0.17155,
+      0.05505
+     ],
+     [
+      0.03533,
+      0.17115,
+      0.05545
+     ],
+     [
+      0.0352,
+      0.171,
+      0.056
+     ],
+     [
+      0.03507,
+      0.17115,
+      0.05655
+     ],
+     [
+      0.03493,
+      0.17155,
+      0.05695
+     ],
+     [
+      0.0348,
+      0.1721,
+      0.0571
+     ],
+     [
+      0.03467,
+      0.17265,
+      0.05695
+     ],
+     [
+      0.03453,
+      0.17305,
+      0.05655
+     ],
+     [
+      0.0344,
+      0.1732,
+      0.056
+     ],
+     [
+      0.03427,
+      0.17305,
+      0.05545
+     ],
+     [
+      0.03413,
+      0.17265,
+      0.05505
+     ],
+     [
+      0.034,
+      0.1721,
+      0.0549
+     ],
+     [
+      0.03387,
+      0.17155,
+      0.05505
+     ],
+     [
+      0.03373,
+      0.17115,
+      0.05545
+     ],
+     [
+      0.0336,
+      0.171,
+      0.056
+     ],
+     [
+      0.03347,
+      0.17115,
+      0.05655
+     ],
+     [
+      0.03333,
+      0.17155,
+      0.05695
+     ],
+     [
+      0.0332,
+      0.1721,
+      0.0571
+     ],
+     [
+      0.03307,
+      0.17265,
+      0.05695
+     ],
+     [
+      0.03293,
+      0.17305,
+      0.05655
+     ],
+     [
+      0.0328,
+      0.1732,
+      0.056
+     ],
+     [
+      0.03267,
+      0.17305,
+      0.05545
+     ],
+     [
+      0.03253,
+      0.17265,
+      0.05505
+     ],
+     [
+      0.0324,
+      0.1721,
+      0.0549
+     ],
+     [
+      0.03227,
+      0.17155,
+      0.05505
+     ],
+     [
+      0.03213,
+      0.17115,
+      0.05545
+     ],
+     [
+      0.032,
+      0.171,
+      0.056
+     ],
+     [
+      0.03187,
+      0.17115,
+      0.05655
+     ],
+     [
+      0.03173,
+      0.17155,
+      0.05695
+     ],
+     [
+      0.0316,
+      0.1721,
+      0.0571
+     ],
+     [
+      0.03147,
+      0.17265,
+      0.05695
+     ],
+     [
+      0.03133,
+      0.17305,
+      0.05655
+     ],
+     [
+      0.0312,
+      0.1732,
+      0.056
+     ],
+     [
+      0.03107,
+      0.17305,
+      0.05545
+     ],
+     [
+      0.03093,
+      0.17265,
+      0.05505
+     ],
+     [
+      0.0308,
+      0.1721,
+      0.0549
+     ],
+     [
+      0.03067,
+      0.17155,
+      0.05505
+     ],
+     [
+      0.03053,
+      0.17115,
+      0.05545
+     ],
+     [
+      0.0304,
+      0.171,
+      0.056
+     ],
+     [
+      0.03027,
+      0.17115,
+      0.05655
+     ],
+     [
+      0.03013,
+      0.17155,
+      0.05695
+     ],
+     [
+      0.03,
+      0.1721,
+      0.0571
+     ],
+     [
+      0.02987,
+      0.17265,
+      0.05695
+     ],
+     [
+      0.02973,
+      0.17305,
+      0.05655
+     ],
+     [
+      0.0296,
+      0.1732,
+      0.056
+     ],
+     [
+      0.02947,
+      0.17305,
+      0.05545
+     ],
+     [
+      0.02933,
+      0.17265,
+      0.05505
+     ],
+     [
+      0.0292,
+      0.1721,
+      0.0549
+     ],
+     [
+      0.02907,
+      0.17155,
+      0.05505
+     ],
+     [
+      0.02893,
+      0.17115,
+      0.05545
+     ],
+     [
+      0.0288,
+      0.171,
+      0.056
+     ],
+     [
+      0.02867,
+      0.17115,
+      0.05655
+     ],
+     [
+      0.02853,
+      0.17155,
+      0.05695
+     ],
+     [
+      0.0284,
+      0.1721,
+      0.0571
+     ],
+     [
+      0.02827,
+      0.17265,
+      0.05695
+     ],
+     [
+      0.02813,
+      0.17305,
+      0.05655
+     ],
+     [
+      0.028,
+      0.1732,
+      0.056
+     ]
+    ],
+    "smooth": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.7
+   }
+  },
+  {
+   "id": "socket-b-mouth",
+   "label": "Tri-lobe socket mouth",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.0497,
+      0.15,
+      0.03998
+     ],
+     [
+      0.0497,
+      0.15206,
+      0.04033
+     ],
+     [
+      0.0497,
+      0.15394,
+      0.04129
+     ],
+     [
+      0.0497,
+      0.15549,
+      0.04275
+     ],
+     [
+      0.0497,
+      0.15666,
+      0.04447
+     ],
+     [
+      0.0497,
+      0.15748,
+      0.04626
+     ],
+     [
+      0.0497,
+      0.15806,
+      0.04794
+     ],
+     [
+      0.0497,
+      0.15858,
+      0.04942
+     ],
+     [
+      0.0497,
+      0.15918,
+      0.0507
+     ],
+     [
+      0.0497,
+      0.15999,
+      0.05186
+     ],
+     [
+      0.0497,
+      0.16101,
+      0.05305
+     ],
+     [
+      0.0497,
+      0.16217,
+      0.0544
+     ],
+     [
+      0.0497,
+      0.16331,
+      0.056
+     ],
+     [
+      0.0497,
+      0.16423,
+      0.05787
+     ],
+     [
+      0.0497,
+      0.16471,
+      0.05994
+     ],
+     [
+      0.0497,
+      0.1646,
+      0.06205
+     ],
+     [
+      0.0497,
+      0.16387,
+      0.06401
+     ],
+     [
+      0.0497,
+      0.16254,
+      0.06562
+     ],
+     [
+      0.0497,
+      0.16076,
+      0.06676
+     ],
+     [
+      0.0497,
+      0.15874,
+      0.06738
+     ],
+     [
+      0.0497,
+      0.15666,
+      0.06753
+     ],
+     [
+      0.0497,
+      0.1547,
+      0.06735
+     ],
+     [
+      0.0497,
+      0.15295,
+      0.06701
+     ],
+     [
+      0.0497,
+      0.15141,
+      0.06672
+     ],
+     [
+      0.0497,
+      0.15,
+      0.06661
+     ],
+     [
+      0.0497,
+      0.14859,
+      0.06672
+     ],
+     [
+      0.0497,
+      0.14705,
+      0.06701
+     ],
+     [
+      0.0497,
+      0.1453,
+      0.06735
+     ],
+     [
+      0.0497,
+      0.14334,
+      0.06753
+     ],
+     [
+      0.0497,
+      0.14126,
+      0.06738
+     ],
+     [
+      0.0497,
+      0.13924,
+      0.06676
+     ],
+     [
+      0.0497,
+      0.13746,
+      0.06562
+     ],
+     [
+      0.0497,
+      0.13613,
+      0.06401
+     ],
+     [
+      0.0497,
+      0.1354,
+      0.06205
+     ],
+     [
+      0.0497,
+      0.13529,
+      0.05994
+     ],
+     [
+      0.0497,
+      0.13577,
+      0.05787
+     ],
+     [
+      0.0497,
+      0.13669,
+      0.056
+     ],
+     [
+      0.0497,
+      0.13783,
+      0.0544
+     ],
+     [
+      0.0497,
+      0.13899,
+      0.05305
+     ],
+     [
+      0.0497,
+      0.14001,
+      0.05186
+     ],
+     [
+      0.0497,
+      0.14082,
+      0.0507
+     ],
+     [
+      0.0497,
+      0.14142,
+      0.04942
+     ],
+     [
+      0.0497,
+      0.14194,
+      0.04794
+     ],
+     [
+      0.0497,
+      0.14252,
+      0.04626
+     ],
+     [
+      0.0497,
+      0.14334,
+      0.04447
+     ],
+     [
+      0.0497,
+      0.14451,
+      0.04275
+     ],
+     [
+      0.0497,
+      0.14606,
+      0.04129
+     ],
+     [
+      0.0497,
+      0.14794,
+      0.04033
+     ]
+    ],
+    "smooth": true,
+    "closed": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.4,
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "cable-seg1",
+   "label": "Internal steel cable",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.25,
+      0.15,
+      0.056
+     ],
+     [
+      0.05,
+      0.15,
+      0.056
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "cable"
+   ],
+   "look": {
+    "weight": 0.8,
+    "alpha": 0.75,
+    "line": "dashed",
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "plug-b",
+   "label": "Tri-lobe taper plug B",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "extrude",
+    "profile": [
+     [
+      0.0154,
+      0.0
+     ],
+     [
+      0.01414,
+      0.00379
+     ],
+     [
+      0.01109,
+      0.0064
+     ],
+     [
+      0.00775,
+      0.00775
+     ],
+     [
+      0.0051,
+      0.00883
+     ],
+     [
+      0.00284,
+      0.01059
+     ],
+     [
+      0.0,
+      0.0128
+     ],
+     [
+      -0.00379,
+      0.01414
+     ],
+     [
+      -0.0077,
+      0.01334
+     ],
+     [
+      -0.01035,
+      0.01035
+     ],
+     [
+      -0.01109,
+      0.0064
+     ],
+     [
+      -0.01059,
+      0.00284
+     ],
+     [
+      -0.0102,
+      0.0
+     ],
+     [
+      -0.01059,
+      -0.00284
+     ],
+     [
+      -0.01109,
+      -0.0064
+     ],
+     [
+      -0.01035,
+      -0.01035
+     ],
+     [
+      -0.0077,
+      -0.01334
+     ],
+     [
+      -0.00379,
+      -0.01414
+     ],
+     [
+      -0.0,
+      -0.0128
+     ],
+     [
+      0.00284,
+      -0.01059
+     ],
+     [
+      0.0051,
+      -0.00883
+     ],
+     [
+      0.00775,
+      -0.00775
+     ],
+     [
+      0.01109,
+      -0.0064
+     ],
+     [
+      0.01414,
+      -0.00379
+     ]
+    ],
+    "height": 0.048,
+    "axis": "x"
+   },
+   "at": [
+    0.05,
+    0.106,
+    0.056
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-engagement",
+    "joint-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.3,
+    "alpha": 0.95,
+    "glow": 0.45,
+    "color": "#5a5e66"
+   }
+  },
+  {
+   "id": "plug-b-crest-0",
+   "label": "Tri-lobe crest",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.067,
+      0.106,
+      0.0403
+     ],
+     [
+      0.098,
+      0.106,
+      0.0428
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.5,
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "plug-b-crest-1",
+   "label": "Tri-lobe crest",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.067,
+      0.0924,
+      0.06385
+     ],
+     [
+      0.098,
+      0.09457,
+      0.0626
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.5,
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "plug-b-crest-2",
+   "label": "Tri-lobe crest",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.067,
+      0.1196,
+      0.06385
+     ],
+     [
+      0.098,
+      0.11743,
+      0.0626
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.5,
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "plug-b-face",
+   "label": "Tri-lobe end face",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.0982,
+      0.106,
+      0.04276
+     ],
+     [
+      0.0982,
+      0.1043,
+      0.04304
+     ],
+     [
+      0.0982,
+      0.10274,
+      0.04384
+     ],
+     [
+      0.0982,
+      0.10146,
+      0.04504
+     ],
+     [
+      0.0982,
+      0.1005,
+      0.04646
+     ],
+     [
+      0.0982,
+      0.09982,
+      0.04794
+     ],
+     [
+      0.0982,
+      0.09934,
+      0.04933
+     ],
+     [
+      0.0982,
+      0.09891,
+      0.05056
+     ],
+     [
+      0.0982,
+      0.09841,
+      0.05161
+     ],
+     [
+      0.0982,
+      0.09774,
+      0.05258
+     ],
+     [
+      0.0982,
+      0.09689,
+      0.05356
+     ],
+     [
+      0.0982,
+      0.09594,
+      0.05468
+     ],
+     [
+      0.0982,
+      0.09499,
+      0.056
+     ],
+     [
+      0.0982,
+      0.09424,
+      0.05755
+     ],
+     [
+      0.0982,
+      0.09384,
+      0.05926
+     ],
+     [
+      0.0982,
+      0.09393,
+      0.06101
+     ],
+     [
+      0.0982,
+      0.09453,
+      0.06262
+     ],
+     [
+      0.0982,
+      0.09563,
+      0.06395
+     ],
+     [
+      0.0982,
+      0.0971,
+      0.0649
+     ],
+     [
+      0.0982,
+      0.09878,
+      0.06541
+     ],
+     [
+      0.0982,
+      0.1005,
+      0.06554
+     ],
+     [
+      0.0982,
+      0.10211,
+      0.06538
+     ],
+     [
+      0.0982,
+      0.10356,
+      0.06511
+     ],
+     [
+      0.0982,
+      0.10483,
+      0.06487
+     ],
+     [
+      0.0982,
+      0.106,
+      0.06477
+     ],
+     [
+      0.0982,
+      0.10717,
+      0.06487
+     ],
+     [
+      0.0982,
+      0.10844,
+      0.06511
+     ],
+     [
+      0.0982,
+      0.10989,
+      0.06538
+     ],
+     [
+      0.0982,
+      0.1115,
+      0.06554
+     ],
+     [
+      0.0982,
+      0.11322,
+      0.06541
+     ],
+     [
+      0.0982,
+      0.1149,
+      0.0649
+     ],
+     [
+      0.0982,
+      0.11637,
+      0.06395
+     ],
+     [
+      0.0982,
+      0.11747,
+      0.06262
+     ],
+     [
+      0.0982,
+      0.11807,
+      0.06101
+     ],
+     [
+      0.0982,
+      0.11816,
+      0.05926
+     ],
+     [
+      0.0982,
+      0.11776,
+      0.05755
+     ],
+     [
+      0.0982,
+      0.11701,
+      0.056
+     ],
+     [
+      0.0982,
+      0.11606,
+      0.05468
+     ],
+     [
+      0.0982,
+      0.11511,
+      0.05356
+     ],
+     [
+      0.0982,
+      0.11426,
+      0.05258
+     ],
+     [
+      0.0982,
+      0.11359,
+      0.05161
+     ],
+     [
+      0.0982,
+      0.1131,
+      0.05056
+     ],
+     [
+      0.0982,
+      0.11267,
+      0.04933
+     ],
+     [
+      0.0982,
+      0.11218,
+      0.04794
+     ],
+     [
+      0.0982,
+      0.1115,
+      0.04646
+     ],
+     [
+      0.0982,
+      0.11054,
+      0.04504
+     ],
+     [
+      0.0982,
+      0.10926,
+      0.04384
+     ],
+     [
+      0.0982,
+      0.1077,
+      0.04304
+     ]
+    ],
+    "smooth": true,
+    "closed": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "look": {
+    "weight": 1.6,
+    "glow": 0.55
+   }
+  },
+  {
+   "id": "red-band-b",
+   "label": "Red unlocked band B",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0153,
+    "height": 0.007,
+    "segments": 32
+   },
+   "at": [
+    0.06,
+    0.106,
+    0.056
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    90.0
+   ],
+   "basis": [
+    "joint-requirement"
+   ],
+   "note": "Visible only when the joint is not fully seated.",
+   "look": {
+    "glow": 0.5,
+    "weight": 1.0,
+    "alpha": 0.6,
+    "color": "#c62828"
+   }
+  },
+  {
+   "id": "segment-2-tube",
+   "label": "Segment 2 core tube",
+   "role": "mass",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.017,
+    "height": 0.27,
+    "segments": 32,
+    "rings": 2
+   },
+   "at": [
+    0.05,
+    0.106,
+    0.056
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -90.0
+   ],
+   "basis": [
+    "segment-length",
+    "segment-od",
+    "carry-requirement",
+    "mass-limit"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.5,
+    "alpha": 0.6,
+    "color": "#1c1e21"
+   }
+  },
+  {
+   "id": "choke-up-zone",
+   "label": "Choke-up zone (knurled)",
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0186,
+    "height": 0.042,
+    "segments": 32,
+    "rings": 9,
+    "ribs": 16
+   },
+   "at": [
+    0.014,
+    0.106,
+    0.056
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -90.0
+   ],
+   "basis": [
+    "carry-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.85,
+    "alpha": 0.75,
+    "color": "#303236"
+   }
+  },
+  {
+   "id": "grip-sleeve",
+   "label": "Anti-slip grip",
+   "role": "mass",
+   "certainty": "inferred",
+   "stage": 3,
+   "shape": {
+    "type": "lathe",
+    "segments": 40,
+    "meridians": 10,
+    "profile": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0188,
+      0.0
+     ],
+     [
+      0.0198,
+      0.03
+     ],
+     [
+      0.0206,
+      0.09
+     ],
+     [
+      0.0201,
+      0.15
+     ],
+     [
+      0.0196,
+      0.172
+     ],
+     [
+      0.0,
+      0.172
+     ]
+    ]
+   },
+   "at": [
+    -0.032,
+    0.106,
+    0.056
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -90.0
+   ],
+   "basis": [
+    "carry-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 0.55,
+    "alpha": 0.7,
+    "color": "#262626"
+   }
+  },
+  {
+   "id": "grip-ring",
+   "label": "Grip rib",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.0203,
+    "minor": 0.0009,
+    "segments": 32,
+    "sides": 4
+   },
+   "at": [
+    -0.044,
+    0.106,
+    0.056
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -90.0
+   ],
+   "look": {
+    "weight": 0.6,
+    "alpha": 0.5,
+    "color": "#262626"
+   },
+   "repeat": {
+    "count": 12,
+    "step": {
+     "at": [
+      -0.0125,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "id": "pommel",
+   "label": "Flared pommel",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "lathe",
+    "segments": 40,
+    "meridians": 10,
+    "profile": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0196,
+      0.0
+     ],
+     [
+      0.0212,
+      0.012
+     ],
+     [
+      0.0248,
+      0.026
+     ],
+     [
+      0.0278,
+      0.037
+     ],
+     [
+      0.0282,
+      0.043
+     ],
+     [
+      0.0255,
+      0.0505
+     ],
+     [
+      0.0,
+      0.0505
+     ]
+    ]
+   },
+   "at": [
+    -0.1945,
+    0.106,
+    0.056
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -90.0
+   ],
+   "basis": [
+    "carry-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.2,
+    "alpha": 0.9,
+    "glow": 0.35,
+    "color": "#3a4a5a"
+   }
+  },
+  {
+   "id": "sling-swivel",
+   "label": "Sling swivel (QD)",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "torus",
+    "major": 0.007,
+    "minor": 0.0014,
+    "segments": 20,
+    "sides": 6
+   },
+   "at": [
+    -0.229,
+    0.1345,
+    0.056
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "carry-requirement"
+   ],
+   "look": {
+    "weight": 0.7,
+    "alpha": 0.6,
+    "color": "#5a5e66"
+   }
+  },
+  {
+   "id": "cable-seg2",
+   "label": "Internal steel cable",
+   "role": "data",
+   "certainty": "inferred",
+   "stage": 6,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      0.05,
+      0.106,
+      0.056
+     ],
+     [
+      -0.241,
+      0.106,
+      0.056
+     ]
+    ],
+    "smooth": false
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "cable"
+   ],
+   "look": {
+    "weight": 0.8,
+    "alpha": 0.75,
+    "line": "dashed",
+    "glow": 0.5
+   }
+  },
+  {
+   "id": "cam-lever",
+   "label": "Over-centre cam lever (curved blade)",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 4,
+   "shape": {
+    "type": "extrude",
+    "profile": [
+     [
+      -0.8055,
+      0.12823
+     ],
+     [
+      -0.80857,
+      0.12917
+     ],
+     [
+      -0.81163,
+      0.12838
+     ],
+     [
+      -0.8147,
+      0.12599
+     ],
+     [
+      -0.81777,
+      0.1252
+     ],
+     [
+      -0.82083,
+      0.12441
+     ],
+     [
+      -0.8239,
+      0.12357
+     ],
+     [
+      -0.82697,
+      0.12274
+     ],
+     [
+      -0.83003,
+      0.1219
+     ],
+     [
+      -0.8331,
+      0.12139
+     ],
+     [
+      -0.83617,
+      0.12119
+     ],
+     [
+      -0.83923,
+      0.12172
+     ],
+     [
+      -0.8423,
+      0.12283
+     ],
+     [
+      -0.8423,
+      0.12683
+     ],
+     [
+      -0.83923,
+      0.12572
+     ],
+     [
+      -0.83617,
+      0.12519
+     ],
+     [
+      -0.8331,
+      0.12539
+     ],
+     [
+      -0.83003,
+      0.1259
+     ],
+     [
+      -0.82697,
+      0.12674
+     ],
+     [
+      -0.8239,
+      0.12757
+     ],
+     [
+      -0.82083,
+      0.12841
+     ],
+     [
+      -0.81777,
+      0.1292
+     ],
+     [
+      -0.8147,
+      0.12999
+     ],
+     [
+      -0.81163,
+      0.13078
+     ],
+     [
+      -0.80857,
+      0.13157
+     ],
+     [
+      -0.8055,
+      0.13223
+     ]
+    ],
+    "height": 0.011,
+    "axis": "z"
+   },
+   "at": [
+    -0.5117,
+    0.93923,
+    0.0615
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    100.0
+   ],
+   "basis": [
+    "cable",
+    "deploy-requirement"
+   ],
+   "look": {
+    "fill": "dark",
+    "weight": 1.4,
+    "glow": 0.5,
+    "color": "#3a4a5a"
+   }
+  },
+  {
+   "id": "cam-lobe",
+   "label": "Eccentric cam lobe",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0042,
+    "height": 0.009,
+    "segments": 20
+   },
+   "at": [
+    -0.24124,
+    0.13325,
+    0.0605
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    100.0
+   ],
+   "basis": [
+    "cable"
+   ],
+   "look": {
+    "weight": 1.0,
+    "glow": 0.4,
+    "color": "#3a4a5a"
+   }
+  },
+  {
+   "id": "cam-pin",
+   "label": "Lever pivot pin",
+   "role": "identity",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.0016,
+    "height": 0.024,
+    "segments": 12
+   },
+   "at": [
+    -0.2425,
+    0.1312,
+    0.068
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "basis": [
+    "deploy-requirement"
+   ],
+   "look": {
+    "weight": 1.1,
+    "glow": 0.5,
+    "color": "#3a4a5a"
+   }
+  },
+  {
+   "id": "lever-slot-0",
+   "label": "Lever slot edge",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.2035,
+      0.12617,
+      0.0622
+     ],
+     [
+      -0.20679,
+      0.12666,
+      0.0622
+     ],
+     [
+      -0.21008,
+      0.12755,
+      0.0622
+     ],
+     [
+      -0.21337,
+      0.12843,
+      0.0622
+     ],
+     [
+      -0.21667,
+      0.1293,
+      0.0622
+     ],
+     [
+      -0.21996,
+      0.13018,
+      0.0622
+     ],
+     [
+      -0.22325,
+      0.1311,
+      0.0622
+     ],
+     [
+      -0.22654,
+      0.13202,
+      0.0622
+     ],
+     [
+      -0.22983,
+      0.13294,
+      0.0622
+     ],
+     [
+      -0.23312,
+      0.13352,
+      0.0622
+     ],
+     [
+      -0.23642,
+      0.13374,
+      0.0622
+     ],
+     [
+      -0.23971,
+      0.133,
+      0.0622
+     ],
+     [
+      -0.243,
+      0.13179,
+      0.0622
+     ]
+    ],
+    "smooth": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.8,
+    "alpha": 0.7
+   }
+  },
+  {
+   "id": "lever-slot-1",
+   "label": "Lever slot edge",
+   "role": "detail",
+   "certainty": "inferred",
+   "stage": 5,
+   "shape": {
+    "type": "curve",
+    "points": [
+     [
+      -0.2035,
+      0.12617,
+      0.0498
+     ],
+     [
+      -0.20679,
+      0.12666,
+      0.0498
+     ],
+     [
+      -0.21008,
+      0.12755,
+      0.0498
+     ],
+     [
+      -0.21337,
+      0.12843,
+      0.0498
+     ],
+     [
+      -0.21667,
+      0.1293,
+      0.0498
+     ],
+     [
+      -0.21996,
+      0.13018,
+      0.0498
+     ],
+     [
+      -0.22325,
+      0.1311,
+      0.0498
+     ],
+     [
+      -0.22654,
+      0.13202,
+      0.0498
+     ],
+     [
+      -0.22983,
+      0.13294,
+      0.0498
+     ],
+     [
+      -0.23312,
+      0.13352,
+      0.0498
+     ],
+     [
+      -0.23642,
+      0.13374,
+      0.0498
+     ],
+     [
+      -0.23971,
+      0.133,
+      0.0498
+     ],
+     [
+      -0.243,
+      0.13179,
+      0.0498
+     ]
+    ],
+    "smooth": true
+   },
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "look": {
+    "weight": 0.8,
+    "alpha": 0.7
+   }
+  }
+ ],
+ "articulations": [
+  {
+   "id": "unfold-joint-a",
+   "type": "hinge",
+   "parts": [
+    "plug-a",
+    "plug-a-crest-0",
+    "plug-a-crest-1",
+    "plug-a-crest-2",
+    "plug-a-face",
+    "red-band-a",
+    "segment-1-tube",
+    "weave-s1-0",
+    "weave-s1-1",
+    "collar-b",
+    "latch-b",
+    "latch-b-button",
+    "latch-b-pin",
+    "latch-b-spring",
+    "socket-b-mouth",
+    "cable-seg1",
+    "plug-b",
+    "plug-b-crest-0",
+    "plug-b-crest-1",
+    "plug-b-crest-2",
+    "plug-b-face",
+    "red-band-b",
+    "segment-2-tube",
+    "choke-up-zone",
+    "grip-sleeve",
+    "grip-ring",
+    "pommel",
+    "sling-swivel",
+    "cable-seg2",
+    "cam-lever",
+    "cam-lobe",
+    "cam-pin",
+    "lever-slot-0",
+    "lever-slot-1"
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "pivot": [
+    -0.25,
+    0.15,
+    0.028
+   ],
+   "amount": 180,
+   "order": 0
+  },
+  {
+   "id": "unfold-joint-b",
+   "type": "hinge",
+   "parts": [
+    "plug-b",
+    "plug-b-crest-0",
+    "plug-b-crest-1",
+    "plug-b-crest-2",
+    "plug-b-face",
+    "red-band-b",
+    "segment-2-tube",
+    "choke-up-zone",
+    "grip-sleeve",
+    "grip-ring",
+    "pommel",
+    "sling-swivel",
+    "cable-seg2",
+    "cam-lever",
+    "cam-lobe",
+    "cam-pin",
+    "lever-slot-0",
+    "lever-slot-1"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pivot": [
+    0.05,
+    0.128,
+    0.056
+   ],
+   "amount": 180,
+   "order": 1
+  },
+  {
+   "id": "cam-lever-lock",
+   "type": "hinge",
+   "parts": [
+    "cam-lever",
+    "cam-lobe"
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pivot": [
+    -0.2425,
+    0.1312,
+    0.056
+   ],
+   "amount": 100,
+   "order": 2
+  }
+ ],
+ "labels": [
+  {
+   "id": "plate-title",
+   "part": "plinth-plate",
+   "face": "front",
+   "field": "designation",
+   "role": "title",
+   "region": [
+    0.03,
+    0.08,
+    0.97,
+    0.55
+   ],
+   "align": "center"
+  },
+  {
+   "id": "plate-tagline",
+   "part": "plinth-plate",
+   "face": "front",
+   "field": "tagline",
+   "role": "meta",
+   "region": [
+    0.03,
+    0.6,
+    0.97,
+    0.94
+   ],
+   "align": "center"
+  },
+  {
+   "id": "nameplate-mark",
+   "part": "head-nameplate",
+   "face": "front",
+   "field": "head-mass",
+   "role": "meta",
+   "region": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "align": "center"
+  }
+ ],
+ "anchors": {
+  "front": {
+   "part": "plinth-plate",
+   "face": "front"
+  },
+  "grip": {
+   "part": "grip-sleeve"
+  },
+  "base": {
+   "point": [
+    0,
+    0,
+    0
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "annotations": [
+  {
+   "id": "n-face-a",
+   "text": "Face A: flat, crowned",
+   "part": "face-a-cap",
+   "offset": [
+    0,
+    0.002,
+    0
+   ]
+  },
+  {
+   "id": "n-face-b",
+   "text": "Face B: pyramid + carbide",
+   "part": "carbide-tip-0",
+   "offset": [
+    0,
+    0.002,
+    0
+   ]
+  },
+  {
+   "id": "n-neck",
+   "text": "Fixed Ti neck: no joint near the head",
+   "part": "overstrike-sleeve",
+   "offset": [
+    0,
+    0.002,
+    0
+   ]
+  },
+  {
+   "id": "n-joint",
+   "text": "Tri-lobe taper joint + latch",
+   "part": "collar-a",
+   "offset": [
+    0,
+    0.002,
+    0
+   ]
+  },
+  {
+   "id": "n-band",
+   "text": "Red band = joint not seated",
+   "part": "red-band-b",
+   "offset": [
+    0,
+    0.002,
+    0
+   ]
+  },
+  {
+   "id": "n-lever",
+   "text": "Cam lever tensions the cable",
+   "part": "cam-lever",
+   "offset": [
+    0,
+    0.002,
+    0
+   ]
+  },
+  {
+   "id": "n-grip",
+   "text": "Anti-slip grip, choke-up zone",
+   "part": "grip-sleeve",
+   "offset": [
+    0,
+    0.002,
+    0
+   ]
+  }
+ ],
+ "presentation": {
+  "framing": {
+   "yaw": 14,
+   "pitch": 16,
+   "fit": 1.0
+  },
+  "views": [
+   {
+    "id": "open",
+    "label": "Deployed and locked",
+    "yaw": 18,
+    "pitch": 14,
+    "distance": 1.0
+   },
+   {
+    "id": "head",
+    "label": "Strike head: Face A and Face B",
+    "yaw": 38,
+    "pitch": 8,
+    "distance": 2.6,
+    "target": "head-body"
+   },
+   {
+    "id": "joint",
+    "label": "Joint B unseated in the bundle",
+    "yaw": 68,
+    "pitch": 18,
+    "distance": 5.0,
+    "target": "eye-cap"
+   },
+   {
+    "id": "pommel",
+    "label": "Pommel and cam lever (unlocked)",
+    "yaw": -55,
+    "pitch": 20,
+    "distance": 3.6,
+    "target": "collar-a"
+   }
+  ],
+  "still_pose": "closed",
+  "atmosphere": {
+   "haze": 0.35,
+   "scanlines": true,
+   "vignette": true,
+   "grid": true,
+   "projector": false,
+   "motes": 0.25
+  },
+  "occlusion": "xray",
+  "certainty_style": "subtle",
+  "float": 0
+ },
+ "animation": {
+  "assembly": {
+   "style": "ceremony",
+   "seconds": 8,
+   "interference": true
+  },
+  "idle": {
+   "life": "calm",
+   "events": [
+    "scan",
+    "sweep",
+    "shimmer"
+   ],
+   "cadence": [
+    9,
+    17
+   ],
+   "strength": 0.35
+  },
+  "camera": {
+   "drift": 3,
+   "breathe": 0.015,
+   "tour": [
+    {
+     "view": "head",
+     "at": 18,
+     "fly": 3.5
+    },
+    {
+     "view": "joint",
+     "at": 27,
+     "fly": 3.5
+    },
+    {
+     "view": "pommel",
+     "at": 36,
+     "fly": 3.5
+    },
+    {
+     "view": "hero",
+     "at": 45,
+     "fly": 4.5
+    }
+   ]
+  },
+  "reduced_motion": "still"
+ },
+ "authoring": {
+  "tier": "masterpiece",
+  "research": "skipped",
+  "sources": [
+   "request"
+  ],
+  "review_rounds": 0,
+  "outcome": "unreviewed",
+  "next": [],
+  "identity": [
+   {
+    "feature": "Heavy round strike head: flat crowned Face A, blunt pyramid Face B with carbide buttons",
+    "parts": [
+     "head-body",
+     "face-a-cap",
+     "face-a-chamfer-ring",
+     "face-b-pyramid",
+     "carbide-tip-0"
+    ]
+   },
+   {
+    "feature": "Fixed titanium neck with a steel overstrike sleeve: no joint near the head",
+    "parts": [
+     "neck-tube",
+     "overstrike-sleeve",
+     "head-bolster"
+    ]
+   },
+   {
+    "feature": "Two carbon segments on tri-lobe taper joints with spring latches and red unlocked bands",
+    "parts": [
+     "segment-1-tube",
+     "segment-2-tube",
+     "collar-a",
+     "collar-b",
+     "plug-a",
+     "plug-b",
+     "red-band-a",
+     "red-band-b"
+    ]
+   },
+   {
+    "feature": "Folds into a compact bundle and deploys: internal cable, cam lever in the flared pommel",
+    "parts": [
+     "pommel",
+     "cam-lever",
+     "cam-lobe",
+     "cam-pin",
+     "cable-neck",
+     "cable-seg1",
+     "cable-seg2"
+    ]
+   }
+  ]
+ }
+}
