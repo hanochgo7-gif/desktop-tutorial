@@ -4,16 +4,33 @@
   "scene": "scene.json",
   "tier": "masterpiece",
   "round": 8,
-  "step": "recorded",
-  "active_seconds": 5797.0,
+  "step": "packet",
+  "active_seconds": 6880.1,
   "critic_seconds": 1634.0,
-  "last_step_at": 1796827240.9916255,
+  "last_step_at": 1796828323.9083664,
   "limit_seconds": 7200,
   "max_rounds": 12,
   "best_round": 7,
   "no_gain": 0,
   "status": "running",
-  "changes": [],
+  "changes": [
+    {
+      "ledger": "D35",
+      "change": "overstrike sleeve butts the head through a wider bolster flare and tapers to the neck over 1.5 head diameters; bulky wear plate removed"
+    },
+    {
+      "ledger": "D37",
+      "change": "head carried by a side pin-rest bracket under its cross-pin head: supported in the bundle, Face B still in open air"
+    },
+    {
+      "ledger": "D38",
+      "change": "neck callout restores the design rule 'no joint near the head', anchored mid-neck so it leaves the head clear"
+    },
+    {
+      "ledger": "D36",
+      "change": "pommel flare widened to 1.5x the grip diameter (lever and slot follow it)"
+    }
+  ],
   "history": [
     {
       "round": 1,
@@ -509,8 +526,8 @@
     }
   ],
   "request": "The user's words (Hebrew, translated): Design a foldable / telescopic / modular 5 kg breaching sledgehammer for soldiers in war: breaking walls to pass between houses, and opening doors. Understand materials, joints and structure; keep the strike's shape and momentum; make it as comfortable as possible for the soldier. Then make a very high-level hologram to offer to companies.\nFollow-up answers: the whole hammer may weigh up to 6 kg; the target is blocks and concrete; the goal is comfortable carry and a relatively fast draw, however that is achieved; the first version cheap, the final one a premium product; every improvement is welcome as long as it doesn't hurt the main goal.\nLatest: \"I want you to make the hologram with the skill we downloaded; I want a hologram at the highest level.\"\n(The construct shows the premium design: built folded for carry, then it unfolds at two joints and a cam lever locks it.)",
-  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-07",
-  "packet_sha256": "d27aac8bbe0a5e0401764355fe05f568bcc24062f44386b12fd855e129a714cf",
+  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-08",
+  "packet_sha256": "2f85fff78c8e3b291720e6c35ef6a76e1774b020553d9f82398ee16524183094",
   "answered": [
     "1:8c3474ccea78ea631795a366685c2c0c3f641e0c99f91cb5f0f779ded5aa40ef",
     "2:ea97e3b7b7bc881ecbcfc299bfbdfabef4c4a0069cf3d3d6320554d0068a12af",
@@ -520,5 +537,6 @@
     "6:299e1315e93a68606dffef2df66aaff38e6152ba3012ac724a0a239112fec5e0",
     "7:d27aac8bbe0a5e0401764355fe05f568bcc24062f44386b12fd855e129a714cf"
   ],
-  "round_started_active": 5797.0
+  "round_started_active": 5797.0,
+  "packet_at": 1796828323.9083664
 }
