@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הולוגרמת פטיש פריצה</title>
+<meta name="claude:search" content="הולוגרמה תלת-ממדית מונפשת של פטיש פריצה מודולרי של 5 ק״ג שמתקפל לשלושה חלקים. הצופה מסובב את הדגם ועובר בין פרקים: צרור מקופל, פריסה ונעילה בתנועה אחת, מכה בקיר בלוקים, תצוגה מפורקת ותקריב של החיבור החרוטי. הולוגרמה כחולה זוהרת על רקע לילה, בסגנון הדמיית מוצר הנדסית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering product presentation for defence-equipment companies
+   IDEA a holographic projection table in a design review room
+   PICTURE the hammer itself in glowing cyan light: folding, locking, striking a block wall, exploding, the joint up close
+   COLOUR night ground #050b14, hologram cyan #5fe3ff, cable white, warning red #ff4d5e for the unlocked band
+   TYPE Heebo 800 display + Heebo text
+   LAYOUT laptop: full-width stage, title in its top-right corner, chapter bar under it, figures and parts below; phone: same order, stacked */
+:root{color-scheme:dark;--bg:#050b14;--panel:#0a1626;--ink:#e6f4ff;--quiet:#93b6cf;--holo:#5fe3ff;--red:#ff4d5e;--line:#1a3650}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+.stage{position:relative;height:min(76svh,820px);min-height:460px;background:radial-gradient(ellipse at 50% 78%,#0d2840 0%,#071423 38%,#050b14 70%);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;inset:0 0 auto 0;padding:clamp(18px,3vw,36px) max(4vw,16px);pointer-events:none}
+h1{margin:0;font-weight:800;font-size:clamp(28px,3.8vw,46px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;max-width:13ch}
+.cap{margin:12px 0 0;color:var(--quiet);max-width:34ch;font-size:16px;min-height:3.1em}
+.hint{position:absolute;bottom:14px;left:max(4vw,16px);font-size:13px;color:var(--quiet);pointer-events:none}
+.labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;display:flex;align-items:center;direction:ltr;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.lab.l{flex-direction:row-reverse}
+.lab b{width:7px;height:7px;border-radius:50%;background:var(--holo);box-shadow:0 0 8px var(--holo);flex:none}
+.lab i{width:36px;height:1px;background:var(--holo);opacity:.7;flex:none}
+.lab span{direction:rtl;padding:3px 9px;background:rgba(5,11,20,.82);border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px max(4vw,16px);background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ch,.play{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.ch:hover,.play:hover{border-color:var(--holo)}
+.ch:focus-visible,.play:focus-visible,#scrub:focus-visible{outline:2px solid var(--holo);outline-offset:2px}
+.ch[aria-pressed=true]{color:#04121d;background:var(--holo);border-color:var(--holo);font-weight:700}
+.play{width:44px;padding:0;font-size:16px}
+#scrub{flex:1 1 180px;accent-color:var(--holo);height:44px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:24px 32px;border-top:2px solid var(--holo);padding-top:20px}
+.fig b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.fig span{color:var(--quiet);font-size:15px}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:40px 0 12px;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--quiet);font-weight:500}
+td.n{white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-bottom:0}
+.note{color:var(--quiet);font-size:14px;margin:20px 0 0;max-width:70ch}
+a{color:var(--holo)}
+.fail{position:absolute;inset:auto 16px 40% 16px;text-align:center;color:var(--quiet)}
+@media(max-width:600px){.stage{height:72svh;min-height:420px}.cap{font-size:15px}.lab{font-size:12px}.lab i{width:22px}table{font-size:13px}th,td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<section class="stage" id="stage" aria-label="הולוגרמה מונפשת של הפטיש. גוררים לצדדים כדי לסובב.">
+  <div class="top">
+    <h1>פטיש פריצה מודולרי 5 ק״ג</h1>
+    <p class="cap" id="cap" aria-live="polite">מקופל. צרור שטוח בגודל דף A4 בעובי 7 ס״מ, בכיס על גב האפוד.</p>
+  </div>
+  <div class="labs" id="labs"></div>
+  <div class="hint">גוררים לצדדים כדי לסובב</div>
+</section>
+<nav class="bar" aria-label="פרקי ההולוגרמה">
+  <button class="play" id="play" aria-label="השהיה">❚❚</button>
+  <div id="chs" style="display:contents"></div>
+  <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="ציר זמן">
+</nav>
+<main class="band"><div class="wrap">
+  <div class="figs">
+    <div class="fig"><b>5.9 ק״ג</b><span>משקל כולל, גרסת פרימיום</span></div>
+    <div class="fig"><b>85 ס״מ</b><span>אורך פרוס</span></div>
+    <div class="fig"><b>33×20×7</b><span>ס״מ, צרור מקופל</span></div>
+    <div class="fig"><b>&lt;5 שניות</b><span>פריסה עם כפפות ובחושך</span></div>
+  </div>
+  <h2>החלקים והחומרים</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>חלק</th><th>חומר</th><th>תפקיד</th><th style="text-align:end">משקל</th></tr></thead>
+    <tbody id="parts"></tbody>
+    <tfoot><tr><td>סה״כ</td><td></td><td></td><td class="n" id="tot"></td></tr></tfoot>
+  </table></div>
+  <p class="note">קונספט תכנוני. המידות והמשקלים הם יעדי תכנון והערכות הנדסיות, לא מדידות של מוצר קיים. החישובים, החלופות ותוכנית הבדיקות נמצאים ב<a href="https://claude.ai/artifact/D5nQ5y1xqnwzcBMiKnwHjb">מסמך הקונספט</a>.</p>
+</div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const PARTS=[
+ ['ראש','פלדה 4340 מחושלת, ליבת טונגסטן 1.5 ק״ג, כפתורי קרביד בחוד','פן שטוח לבלוקים, חוד לבטון',5.00],
+ ['צוואר 25 ס״מ','טיטניום Ti-6Al-4V, שרוול פלדה','מגן מפני מכה עם הצוואר, עוגן הכבל',0.26],
+ ['2 מקטעים של 30 ס״מ','קרבון עם שכבת סיבי זכוכית','קלים וקשיחים, בולעים רעידות',0.27],
+ ['חיבורים, כבל ומנוף','טיטניום, כבל פלדה 4 מ״מ','חרוט משולש, נעילה בתנועה אחת',0.25],
+ ['גריפ וכפתור קצה','גומי מונע החלקה','אחיזה ארוכה וקצרה',0.10]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('parts').innerHTML=PARTS.map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td class="n">${p[3].toFixed(2)} ק״ג</td></tr>`).join('');
+document.getElementById('tot').textContent=PARTS.reduce((a,p)=>a+p[3],0).toFixed(2)+' ק״ג';
+
+const CH=[
+ {k:'fold',n:'מקופל',d:3.5,c:'מקופל. צרור שטוח בגודל דף A4 בעובי 7 ס״מ, בכיס על גב האפוד.',cam:[0,73,0,105,.2,.6]},
+ {k:'deploy',n:'פריסה ונעילה',d:5.5,c:'פריסה. שולפים ומנערים, והמקטעים נופלים לקו אחד. מושכים את הכבל וסוגרים את המנוף.',cam:[0,45,0,215,.14,.6]},
+ {k:'ready',n:'מוכן',d:3,c:'מוכן. 85 ס״מ ו-5.9 ק״ג, בלי משחק בחיבורים.',cam:[0,45,0,182,.14,.78]},
+ {k:'strike',n:'מכה בקיר',d:4.5,c:'מכה בקיר. הפן השטוח שובר את דופן הבלוק החלול.',cam:[8,6,-42,215,.8,1.0]},
+ {k:'explode',n:'תצוגה מפורקת',d:6,c:'תצוגה מפורקת. שלושה חלקים, כבל אחד שעובר בכולם.',cam:[0,45,0,236,.1,.55]},
+ {k:'joint',n:'החיבור מקרוב',d:6.5,c:'החיבור מקרוב. חרוט משולש נכנס לשקע, והכבל לוחץ אותו פנימה עד שאין משחק.',cam:[1,58,0,44,.18,.7]},
+ {k:'refold',n:'קיפול',d:3.5,c:'קיפול. פותחים את המנוף, הכבל משתחרר, והחלקים חוזרים לצרור.',cam:[0,60,0,180,.16,.6]}];
+let acc=0;CH.forEach(c=>{c.t0=acc;acc+=c.d});const TOTAL=acc;
+const chs=document.getElementById('chs');
+chs.innerHTML=CH.map((c,i)=>`<button class="ch" data-i="${i}" aria-pressed="false">${esc(c.n)}</button>`).join('');
+const capEl=document.getElementById('cap'),scrub=document.getElementById('scrub'),playBtn=document.getElementById('play'),stage=document.getElementById('stage'),labsEl=document.getElementById('labs');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t=reduce?CH[2].t0+1.5:0,playing=!reduce,lastCh=-1;
+const setPlay=v=>{playing=v;playBtn.textContent=v?'❚❚':'▶';playBtn.setAttribute('aria-label',v?'השהיה':'הפעלה')};
+setPlay(playing);
+playBtn.addEventListener('click',()=>setPlay(!playing));
+chs.addEventListener('click',e=>{const b=e.target.closest('.ch');if(b){t=CH[+b.dataset.i].t0+.001;}});
+scrub.addEventListener('input',()=>{t=scrub.value/1000*TOTAL*.9999;setPlay(false)});
+
+const T=window.THREE;
+let gl=null;
+try{if(T){gl=new T.WebGLRenderer({antialias:true,alpha:true})}}catch(e){gl=null}
+if(!gl){const f=document.createElement('p');f.className='fail';f.textContent='הדפדפן הזה לא מציג תלת-ממד (WebGL). הנתונים והחלקים מופיעים למטה.';stage.appendChild(f)}
+else{
+gl.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.prepend(gl.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1,1,3000);
+const V=(x,y,z)=>new T.Vector3(x,y,z||0);
+const uT={value:0};
+const VS='varying vec3 vN;varying vec3 vV;varying float vY;void main(){vec4 wp=modelMatrix*vec4(position,1.0);vY=wp.y;vN=normalize(normalMatrix*normal);vec4 mv=viewMatrix*wp;vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}';
+const FS='uniform vec3 uC;uniform float uT;uniform float uO;varying vec3 vN;varying vec3 vV;varying float vY;void main(){float f=pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.2);float s=0.6+0.4*sin(vY*2.6-uT*4.0);float fl=0.93+0.07*sin(uT*31.0+vY*0.7);gl_FragColor=vec4(uC*(0.3+1.5*f),(0.08+0.85*f)*s*fl*uO);}';
+const holo=(hex,o)=>new T.ShaderMaterial({uniforms:{uC:{value:new T.Color(hex)},uT:uT,uO:{value:o}},vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide});
+const lineMat=(hex,o)=>new T.LineBasicMaterial({color:hex,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false});
+const part=(geo,hex,o=1,eo=.55)=>{const g=new T.Group(),m=new T.Mesh(geo,holo(hex,o)),e=new T.LineSegments(new T.EdgesGeometry(geo,28),lineMat(hex,eo));g.add(m,e);g.userData={m,e,o,eo};return g};
+const fade=(g,k)=>{g.userData.m.material.uniforms.uO.value=g.userData.o*k;g.userData.e.material.opacity=g.userData.eo*k};
+const cyl=(r1,r2,y0,y1,seg=40)=>{const g=new T.CylinderGeometry(r1,r2,Math.abs(y0-y1),seg);g.translate(0,(y0+y1)/2,0);return g};
+const lobe=(r0,r1,y0,y1,n=60)=>{const p=[],ix=[];for(let k=0;k<2;k++){const r=k?r1:r0,y=k?y1:y0;for(let j=0;j<=n;j++){const a=j/n*Math.PI*2,rr=r*(1+.09*Math.cos(3*a));p.push(rr*Math.cos(a),y,rr*Math.sin(a))}}
+ for(let j=0;j<n;j++){ix.push(j,j+n+1,j+1,j+1,j+n+1,j+n+2)}const c0=p.length/3;p.push(0,y0,0,0,y1,0);for(let j=0;j<n;j++){ix.push(c0,j+1,j,c0+1,j+n+1,j+n+2)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
+const C={steel:'#5fe3ff',ti:'#a6dcff',carb:'#3fb4dc',grip:'#2b9cc6',core:'#eaf7ff',white:'#ffffff',wall:'#7393b5',red:'#ff4d5e'};
+
+const root=new T.Group();scene.add(root);
+const pivot=new T.Group();pivot.position.set(0,8,0);root.add(pivot);
+const hammer=new T.Group();hammer.position.set(0,-8,0);pivot.add(hammer);
+// head unit, fixed frame
+const headU=new T.Group();hammer.add(headU);
+const g1=new T.CylinderGeometry(3.25,3.25,13.75,48);g1.rotateZ(Math.PI/2);g1.translate(1.875,88.25,0);const body=part(g1,C.steel,.9);headU.add(body);
+const g2=new T.CylinderGeometry(2.85,3.25,.65,48);g2.rotateZ(-Math.PI/2);g2.translate(9.075,88.25,0);headU.add(part(g2,C.steel));
+const g3=new T.SphereGeometry(14,40,4,0,Math.PI*2,0,Math.asin(2.85/14));g3.rotateZ(-Math.PI/2);g3.translate(9.4-14*Math.cos(Math.asin(2.85/14)),88.25,0);headU.add(part(g3,C.steel,1,.3));
+const g4=new T.ConeGeometry(3.15,3.75,4,1);g4.rotateY(Math.PI/4);g4.rotateZ(Math.PI/2);g4.translate(-6.875,88.25,0);headU.add(part(g4,C.steel));
+[[-8.55,0,0],[-7.5,.95,0],[-7.5,-.95,0],[-7.5,0,.95],[-7.5,0,-.95]].forEach(q=>{const s=new T.SphereGeometry(.33,12,8);s.translate(q[0],88.25+q[1],q[2]);headU.add(part(s,C.white,1.4,.2))});
+const g5=new T.CylinderGeometry(1.9,1.9,9,32);g5.rotateZ(Math.PI/2);g5.translate(2.4,88.25,0);const core=part(g5,C.core,.5,.35);headU.add(core);
+headU.add(part(cyl(2.0,2.3,85.8,84.2),C.ti));
+headU.add(part(cyl(1.6,1.6,85,60),C.ti));
+headU.add(part(cyl(1.8,1.8,84.2,74),C.steel,.8));
+const nTaper=part(lobe(1.5,1.25,60,55.2),C.ti,1.2,.8);headU.add(nTaper);
+// segments: origin at the top (socket) end, extending down local -y
+const seg=(isGrip)=>{const g=new T.Group(),o={};
+ o.collar=part(cyl(2.05,2.05,0,-3.2),C.ti);o.band=part(cyl(2.1,2.1,-.7,-1.3,40),C.red,1.6,.9);
+ o.tube=part(cyl(1.7,1.7,-3.2,-30),isGrip?C.grip:C.carb,.9);g.add(o.collar,o.band,o.tube);
+ if(!isGrip){o.taper=part(lobe(1.5,1.25,-30,-34.8),C.ti,1.2,.8);g.add(o.taper)}
+ else{o.sleeve=part(cyl(1.95,1.95,-12,-28.5),C.grip,.8,.4);g.add(o.sleeve);
+  const rib=new T.TorusGeometry(1.98,.07,6,40);rib.rotateX(Math.PI/2);const ribs=[];for(let y=-13;y>=-28;y-=1.25)ribs.push(y);for(let y=-4.5;y>=-9;y-=1.1)ribs.push(y);
+  ribs.forEach(y=>{const r=new T.Mesh(rib,holo(C.grip,1.2));r.position.y=y;g.add(r)});
+  o.pom=part(cyl(1.95,2.7,-30,-33.6),C.ti);g.add(o.pom,part(cyl(2.7,2.5,-33.6,-34.2),C.ti));
+  o.lev=new T.Group();o.lev.position.set(2.6,-33.3,0);const lb=new T.BoxGeometry(.55,5.2,1);lb.translate(0,2.6,0);o.lever=part(lb,C.steel,1.2,.8);o.lev.add(o.lever);
+  const tip=new T.SphereGeometry(.38,12,8);tip.translate(0,5.1,0);o.tip=part(tip,C.red,1.6,.6);o.lev.add(o.tip);g.add(o.lev)}
+ g.userData=o;return g};
+const mid=seg(false),grp=seg(true);hammer.add(mid,grp);
+// cable
+const cableMat=holo(C.core,1.6);let cable=new T.Mesh(new T.BufferGeometry(),cableMat);hammer.add(cable);
+// click ring
+const ring=new T.Mesh(new T.TorusGeometry(3,.12,8,48),holo(C.steel,0));ring.rotation.x=Math.PI/2;hammer.add(ring);
+// joint close-up aids: magnified section and dimension line
+const sec=new T.Group();{const pts=[];for(let j=0;j<=96;j++){const a=j/96*Math.PI*2,rr=4.4*(1+.09*Math.cos(3*a));pts.push(V(rr*Math.cos(a),rr*Math.sin(a),0))}
+ sec.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),lineMat(C.steel,1)));const pc=[];for(let j=0;j<=48;j++){const a=j/48*Math.PI*2;pc.push(V(6.2*Math.cos(a),6.2*Math.sin(a),0))}
+ sec.add(new T.Line(new T.BufferGeometry().setFromPoints(pc),lineMat(C.ti,.6)));const ph=[];for(let j=0;j<=24;j++){const a=j/24*Math.PI*2;ph.push(V(.7*Math.cos(a),.7*Math.sin(a),0))}sec.add(new T.Line(new T.BufferGeometry().setFromPoints(ph),lineMat(C.core,1)))}
+sec.position.set(13,57.6,0);hammer.add(sec);
+const dim=new T.LineSegments(new T.BufferGeometry().setFromPoints([V(-3.4,60),V(-3.4,55.2),V(-4,60),V(-2.8,60),V(-4,55.2),V(-2.8,55.2)]),lineMat(C.core,1));hammer.add(dim);
+// projector base and light cone
+const base=new T.Group();base.position.y=-14;root.add(base);
+[12,20,28,36].forEach((r,i)=>{const rg=new T.RingGeometry(r-.25,r,96);rg.rotateX(-Math.PI/2);base.add(new T.Mesh(rg,holo(C.steel,.9-i*.15)))});
+{const pts=[];for(let i=0;i<24;i++){const a=i/24*Math.PI*2;pts.push(V(12*Math.cos(a),0,12*Math.sin(a)),V(36*Math.cos(a),0,36*Math.sin(a)))}base.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),lineMat(C.steel,.18)))}
+const cone=new T.Mesh(new T.CylinderGeometry(30,14,120,48,1,true),holo(C.steel,.16));cone.geometry.translate(0,60,0);base.add(cone);
+// block wall (hollow 40x20x20 cm blocks) for the strike
+const wall=new T.Group();root.add(wall);const wallParts=[];
+[[-12,-60],[-12,-100],[8,-80.25],[8,-120.25],[8,-40.25],[28,-60],[28,-100]].forEach(b=>{const bx=new T.BoxGeometry(20,19.6,39.6);bx.translate(19.8,b[0],b[1]);const p=part(bx,C.wall,.35,.7);wall.add(p);wallParts.push(p);
+ [-9.5,9.5].forEach(dz=>{const cv=new T.BoxGeometry(12,19.8,13);cv.translate(19.8,b[0],b[1]+dz);const l=new T.LineSegments(new T.EdgesGeometry(cv),lineMat(C.wall,.35));wall.add(l);wallParts.push({line:l})})});
+const crack=(()=>{let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const pts=[];for(let k=0;k<9;k++){let a=k/9*Math.PI*2+rnd()*.5,y=8,z=-80.25;for(let j=0;j<5;j++){const L=1.6+rnd()*2.4;a+=(rnd()-.5)*.8;const y2=y+Math.sin(a)*L,z2=z+Math.cos(a)*L;pts.push(V(9.75,y,z),V(9.75,y2,z2));y=y2;z=z2}}
+ return new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),lineMat(C.white,0))})();root.add(crack);
+const flash=new T.Mesh(new T.SphereGeometry(3,24,16),holo(C.white,0));flash.position.set(10,8,-80.25);root.add(flash);
+
+// labels
+const LAB=[
+ ['fold',0,1,'צרור מקופל: 33×20×7 ס״מ',()=>headU.localToWorld(V(9.6,90)),'r'],
+ ['fold',0,1,'כפתור הקצה ומנוף הנעילה',()=>grp.localToWorld(V(2.7,-31)),'r'],
+ ['deploy',.1,.6,'מנערים: המקטעים נופלים לקו אחד',()=>mid.localToWorld(V(0,-15)),'l'],
+ ['deploy',.6,1,'הכבל נמתח: 3–5 קילו-ניוטון',()=>mid.localToWorld(V(1.7,-16)),'r'],
+ ['deploy',.82,1,'סוגרים את המנוף: קליק',()=>grp.localToWorld(V(2.8,-31)),'r'],
+ ['ready',0,1,'אורך פרוס: 85 ס״מ',()=>headU.localToWorld(V(9.6,88.25)),'r'],
+ ['ready',0,1,'משקל כולל: 5.9 ק״ג',()=>grp.localToWorld(V(2,-20)),'r'],
+ ['strike',.68,.92,'מכה במרכז הבלוק החלול',()=>V(10,8,-80.25),'r'],
+ ['strike',.3,.68,'250 ג׳אול במכה טיפוסית',()=>headU.localToWorld(V(0,91.5)),'l'],
+ ['explode',.25,.85,'ראש 5 ק״ג עם ליבת טונגסטן 1.5 ק״ג',()=>headU.localToWorld(V(9.6,88.25)),'r'],
+ ['explode',.25,.85,'חוד עם כפתורי קרביד',()=>headU.localToWorld(V(-8.7,88.25)),'l'],
+ ['explode',.25,.85,'צוואר טיטניום ושרוול מגן',()=>headU.localToWorld(V(-1.8,79)),'l'],
+ ['explode',.25,.85,'חרוט משולש',()=>headU.localToWorld(V(1.4,57.5)),'r'],
+ ['explode',.25,.85,'כבל פלדה 4 מ״מ',()=>mid.localToWorld(V(0,6)),'l'],
+ ['explode',.25,.85,'מקטע קרבון וזכוכית, 30 ס״מ',()=>mid.localToWorld(V(1.7,-17)),'r'],
+ ['explode',.25,.85,'גריפ ואזור אחיזה קצרה',()=>grp.localToWorld(V(-2,-7)),'l'],
+ ['explode',.25,.85,'מנוף נעילה בכפתור הקצה',()=>grp.localToWorld(V(2.8,-30.5)),'r'],
+ ['joint',.2,.9,'פרופיל משולש: הראש לא מסתובב',()=>hammer.localToWorld(V(13,63)),'r'],
+ ['joint',.2,.9,'עומק כניסה 48 מ״מ',()=>hammer.localToWorld(V(-3.4,57.6)),'l'],
+ ['joint',.3,.75,'פס אדום: לא נעול',()=>mid.localToWorld(V(2.1,-1)),'r'],
+ ['joint',.55,.9,'הכבל לוחץ את החרוט פנימה',()=>mid.localToWorld(V(1.7,-8)),'r']];
+labsEl.innerHTML=LAB.map(l=>`<div class="lab ${l[5]==='l'?'l':''}"><b></b><i></i><span>${esc(l[3])}</span></div>`).join('');
+const labNodes=[...labsEl.children];
+
+const sm=(p,a,b)=>{const x=Math.min(1,Math.max(0,(p-a)/(b-a)));return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const qX=new T.Quaternion().setFromAxisAngle(V(1,0,0),-Math.PI/2),qI=new T.Quaternion();
+const qSw=phi=>new T.Quaternion().setFromAxisAngle(V(0,1,0),phi).multiply(qX);
+let dragAz=0,dragEl=0,px=null,py=null;
+stage.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
+addEventListener('pointerup',()=>{px=null});
+stage.addEventListener('pointermove',e=>{if(px===null)return;dragAz-=(e.clientX-px)*.008;if(e.pointerType==='mouse')dragEl=Math.max(-.5,Math.min(.9,dragEl+(e.clientY-py)*.004));px=e.clientX;py=e.clientY});
+stage.addEventListener('dblclick',()=>{dragAz=0;dragEl=0});
+
+function state(tt){let i=0;while(i<CH.length-1&&tt>=CH[i+1].t0)i++;const c=CH[i],p=(tt-c.t0)/c.d;
+ const s={i,p,u:1,se:1,l:1,e:0,q:qI,wall:0,crack:0,fl:0,ring:0,ghost:0};
+ if(c.k==='fold'){s.u=0;s.se=0;s.l=0}
+ if(c.k==='deploy'){s.u=sm(p,.12,.6);s.se=sm(p,.62,.8);s.l=sm(p,.82,.93);s.ring=p>.93?(p-.93)/.07:0}
+ if(c.k==='strike'){const W=1.66;let q;
+  if(p<.25)q=qI.clone().slerp(qSw(W),sm(p,0,.25));else if(p<.55)q=qSw(W+.08*sm(p,.25,.55));
+  else if(p<.68){const k=(p-.55)/.13;q=qSw((W+.08)*(1-k*k))}else if(p<.8)q=qSw(.12*sm(p,.68,.75));
+  else q=qSw(.12).slerp(qI,sm(p,.8,1));s.q=q;s.wall=sm(p,.05,.25)*(1-sm(p,.86,1));s.crack=p>=.68?1-sm(p,.86,1):0;s.fl=p>=.68&&p<.82?1-(p-.68)/.14:0}
+ if(c.k==='explode'){s.e=sm(p,.08,.3)*(1-sm(p,.82,.98))}
+ if(c.k==='joint'){s.ghost=sm(p,.08,.25)*(1-sm(p,.88,1));const o=sm(p,.3,.42)*(1-sm(p,.55,.7));s.se=1-o;s.l=1-sm(p,.28,.36)*(1-sm(p,.66,.74))}
+ if(c.k==='refold'){s.l=1-sm(p,0,.2);s.se=1-sm(p,.2,.35);s.u=1-sm(p,.35,.95)}
+ return s}
+
+function apply(s){const eu=s.u,gap=1.6*(1-s.se),E=14*s.e;
+ headU.position.y=E;
+ const rm=Math.PI*(1-eu);const mo=V(lerp(-3.95,0,eu)-4*Math.sin(Math.PI*eu),lerp(55,60-gap,eu));
+ mid.position.copy(mo);mid.rotation.z=rm;
+ const mb=V(mo.x+30*Math.sin(rm),mo.y-30*Math.cos(rm));
+ const go=V(mb.x+lerp(7.9,0,eu),mb.y+lerp(0,-gap,eu)-E);grp.position.copy(go);const rg=-.9*Math.sin(Math.PI*eu);grp.rotation.z=rg;
+ const gb=V(go.x+33*Math.sin(rg),go.y-33*Math.cos(rg));
+ const pts=[V(0,83.5+E),V(0,60+E),mo.clone(),V((mo.x+mb.x)/2,(mo.y+mb.y)/2),mb,go.clone(),V((go.x+gb.x)/2,(go.y+gb.y)/2),gb];
+ const ok=pts.every((q,j)=>j===0||q.distanceTo(pts[j-1])>.01);const curve=new T.CatmullRomCurve3(ok?pts:[pts[0],pts.at(-1)],false,'centripetal');
+ cable.geometry.dispose();cable.geometry=new T.TubeGeometry(curve,120,.2,6,false);cableMat.uniforms.uO.value=.5+1.6*s.se;
+ const lockShow=1-s.l;[mid,grp].forEach(g=>{fade(g.userData.band,lockShow);fade(g.userData.collar,1-.7*s.ghost)});
+ fade(mid.userData.tube,1-.8*s.ghost);fade(nTaper,1+1.2*s.ghost);
+ grp.userData.lev.rotation.z=-1.05*(1-s.l);fade(grp.userData.tip,lockShow);
+ ring.position.copy(gb);ring.scale.setScalar(1+3*s.ring);ring.material.uniforms.uO.value=s.ring>0?(1-s.ring)*2:0;
+ pivot.quaternion.copy(s.q);
+ fade(core,1+2.2*s.e);fade(body,1-.45*s.e);
+ wallParts.forEach(w=>{if(w.line)w.line.material.opacity=.35*s.wall;else fade(w,s.wall)});
+ crack.material.opacity=s.crack;flash.material.uniforms.uO.value=s.fl*2.2;flash.scale.setScalar(1+2.5*(1-s.fl));
+ base.children.forEach(m=>{if(m.material.uniforms){if(m.userData.o===undefined)m.userData.o=m.material.uniforms.uO.value;m.material.uniforms.uO.value=m.userData.o*(1-.9*s.wall)}else m.material.opacity=.18*(1-.9*s.wall)});
+ sec.visible=dim.visible=s.ghost>.02;sec.children.forEach(l=>l.material.opacity=s.ghost);dim.material.opacity=s.ghost}
+
+const camAt=i=>CH[i].cam;
+let W=1,H=1;
+const ro=new ResizeObserver(()=>{W=stage.clientWidth;H=stage.clientHeight;gl.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix()});ro.observe(stage);
+const tgt=new T.Vector3();
+function place(s,time){const a=camAt(s.i),b=camAt((s.i+CH.length-1)%CH.length),k=sm(s.p,0,.3);
+ const c=a.map((v,j)=>lerp(b[j],v,k));const narrow=Math.max(1,1.2/camera.aspect);
+ const d=c[3]*(c[3]>60?narrow:Math.min(narrow,1.3)),el=Math.max(-.4,Math.min(1.3,c[4]+dragEl)),az=c[5]+dragAz+.06*Math.sin(time*.25);
+ tgt.set(c[0],c[1],c[2]);camera.position.set(tgt.x+d*Math.cos(el)*Math.sin(az),tgt.y+d*Math.sin(el),tgt.z+d*Math.cos(el)*Math.cos(az));camera.lookAt(tgt)}
+
+function labels(s){const k=CH[s.i].k,pv=V(0,0,0);root.updateMatrixWorld(true);
+ LAB.forEach((l,j)=>{const on=l[0]===k&&s.p>=l[1]&&s.p<=l[2],n=labNodes[j];n.style.opacity=on?1:0;if(!on)return;
+  pv.copy(l[4]()).project(camera);const x=(pv.x*.5+.5)*W,y=(-pv.y*.5+.5)*H;
+  n.style.left=x+'px';n.style.top=y+'px';n.style.transform=l[5]==='l'?'translate(calc(-100% + 3.5px),-50%)':'translate(-3.5px,-50%)'})}
+
+let prev=performance.now();
+function frame(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;uT.value=now/1000;
+ if(playing){t=(t+dt)%TOTAL}scrub.value=Math.round(t/TOTAL*1000);
+ const s=state(t);apply(s);place(s,now/1000);labels(s);
+ if(s.i!==lastCh){lastCh=s.i;capEl.textContent=CH[s.i].c;chs.querySelectorAll('.ch').forEach((b,j)=>b.setAttribute('aria-pressed',j===s.i?'true':'false'))}
+ gl.render(scene,camera);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
