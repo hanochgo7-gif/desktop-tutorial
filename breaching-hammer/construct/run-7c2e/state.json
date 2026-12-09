@@ -3,34 +3,17 @@
   "version": 2,
   "scene": "scene.json",
   "tier": "masterpiece",
-  "round": 7,
-  "step": "packet",
+  "round": 8,
+  "step": "recorded",
   "active_seconds": 5797.0,
-  "critic_seconds": 1348.6,
-  "last_step_at": 1796826955.5975964,
+  "critic_seconds": 1634.0,
+  "last_step_at": 1796827240.9916255,
   "limit_seconds": 7200,
   "max_rounds": 12,
-  "best_round": 6,
+  "best_round": 7,
   "no_gain": 0,
   "status": "running",
-  "changes": [
-    {
-      "ledger": "D22",
-      "change": "head rest removed: head is carried by the neck on its cradle, Face B pyramid ends in open air"
-    },
-    {
-      "ledger": "D34",
-      "change": "cam lever stands prouder (thicker blade, bigger finger tab) and is drawn in a safety-orange accent so it reads as a lever"
-    },
-    {
-      "ledger": "D9",
-      "change": "middle carbon segment: denser 12-turn weave plus six axial tow lines"
-    },
-    {
-      "ledger": "D33",
-      "change": "neck callout shortened to 'Fixed Ti neck' so it no longer covers the head"
-    }
-  ],
+  "changes": [],
   "history": [
     {
       "round": 1,
@@ -453,6 +436,76 @@
       ],
       "moved": {},
       "answer_sha256": "3e9c3ddc2421f57f39f34b0e4e943dd783f2c8e3d43ab69eee796a5936a421f1"
+    },
+    {
+      "round": 7,
+      "kept": true,
+      "baseline": false,
+      "minutes": 14.1,
+      "critic_minutes": 4.8,
+      "finish_cap": "finish not started (D21 major proportions; D22 major silhouette; D27 major silhouette open)",
+      "medium": [],
+      "active_minutes": 96.6,
+      "scores": {
+        "silhouette": 2,
+        "proportions": 2,
+        "identity": 2,
+        "depth": 2,
+        "composition": 2,
+        "assembly": 2,
+        "motion": 2,
+        "density": 2,
+        "honesty": 3
+      },
+      "verdict": "improve",
+      "against": 6,
+      "changes": [
+        {
+          "ledger": "D22",
+          "change": "head rest removed: head is carried by the neck on its cradle, Face B pyramid ends in open air"
+        },
+        {
+          "ledger": "D34",
+          "change": "cam lever stands prouder (thicker blade, bigger finger tab) and is drawn in a safety-orange accent so it reads as a lever"
+        },
+        {
+          "ledger": "D9",
+          "change": "middle carbon segment: denser 12-turn weave plus six axial tow lines"
+        },
+        {
+          "ledger": "D33",
+          "change": "neck callout shortened to 'Fixed Ti neck' so it no longer covers the head"
+        }
+      ],
+      "requests": [
+        "The folded bundle shows no link between the rows. Each folded plug (red band, upper-left x 700-750 and lower-right x 1030-1080 in still-front) ends in free air ",
+        "In the reduced-motion still, the 'Fixed Ti neck', 'Anti-slip grip, choke-up zone' and 'Cam lever tensions the cable' boxes sit directly on the head and the uppe",
+        "The overstrike sleeve is a fat plain cylinder (about 0.57 of head diameter) set back from the head, leaving a bare stretch of thin neck (about 0.25 of head diam"
+      ],
+      "tie": false,
+      "hash_slip": false,
+      "improvements": [
+        "In A's hero, view-open and view-joint, a stem-and-disc peg stands directly under the Face B tip on the hammer's axis, so in the deployed silhouette the strike f",
+        "A's longer callout 'Fixed Ti neck: no joint near the head' runs from x 965 to 1228 across the top of the head in the hero and the reduced-motion still. B's shor"
+      ],
+      "regressions": [
+        "In A's solid and still-front, the heavy head of the folded bundle rests on a small grey pedestal on the plinth under Face B, so the display is supported at both",
+        "A's neck callout states the design rule ('no joint near the head') that the brief's identity depends on. B's says only 'Fixed Ti neck'."
+      ],
+      "ledger": [
+        "D34 regressed -> fixed",
+        "D3 open -> fixed",
+        "D24 open -> fixed",
+        "D28 open -> fixed"
+      ],
+      "added": [
+        "D35",
+        "D36",
+        "D37",
+        "D38"
+      ],
+      "moved": {},
+      "answer_sha256": "fac8ab2869f5717e2432f31244e2c3057fa1b1f3e0d774999ee70c0108c49d04"
     }
   ],
   "request": "The user's words (Hebrew, translated): Design a foldable / telescopic / modular 5 kg breaching sledgehammer for soldiers in war: breaking walls to pass between houses, and opening doors. Understand materials, joints and structure; keep the strike's shape and momentum; make it as comfortable as possible for the soldier. Then make a very high-level hologram to offer to companies.\nFollow-up answers: the whole hammer may weigh up to 6 kg; the target is blocks and concrete; the goal is comfortable carry and a relatively fast draw, however that is achieved; the first version cheap, the final one a premium product; every improvement is welcome as long as it doesn't hurt the main goal.\nLatest: \"I want you to make the hologram with the skill we downloaded; I want a hologram at the highest level.\"\n(The construct shows the premium design: built folded for carry, then it unfolds at two joints and a cam lever locks it.)",
@@ -464,8 +517,8 @@
     "3:98dc4871550b80fa24752f63eea800612ba8297c0a6d7618a12517f2c7f9cf0a",
     "4:808e4c71074b6df7a55e3df0709138cc36c1a5ae6ef557f0a7e683528e3f5b7b",
     "5:e8a2e2910aa7f3e305927ade8d9a2ddbb45b2255815a3a8438b4a1a751a6ea1b",
-    "6:299e1315e93a68606dffef2df66aaff38e6152ba3012ac724a0a239112fec5e0"
+    "6:299e1315e93a68606dffef2df66aaff38e6152ba3012ac724a0a239112fec5e0",
+    "7:d27aac8bbe0a5e0401764355fe05f568bcc24062f44386b12fd855e129a714cf"
   ],
-  "round_started_active": 4948.6,
-  "packet_at": 1796826955.5975964
+  "round_started_active": 5797.0
 }

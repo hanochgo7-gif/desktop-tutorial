@@ -65,3 +65,34 @@ Worse than the best: A's longer lever is easier to read as a lever in solid and 
 Ledger: D29 regressed -> fixed; D30 regressed -> fixed; D31 regressed -> open; D26 open -> fixed; new D32, D33, D34
 Asks about the medium (not worked on): none
 Would a 4-round finish cap stop here? finish not started (D34 major identity; D3 major identity; D21 major proportions open) (log only)
+
+## Round 07 · kept (won against round 6) · 14.1 min · 96.6 min active · critic 4.8 min
+Scores: silhouette 2, proportions 2, identity 2, depth 2, composition 2, assembly 2, motion 2, density 2, honesty 3
+Verdict: improve
+Changed: [D22] head rest removed: head is carried by the neck on its cradle, Face B pyramid ends in open air; [D34] cam lever stands prouder (thicker blade, bigger finger tab) and is drawn in a safety-orange accent so it reads as a lever; [D9] middle carbon segment: denser 12-turn weave plus six axial tow lines; [D33] neck callout shortened to 'Fixed Ti neck' so it no longer covers the head
+Critic asks: The folded bundle shows no link between the rows. Each folded plug (red band, upper-left x 700-750 and lower-right x 1030-1080 in still-front) ends in free air  | In the reduced-motion still, the 'Fixed Ti neck', 'Anti-slip grip, choke-up zone' and 'Cam lever tensions the cable' boxes sit directly on the head and the uppe | The overstrike sleeve is a fat plain cylinder (about 0.57 of head diameter) set back from the head, leaving a bare stretch of thin neck (about 0.25 of head diam
+Better than the best: In A's hero, view-open and view-joint, a stem-and-disc peg stands directly under the Face B tip on the hammer's axis, so in the deployed silhouette the strike f | A's longer callout 'Fixed Ti neck: no joint near the head' runs from x 965 to 1228 across the top of the head in the hero and the reduced-motion still. B's shor
+Worse than the best: In A's solid and still-front, the heavy head of the folded bundle rests on a small grey pedestal on the plinth under Face B, so the display is supported at both | A's neck callout states the design rule ('no joint near the head') that the brief's identity depends on. B's says only 'Fixed Ti neck'.
+Ledger: D34 regressed -> fixed; D3 open -> fixed; D24 open -> fixed; D28 open -> fixed; new D35, D36, D37, D38
+Asks about the medium (not worked on): none
+Would a 4-round finish cap stop here? finish not started (D21 major proportions; D22 major silhouette; D27 major silhouette open) (log only)
+
+## Final report
+
+Best: round 7. Stopped: running. 96.6 active minutes (critic 27.2 more) over 7 rounds.
+
+| round | result | minutes | min score | sum |
+|---|---|---|---|---|
+| 1 | baseline | 2.7 | 1 | 16 |
+| 2 | kept | 21.5 | 1 | 16 |
+| 3 | kept | 14.5 | 1 | 17 |
+| 4 | reverted | 13.2 | 2 | 18 |
+| 5 | kept | 15.4 | 2 | 19 |
+| 6 | kept | 15.3 | 2 | 19 |
+| 7 | kept | 14.1 | 2 | 19 |
+
+Open: D37 regressed: In A's solid and still-front, the heavy head of the folded bundle rests on a small grey p; D38 regressed: A's neck callout states the design rule ('no joint near the head') that the brief's ident; D21 Head is a tall slender column: from Face A to Face B tip ~575 px against ~250 px diameter (2.3:1). A; D22 Face B is a small truncated cone ~half the head diameter, its tip hidden inside the display puck; th; D31 regressed: B view-head and view-pommel show small link/ferrule pieces between adjacent fold ends (ab; D27 The folded bundle is not compact: in still-side and sheet-views SIDE the three tubes stack in a diag; D35 The overstrike sleeve is a fat plain cylinder (about 0.57 of head diameter) set back from the head, ; D8 The head shell is a single surface with about 5 rings and a '5 kg' tag. The retaining hardware (cros; D9 The middle carbon segment, about 30% of the length, is the barest region: a plain tube with a sparse; D10 The middle segment is about 75% of the grip diameter (about 30 px against 42 px in still-front) and ; D11 The build jumps. At T 3.25 only the cradles exist, and by T 4.85 the nearly complete folded bundle, ; D12 After the unfold (10.95 to 15.45 s), idle life is only generic shimmer, scan and sweep events spaced; D13 The carbide buttons are oversized loose spheres, about 0.12x the head diameter. Some sit at the head; D17 In the folded pose the rows lie side by side with free plug ends. No cable loop, hinge knuckle or li; D23 The olive pouch is a bare slab with three straps, empty while the hammer lies beside it, and the pli; D32 The carry pouch is about 45 px tall against a folded bundle about 175 px tall (front still), so it i; D33 The 'Fixed Ti neck' label box sits on top of the head body's upper half in hero. In the reduced-moti; D36 The pommel flare is only about 1.1-1.15 times the grip diameter, so the 'flared pommel' barely reads
+
+Known limits (skill gaps): none
+
+The medium (what the renderer cannot do): hidden lines show faintly through solid parts (the x-ray style); glass cannot be tinted or coloured (the house palette); stills show the still pose: when it is closed, an opening shows only in the scene's "open" view, if it has one

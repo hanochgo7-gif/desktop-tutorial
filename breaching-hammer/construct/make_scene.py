@@ -616,8 +616,12 @@ scene = {
         "reduced_motion": "still",
     },
     "authoring": {
-        "tier": "masterpiece", "research": "skipped", "sources": ["request"], "review_rounds": 0,
-        "outcome": "unreviewed", "next": [],
+        "tier": "masterpiece", "research": "skipped", "sources": ["request"], "review_rounds": 7,
+        "outcome": "limit", "next": [
+            "Show the internal cable as U-loops between the fold ends in the folded bundle (needs pose-only visibility)",
+            "Pack the folded tubes into a tight parallel triangle against the head",
+            "Slim the overstrike sleeve and close the gap to the head; stagger the build so it assembles piece by piece",
+            "Fill the carry pouch to the bundle's depth and give it contents"],
         "identity": [
             {"feature": "Heavy round strike head: flat crowned Face A, blunt pyramid Face B with carbide buttons",
              "parts": ["head-body", "face-a-cap", "face-a-chamfer-ring", "face-b-pyramid", "carbide-tip-0"]},
