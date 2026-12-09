@@ -219,11 +219,7 @@ strap = [[PX1 + 0.017, TOP + 0.004, 0.0], [PX1 + 0.05, TOP + 0.002, 0.02], [PX1 
          [PX1 + 0.10, TOP + 0.001, 0.09]]
 curve("pouch-strap", strap, role="detail", stage=5, look={"weight": 0.9, "alpha": 0.7}, label="Retention strap")
 
-# D22 / D37: the head rests by its cross-pin on a side bracket, so Face B and its carbide end in open air
-add("pin-rest-post", "structure", {"type": "box", "size": [0.014, H + 0.006 - TOP, 0.006], "anchor": "base"},
-    (0, TOP, -0.0434), stage=1, look=STRUCT, label="Pin-rest bracket")
-add("pin-rest-foot", "structure", {"type": "box", "size": [0.03, 0.004, 0.02], "anchor": "base"},
-    (0, TOP, -0.0434), stage=1, look=STRUCT, label="Pin-rest foot")
+# D22: no rest under the head: the head is carried by the neck on its cradle, Face B ends in open air
 
 # dimension lines on the plinth's front edge (ground): assembled length, and the folded bundle
 yd = TOP + 0.001
@@ -295,16 +291,22 @@ NB = ["neck-length", "neck-requirement"]
 add("neck-tube", "mass", {"type": "cylinder", "radius": 0.0175, "height": 0.034 - X_A, "segments": 32, "rings": 4},
     (0.034, H, 0), ALONG_NEG_X, stage=2, look=MASS, label="Neck (Ti-6Al-4V, fixed)", basis=NB)
 add("head-bolster", "structure", {"type": "lathe", "segments": 40, "meridians": 8, "profile": [
-    [0.0, 0.0], [0.0300, 0.0], [0.0296, 0.004], [0.0268, 0.010], [0.0255, 0.013], [0.0, 0.013]]},
+    [0.0, 0.0], [0.0265, 0.0], [0.0258, 0.004], [0.0225, 0.010], [0.0212, 0.013], [0.0, 0.013]]},
     (-0.0335, H, 0), ALONG_NEG_X, stage=3, look=STRUCT, label="Head bolster", basis=NB)
 add("overstrike-sleeve", "structure", {"type": "lathe", "segments": 40, "meridians": 8, "profile": [
-    [0.0, 0.0], [0.0255, 0.0], [0.0240, 0.025], [0.0222, 0.055], [0.0205, 0.085], [0.0192, 0.100], [0.0180, 0.108], [0.0, 0.108]]},
+    [0.0, 0.0], [0.0212, 0.0], [0.0212, 0.092], [0.0195, 0.104], [0.0178, 0.108], [0.0, 0.108]]},
     (-0.0465, H, 0), ALONG_NEG_X, stage=3, look=STRUCT, label="Steel overstrike sleeve", basis=NB)
 for k in range(5):
-    gx = 0.0105 + 0.018 * k                        # distance along the sleeve from its head end
-    gr = 0.0255 - (0.0255 - 0.0205) * gx / 0.085
-    add("sleeve-groove-" + str(k), "detail", {"type": "torus", "major": round(gr + 0.0002, 5), "minor": 0.0006, "segments": 32,
+    add("sleeve-groove-" + str(k), "detail", {"type": "torus", "major": 0.0214, "minor": 0.0006, "segments": 32,
         "sides": 4}, (-0.057 - 0.018 * k, H, 0), (0, 0, 90), stage=5, look=DETAIL, label="Sleeve groove")
+arc = [[round(r * math.sin(math.radians(a)), 5), round(r * math.cos(math.radians(a)), 5)]
+       for r, rng in [(0.0244, range(-72, 73, 8)), (0.0213, range(72, -73, -8))] for a in rng]
+add("sleeve-wear-plate", "structure", {"type": "extrude", "profile": arc, "height": 0.07, "axis": "x"},
+    (-0.135, H, 0), stage=4, look={"fill": "dark", "weight": 0.9, "alpha": 0.8}, label="Steel wear plate (overstrike)",
+    basis=NB)
+for k, x in enumerate([-0.075, -0.125]):
+    add("wear-plate-rivet-" + str(k), "detail", {"type": "sphere", "radius": 0.0022, "lat": 4, "lon": 8},
+        (x, H + 0.0244, 0), stage=5, look=DETAIL, label="Wear plate rivet")
 add("cable-anchor", "structure", {"type": "cylinder", "radius": 0.0075, "height": 0.022, "segments": 16},
     (-0.055, H, 0), ALONG_NEG_X, stage=3, look={"line": "dashed", "weight": 0.7, "alpha": 0.6},
     label="Cable anchor (inside neck)", basis=["cable"])
@@ -432,12 +434,12 @@ add("grip-ring", "detail", {"type": "torus", "major": 0.0203, "minor": 0.0009, "
     (X_B - 0.094, H, 0), (0, 0, 90), stage=5, group="seg2", look={"weight": 0.6, "alpha": 0.5},
     label="Grip rib", repeat={"count": 12, "step": {"at": [-0.0125, 0, 0]}})
 add("pommel", "identity", {"type": "lathe", "segments": 40, "meridians": 10, "profile": [
-    [0.0, 0.0], [0.0196, 0.0], [0.0215, 0.010], [0.0258, 0.024], [0.0295, 0.035], [0.0305, 0.042],
-    [0.0272, 0.0505], [0.0, 0.0505]]},
+    [0.0, 0.0], [0.0196, 0.0], [0.0212, 0.012], [0.0248, 0.026], [0.0278, 0.037], [0.0282, 0.043],
+    [0.0255, 0.0505], [0.0, 0.0505]]},
     (X_END + 0.0505, H, 0), ALONG_NEG_X, stage=4, group="seg2", look=MASS_IDENT, label="Flared pommel",
     basis=["carry-requirement"])
 add("sling-swivel", "detail", {"type": "torus", "major": 0.007, "minor": 0.0014, "segments": 20, "sides": 6},
-    (X_END + 0.016, H - 0.0303, 0), (90, 0, 0), stage=5, group="seg2", look={"weight": 0.7, "alpha": 0.6},
+    (X_END + 0.016, H - 0.0285, 0), (90, 0, 0), stage=5, group="seg2", look={"weight": 0.7, "alpha": 0.6},
     label="Sling swivel (QD)", basis=["carry-requirement"])
 curve("cable-seg2", [[X_B, H, 0], [X_END + 0.004, H, 0]], role="data", stage=6, group="seg2", smooth=False,
       look={"weight": 0.8, "alpha": 0.75, "line": "dashed", "glow": 0.5}, label="Internal steel cable",
@@ -445,8 +447,8 @@ curve("cable-seg2", [[X_B, H, 0], [X_END + 0.004, H, 0]], role="data", stage=6, 
 # D3 / D25: the over-centre cam lever is a long curved blade (about 1.2x the pommel diameter) lying flush in
 # a slot along the top of the pommel flare and grip when locked, with a raised finger tab at its free end. It
 # pivots on a cross pin at the butt; the eccentric cam discs beside the pin pull the cable anchor tight.
-POM = [(-0.03, 0.0201), (0.0, 0.0198), (0.010, 0.0215), (0.024, 0.0258), (0.035, 0.0295), (0.042, 0.0305),
-       (0.0505, 0.0272)]
+POM = [(-0.03, 0.0201), (0.0, 0.0198), (0.012, 0.0212), (0.026, 0.0248), (0.037, 0.0278), (0.043, 0.0282),
+       (0.0505, 0.0255)]
 
 
 def pommel_r(yp):
@@ -565,7 +567,7 @@ annotations = [
     # the labelled hero shows the deployed hammer: offsets are laid out for the open pose
     {"id": "n-face-a", "text": "Face A: flat, crowned", "part": "face-a-cap", "offset": [0, 0.002, 0]},
     {"id": "n-face-b", "text": "Face B: pyramid + carbide", "part": "carbide-tip-0", "offset": [0, 0.002, 0]},
-    {"id": "n-neck", "text": "Fixed Ti neck: no joint near the head", "part": "neck-tube",
+    {"id": "n-neck", "text": "Fixed Ti neck", "part": "overstrike-sleeve",
      "offset": [0, 0.002, 0]},
     {"id": "n-joint", "text": "Tri-lobe taper joint + latch", "part": "collar-a", "offset": [0, 0.002, 0]},
     {"id": "n-lever", "text": "Cam lever tensions the cable", "part": "cam-lever", "offset": [0, 0.002, 0]},
@@ -614,7 +616,7 @@ scene = {
         "reduced_motion": "still",
     },
     "authoring": {
-        "tier": "masterpiece", "research": "skipped", "sources": ["request"], "review_rounds": 7,
+        "tier": "masterpiece", "research": "skipped", "sources": ["request"], "review_rounds": 8,
         "outcome": "limit", "next": [
             "Show the internal cable as U-loops between the fold ends in the folded bundle (needs pose-only visibility)",
             "Pack the folded tubes into a tight parallel triangle against the head",
@@ -640,7 +642,7 @@ COLORS = [("red-band", "#c62828"), ("segment-1-tube", "#1c1e21"), ("segment-2-tu
           ("face-b-pyramid", "#4b4f55"), ("face-a-cap", "#a9adb2"), ("eye-cap", "#6a6e75"),
           ("choke-up-zone", "#303236"), ("grip-sleeve", "#262626"), ("grip-ring", "#262626"),
           ("pommel", "#3a4a5a"), ("cam-", "#3a4a5a"), ("cam-lever", "#d9822b"), ("cam-lobe", "#b8641c"), ("carbide-", "#6f6f73"), ("tungsten-core", "#9a9aa2"),
-          ("sling-swivel", "#5a5e66"), ("cradle-", "#3a3d43"), ("pin-rest-", "#3a3d43"),
+          ("sling-swivel", "#5a5e66"), ("cradle-", "#3a3d43"), ("head-rest-pad", "#3a3d43"),
           ("plinth-plate", "#8c9096")]
 for p in parts:
     for pre, col in COLORS:

@@ -96,3 +96,13 @@ Open: D37 regressed: In A's solid and still-front, the heavy head of the folded 
 Known limits (skill gaps): none
 
 The medium (what the renderer cannot do): hidden lines show faintly through solid parts (the x-ray style); glass cannot be tinted or coloured (the house palette); stills show the still pose: when it is closed, an opening shows only in the scene's "open" view, if it has one
+
+## Round 08 · reverted (lost to round 7) · 18.1 min · 114.7 min active · critic 4.7 min
+Scores: silhouette 2, proportions 2, identity 2, depth 2, composition 2, assembly 2, motion 2, density 2, honesty 3
+Verdict: good
+Changed: [D35] overstrike sleeve butts the head through a wider bolster flare and tapers to the neck over 1.5 head diameters; bulky wear plate removed; [D37] head carried by a side pin-rest bracket under its cross-pin head: supported in the bundle, Face B still in open air; [D38] neck callout restores the design rule 'no joint near the head', anchored mid-neck so it leaves the head clear; [D36] pommel flare widened to 1.5x the grip diameter (lever and slot follow it)
+Critic asks: The internal cable, the thing that makes this a foldable pole that self-assembles, is invisible in both poses. In the folded stills each fold has a plug (red ba | The folded bundle is not compact: its rows have different lengths, the bottom row's plug-b with its red band protrudes ~45 px (~5-6 cm) past the head on the rig | End-on, the folded bundle is lopsided: the three rows hang off one side of the head in a diagonal cluster, the lowest (red) one dropping below Face B, so the ca
+Worse than the best: B draws the overstrike sleeve as a distinct smooth, thicker collar just behind the head (still-front top row x~850-915, view-head, view-open, a separate darker  | A has an extra display post/block under Face B (view-open, hero) and beside the head (still-side, sheet-views side) that cuts into the pyramid tip and clutters  | view-joint: A's neck enters the head through a bulbous ball-shaped bolster; B has a cylindrical sleeve seating into the head, which reads as a machined fixed jo | view-pommel: B shows the cam pin as a cross pin with heads on both sides under the pommel; A shows a hook with a box bracket where the pivot cannot be read.
+Ledger: no status changed
+Asks about the medium (not worked on): none
+Would a 4-round finish cap stop here? finish not started (D21 major proportions; D22 major silhouette; D27 major silhouette open) (log only)
