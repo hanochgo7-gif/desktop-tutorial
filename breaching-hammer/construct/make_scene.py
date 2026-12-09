@@ -18,9 +18,9 @@ TOP = 0.04          # plinth top
 X_A = -0.25         # neck / segment-1 joint
 X_B = -0.55         # segment-1 / segment-2 joint
 X_END = -0.845      # pommel end face
-FOLD_Z = 0.056      # segment-1 offset beside the neck when folded
+FOLD_Z = 0.064      # segment-1 offset beside the neck when folded
 FOLD_Y = 0.044      # segment-2 offset under segment 1 when folded
-LEVER_SWING = 100   # degrees the cam lever stands open when unlocked
+LEVER_SWING = 120   # degrees the cam lever stands open when unlocked
 
 
 # ---------------------------------------------------------------- matrix helpers
@@ -220,7 +220,7 @@ strap = [[PX1 + 0.017, TOP + 0.004, 0.0], [PX1 + 0.05, TOP + 0.002, 0.02], [PX1 
 curve("pouch-strap", strap, role="detail", stage=5, look={"weight": 0.9, "alpha": 0.7}, label="Retention strap")
 
 # the head's own rest: a pad under Face B's carbide buttons
-add("head-rest-pad", "structure", {"type": "cylinder", "radius": 0.022, "height": H - 0.0857 - TOP, "segments": 32,
+add("head-rest-pad", "structure", {"type": "cylinder", "radius": 0.011, "height": H - 0.070 - 0.0042 - TOP, "segments": 24,
     "rings": 2}, (0, TOP, 0), stage=1, look=STRUCT, label="Head rest pad")
 
 # dimension lines on the plinth's front edge (ground): assembled length, and the folded bundle
@@ -235,65 +235,83 @@ for tag, x0, x1, zd, fact, lab in [
               smooth=False, look={"weight": 0.8, "alpha": 0.7}, label=lab + " tick")
 
 # ---------------- head (fixed) ----------------
+# Round 4 (D21, D22): a compact forged head, 80 mm across and 130 mm tip to face (about 1.6:1), the
+# tungsten core keeping it to 5 kg; one barrel of constant section, a shallow cheek where the neck passes,
+# and a full-width blunt square pyramid for Face B with carbide half-domes seated on its faces and tip.
 HB = ["head-mass", "head-length", "head-diameter"]
-R_HEAD = 0.0325
+RH = 0.040                      # head radius
+Y_TOP, Y_BOT = 0.045, -0.042    # barrel ends (relative to the handle axis)
+PYR_H, PYR_B, PYR_T = 0.028, 0.034, 0.010
+Y_TIP = Y_BOT - PYR_H
 add("head-body", "mass", {"type": "lathe", "segments": 48, "meridians": 12, "profile": [
-    [0.0, -0.045], [0.0292, -0.045], [0.0330, -0.0415], [0.0330, -0.038], [0.0312, -0.033],
-    [0.0312, -0.0335], [0.0346, -0.0305], [0.0364, -0.026], [0.0364, 0.026], [0.0346, 0.0305],
-    [0.0312, 0.035], [0.0312, 0.062], [0.0325, 0.066], [0.0325, 0.070], [0.0, 0.070]]},
+    [0.0, Y_BOT], [0.0355, Y_BOT], [0.0398, Y_BOT + 0.004], [0.0405, 0.0], [0.0400, Y_TOP - 0.003],
+    [0.0400, Y_TOP], [0.0, Y_TOP]]},
     (0, H, 0), stage=2, look={"fill": "dark", "weight": 0.5, "alpha": 0.62}, label="Head body (4340 steel)",
-    basis=HB + ["head-requirement"], note="Forged round head: 65 mm faces, waisted, with an eye boss around the neck.")
+    basis=HB + ["head-requirement"], note="Compact forged barrel; the tungsten core keeps it short for 5 kg.")
 add("face-a-cap", "identity", {"type": "lathe", "segments": 48, "meridians": 12, "profile": [
-    [0.0, 0.0], [0.0325, 0.0], [0.0325, 0.006], [0.0285, 0.012], [0.022, 0.0158], [0.012, 0.0172], [0.0, 0.0175]]},
-    (0, H + 0.070, 0), stage=4, look=MASS_IDENT, label="Face A: flat, crowned, chamfered", basis=HB + ["target"])
-add("face-a-chamfer-ring", "identity", {"type": "torus", "major": 0.0305, "minor": 0.0012, "segments": 48, "sides": 6},
-    (0, H + 0.079, 0), stage=4, look={"weight": 1.5, "glow": 0.5}, label="Face A chamfer edge", basis=HB)
-for k, (r, y) in enumerate([(0.0205, 0.0859), (0.011, 0.0873)]):
-    pts = [[r * math.cos(2 * math.pi * i / 48), H + y, r * math.sin(2 * math.pi * i / 48)] for i in range(48)]
+    [0.0, 0.0], [0.0400, 0.0], [0.0400, 0.0055], [0.0362, 0.0095], [0.028, 0.0118], [0.014, 0.0128],
+    [0.0, 0.0131]]},
+    (0, H + Y_TOP, 0), stage=4, look=MASS_IDENT, label="Face A: flat, crowned, chamfered", basis=HB + ["target"])
+add("face-a-chamfer-ring", "identity", {"type": "torus", "major": 0.0381, "minor": 0.0013, "segments": 48, "sides": 6},
+    (0, H + Y_TOP + 0.0075, 0), stage=4, look={"weight": 1.6, "glow": 0.5}, label="Face A chamfer edge", basis=HB)
+for k, (r, dy) in enumerate([(0.026, 0.0121), (0.013, 0.0129)]):
+    pts = [[r * math.cos(2 * math.pi * i / 48), H + Y_TOP + dy, r * math.sin(2 * math.pi * i / 48)] for i in range(48)]
     curve("face-a-crown-" + str(k), pts, stage=5, closed=True, look={"weight": 0.6, "alpha": 0.5},
           label="Face A crown line", basis=HB)
-for k, (r, y) in enumerate([(0.0366, -0.026), (0.0366, 0.026), (0.0314, 0.048), (0.0314, -0.036)]):
+for k, (r, y) in enumerate([(0.0405, -0.024), (0.0405, 0.024), (0.0402, Y_TOP - 0.004)]):
     add("head-seam-" + str(k), "detail", {"type": "torus", "major": r, "minor": 0.0004, "segments": 48, "sides": 4},
         (0, H + y, 0), stage=5, look={"weight": 0.55, "alpha": 0.4}, label="Head forging line")
-# Face B: square blunt pyramid (loft along +Z, turned to point down)
+# shallow cheeks where the neck passes through the eye
+for k, sx in enumerate([1, -1]):
+    add("eye-cheek-" + str(k), "structure", {"type": "cylinder", "radius": 0.025, "height": 0.0085, "segments": 32,
+        "rings": 1}, (sx * 0.0345, H, 0), ALONG_POS_X if sx > 0 else ALONG_NEG_X, stage=3, look=STRUCT,
+        label="Eye cheek", basis=HB)
+# Face B: full-width blunt square pyramid (loft along +Z, turned to point down)
 add("face-b-pyramid", "identity", {"type": "loft", "round": 0, "sections": [
-    [0.0, 0.0225, -0.0225, 0.0225], [0.0375, 0.011, -0.011, 0.011]]},
-    (0, H - 0.045, 0), (90, 0, 0), stage=4, look=MASS_IDENT, label="Face B: blunt pyramid point",
+    [0.0, PYR_B, -PYR_B, PYR_B], [PYR_H, PYR_T, -PYR_T, PYR_T]]},
+    (0, H + Y_BOT, 0), (90, 0, 0), stage=4, look=MASS_IDENT, label="Face B: blunt pyramid point",
     basis=HB + ["target"])
-for k, (dx, dz) in enumerate([(0, 0), (0.0065, 0), (-0.0065, 0), (0, 0.0065), (0, -0.0065)]):
-    add("carbide-tip-" + str(k), "data", {"type": "sphere", "radius": 0.0032, "lat": 6, "lon": 10},
-        (dx, H - 0.0825, dz), stage=6, look={"glow": 0.7, "weight": 0.9}, label="Carbide button", basis=["target"])
-for k, (dx, dz) in enumerate([(0.0168, 0), (-0.0168, 0), (0, 0.0168), (0, -0.0168)]):
-    add("carbide-facet-" + str(k), "data", {"type": "sphere", "radius": 0.003, "lat": 6, "lon": 10},
-        (dx, H - 0.064, dz), stage=6, look={"glow": 0.6, "weight": 0.8}, label="Carbide button (facet)",
-        basis=["target"])
-for k, y0 in enumerate([0.022, -0.054]):
-    add("tungsten-core-" + str(k), "data", {"type": "cylinder", "radius": 0.0205, "height": 0.032, "segments": 32,
-        "rings": 3}, (0, H + y0, 0), stage=6,
+for k, (dx, dz) in enumerate([(1, 0), (-1, 0), (0, 1), (0, -1)]):
+    # pyramid edges, bright: base corner to tip corner
+    cx, cz = (1 if k in (0, 2) else -1), (1 if k in (0, 3) else -1)
+    curve("face-b-edge-" + str(k), [[cx * PYR_B, H + Y_BOT, cz * PYR_B], [cx * PYR_T, H + Y_TIP, cz * PYR_T]],
+          role="identity", stage=4, smooth=False, look={"weight": 1.5, "glow": 0.5}, label="Pyramid edge",
+          basis=HB + ["target"])
+# carbide half-domes: one seated in each facet, one on the flat tip
+fm = (PYR_B + PYR_T) / 2
+for k, (dx, dz) in enumerate([(1, 0), (-1, 0), (0, 1), (0, -1)]):
+    add("carbide-facet-" + str(k), "data", {"type": "sphere", "radius": 0.0042, "lat": 6, "lon": 12},
+        (dx * fm, H + Y_BOT - PYR_H / 2, dz * fm), stage=6, look={"glow": 0.6, "weight": 0.9},
+        label="Carbide button (facet)", basis=["target"])
+add("carbide-tip-0", "data", {"type": "sphere", "radius": 0.0042, "lat": 6, "lon": 12},
+    (0, H + Y_TIP, 0), stage=6, look={"glow": 0.7, "weight": 1.0}, label="Carbide button (tip)", basis=["target"])
+for k, y0 in enumerate([0.021, -0.041]):
+    add("tungsten-core-" + str(k), "data", {"type": "cylinder", "radius": 0.026, "height": 0.020, "segments": 32,
+        "rings": 2}, (0, H + y0, 0), stage=6,
         look={"fill": "glass", "glow": 0.45, "weight": 0.8, "line": "dashed"},
         label="Tungsten core slug", basis=["tungsten-core-mass", "mass-limit"],
-        note="Core split into two slugs above and below the eye; 2 x 0.75 kg.")
-add("eye-cap", "structure", {"type": "cylinder", "radius": 0.014, "height": 0.0115, "segments": 32, "rings": 1},
-    (0.047, H, 0), ALONG_NEG_X, stage=3, look=STRUCT, label="Eye retaining cap")
+        note="Core split into two slugs above and below the eye; about 0.8 kg each.")
+add("eye-cap", "structure", {"type": "cylinder", "radius": 0.014, "height": 0.0095, "segments": 32, "rings": 1},
+    (0.0525, H, 0), ALONG_NEG_X, stage=3, look=STRUCT, label="Eye retaining cap")
 add("eye-cap-bolt", "detail", {"type": "cylinder", "radius": 0.005, "height": 0.003, "segments": 6},
-    (0.050, H, 0), ALONG_NEG_X, stage=5, look=DETAIL, label="Cap bolt (hex)")
-add("head-nameplate", "identity", {"type": "plane", "size": [0.034, 0.02]},
-    (0, H + 0.0, 0.0366), stage=5, look={"weight": 0.9, "alpha": 0.8}, label="Machined name flat",
+    (0.0555, H, 0), ALONG_NEG_X, stage=5, look=DETAIL, label="Cap bolt (hex)")
+add("head-nameplate", "identity", {"type": "plane", "size": [0.036, 0.016]},
+    (0, H + 0.032, 0.0402), stage=5, look={"weight": 0.9, "alpha": 0.8}, label="Machined name flat",
     certainty="decorative")
 
 # ---------------- neck (fixed): Ti-6Al-4V with steel overstrike sleeve ----------------
 NB = ["neck-length", "neck-requirement"]
-add("neck-tube", "mass", {"type": "cylinder", "radius": 0.0175, "height": 0.034 - X_A, "segments": 32, "rings": 4},
-    (0.034, H, 0), ALONG_NEG_X, stage=2, look=MASS, label="Neck (Ti-6Al-4V, fixed)", basis=NB)
+add("neck-tube", "mass", {"type": "cylinder", "radius": 0.0175, "height": 0.043 - X_A, "segments": 32, "rings": 4},
+    (0.043, H, 0), ALONG_NEG_X, stage=2, look=MASS, label="Neck (Ti-6Al-4V, fixed)", basis=NB)
 add("head-bolster", "structure", {"type": "lathe", "segments": 40, "meridians": 8, "profile": [
     [0.0, 0.0], [0.0265, 0.0], [0.0258, 0.004], [0.0225, 0.010], [0.0212, 0.013], [0.0, 0.013]]},
-    (-0.0335, H, 0), ALONG_NEG_X, stage=3, look=STRUCT, label="Head bolster", basis=NB)
+    (-0.043, H, 0), ALONG_NEG_X, stage=3, look=STRUCT, label="Head bolster", basis=NB)
 add("overstrike-sleeve", "structure", {"type": "lathe", "segments": 40, "meridians": 8, "profile": [
     [0.0, 0.0], [0.0212, 0.0], [0.0212, 0.092], [0.0195, 0.104], [0.0178, 0.108], [0.0, 0.108]]},
-    (-0.0465, H, 0), ALONG_NEG_X, stage=3, look=STRUCT, label="Steel overstrike sleeve", basis=NB)
+    (-0.056, H, 0), ALONG_NEG_X, stage=3, look=STRUCT, label="Steel overstrike sleeve", basis=NB)
 for k in range(5):
     add("sleeve-groove-" + str(k), "detail", {"type": "torus", "major": 0.0214, "minor": 0.0006, "segments": 32,
-        "sides": 4}, (-0.057 - 0.018 * k, H, 0), (0, 0, 90), stage=5, look=DETAIL, label="Sleeve groove")
+        "sides": 4}, (-0.066 - 0.017 * k, H, 0), (0, 0, 90), stage=5, look=DETAIL, label="Sleeve groove")
 add("cable-anchor", "structure", {"type": "cylinder", "radius": 0.0075, "height": 0.022, "segments": 16},
     (-0.055, H, 0), ALONG_NEG_X, stage=3, look={"line": "dashed", "weight": 0.7, "alpha": 0.6},
     label="Cable anchor (inside neck)", basis=["cable"])
@@ -439,8 +457,8 @@ for i in range(13):
     outer.append([round(px(yp), 5), round(H - pommel_r(yp) - 0.0007 + dip, 5)])
     inner.append([round(px(yp), 5), round(H - pommel_r(yp) + 0.0033, 5)])
 lever_profile = outer + inner[::-1]
-add("cam-lever", "identity", {"type": "extrude", "profile": lever_profile, "height": 0.011, "axis": "z"},
-    (0, 0, -0.0055), stage=4, group="lever", look={"fill": "dark", "weight": 1.4, "glow": 0.5},
+add("cam-lever", "identity", {"type": "extrude", "profile": lever_profile, "height": 0.013, "axis": "z"},
+    (0, 0, -0.0065), stage=4, group="lever", look={"fill": "dark", "weight": 2.0, "glow": 0.7},
     label="Over-centre cam lever (curved blade)", basis=["cable", "deploy-requirement"])
 add("cam-lobe", "identity", {"type": "cylinder", "radius": 0.0042, "height": 0.009, "segments": 20},
     (LEVER_PIVOT_OPEN[0] + 0.0018, LEVER_PIVOT_OPEN[1] + 0.0016, -0.0045), (90, 0, 0), stage=5, group="lever",
@@ -495,8 +513,8 @@ facts = [
     {"key": "joint-requirement", "value": "Joints that lock rigid and show when they are not seated",
      "certainty": "inferred", "source": "design",
      "note": "Design answer to the request's demand for strength and safety."},
-    {"key": "head-length", "value": 0.175, "unit": "m", "certainty": "inferred", "source": "design"},
-    {"key": "head-diameter", "value": 0.065, "unit": "m", "certainty": "inferred", "source": "design"},
+    {"key": "head-length", "value": 0.13, "unit": "m", "certainty": "inferred", "source": "design"},
+    {"key": "head-diameter", "value": 0.08, "unit": "m", "certainty": "inferred", "source": "design"},
     {"key": "tungsten-core-mass", "value": 1.5, "unit": "kg", "certainty": "inferred", "source": "design",
      "note": "Dense core shortens the head for the same 5 kg."},
     {"key": "neck-length", "value": 0.25, "unit": "m", "certainty": "inferred", "source": "design"},
@@ -538,9 +556,8 @@ annotations = [
     {"id": "n-neck", "text": "Fixed Ti neck: no joint near the head", "part": "overstrike-sleeve",
      "offset": [0, 0.002, 0]},
     {"id": "n-joint", "text": "Tri-lobe taper joint + latch", "part": "collar-a", "offset": [0, 0.002, 0]},
-    {"id": "n-band", "text": "Red band = joint not seated", "part": "red-band-b", "offset": [0, 0.002, 0]},
     {"id": "n-lever", "text": "Cam lever tensions the cable", "part": "cam-lever", "offset": [0, 0.002, 0]},
-    {"id": "n-grip", "text": "Anti-slip grip, choke-up zone", "part": "grip-sleeve", "offset": [0, 0.002, 0]},
+    {"id": "n-grip", "text": "Anti-slip grip, choke-up zone", "part": "choke-up-zone", "offset": [0, 0.002, 0]},
 ]
 
 scene = {
@@ -559,7 +576,7 @@ scene = {
                 "base": {"point": [0, 0, 0], "up": [0, 1, 0]}},
     "annotations": annotations,
     "presentation": {
-        "framing": {"yaw": 14, "pitch": 16, "fit": 1.0},
+        "framing": {"yaw": 14, "pitch": 15, "fit": 0.9},
         "views": [
             {"id": "open", "label": "Deployed and locked", "yaw": 18, "pitch": 14, "distance": 1.0},
             {"id": "head", "label": "Strike head: Face A and Face B", "yaw": 38, "pitch": 8, "distance": 2.6,

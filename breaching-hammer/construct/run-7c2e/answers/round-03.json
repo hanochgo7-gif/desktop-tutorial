@@ -1,0 +1,354 @@
+{
+ "format": "construct-round",
+ "version": 1,
+ "scene_sha256": "2627a46ccf979d1695d8318a78cf3f076966bd0a6b18cb5b4325680a3e3d04b3",
+ "critique": {
+  "format": "construct-critique",
+  "version": 1,
+  "scene_sha256": "2627a46ccf979d1695d8318a78cf3f076966bd0a6b18cb5b4325680a3e3d04b3",
+  "scores": {
+   "silhouette": 2,
+   "proportions": 2,
+   "identity": 2,
+   "depth": 2,
+   "composition": 2,
+   "assembly": 1,
+   "motion": 2,
+   "density": 2,
+   "honesty": 2
+  },
+  "checklist": [
+   {
+    "feature": "Heavy round strike head: flat crowned Face A, blunt pyramid Face B with carbide buttons",
+    "present": true,
+    "quality": 2,
+    "comment": "No reference images; judged from knowledge of breaching sledges. Face A reads well (crowned cap, chamfer ring, '5 kg' mark). The head is a stacked column (cap, waist, bulb, flare) about 2.3x as tall as it is wide, more canister than sledge mass; Face B pyramid is only ~half the head diameter and its carbide buttons look like loose spheres inside a translucent cone rather than inserts seated in the faces; the display puck under it swallows the tip."
+   },
+   {
+    "feature": "Fixed titanium neck with a steel overstrike sleeve: no joint near the head",
+    "present": true,
+    "quality": 2,
+    "comment": "Neck tube with ribbed overstrike sleeve runs straight into the head bulb with no joint near the head; clear in hero and view-open. Bolster transition is plain."
+   },
+   {
+    "feature": "Two carbon segments on tri-lobe taper joints with spring latches and red unlocked bands",
+    "present": true,
+    "quality": 2,
+    "comment": "Tri-lobe plug/socket profiles are the best-drawn detail (bright lobed outlines in view-head, view-joint, view-pommel); helical carbon-wrap contours on the segments; latch buttons small but present; red bands read in solid and folded stills. In the deployed (locked) pose the red bands still show through the collars, contradicting 'red = not seated'."
+   },
+   {
+    "feature": "Folds into a compact bundle and deploys: internal cable, cam lever in the flared pommel",
+    "present": true,
+    "quality": 1,
+    "comment": "Folded Z-bundle (neck/head, segment-1, segment-2 side by side) and the deployed hammer both exist, but the folded tubes float apart with open plug ends and no visible cable or hinge linking them, and in view-pommel the flared pommel shows no recognisable cam lever, lobe or pin; the 'Cam lever tensions the cable' label points at nothing legible."
+   },
+   {
+    "feature": "Carry holster / pouch (implied by 'comfortable carry, fast draw')",
+    "present": true,
+    "quality": 1,
+    "comment": "An olive pouch lies on the plinth beside the folded hammer but the hammer is never in it, so it does not tell the carry/draw story; it is a bare slab with three straps."
+   }
+  ],
+  "defects": [
+   {
+    "rank": 1,
+    "severity": "major",
+    "criterion": "identity",
+    "parts": [
+     "pommel",
+     "cam-lever",
+     "cam-lobe",
+     "cam-pin",
+     "cable-neck",
+     "cable-seg1",
+     "cable-seg2"
+    ],
+    "view": "view-pommel",
+    "problem": "The deploy mechanism, the core of the concept, is not legible: the flared pommel is a plain spoked cone with no visible lever, and in the folded bundle the three tubes end in open tri-lobe sockets with no cable/hinge loop connecting them, so the bundle looks like three loose pieces rather than one folded hammer.",
+    "fix": "Model cam-lever as a flat lever ~60% of pommel length lying in a slot along the pommel flare, pivoting on a visible cam-pin through the flare with a cam-lobe outline; in the folded pose draw cable-neck/seg1/seg2 as a bright 6-8 mm cable bridging each fold (a U-loop between the neck socket and segment-1 plug, and between segment-1 and segment-2), and keep the fold ends touching rather than gapped."
+   },
+   {
+    "rank": 2,
+    "severity": "major",
+    "criterion": "proportions",
+    "parts": [
+     "head-body",
+     "face-a-cap",
+     "face-b-pyramid"
+    ],
+    "view": "view-joint",
+    "problem": "Head is a tall slender column: from Face A to Face B tip ~575 px against ~250 px diameter (2.3:1). A 5 kg steel sledge head is ~90-100 mm diameter by ~100-140 mm long (about 1.2-1.5:1). The waist under the cap makes it read as a bottle or canister rather than one heavy forged mass.",
+    "fix": "Shorten head-body by ~35% and remove the waist: one continuous cylinder (or slight barrel) of constant diameter from the Face A chamfer ring to the Face B shoulder, with the neck boss as a shallow cheek on the side; keep head length/diameter ~1.4."
+   },
+   {
+    "rank": 3,
+    "severity": "major",
+    "criterion": "silhouette",
+    "parts": [
+     "face-b-pyramid",
+     "carbide-tip-0"
+    ],
+    "view": "view-head",
+    "problem": "Face B is a small truncated cone ~half the head diameter, its tip hidden inside the display puck; the carbide buttons are spheres floating inside the translucent pyramid rather than inserts on its faces, so the pyramid/striking face does not read in silhouette.",
+    "fix": "Make face-b-pyramid a 4-sided blunt pyramid whose base equals the full head diameter and whose height is ~0.35 of diameter, with a small flat tip; seat carbide buttons as half-domes on each face and the tip; lower or drop the puck so the tip is clear of it."
+   },
+   {
+    "rank": 4,
+    "severity": "major",
+    "criterion": "assembly",
+    "parts": [
+     "head-body",
+     "segment-1-tube",
+     "segment-2-tube",
+     "pommel"
+    ],
+    "view": "sheet-assembly",
+    "problem": "The build does not tell the story: the full construct shows at 0.05-0.68 s, the plinth is empty at 2.05 s, two stands appear at 3.25 s, then at 4.85 s the whole folded bundle is already present; later frames only add glow. Parts are not seen arriving in a sensible order (head, neck, segments, joints, cable, pommel).",
+    "fix": "Stage the build part by part: head-body then faces, neck and sleeve, segment-1, segment-2, collars/plugs, cable, pommel and cam lever, spreading arrivals across the 8 s build instead of one block at ~4.5 s."
+   },
+   {
+    "rank": 5,
+    "severity": "minor",
+    "criterion": "honesty",
+    "parts": [
+     "red-band-a",
+     "red-band-b",
+     "collar-a",
+     "collar-b"
+    ],
+    "view": "view-open",
+    "problem": "In the deployed, locked pose the red bands still glow through the collars (view-open, hero), contradicting the label 'Red band = joint not seated'.",
+    "fix": "When the joints seat in the open sequence, slide each red-band under its collar (or set its opacity to 0) so red shows only while unlocked/folded."
+   },
+   {
+    "rank": 6,
+    "severity": "minor",
+    "criterion": "composition",
+    "parts": [
+     "labels"
+    ],
+    "view": "still-reduced-motion",
+    "problem": "Labels crowd and clip: in the reduced-motion still 'Red band = joint not se...' runs off the right edge; in hero the 'Red band' and 'Anti-slip grip' labels and leaders overlap at the pommel end; the hammer occupies only a thin band with the upper 40% of frame empty.",
+    "fix": "Keep all labels inside a 5% safe margin, stagger left-side labels vertically, and frame the hero ~15% tighter / lower camera so the hammer fills more height."
+   },
+   {
+    "rank": 7,
+    "severity": "minor",
+    "criterion": "density",
+    "parts": [
+     "holster",
+     "plinth"
+    ],
+    "view": "hero",
+    "problem": "The olive pouch is a bare slab with three straps, empty while the hammer lies beside it, and the plinth top is a large empty face; the empty pommel cradle stands alone in the folded stills.",
+    "fix": "Either seat the folded bundle in the pouch at the start (and draw it out in the open sequence), or add buckle, MOLLE webbing and a draw-tab to the pouch; give the plinth a scale bar or spec strip."
+   },
+   {
+    "rank": 8,
+    "severity": "minor",
+    "criterion": "depth",
+    "parts": [
+     "segment-1-tube",
+     "segment-2-tube",
+     "neck-tube"
+    ],
+    "view": "view-open",
+    "problem": "Between the joints the deployed shaft is plain tubing; latches are tiny tabs and the grip/neck transitions are simple rings, so the middle of the hammer has little layered structure.",
+    "fix": "Add a visible latch slot and spring tab on each collar (~1/3 collar length), a tapered ferrule at each segment end, and a textured grip section with a defined choke-up stop ring."
+   },
+   {
+    "rank": 9,
+    "severity": "minor",
+    "criterion": "motion",
+    "parts": [
+     "cam-lever"
+    ],
+    "view": "view-open",
+    "problem": "The climax of the open sequence, the cam lever throwing to lock the joints, cannot be seen because the lever is not legible; the unfold reads as segments simply swinging into line.",
+    "fix": "Once the lever is modelled, animate it swinging ~90 degrees out and back flush over ~0.6 s after the segments align, with the red bands retracting in sync."
+   }
+  ],
+  "verdict": "improve"
+ },
+ "pairwise": {
+  "winner": "B",
+  "criteria": {
+   "silhouette": "same",
+   "proportions": "same",
+   "identity": "B",
+   "depth": "B",
+   "composition": "B",
+   "assembly": "same",
+   "motion": "same",
+   "density": "B",
+   "honesty": "same"
+  },
+  "differences": [
+   {
+    "better": "B",
+    "criterion": "identity",
+    "parts": [
+     "plug-a",
+     "plug-b",
+     "collar-a",
+     "collar-b"
+    ],
+    "evidence": "B's view-head, view-joint and view-pommel show bright tri-lobe plug and socket profiles at every fold end and in the deployed collars; A's plugs and collar mouths are plain round cylinders (A view-head, A view-joint)."
+   },
+   {
+    "better": "B",
+    "criterion": "composition",
+    "parts": [
+     "pommel",
+     "head-body"
+    ],
+    "evidence": "B's view-pommel and view-joint are real close-ups of the bundle end and head; A's view-pommel is a distant overview with the hammer a few pixels wide, and A's view-joint frames a loose plug and grip with no head."
+   },
+   {
+    "better": "B",
+    "criterion": "density",
+    "parts": [
+     "holster",
+     "plinth"
+    ],
+    "evidence": "B adds an olive carry pouch on the empty left half of the plinth (solid, stills), filling the area that in A holds only an orphan cradle."
+   },
+   {
+    "better": "A",
+    "criterion": "identity",
+    "parts": [
+     "cam-lever"
+    ],
+    "evidence": "A shows a cam lever blade projecting from the pommel (A solid, still-front, still-reduced-motion); in B the lever is not visible anywhere and the pommel is a plain flare."
+   },
+   {
+    "better": "B",
+    "criterion": "depth",
+    "parts": [
+     "collar-a",
+     "collar-b"
+    ],
+    "evidence": "B's latches are small contoured tabs seated on the collars; A's are bare rectangular boxes floating on top (A view-joint)."
+   },
+   {
+    "better": "A",
+    "criterion": "composition",
+    "parts": [
+     "labels"
+    ],
+    "evidence": "B's hero has the 'Red band' and 'Anti-slip grip' callouts overlapping at the pommel end; A's hero instead clips 'Cam lever tensions the cable' at the left edge, so both have a label flaw and neither is clean (minor)."
+   }
+  ]
+ },
+ "reconcile": {
+  "items": [
+   {
+    "id": "D19",
+    "status": "fixed",
+    "evidence": "view-pommel is now a close-up of the bundle's pommel end with tri-lobe ends filling the frame."
+   },
+   {
+    "id": "D20",
+    "status": "fixed",
+    "evidence": "Hero/view-open show the deployed hammer spanning the plinth on two cradles; the pouch fills the formerly empty middle."
+   },
+   {
+    "id": "D2",
+    "status": "open",
+    "evidence": "Hero callouts now fit, but still-reduced-motion clips 'Red band = joint not se...' at the right edge."
+   },
+   {
+    "id": "D3",
+    "status": "open",
+    "evidence": "The slab is gone but no recognisable cam lever replaces it; view-pommel shows only a plain spoked flare."
+   },
+   {
+    "id": "D4",
+    "status": "fixed",
+    "evidence": "Plugs and collar mouths now show bright tri-lobe profiles in view-head, view-joint and view-pommel."
+   },
+   {
+    "id": "D15",
+    "status": "fixed",
+    "evidence": "In still-front the pouch occupies x ~320-690 beside the cradle, so the left half is no longer empty."
+   },
+   {
+    "id": "D16",
+    "status": "fixed",
+    "evidence": "view-pommel frames the pommel end at close range, filling about half the frame."
+   },
+   {
+    "id": "D8",
+    "status": "open",
+    "evidence": "Head still shows only rings, a '5 kg' mark and the same side boss; no new retaining hardware or sleeve layering in view-joint."
+   },
+   {
+    "id": "D9",
+    "status": "open",
+    "evidence": "Middle segment in hero/view-open is still a plain tube with a sparse ~4-turn helix between the collars."
+   },
+   {
+    "id": "D10",
+    "status": "open",
+    "evidence": "In hero the middle segment is still visibly thinner than the grip and neck sleeve."
+   },
+   {
+    "id": "D11",
+    "status": "open",
+    "evidence": "sheet-assembly: cradles only at 3.25 s, near-complete bundle at 4.85 s."
+   },
+   {
+    "id": "D12",
+    "status": "open",
+    "evidence": "timeline still has only shimmer/scan/sweep events ~25-35 s apart at strength ~0.2 after settle."
+   },
+   {
+    "id": "D13",
+    "status": "open",
+    "evidence": "view-joint: carbide buttons are loose spheres inside the translucent pyramid, some at the flare rim."
+   },
+   {
+    "id": "D14",
+    "status": "fixed",
+    "evidence": "An olive carry pouch with straps now sits on the plinth (solid.png), though the hammer is not in it."
+   },
+   {
+    "id": "D17",
+    "status": "open",
+    "evidence": "view-head/view-pommel: folded rows end in open tri-lobe sockets with no cable loop or hinge between them."
+   },
+   {
+    "id": "D18",
+    "status": "open",
+    "evidence": "Hero still carries 'Red band = joint not seated' pointing at a seated collar near the grip."
+   },
+   {
+    "id": "D1",
+    "status": "fixed",
+    "evidence": "still-front, still-side, still-top and solid all show the folded bundle."
+   },
+   {
+    "id": "D5",
+    "status": "fixed",
+    "evidence": "solid.png shows steel head, black carbon, red bands, blue-grey pommel and olive pouch."
+   },
+   {
+    "id": "D6",
+    "status": "fixed",
+    "evidence": "Head now has an eye-boss bulb where the neck enters and a waist under the cap (view-joint), though it remains tall (new rank 2)."
+   },
+   {
+    "id": "D7",
+    "status": "fixed",
+    "evidence": "Hero leader dots now land on the collar latch, Face A cap, neck and Face B."
+   }
+  ],
+  "new": [
+   2,
+   3,
+   7,
+   9
+  ],
+  "limits": {}
+ }
+}

@@ -21,3 +21,14 @@ Worse than the best: A's view-pommel is a real close-up of the flared pommel and
 Ledger: D1 open -> fixed; D5 open -> fixed; D6 open -> fixed; D7 open -> fixed; new D15, D16, D17, D18, D19, D20
 Asks about the medium (not worked on): none
 Would a 4-round finish cap stop here? finish not started (D3 major identity; D4 major identity open) (log only)
+
+## Round 03 · kept (won against round 2) · 14.5 min · 38.6 min active · critic 4.3 min
+Scores: silhouette 2, proportions 2, identity 2, depth 2, composition 2 (1->2), assembly 1, motion 2, density 2, honesty 2
+Verdict: improve
+Changed: [D19] pommel view re-aimed at the folded pommel beside joint A (fixed target), close; [D20] left of the stand now carries the MOLLE carry pouch with zip, quick-pull, QR buckle; grip cradle moved; [D3] cam lever is a curved blade in a slot under the pommel flare, finger notch, pivot pin, eccentric cam lobe; [D4] tri-lobe plugs: deeper lobes, bright tapering crest lines, tri-lobe end face and socket mouths; latch is a pawl with button, pin, spring
+Critic asks: The deploy mechanism, the core of the concept, is not legible: the flared pommel is a plain spoked cone with no visible lever, and in the folded bundle the thre | Head is a tall slender column: from Face A to Face B tip ~575 px against ~250 px diameter (2.3:1). A 5 kg steel sledge head is ~90-100 mm diameter by ~100-140 m | Face B is a small truncated cone ~half the head diameter, its tip hidden inside the display puck; the carbide buttons are spheres floating inside the translucen
+Better than the best: B's view-head, view-joint and view-pommel show bright tri-lobe plug and socket profiles at every fold end and in the deployed collars; A's plugs and collar mout | B's view-pommel and view-joint are real close-ups of the bundle end and head; A's view-pommel is a distant overview with the hammer a few pixels wide, and A's v | B adds an olive carry pouch on the empty left half of the plinth (solid, stills), filling the area that in A holds only an orphan cradle. | B's latches are small contoured tabs seated on the collars; A's are bare rectangular boxes floating on top (A view-joint).
+Worse than the best: A shows a cam lever blade projecting from the pommel (A solid, still-front, still-reduced-motion); in B the lever is not visible anywhere and the pommel is a pl | B's hero has the 'Red band' and 'Anti-slip grip' callouts overlapping at the pommel end; A's hero instead clips 'Cam lever tensions the cable' at the left edge,
+Ledger: D19 regressed -> fixed; D20 regressed -> fixed; D4 open -> fixed; D15 open -> fixed; D16 open -> fixed; D14 open -> fixed; new D21, D22, D23, D24, D25, D26
+Asks about the medium (not worked on): none
+Would a 4-round finish cap stop here? finish not started (D25 major identity; D3 major identity; D21 major proportions open) (log only)

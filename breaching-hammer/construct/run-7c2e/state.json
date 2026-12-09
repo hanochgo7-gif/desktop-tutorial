@@ -3,32 +3,32 @@
   "version": 2,
   "scene": "scene.json",
   "tier": "masterpiece",
-  "round": 3,
+  "round": 4,
   "step": "packet",
-  "active_seconds": 2316.0,
-  "critic_seconds": 368.6,
-  "last_step_at": 1796822494.8400905,
+  "active_seconds": 3106.6,
+  "critic_seconds": 627.2,
+  "last_step_at": 1796823543.975774,
   "limit_seconds": 7200,
   "max_rounds": 12,
-  "best_round": 2,
+  "best_round": 3,
   "no_gain": 0,
   "status": "running",
   "changes": [
     {
-      "ledger": "D19",
-      "change": "pommel view re-aimed at the folded pommel beside joint A (fixed target), close"
+      "ledger": "D21",
+      "change": "compact head: 80 mm barrel, 130 mm tip to face (1.6:1), no waist, shallow eye cheeks; tungsten keeps 5 kg"
     },
     {
-      "ledger": "D20",
-      "change": "left of the stand now carries the MOLLE carry pouch with zip, quick-pull, QR buckle; grip cradle moved"
+      "ledger": "D22",
+      "change": "Face B is a full-width blunt square pyramid with bright edges; carbide half-domes seated on each facet and the tip; slimmer rest pad"
     },
     {
-      "ledger": "D3",
-      "change": "cam lever is a curved blade in a slot under the pommel flare, finger notch, pivot pin, eccentric cam lobe"
+      "ledger": "D25",
+      "change": "cam lever thicker, brighter, swings 120 deg out when unlocked so it stands clear of the pommel"
     },
     {
-      "ledger": "D4",
-      "change": "tri-lobe plugs: deeper lobes, bright tapering crest lines, tri-lobe end face and socket mouths; latch is a pawl with button, pin, spring"
+      "ledger": "D26",
+      "change": "callouts: dropped the red-band callout from the locked hero, grip callout moved off the pommel end, hero framed tighter"
     }
   ],
   "history": [
@@ -165,15 +165,94 @@
         "assembly": "2->1 (noise: no defect added or fixed)"
       },
       "answer_sha256": "6235e7740643d3d56fea84c41eae513aca2f9a44ba9d5815427b028636cce6e8"
+    },
+    {
+      "round": 3,
+      "kept": true,
+      "baseline": false,
+      "minutes": 14.5,
+      "critic_minutes": 4.3,
+      "finish_cap": "finish not started (D25 major identity; D3 major identity; D21 major proportions open)",
+      "medium": [],
+      "active_minutes": 38.6,
+      "scores": {
+        "silhouette": 2,
+        "proportions": 2,
+        "identity": 2,
+        "depth": 2,
+        "composition": 2,
+        "assembly": 1,
+        "motion": 2,
+        "density": 2,
+        "honesty": 2
+      },
+      "verdict": "improve",
+      "against": 2,
+      "changes": [
+        {
+          "ledger": "D19",
+          "change": "pommel view re-aimed at the folded pommel beside joint A (fixed target), close"
+        },
+        {
+          "ledger": "D20",
+          "change": "left of the stand now carries the MOLLE carry pouch with zip, quick-pull, QR buckle; grip cradle moved"
+        },
+        {
+          "ledger": "D3",
+          "change": "cam lever is a curved blade in a slot under the pommel flare, finger notch, pivot pin, eccentric cam lobe"
+        },
+        {
+          "ledger": "D4",
+          "change": "tri-lobe plugs: deeper lobes, bright tapering crest lines, tri-lobe end face and socket mouths; latch is a pawl with button, pin, spring"
+        }
+      ],
+      "requests": [
+        "The deploy mechanism, the core of the concept, is not legible: the flared pommel is a plain spoked cone with no visible lever, and in the folded bundle the thre",
+        "Head is a tall slender column: from Face A to Face B tip ~575 px against ~250 px diameter (2.3:1). A 5 kg steel sledge head is ~90-100 mm diameter by ~100-140 m",
+        "Face B is a small truncated cone ~half the head diameter, its tip hidden inside the display puck; the carbide buttons are spheres floating inside the translucen"
+      ],
+      "tie": false,
+      "hash_slip": false,
+      "improvements": [
+        "B's view-head, view-joint and view-pommel show bright tri-lobe plug and socket profiles at every fold end and in the deployed collars; A's plugs and collar mout",
+        "B's view-pommel and view-joint are real close-ups of the bundle end and head; A's view-pommel is a distant overview with the hammer a few pixels wide, and A's v",
+        "B adds an olive carry pouch on the empty left half of the plinth (solid, stills), filling the area that in A holds only an orphan cradle.",
+        "B's latches are small contoured tabs seated on the collars; A's are bare rectangular boxes floating on top (A view-joint)."
+      ],
+      "regressions": [
+        "A shows a cam lever blade projecting from the pommel (A solid, still-front, still-reduced-motion); in B the lever is not visible anywhere and the pommel is a pl",
+        "B's hero has the 'Red band' and 'Anti-slip grip' callouts overlapping at the pommel end; A's hero instead clips 'Cam lever tensions the cable' at the left edge,"
+      ],
+      "ledger": [
+        "D19 regressed -> fixed",
+        "D20 regressed -> fixed",
+        "D4 open -> fixed",
+        "D15 open -> fixed",
+        "D16 open -> fixed",
+        "D14 open -> fixed"
+      ],
+      "added": [
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D25",
+        "D26"
+      ],
+      "moved": {
+        "composition": "1->2"
+      },
+      "answer_sha256": "a6151bed714fcb17f8670b2354296c6320801e1e3cae80d5d24626225dcf850a"
     }
   ],
   "request": "The user's words (Hebrew, translated): Design a foldable / telescopic / modular 5 kg breaching sledgehammer for soldiers in war: breaking walls to pass between houses, and opening doors. Understand materials, joints and structure; keep the strike's shape and momentum; make it as comfortable as possible for the soldier. Then make a very high-level hologram to offer to companies.\nFollow-up answers: the whole hammer may weigh up to 6 kg; the target is blocks and concrete; the goal is comfortable carry and a relatively fast draw, however that is achieved; the first version cheap, the final one a premium product; every improvement is welcome as long as it doesn't hurt the main goal.\nLatest: \"I want you to make the hologram with the skill we downloaded; I want a hologram at the highest level.\"\n(The construct shows the premium design: built folded for carry, then it unfolds at two joints and a cam lever locks it.)",
-  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-03",
-  "packet_sha256": "98dc4871550b80fa24752f63eea800612ba8297c0a6d7618a12517f2c7f9cf0a",
+  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-04",
+  "packet_sha256": "808e4c71074b6df7a55e3df0709138cc36c1a5ae6ef557f0a7e683528e3f5b7b",
   "answered": [
     "1:8c3474ccea78ea631795a366685c2c0c3f641e0c99f91cb5f0f779ded5aa40ef",
-    "2:ea97e3b7b7bc881ecbcfc299bfbdfabef4c4a0069cf3d3d6320554d0068a12af"
+    "2:ea97e3b7b7bc881ecbcfc299bfbdfabef4c4a0069cf3d3d6320554d0068a12af",
+    "3:98dc4871550b80fa24752f63eea800612ba8297c0a6d7618a12517f2c7f9cf0a"
   ],
-  "round_started_active": 1448.6,
-  "packet_at": 1796822494.8400905
+  "round_started_active": 2316.0,
+  "packet_at": 1796823543.975774
 }
