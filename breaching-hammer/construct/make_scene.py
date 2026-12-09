@@ -219,11 +219,7 @@ strap = [[PX1 + 0.017, TOP + 0.004, 0.0], [PX1 + 0.05, TOP + 0.002, 0.02], [PX1 
          [PX1 + 0.10, TOP + 0.001, 0.09]]
 curve("pouch-strap", strap, role="detail", stage=5, look={"weight": 0.9, "alpha": 0.7}, label="Retention strap")
 
-# the head's own rest: a slim post meeting only the tip button, so the pyramid and its buttons stand clear
-add("head-rest-pad", "structure", {"type": "cylinder", "radius": 0.0075, "height": H - 0.0825 - 0.004 - TOP,
-    "segments": 20, "rings": 2}, (0, TOP, 0), stage=1, look=STRUCT, label="Head rest post")
-add("head-rest-foot", "structure", {"type": "cylinder", "radius": 0.016, "height": 0.004, "segments": 32},
-    (0, TOP, 0), stage=1, look=STRUCT, label="Head rest foot")
+# D22: no rest under the head: the head is carried by the neck on its cradle, Face B ends in open air
 
 # dimension lines on the plinth's front edge (ground): assembled length, and the folded bundle
 yd = TOP + 0.001
@@ -385,7 +381,7 @@ def helices(tag, x0, x1, r, group, turns=3.0):
             f = i / n
             a = hand * 2 * math.pi * turns * f
             pts.append([x0 + (x1 - x0) * f, H + r * math.cos(a), r * math.sin(a)])
-        curve("weave-" + tag + "-" + str(k), pts, stage=5, group=group, look={"weight": 0.45, "alpha": 0.3},
+        curve("weave-" + tag + "-" + str(k), pts, stage=5, group=group, look={"weight": 0.55, "alpha": 0.42},
               label="Carbon weave line")
 
 
@@ -397,7 +393,13 @@ SB = ["segment-length", "segment-od", "carry-requirement"]
 segment_joint_plug("a", X_A, "seg1")
 add("segment-1-tube", "mass", {"type": "cylinder", "radius": 0.017, "height": 0.265, "segments": 32, "rings": 6},
     (X_A, H, 0), ALONG_NEG_X, stage=3, group="seg1", look=MASS, label="Segment 1 (carbon, glass outer)", basis=SB + ["mass-limit"])
-helices("s1", X_A - 0.006, X_B + 0.038, 0.0173, "seg1", turns=8.0)
+helices("s1", X_A - 0.006, X_B + 0.038, 0.0173, "seg1", turns=12.0)
+# D9: axial carbon tows between the helices, so the middle segment reads as a wound composite tube
+for k in range(6):
+    ang = 2 * math.pi * k / 6 + math.pi / 6
+    curve("tow-s1-" + str(k), [[X_A - 0.010, H + 0.0174 * math.cos(ang), 0.0174 * math.sin(ang)],
+          [X_B + 0.042, H + 0.0174 * math.cos(ang), 0.0174 * math.sin(ang)]], stage=5, group="seg1", smooth=False,
+          look={"weight": 0.5, "alpha": 0.35}, label="Carbon tow line")
 for k, x in enumerate([X_A - 0.008, X_B + 0.040]):
     add("ferrule-s1-" + str(k), "structure", {"type": "lathe", "segments": 32, "meridians": 6, "profile": [
         [0.0, 0.0], [0.0181, 0.0], [0.0181, 0.006], [0.0172, 0.0085], [0.0, 0.0085]]},
@@ -464,12 +466,12 @@ outer, inner = [], []
 N_L = 18
 for i in range(N_L + 1):
     yp = -0.022 + (0.0478 + 0.022) * i / N_L
-    tab = 0.0032 if i <= 1 else 0.0                # finger tab at the free end
-    outer.append([round(px(yp), 5), round(H + pommel_r(yp) + 0.0009 + tab, 5)])
+    tab = 0.005 if i <= 1 else 0.0                # finger tab at the free end
+    outer.append([round(px(yp), 5), round(H + pommel_r(yp) + 0.0022 + tab, 5)])
     inner.append([round(px(yp), 5), round(H + pommel_r(yp) - 0.0031, 5)])
 lever_profile = outer + inner[::-1]
-add("cam-lever", "identity", {"type": "extrude", "profile": lever_profile, "height": 0.013, "axis": "z"},
-    (0, 0, -0.0065), stage=4, group="lever", look={"fill": "dark", "weight": 2.0, "glow": 0.45},
+add("cam-lever", "identity", {"type": "extrude", "profile": lever_profile, "height": 0.015, "axis": "z"},
+    (0, 0, -0.0075), stage=4, group="lever", look={"fill": "dark", "weight": 2.0, "glow": 0.45},
     label="Over-centre cam lever (curved blade)", basis=["cable", "deploy-requirement"])
 for k, z0 in enumerate([0.0066, -0.0101]):
     add("cam-lobe-" + str(k), "identity", {"type": "cylinder", "radius": 0.0056, "height": 0.0035, "segments": 24,
@@ -565,7 +567,7 @@ annotations = [
     # the labelled hero shows the deployed hammer: offsets are laid out for the open pose
     {"id": "n-face-a", "text": "Face A: flat, crowned", "part": "face-a-cap", "offset": [0, 0.002, 0]},
     {"id": "n-face-b", "text": "Face B: pyramid + carbide", "part": "carbide-tip-0", "offset": [0, 0.002, 0]},
-    {"id": "n-neck", "text": "Fixed Ti neck: no joint near the head", "part": "overstrike-sleeve",
+    {"id": "n-neck", "text": "Fixed Ti neck", "part": "overstrike-sleeve",
      "offset": [0, 0.002, 0]},
     {"id": "n-joint", "text": "Tri-lobe taper joint + latch", "part": "collar-a", "offset": [0, 0.002, 0]},
     {"id": "n-lever", "text": "Cam lever tensions the cable", "part": "cam-lever", "offset": [0, 0.002, 0]},
@@ -635,7 +637,7 @@ COLORS = [("red-band", "#c62828"), ("segment-1-tube", "#1c1e21"), ("segment-2-tu
           ("overstrike-sleeve", "#4b4f55"), ("sleeve-wear-plate", "#5c6068"), ("cross-pin", "#6a6e75"), ("head-bolster", "#4b4f55"), ("head-body", "#4b4f55"),
           ("face-b-pyramid", "#4b4f55"), ("face-a-cap", "#a9adb2"), ("eye-cap", "#6a6e75"),
           ("choke-up-zone", "#303236"), ("grip-sleeve", "#262626"), ("grip-ring", "#262626"),
-          ("pommel", "#3a4a5a"), ("cam-", "#3a4a5a"), ("carbide-", "#6f6f73"), ("tungsten-core", "#9a9aa2"),
+          ("pommel", "#3a4a5a"), ("cam-", "#3a4a5a"), ("cam-lever", "#d9822b"), ("cam-lobe", "#b8641c"), ("carbide-", "#6f6f73"), ("tungsten-core", "#9a9aa2"),
           ("sling-swivel", "#5a5e66"), ("cradle-", "#3a3d43"), ("head-rest-pad", "#3a3d43"),
           ("plinth-plate", "#8c9096")]
 for p in parts:

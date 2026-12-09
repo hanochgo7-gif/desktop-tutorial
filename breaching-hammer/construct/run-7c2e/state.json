@@ -3,32 +3,32 @@
   "version": 2,
   "scene": "scene.json",
   "tier": "masterpiece",
-  "round": 6,
+  "round": 7,
   "step": "packet",
-  "active_seconds": 4948.6,
-  "critic_seconds": 1101.9,
-  "last_step_at": 1796825860.629035,
+  "active_seconds": 5797.0,
+  "critic_seconds": 1348.6,
+  "last_step_at": 1796826955.5975964,
   "limit_seconds": 7200,
   "max_rounds": 12,
-  "best_round": 5,
+  "best_round": 6,
   "no_gain": 0,
   "status": "running",
   "changes": [
     {
-      "ledger": "D29",
-      "change": "slim post meets only the tip button; Face B pyramid and its buttons stand clear"
+      "ledger": "D22",
+      "change": "head rest removed: head is carried by the neck on its cradle, Face B pyramid ends in open air"
     },
     {
-      "ledger": "D30",
-      "change": "cam lever only 10 deg ajar when unlocked: stays inside the bundle outline"
+      "ledger": "D34",
+      "change": "cam lever stands prouder (thicker blade, bigger finger tab) and is drawn in a safety-orange accent so it reads as a lever"
     },
     {
-      "ledger": "D28",
-      "change": "grip callout anchored on the grip sleeve itself"
+      "ledger": "D9",
+      "change": "middle carbon segment: denser 12-turn weave plus six axial tow lines"
     },
     {
-      "ledger": "D8",
-      "change": "eye cross-pin heads both sides of the boss, steel wear plate with rivets on the overstrike sleeve"
+      "ledger": "D33",
+      "change": "neck callout shortened to 'Fixed Ti neck' so it no longer covers the head"
     }
   ],
   "history": [
@@ -383,18 +383,89 @@
         "honesty": "2->3"
       },
       "answer_sha256": "1dbca64e4d04444775ff281f4587d7ac9c6cfa6a50f841fd028ba81a3cec83f3"
+    },
+    {
+      "round": 6,
+      "kept": true,
+      "baseline": false,
+      "minutes": 15.3,
+      "critic_minutes": 4.1,
+      "finish_cap": "finish not started (D34 major identity; D3 major identity; D21 major proportions open)",
+      "medium": [],
+      "active_minutes": 82.5,
+      "scores": {
+        "silhouette": 2,
+        "proportions": 2,
+        "identity": 2,
+        "depth": 2,
+        "composition": 2,
+        "assembly": 2,
+        "motion": 2,
+        "density": 2,
+        "honesty": 3
+      },
+      "verdict": "good",
+      "against": 5,
+      "changes": [
+        {
+          "ledger": "D29",
+          "change": "slim post meets only the tip button; Face B pyramid and its buttons stand clear"
+        },
+        {
+          "ledger": "D30",
+          "change": "cam lever only 10 deg ajar when unlocked: stays inside the bundle outline"
+        },
+        {
+          "ledger": "D28",
+          "change": "grip callout anchored on the grip sleeve itself"
+        },
+        {
+          "ledger": "D8",
+          "change": "eye cross-pin heads both sides of the boss, steel wear plate with rivets on the overstrike sleeve"
+        }
+      ],
+      "requests": [
+        "In the folded pose the internal cable that should tie the three tubes together is not drawn anywhere. The neck, segment-1 and segment-2 ends stop at bare tri-lo",
+        "A post with a round foot stands directly under the Face B tip and touches it. In the deployed hero the head reads as a canister on a stalk or nozzle, not a hamm",
+        "Seen end-on, the folded bundle is not compact. The two upper tubes sit to the left of the head axis, and the grip tube hangs about 30 degrees down-left beside t"
+      ],
+      "tie": false,
+      "hash_slip": false,
+      "improvements": [
+        "In view-joint, A sinks Face B into a tall open cylinder cup down to y 700, so the carbide buttons read as dots inside a tube. B has a thin post and small puck, ",
+        "In A's hero and view-open the cup under the head adds a second cylinder, so the head reads as one long canister reaching y 500. B's head ends at the pyramid tip",
+        "In A's still-front and view-head the cam lever is a long curved hook hanging from the pommel to about y 475, below the bundle outline. In B it is a short pad tu",
+        "In A's hero, the 'Anti-slip grip, choke-up zone' box (x 170-380) sits on top of the grip and pommel. In B's hero it ends at x 285, clear of the handle."
+      ],
+      "regressions": [
+        "A's longer lever is easier to read as a lever in solid and view-head. B's short pad is less obvious as a cam lever. This is a smaller gain than what A loses in "
+      ],
+      "ledger": [
+        "D29 regressed -> fixed",
+        "D30 regressed -> fixed",
+        "D31 regressed -> open",
+        "D26 open -> fixed"
+      ],
+      "added": [
+        "D32",
+        "D33",
+        "D34"
+      ],
+      "moved": {},
+      "answer_sha256": "3e9c3ddc2421f57f39f34b0e4e943dd783f2c8e3d43ab69eee796a5936a421f1"
     }
   ],
   "request": "The user's words (Hebrew, translated): Design a foldable / telescopic / modular 5 kg breaching sledgehammer for soldiers in war: breaking walls to pass between houses, and opening doors. Understand materials, joints and structure; keep the strike's shape and momentum; make it as comfortable as possible for the soldier. Then make a very high-level hologram to offer to companies.\nFollow-up answers: the whole hammer may weigh up to 6 kg; the target is blocks and concrete; the goal is comfortable carry and a relatively fast draw, however that is achieved; the first version cheap, the final one a premium product; every improvement is welcome as long as it doesn't hurt the main goal.\nLatest: \"I want you to make the hologram with the skill we downloaded; I want a hologram at the highest level.\"\n(The construct shows the premium design: built folded for carry, then it unfolds at two joints and a cam lever locks it.)",
-  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-06",
-  "packet_sha256": "299e1315e93a68606dffef2df66aaff38e6152ba3012ac724a0a239112fec5e0",
+  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-07",
+  "packet_sha256": "d27aac8bbe0a5e0401764355fe05f568bcc24062f44386b12fd855e129a714cf",
   "answered": [
     "1:8c3474ccea78ea631795a366685c2c0c3f641e0c99f91cb5f0f779ded5aa40ef",
     "2:ea97e3b7b7bc881ecbcfc299bfbdfabef4c4a0069cf3d3d6320554d0068a12af",
     "3:98dc4871550b80fa24752f63eea800612ba8297c0a6d7618a12517f2c7f9cf0a",
     "4:808e4c71074b6df7a55e3df0709138cc36c1a5ae6ef557f0a7e683528e3f5b7b",
-    "5:e8a2e2910aa7f3e305927ade8d9a2ddbb45b2255815a3a8438b4a1a751a6ea1b"
+    "5:e8a2e2910aa7f3e305927ade8d9a2ddbb45b2255815a3a8438b4a1a751a6ea1b",
+    "6:299e1315e93a68606dffef2df66aaff38e6152ba3012ac724a0a239112fec5e0"
   ],
-  "round_started_active": 4028.5,
-  "packet_at": 1796825860.629035
+  "round_started_active": 4948.6,
+  "packet_at": 1796826955.5975964
 }

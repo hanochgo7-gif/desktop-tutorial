@@ -54,3 +54,14 @@ Worse than the best: B view-joint/view-head: Face B pyramid and its button clust
 Ledger: D25 regressed -> fixed; D26 regressed -> open; D2 open -> fixed; D18 open -> fixed; new D27, D28, D29, D30, D31
 Asks about the medium (not worked on): none
 Would a 4-round finish cap stop here? finish not started (D29 major identity; D30 major silhouette; D3 major identity open) (log only)
+
+## Round 06 · kept (won against round 5) · 15.3 min · 82.5 min active · critic 4.1 min
+Scores: silhouette 2, proportions 2, identity 2, depth 2, composition 2, assembly 2, motion 2, density 2, honesty 3
+Verdict: good
+Changed: [D29] slim post meets only the tip button; Face B pyramid and its buttons stand clear; [D30] cam lever only 10 deg ajar when unlocked: stays inside the bundle outline; [D28] grip callout anchored on the grip sleeve itself; [D8] eye cross-pin heads both sides of the boss, steel wear plate with rivets on the overstrike sleeve
+Critic asks: In the folded pose the internal cable that should tie the three tubes together is not drawn anywhere. The neck, segment-1 and segment-2 ends stop at bare tri-lo | A post with a round foot stands directly under the Face B tip and touches it. In the deployed hero the head reads as a canister on a stalk or nozzle, not a hamm | Seen end-on, the folded bundle is not compact. The two upper tubes sit to the left of the head axis, and the grip tube hangs about 30 degrees down-left beside t
+Better than the best: In view-joint, A sinks Face B into a tall open cylinder cup down to y 700, so the carbide buttons read as dots inside a tube. B has a thin post and small puck,  | In A's hero and view-open the cup under the head adds a second cylinder, so the head reads as one long canister reaching y 500. B's head ends at the pyramid tip | In A's still-front and view-head the cam lever is a long curved hook hanging from the pommel to about y 475, below the bundle outline. In B it is a short pad tu | In A's hero, the 'Anti-slip grip, choke-up zone' box (x 170-380) sits on top of the grip and pommel. In B's hero it ends at x 285, clear of the handle.
+Worse than the best: A's longer lever is easier to read as a lever in solid and view-head. B's short pad is less obvious as a cam lever. This is a smaller gain than what A loses in 
+Ledger: D29 regressed -> fixed; D30 regressed -> fixed; D31 regressed -> open; D26 open -> fixed; new D32, D33, D34
+Asks about the medium (not worked on): none
+Would a 4-round finish cap stop here? finish not started (D34 major identity; D3 major identity; D21 major proportions open) (log only)
