@@ -32,3 +32,14 @@ Worse than the best: A shows a cam lever blade projecting from the pommel (A sol
 Ledger: D19 regressed -> fixed; D20 regressed -> fixed; D4 open -> fixed; D15 open -> fixed; D16 open -> fixed; D14 open -> fixed; new D21, D22, D23, D24, D25, D26
 Asks about the medium (not worked on): none
 Would a 4-round finish cap stop here? finish not started (D25 major identity; D3 major identity; D21 major proportions open) (log only)
+
+## Round 04 · reverted (lost to round 3) · 13.2 min · 51.8 min active · critic 3.7 min
+Scores: silhouette 2, proportions 2, identity 2, depth 2, composition 2, assembly 2 (1->2 (noise: no defect added or fixed)), motion 2, density 2, honesty 2
+Verdict: good
+Changed: [D21] compact head: 80 mm barrel, 130 mm tip to face (1.6:1), no waist, shallow eye cheeks; tungsten keeps 5 kg; [D22] Face B is a full-width blunt square pyramid with bright edges; carbide half-domes seated on each facet and the tip; slimmer rest pad; [D25] cam lever thicker, brighter, swings 120 deg out when unlocked so it stands clear of the pommel; [D26] callouts: dropped the red-band callout from the locked hero, grip callout moved off the pommel end, hero framed tighter
+Critic asks: The folded bundle reads as a jumble of loose parallel tubes rather than one tied package: the lower (grip) tube is offset ~50 px right of the upper, both tri-lo | Measured against the plinth, the folded bundle is ~46% of the deployed length; a three-piece fold of neck (~25%), seg1 (~34%) and seg2 (~32%) should pack to ~35 | In the folded stills the label anchors keep deployed-state positions: 'Anti-slip grip, choke-up zone' points to the side of the head (~1060,375) rather than the
+Better than the best: B's head is stouter (about 90 px wide against 850 px overall in hero) and reads as more massive for 5 kg. A's head is slimmer (about 65 px against 745 px) and t | A still-reduced-motion clips 'Red band = joint not se…' at the right edge. B clips 'Anti-slip grip, choke-up zo…' at the same edge, so both stills have one clip
+Worse than the best: In view-open and hero, A's head stands both above and below the handle line with shoulders, a waist and ringed crown, so it reads as a sledge T. B's head is a s | A hero: all six callouts sit inside the frame with margin and the plinth fits the frame. B hero: 'Cam lever tensions the cable' is cut off at the left edge and  | A still-reduced-motion: 'Anti-slip grip' leader lands on the ribbed lower grip tube. In B it points at the side of the head. A also adds a 'Red band = joint not | A view-joint: about 8 carbide buttons clustered over the pyramid faces and the display cup sits below the tip with a gap. B shows about 5 buttons and the post r
+Ledger: no status changed
+Asks about the medium (not worked on): none
+Would a 4-round finish cap stop here? finish not started (D25 major identity; D3 major identity; D21 major proportions open) (log only)

@@ -15,7 +15,8 @@
       "status": "regressed",
       "rounds_attempted": 0,
       "history": [
-        "r03 regressed against round 2: A shows a cam lever blade projecting from the pommel (A solid, still-front, still-reduced-motion); in B the lever is not visible anywhere and the pommel is a plain flare."
+        "r03 regressed against round 2: A shows a cam lever blade projecting from the pommel (A solid, still-front, still-reduced-motion); in B the lever is not visible anywhere and the pommel is a plain flare.",
+        "r04 open (round reverted): No lever blade is visible: hero shows only a small grey nub under the pommel, view-pommel shows a faint bluish bit, and the solid pommel is a plain blue flare."
       ]
     },
     {
@@ -31,7 +32,8 @@
       "status": "regressed",
       "rounds_attempted": 0,
       "history": [
-        "r03 regressed against round 2: B's hero has the 'Red band' and 'Anti-slip grip' callouts overlapping at the pommel end; A's hero instead clips 'Cam lever tensions the cable' at the left edge, so both have a label flaw and neither i"
+        "r03 regressed against round 2: B's hero has the 'Red band' and 'Anti-slip grip' callouts overlapping at the pommel end; A's hero instead clips 'Cam lever tensions the cable' at the left edge, so both have a label flaw and neither i",
+        "r04 open (round reverted): Hero clips 'Cam lever tensions the cable' at the left frame edge. still-reduced-motion clips 'Anti-slip grip, choke-up zo…' at the right."
       ]
     },
     {
@@ -52,7 +54,8 @@
       "history": [
         "r01 new: Four callouts are clipped by the right frame edge: 'Face A: flat, crowned, chamfe...', 'Fixed Ti neck: no joint near the hea...', 'Split tungsten...' and 'Face B: pyrami...'. The hammer sits on a thin",
         "r02 open: Hero callouts now fit, but in still-reduced-motion 'Red band = joint not se...' is cut off by the right edge.",
-        "r03 open: Hero callouts now fit, but still-reduced-motion clips 'Red band = joint not se...' at the right edge."
+        "r03 open: Hero callouts now fit, but still-reduced-motion clips 'Red band = joint not se...' at the right edge.",
+        "r04 fixed (round reverted): Hero: 'Face A: flat, crowned', 'Fixed Ti neck…' and 'Face B: pyramid + carbide' are all whole within the right edge, and there is no tungsten callout. Remaining clipping is tracked under D26."
       ],
       "no_progress": 1
     },
@@ -73,7 +76,8 @@
       "history": [
         "r01 new: The cam lever is a flat rectangular slab standing proud on the outside of the pommel flare. It runs from a ring at the top to a box well below the pommel's lower edge, about 40% of the pommel diameter",
         "r02 open: In view-joint and still-front the cam lever is still a thin rectangular bar jutting outside and below the pommel flare.",
-        "r03 open: The slab is gone but no recognisable cam lever replaces it; view-pommel shows only a plain spoked flare."
+        "r03 open: The slab is gone but no recognisable cam lever replaces it; view-pommel shows only a plain spoked flare.",
+        "r04 fixed (round reverted): No proud rectangular slab on the pommel flare in any view. The lever is now too small to read instead, which is D25."
       ],
       "no_progress": 1
     },
@@ -92,7 +96,8 @@
       "status": "open",
       "rounds_attempted": 0,
       "history": [
-        "r03 new: Head is a tall slender column: from Face A to Face B tip ~575 px against ~250 px diameter (2.3:1). A 5 kg steel sledge head is ~90-100 mm diameter by ~100-140 mm long (about 1.2-1.5:1). The waist unde"
+        "r03 new: Head is a tall slender column: from Face A to Face B tip ~575 px against ~250 px diameter (2.3:1). A 5 kg steel sledge head is ~90-100 mm diameter by ~100-140 mm long (about 1.2-1.5:1). The waist unde",
+        "r04 fixed (round reverted): still-side: the head body is about 155 px wide by about 180 px tall (about 1.15:1), or about 1.6:1 including Face B. It is no longer a 2.3:1 column."
       ]
     },
     {
@@ -109,7 +114,8 @@
       "status": "open",
       "rounds_attempted": 0,
       "history": [
-        "r03 new: Face B is a small truncated cone ~half the head diameter, its tip hidden inside the display puck; the carbide buttons are spheres floating inside the translucent pyramid rather than inserts on its fac"
+        "r03 new: Face B is a small truncated cone ~half the head diameter, its tip hidden inside the display puck; the carbide buttons are spheres floating inside the translucent pyramid rather than inserts on its fac",
+        "r04 open (round reverted): The pyramid now spans nearly the full head diameter (still-side), but its apex still sits on the display post, so the tip is hidden (view-joint, hero)."
       ]
     },
     {
@@ -128,7 +134,8 @@
       "history": [
         "r01 new: The head shell is a single surface with about 5 rings and a '5 kg' tag. The retaining hardware (cross-pin or bolt head on the eye boss) and the overstrike sleeve's own layering (wear plate, bonded joi",
         "r02 open: view-head shows no cross-pin or bolt at the bolster, and the overstrike sleeve has no distinct edge or wear plate.",
-        "r03 open: Head still shows only rings, a '5 kg' mark and the same side boss; no new retaining hardware or sleeve layering in view-joint."
+        "r03 open: Head still shows only rings, a '5 kg' mark and the same side boss; no new retaining hardware or sleeve layering in view-joint.",
+        "r04 open (round reverted): view-joint: the head is a single cylinder shell with a lip, a neck ring and a '5 kg' tag. There is no cross-pin or bolt head, and the sleeve has no layering."
       ]
     },
     {
@@ -146,7 +153,8 @@
       "history": [
         "r01 new: The middle carbon segment, about 30% of the length, is the barest region: a plain tube with a sparse helix wire of only about 4 turns. Up close there is nothing to find between the two collars.",
         "r02 open: In hero and view-open the middle segment is still a plain tube with about 4 helix turns.",
-        "r03 open: Middle segment in hero/view-open is still a plain tube with a sparse ~4-turn helix between the collars."
+        "r03 open: Middle segment in hero/view-open is still a plain tube with a sparse ~4-turn helix between the collars.",
+        "r04 open (round reverted): Hero/view-open: segment-1 between the collars is still a plain tube with about 4-5 turns of see-through cable wave."
       ]
     },
     {
@@ -165,7 +173,8 @@
       "history": [
         "r01 new: The middle segment is about 75% of the grip diameter (about 30 px against 42 px in still-front) and thinner than the neck sleeve. On a 5 kg sledge the mid-handle carries peak bending, so the necked-do",
         "r02 open: In hero the middle segment is about 28 px across against about 38 px for the grip.",
-        "r03 open: In hero the middle segment is still visibly thinner than the grip and neck sleeve."
+        "r03 open: In hero the middle segment is still visibly thinner than the grip and neck sleeve.",
+        "r04 open (round reverted): Hero: segment-1 is about 32 px across against about 38-40 px for the grip and neck, so it is still necked down mid-handle."
       ]
     },
     {
@@ -186,7 +195,8 @@
       "history": [
         "r01 new: The build jumps. At T 3.25 only the cradles exist, and by T 4.85 the nearly complete folded bundle, head included, has appeared, so the 8 s build tells no part-by-part story. The finished bundle hover",
         "r02 open: In sheet-assembly only the cradles exist at T 3.25 and the full bundle at T 4.85, with no change after that.",
-        "r03 open: sheet-assembly: cradles only at 3.25 s, near-complete bundle at 4.85 s."
+        "r03 open: sheet-assembly: cradles only at 3.25 s, near-complete bundle at 4.85 s.",
+        "r04 open (round reverted): sheet-assembly: at 3.25 s only the cradles exist, the bundle is nearly complete by 4.85 s, and 6.45-10.65 s are almost identical."
       ]
     },
     {
@@ -206,7 +216,8 @@
       "history": [
         "r01 new: After the unfold (10.95 to 15.45 s), idle life is only generic shimmer, scan and sweep events spaced about 25 to 35 s apart at strength about 0.2. Nothing of the mechanism lives, so most of the time t",
         "r02 open: timeline.json idle events are still only sweep, shimmer and scan, about 25-35 s apart at about 0.16-0.2 strength.",
-        "r03 open: timeline still has only shimmer/scan/sweep events ~25-35 s apart at strength ~0.2 after settle."
+        "r03 open: timeline still has only shimmer/scan/sweep events ~25-35 s apart at strength ~0.2 after settle.",
+        "r04 open (round reverted): timeline.json: idle life is only shimmer/scan/sweep events about 25-35 s apart at strength about 0.16-0.21."
       ]
     },
     {
@@ -225,7 +236,8 @@
       "history": [
         "r01 new: The carbide buttons are oversized loose spheres, about 0.12x the head diameter. Some sit at the head's rim, outside the pyramid facets, rather than seated in Face B.",
         "r02 open: The buttons are smaller and grey now but still loose spheres around the flanks of a narrow cone (view-head), not seated in pyramid facets.",
-        "r03 open: view-joint: carbide buttons are loose spheres inside the translucent pyramid, some at the flare rim."
+        "r03 open: view-joint: carbide buttons are loose spheres inside the translucent pyramid, some at the flare rim.",
+        "r04 open (round reverted): view-joint/still-side: the buttons are loose spheres about 0.1x the head diameter, and two sit at the pyramid's outer rim corners."
       ]
     },
     {
@@ -245,7 +257,8 @@
       "rounds_attempted": 0,
       "history": [
         "r02 new: In the folded pose the rows lie side by side with free plug ends. No cable loop, hinge knuckle or link joins one row to the next at the fold, so the bundle reads as loose tubes rather than one folded ",
-        "r03 open: view-head/view-pommel: folded rows end in open tri-lobe sockets with no cable loop or hinge between them."
+        "r03 open: view-head/view-pommel: folded rows end in open tri-lobe sockets with no cable loop or hinge between them.",
+        "r04 open (round reverted): still-front/view-head: the folded tubes lie side by side with free plug ends, and no cable loop or knuckle joins them at the folds."
       ]
     },
     {
@@ -263,7 +276,8 @@
       "rounds_attempted": 0,
       "history": [
         "r02 new: The hero shows the deployed, locked hammer, where the red bands are covered by the seated collars, yet it still carries the callout 'Red band = joint not seated' pointing at a seated collar.",
-        "r03 open: Hero still carries 'Red band = joint not seated' pointing at a seated collar near the grip."
+        "r03 open: Hero still carries 'Red band = joint not seated' pointing at a seated collar near the grip.",
+        "r04 fixed (round reverted): The hero carries no 'Red band = joint not seated' callout."
       ]
     },
     {
@@ -280,7 +294,8 @@
       "status": "open",
       "rounds_attempted": 0,
       "history": [
-        "r03 new: The olive pouch is a bare slab with three straps, empty while the hammer lies beside it, and the plinth top is a large empty face; the empty pommel cradle stands alone in the folded stills."
+        "r03 new: The olive pouch is a bare slab with three straps, empty while the hammer lies beside it, and the plinth top is a large empty face; the empty pommel cradle stands alone in the folded stills.",
+        "r04 open (round reverted): The pouch is a plain slab with straps and a small tab, the plinth top is largely empty, and the U-cradle stands empty in the folded stills."
       ]
     },
     {
@@ -296,7 +311,8 @@
       "status": "open",
       "rounds_attempted": 0,
       "history": [
-        "r03 new: The climax of the open sequence, the cam lever throwing to lock the joints, cannot be seen because the lever is not legible; the unfold reads as segments simply swinging into line."
+        "r03 new: The climax of the open sequence, the cam lever throwing to lock the joints, cannot be seen because the lever is not legible; the unfold reads as segments simply swinging into line.",
+        "r04 open (round reverted): The cam lever is not legible in hero, view-open or view-pommel, so there is no visible lever throw to anchor the unfold."
       ]
     },
     {
@@ -317,7 +333,8 @@
       "history": [
         "r01 new: The tri-lobe taper joint is not legible. The plugs are plain round cylinders with lengthwise lines, the collar mouths are round, and the spring latch is a bare rectangular box sitting on top of each c",
         "r02 open: In view-joint the plug is round, the collar mouth is round and the latch is a bare box.",
-        "r03 fixed: Plugs and collar mouths now show bright tri-lobe profiles in view-head, view-joint and view-pommel."
+        "r03 fixed: Plugs and collar mouths now show bright tri-lobe profiles in view-head, view-joint and view-pommel.",
+        "r04 fixed (round reverted): view-head/view-pommel: tri-lobe plug and socket profiles are clearly drawn, with latch blocks on the collars."
       ],
       "no_progress": 0
     },
@@ -341,7 +358,8 @@
       "history": [
         "r01 new: The design's reason to exist, the compact folded bundle, appears in no still. view-carry is a close-up of the head on the deployed hammer, in the same pose as the hero and view-open, so all three show",
         "r02 fixed: The folded bundle is now the still pose in still-front, still-top, solid, still-side and sheet-views.",
-        "r03 fixed: still-front, still-side, still-top and solid all show the folded bundle."
+        "r03 fixed: still-front, still-side, still-top and solid all show the folded bundle.",
+        "r04 fixed (round reverted): still-front, still-top, still-side and the solid view all show the folded bundle."
       ],
       "no_progress": 0
     },
@@ -366,7 +384,8 @@
       "history": [
         "r01 new: solid.png is one uniform grey. The red unlocked bands are not red, and the carbon segments, titanium neck, steel head, rubber grip and carbide buttons are indistinguishable, so the material story (car",
         "r02 fixed: solid.png shows red bands, black carbon, a steel head and a blue-grey pommel.",
-        "r03 fixed: solid.png shows steel head, black carbon, red bands, blue-grey pommel and olive pouch."
+        "r03 fixed: solid.png shows steel head, black carbon, red bands, blue-grey pommel and olive pouch.",
+        "r04 fixed (round reverted): solid.png: steel head, silver Ti neck, black carbon segments, red bands, a blue-grey pommel and an olive pouch."
       ],
       "no_progress": 0
     },
@@ -387,7 +406,8 @@
       "history": [
         "r01 new: In side and head views the head reads as a canister or spray can: a straight-walled cylinder with a domed lid on top and a cone hung underneath, with no forged eye boss or waist where the neck enters.",
         "r02 fixed: In view-head and still-side the head has a waist, a boss where the neck enters and a crowned chamfer ring, and no longer reads as a straight canister. Face B is tracked under D13.",
-        "r03 fixed: Head now has an eye-boss bulb where the neck enters and a waist under the cap (view-joint), though it remains tall (new rank 2)."
+        "r03 fixed: Head now has an eye-boss bulb where the neck enters and a waist under the cap (view-joint), though it remains tall (new rank 2).",
+        "r04 regressed (round reverted): view-joint/still-side: the head is again a straight-walled cylinder with a lidded top and a cone hung underneath, with no waist or forged boss. It reads as a canister."
       ],
       "no_progress": 0
     },
@@ -406,7 +426,8 @@
       "rounds_attempted": 1,
       "history": [
         "r02 regressed against round 1: A's view-pommel is a real close-up of the flared pommel and lever. B's view-pommel is a distant overview where the pommel is a few pixels.",
-        "r03 fixed: view-pommel is now a close-up of the bundle's pommel end with tri-lobe ends filling the frame."
+        "r03 fixed: view-pommel is now a close-up of the bundle's pommel end with tri-lobe ends filling the frame.",
+        "r04 fixed (round reverted): view-pommel is a close-up of the bundle from the pommel end, and the flared pommel fills about a quarter of the frame."
       ],
       "no_progress": 0
     },
@@ -425,7 +446,8 @@
       "rounds_attempted": 1,
       "history": [
         "r02 regressed against round 1: A's deployed hammer spans the plinth evenly. B's folded bundle sits in the right third of the plinth beside an empty orphan cradle.",
-        "r03 fixed: Hero/view-open show the deployed hammer spanning the plinth on two cradles; the pouch fills the formerly empty middle."
+        "r03 fixed: Hero/view-open show the deployed hammer spanning the plinth on two cradles; the pouch fills the formerly empty middle.",
+        "r04 regressed (round reverted): still-front: the folded bundle sits at x 720-1135 of a plinth spanning 20-1255, in the right third, with the U-cradle standing empty far to the left."
       ],
       "no_progress": 0
     },
@@ -445,7 +467,8 @@
       "rounds_attempted": 0,
       "history": [
         "r02 new: The folded bundle sits in the right third of a plinth sized for the deployed hammer, at about x 700-1080 of a plinth spanning 90-1190 in still-front. The left 55% of the plinth is empty except an orph",
-        "r03 fixed: In still-front the pouch occupies x ~320-690 beside the cradle, so the left half is no longer empty."
+        "r03 fixed: In still-front the pouch occupies x ~320-690 beside the cradle, so the left half is no longer empty.",
+        "r04 fixed (round reverted): still-front: the olive pouch now fills x 280-700, so the left half is no longer an empty slab apart from the cradle."
       ]
     },
     {
@@ -463,7 +486,8 @@
       "rounds_attempted": 0,
       "history": [
         "r02 new: view-pommel is a distant overview: the whole plinth fills about 30% of the frame and the pommel is a few pixels. The close-up shows nothing of the pommel, the cam lever or the hub.",
-        "r03 fixed: view-pommel frames the pommel end at close range, filling about half the frame."
+        "r03 fixed: view-pommel frames the pommel end at close range, filling about half the frame.",
+        "r04 fixed (round reverted): view-pommel is a near close-up, not a distant overview."
       ]
     },
     {
@@ -482,7 +506,8 @@
       "history": [
         "r01 new: There is no carry fixture. The brief's main goal is comfortable carry and a fast draw, yet nothing retains the folded bundle or mounts it to kit (strap, quick-release clip, MOLLE plate).",
         "r02 open: No strap, clip or mount appears on the folded bundle in solid or still-top.",
-        "r03 fixed: An olive carry pouch with straps now sits on the plinth (solid.png), though the hammer is not in it."
+        "r03 fixed: An olive carry pouch with straps now sits on the plinth (solid.png), though the hammer is not in it.",
+        "r04 fixed (round reverted): An olive carry pouch with straps and a clip tab sits on the plinth (solid.png, still-top)."
       ]
     },
     {
@@ -502,7 +527,8 @@
       "history": [
         "r01 new: Three leader lines end in empty air rather than on their parts. The 'Tri-lobe taper joint' dot sits about 50 px above the shaft between the collars, the 'Face A' dot about 60 px left of and below the ",
         "r02 fixed: The hero leader dots land on the latch, the neck, the Face A cap and the pommel.",
-        "r03 fixed: Hero leader dots now land on the collar latch, Face A cap, neck and Face B."
+        "r03 fixed: Hero leader dots now land on the collar latch, Face A cap, neck and Face B.",
+        "r04 fixed (round reverted): Hero: the Tri-lobe dot sits on collar-b, the Face A dot on the cap and the Fixed Ti neck dot on the neck. The wrong anchors in the folded pose are a new defect (part-1 rank 3)."
       ]
     },
     {

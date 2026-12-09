@@ -3,32 +3,32 @@
   "version": 2,
   "scene": "scene.json",
   "tier": "masterpiece",
-  "round": 4,
+  "round": 5,
   "step": "packet",
-  "active_seconds": 3106.6,
-  "critic_seconds": 627.2,
-  "last_step_at": 1796823543.975774,
+  "active_seconds": 4028.5,
+  "critic_seconds": 849.9,
+  "last_step_at": 1796824688.662479,
   "limit_seconds": 7200,
   "max_rounds": 12,
   "best_round": 3,
-  "no_gain": 0,
+  "no_gain": 1,
   "status": "running",
   "changes": [
     {
-      "ledger": "D21",
-      "change": "compact head: 80 mm barrel, 130 mm tip to face (1.6:1), no waist, shallow eye cheeks; tungsten keeps 5 kg"
-    },
-    {
-      "ledger": "D22",
-      "change": "Face B is a full-width blunt square pyramid with bright edges; carbide half-domes seated on each facet and the tip; slimmer rest pad"
-    },
-    {
       "ledger": "D25",
-      "change": "cam lever thicker, brighter, swings 120 deg out when unlocked so it stands clear of the pommel"
+      "change": "cam lever is a long curved blade (1.2x pommel dia) flush in a slot along the top of pommel and grip, finger tab, cross pin and eccentric cam discs; stands 35 deg open when unlocked"
     },
     {
       "ledger": "D26",
-      "change": "callouts: dropped the red-band callout from the locked hero, grip callout moved off the pommel end, hero framed tighter"
+      "change": "dropped the red-band callout from the locked hero; grip callout anchored on the choke-up zone"
+    },
+    {
+      "ledger": "D22",
+      "change": "carbide half-domes 8 mm seated on each facet and the tip; display cup meets the facets so the pyramid tip stays free"
+    },
+    {
+      "ledger": "D9",
+      "change": "segment 1: 8-turn crossing carbon layup, ferrules at both ends, etched ID band"
     }
   ],
   "history": [
@@ -243,16 +243,81 @@
         "composition": "1->2"
       },
       "answer_sha256": "a6151bed714fcb17f8670b2354296c6320801e1e3cae80d5d24626225dcf850a"
+    },
+    {
+      "round": 4,
+      "kept": false,
+      "baseline": false,
+      "minutes": 13.2,
+      "critic_minutes": 3.7,
+      "finish_cap": "finish not started (D25 major identity; D3 major identity; D21 major proportions open)",
+      "medium": [],
+      "active_minutes": 51.8,
+      "scores": {
+        "silhouette": 2,
+        "proportions": 2,
+        "identity": 2,
+        "depth": 2,
+        "composition": 2,
+        "assembly": 2,
+        "motion": 2,
+        "density": 2,
+        "honesty": 2
+      },
+      "verdict": "good",
+      "against": 3,
+      "changes": [
+        {
+          "ledger": "D21",
+          "change": "compact head: 80 mm barrel, 130 mm tip to face (1.6:1), no waist, shallow eye cheeks; tungsten keeps 5 kg"
+        },
+        {
+          "ledger": "D22",
+          "change": "Face B is a full-width blunt square pyramid with bright edges; carbide half-domes seated on each facet and the tip; slimmer rest pad"
+        },
+        {
+          "ledger": "D25",
+          "change": "cam lever thicker, brighter, swings 120 deg out when unlocked so it stands clear of the pommel"
+        },
+        {
+          "ledger": "D26",
+          "change": "callouts: dropped the red-band callout from the locked hero, grip callout moved off the pommel end, hero framed tighter"
+        }
+      ],
+      "requests": [
+        "The folded bundle reads as a jumble of loose parallel tubes rather than one tied package: the lower (grip) tube is offset ~50 px right of the upper, both tri-lo",
+        "Measured against the plinth, the folded bundle is ~46% of the deployed length; a three-piece fold of neck (~25%), seg1 (~34%) and seg2 (~32%) should pack to ~35",
+        "In the folded stills the label anchors keep deployed-state positions: 'Anti-slip grip, choke-up zone' points to the side of the head (~1060,375) rather than the"
+      ],
+      "tie": false,
+      "hash_slip": false,
+      "improvements": [
+        "B's head is stouter (about 90 px wide against 850 px overall in hero) and reads as more massive for 5 kg. A's head is slimmer (about 65 px against 745 px) and t",
+        "A still-reduced-motion clips 'Red band = joint not se…' at the right edge. B clips 'Anti-slip grip, choke-up zo…' at the same edge, so both stills have one clip"
+      ],
+      "regressions": [
+        "In view-open and hero, A's head stands both above and below the handle line with shoulders, a waist and ringed crown, so it reads as a sledge T. B's head is a s",
+        "A hero: all six callouts sit inside the frame with margin and the plinth fits the frame. B hero: 'Cam lever tensions the cable' is cut off at the left edge and ",
+        "A still-reduced-motion: 'Anti-slip grip' leader lands on the ribbed lower grip tube. In B it points at the side of the head. A also adds a 'Red band = joint not",
+        "A view-joint: about 8 carbide buttons clustered over the pyramid faces and the display cup sits below the tip with a gap. B shows about 5 buttons and the post r"
+      ],
+      "ledger": [],
+      "added": [],
+      "moved": {
+        "assembly": "1->2 (noise: no defect added or fixed)"
+      },
+      "answer_sha256": "ad06d78daca78d33d6ab6b3eed858ec1687cf520b2e9a65c9205aaf3460926c0"
     }
   ],
   "request": "The user's words (Hebrew, translated): Design a foldable / telescopic / modular 5 kg breaching sledgehammer for soldiers in war: breaking walls to pass between houses, and opening doors. Understand materials, joints and structure; keep the strike's shape and momentum; make it as comfortable as possible for the soldier. Then make a very high-level hologram to offer to companies.\nFollow-up answers: the whole hammer may weigh up to 6 kg; the target is blocks and concrete; the goal is comfortable carry and a relatively fast draw, however that is achieved; the first version cheap, the final one a premium product; every improvement is welcome as long as it doesn't hurt the main goal.\nLatest: \"I want you to make the hologram with the skill we downloaded; I want a hologram at the highest level.\"\n(The construct shows the premium design: built folded for carry, then it unfolds at two joints and a cam lever locks it.)",
-  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-04",
-  "packet_sha256": "808e4c71074b6df7a55e3df0709138cc36c1a5ae6ef557f0a7e683528e3f5b7b",
+  "packet": "/home/user/desktop-tutorial/breaching-hammer/construct/run-7c2e/packets/round-05",
+  "packet_sha256": "e8a2e2910aa7f3e305927ade8d9a2ddbb45b2255815a3a8438b4a1a751a6ea1b",
   "answered": [
     "1:8c3474ccea78ea631795a366685c2c0c3f641e0c99f91cb5f0f779ded5aa40ef",
     "2:ea97e3b7b7bc881ecbcfc299bfbdfabef4c4a0069cf3d3d6320554d0068a12af",
-    "3:98dc4871550b80fa24752f63eea800612ba8297c0a6d7618a12517f2c7f9cf0a"
+    "3:98dc4871550b80fa24752f63eea800612ba8297c0a6d7618a12517f2c7f9cf0a",
+    "4:808e4c71074b6df7a55e3df0709138cc36c1a5ae6ef557f0a7e683528e3f5b7b"
   ],
-  "round_started_active": 2316.0,
-  "packet_at": 1796823543.975774
+  "round_started_active": 3106.6,
+  "packet_at": 1796824688.662479
 }
