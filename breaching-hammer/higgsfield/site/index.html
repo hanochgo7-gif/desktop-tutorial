@@ -466,6 +466,26 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
 </footer>
 <script>
 {
+  const links = document.querySelectorAll('.dl a');
+  let dl = null;
+  if (window.claude && window.claude.use) {
+    window.claude.use('downloads').then(ns => { dl = ns; }).catch(() => {});
+  }
+  for (const a of links) {
+    a.addEventListener('click', async e => {
+      if (!dl) return;
+      e.preventDefault();
+      const href = a.getAttribute('href');
+      try {
+        const blob = await (await fetch(href)).blob();
+        await dl.save({ filename: 'kaufer-hammer-' + href.split('/').pop(), data: blob });
+      } catch (err) {
+        if (err && (err.code === 'unavailable' || err.code === 'host_unavailable' || err.code === 'not_granted')) {
+          a.removeAttribute('download'); a.target = '_blank'; dl = null;
+        }
+      }
+    });
+  }
   for (const v of document.querySelectorAll('video')) {
     v.addEventListener('error', () => { v.style.display = 'none'; v.nextElementSibling.style.display = 'block'; });
   }
