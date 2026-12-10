@@ -1,6 +1,6 @@
 # Locking-system engineering animation
 
-A deterministic Three.js cutaway animation of the P-5 locking system: cable, take-up spring,
+A deterministic Three.js cutaway animation of the KAUFER HAMMER locking system: cable, take-up spring,
 tri-lobe plugs, spring latches, and an over-centre cam with a Belleville stack. It has Hebrew captions and
 renders to `../higgsfield/site/mechanism.mp4` (132 s, 1080p, 24 fps).
 
