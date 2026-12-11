@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KAUFER HAMMER applications</title>
+<style>
+@font-face{font-family:BC;src:url(../fonts/barlowc-600.ttf);font-weight:600}
+@font-face{font-family:BC;src:url(../fonts/barlowc-700.ttf);font-weight:700}
+@font-face{font-family:BC;src:url(../fonts/barlowc-800.ttf);font-weight:800}
+@font-face{font-family:B;src:url(../fonts/barlow-500.ttf);font-weight:500}
+@font-face{font-family:B;src:url(../fonts/barlow-600.ttf);font-weight:600}
+:root{--or:#F26A1B;--gr:#16181B;--st:#8D949C;--bo:#EDEBE6;--rd:#D7261E}
+*{box-sizing:border-box;margin:0}
+body{background:#000;font-family:B,sans-serif;color:var(--bo)}
+.ab{position:relative;overflow:hidden;margin:0 0 40px}
+.hex{background-color:var(--gr);background-image:url(pattern-tile.svg);background-size:48.5px 84px}
+.bc{font-family:BC,sans-serif}
+.tag{font:600 22px/1 BC;letter-spacing:.36em;color:var(--st)}
+
+/* ---- business cards ---- */
+#cards{width:1600px;height:900px;background:radial-gradient(ellipse at 30% 30%,#2a2d31,#121315 70%)}
+.card{position:absolute;width:630px;height:350px;border-radius:14px;box-shadow:0 40px 60px rgba(0,0,0,.55),0 8px 16px rgba(0,0,0,.4)}
+.card.f{left:150px;top:150px;transform:rotate(-8deg)}
+.card.b{left:760px;top:390px;transform:rotate(5deg);background:var(--bo);color:var(--gr)}
+.card.f img{position:absolute;left:50%;top:50%;width:400px;transform:translate(-50%,-56%)}
+.card.f .t{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:16px;letter-spacing:.42em}
+.card.b img{position:absolute;left:40px;top:40px;width:250px}
+.card.b .bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--or);border-radius:0 0 14px 14px}
+.card.b .who{position:absolute;left:44px;top:150px}
+.card.b .n{font:800 38px/1 BC;letter-spacing:.02em}
+.card.b .r{font:600 18px/1.2 B;color:#5b6168;margin-top:6px;letter-spacing:.04em}
+.card.b .c{position:absolute;left:44px;bottom:42px;font:500 17px/1.6 B;color:#2c3036}
+.card.b .c b{color:var(--or);font-weight:600;display:inline-block;width:22px}
+.card.b .mk{position:absolute;left:auto;top:auto;right:38px;bottom:42px;width:110px}
+
+/* ---- box ---- */
+#box{width:1600px;height:900px;background:radial-gradient(ellipse at 50% 40%,#2b2e33,#0f1012 72%)}
+.pk{position:absolute;left:220px;top:110px;width:1160px;height:620px;border-radius:6px;box-shadow:0 50px 80px rgba(0,0,0,.6);display:grid;grid-template-columns:1fr 330px;overflow:hidden}
+.pk .face{position:relative;background:var(--gr)}
+.pk .face .ph{position:absolute;inset:0;background:#1b1c1e url(../../higgsfield/site/hero.jpg) 50% 66%/104% auto no-repeat}
+.pk .face .lg{position:absolute;left:44px;top:40px;width:330px}
+.pk .face .md{position:absolute;right:40px;top:46px;text-align:right}
+.pk .face .md b{display:block;font:800 64px/1 BC;color:#fff}
+.pk .face .md span{font:700 30px/1 BC;color:var(--or);letter-spacing:.3em}
+.pk .face .tl{position:absolute;left:44px;bottom:36px;font:700 30px/1 BC;letter-spacing:.3em;color:var(--bo)}
+.pk .face .stripe{position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--or)}
+.pk .side{background:#1f2226;border-left:2px solid #0c0d0f;padding:40px 34px;display:flex;flex-direction:column;gap:20px}
+.pk .side .ic{display:grid;grid-template-columns:44px 1fr;gap:12px 14px;align-items:center}
+.pk .side .ic img{width:44px}
+.pk .side .ic b{font:700 26px/1 BC;color:#fff;letter-spacing:.04em}
+.pk .side .ic span{display:block;font:500 14px B;color:var(--st);letter-spacing:.06em;margin-top:2px}
+.pk .side .bot{margin-top:auto;display:flex;justify-content:space-between;align-items:end}
+.pk .side .bars{display:flex;gap:2px;height:56px;align-items:stretch}
+.pk .side .bars i{display:block;background:var(--bo)}
+.pk .side .bot img{width:74px}
+
+/* ---- social posts ---- */
+.sq{width:1080px;height:1080px}
+.p1 .ph{position:absolute;inset:0;background:url(../../higgsfield/site/carry.jpg) center/cover}
+.p1 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,24,27,.92) 0%,rgba(22,24,27,.35) 42%,rgba(22,24,27,0) 60%,rgba(22,24,27,.9) 100%)}
+.p1 h2,.p2 h2,.p3 h2{font:800 112px/.9 BC;color:#fff;letter-spacing:.005em;text-transform:uppercase}
+.p1 h2 em,.p2 h2 em{font-style:normal;color:var(--or)}
+.p1 .tx{position:absolute;left:70px;top:76px}
+.p1 .ft,.p2 .ft,.p3 .ft{position:absolute;left:70px;right:70px;bottom:62px;display:flex;justify-content:space-between;align-items:center}
+.ft img{height:64px}
+.ft .tag{font-size:20px}
+.p2 .ph{position:absolute;left:0;right:0;top:330px;height:520px;background:url(joint-clean.jpg) 30% 50%/cover}
+.p2 .tx{position:absolute;left:70px;top:80px}
+.p2 .row{position:absolute;left:70px;right:70px;top:880px;display:flex;justify-content:space-between}
+.p2 .row div{display:flex;align-items:center;gap:12px;font:700 30px BC;color:#fff}
+.p2 .row img{width:44px}
+.p3{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.p3 .bd{width:520px;margin-bottom:46px}
+.p3 h2{font-size:84px;letter-spacing:.08em}
+.p3 .sub{font:600 28px/1.3 B;color:var(--st);margin-top:16px;letter-spacing:.06em}
+.p3 .ft{justify-content:center}
+.p3 .ft .tag{color:var(--or)}
+</style>
+</head>
+<body>
+
+<div class="ab" id="cards">
+  <div class="card f hex"><img src="../assets/logo-dark-transparent.svg" alt=""><div class="t bc" style="color:var(--st)">FOLD.&nbsp; DEPLOY.&nbsp; BREACH.</div></div>
+  <div class="card b">
+    <img src="../assets/logo-light-transparent.svg" alt="">
+    <div class="who"><div class="n">FIRST LASTNAME</div><div class="r">PRODUCT ENGINEERING</div></div>
+    <div class="c"><b>T</b>+000 00 000 0000<br><b>E</b>name@kauferhammer.com<br><b>W</b>kauferhammer.com</div>
+    <img class="mk" src="../assets/system/badge-light.svg" alt="">
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="ab" id="box">
+  <div class="pk">
+    <div class="face"><div class="ph"></div>
+      <img class="lg" src="../assets/logo-dark-transparent.svg" alt="">
+      <div class="md"><b>KH-5</b><span>PRO</span></div>
+      <div class="tl">FOLD.&nbsp; DEPLOY.&nbsp; BREACH.</div><div class="stripe"></div></div>
+    <div class="side">
+      <div class="ic"><img src="../assets/system/icon-weight-orange.svg"><div><b>5.0 KG HEAD</b><span>4340 STEEL · CARBIDE FACE</span></div></div>
+      <div class="ic"><img src="../assets/system/icon-length-orange.svg"><div><b>88 / 40 CM</b><span>DEPLOYED / FOLDED</span></div></div>
+      <div class="ic"><img src="../assets/system/icon-preload-orange.svg"><div><b>4 kN PRELOAD</b><span>ZERO PLAY IN THE JOINTS</span></div></div>
+      <div class="ic"><img src="../assets/system/icon-time-orange.svg"><div><b>2 S DEPLOY</b><span>ONE LEVER TO LOCK</span></div></div>
+      <div class="ic"><img src="../assets/system/icon-carry-orange.svg"><div><b>MOLLE POUCH</b><span>INCLUDED</span></div></div>
+      <div class="bot"><div class="bars" id="bars"></div><img src="../assets/system/badge-dark.svg" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<div class="ab sq p1" id="post1"><div class="ph"></div><div class="sh"></div>
+  <div class="tx"><h2>40 CM<br>TO CARRY.<br><em>88 CM<br>TO HIT.</em></h2></div>
+  <div class="ft"><img src="../assets/logo-dark-transparent.svg" alt=""><span class="tag">KH-5 PRO</span></div>
+</div>
+
+<div class="ab sq p2 hex" id="post2"><div class="ph"></div>
+  <div class="tx"><h2>ONE PULL.<br><em>ZERO PLAY.</em></h2></div>
+  <div class="row">
+    <div><img src="../assets/system/icon-lock-orange.svg">AUTO LATCH</div>
+    <div><img src="../assets/system/icon-preload-orange.svg">4 kN</div>
+    <div><img src="../assets/system/icon-time-orange.svg">2 S</div>
+  </div>
+  <div class="ft"><img src="../assets/logo-dark-transparent.svg" alt=""><span class="tag">LOCKING SYSTEM</span></div>
+</div>
+
+<div class="ab sq p3 hex" id="post3">
+  <img class="bd" src="../assets/system/badge-dark.svg" alt="">
+  <h2>BUILT TO<br>OPEN DOORS</h2>
+  <div class="sub">THE FOLDING 5 KG BREACHING HAMMER</div>
+  <div class="ft"><span class="tag">FOLD.&nbsp; DEPLOY.&nbsp; BREACH.</span></div>
+</div>
+
+<script>
+// decorative barcode
+{const b=document.getElementById('bars');let s=7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+ for(let i=0;i<34;i++){const e=document.createElement('i');e.style.width=(1+Math.floor(r()*3))+'px';e.style.marginRight=(1+Math.floor(r()*2))+'px';b.appendChild(e)}}
+</script>
+</body>
+</html>

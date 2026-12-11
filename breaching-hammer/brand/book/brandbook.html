@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>KAUFER HAMMER · ספר המותג</title>
+<style>
+@font-face{font-family:BC;src:url(../fonts/barlowc-600.ttf);font-weight:600}
+@font-face{font-family:BC;src:url(../fonts/barlowc-700.ttf);font-weight:700}
+@font-face{font-family:BC;src:url(../fonts/barlowc-800.ttf);font-weight:800}
+@font-face{font-family:B;src:url(../fonts/barlow-500.ttf);font-weight:500}
+@font-face{font-family:B;src:url(../fonts/barlow-600.ttf);font-weight:600}
+@font-face{font-family:H;src:url(../fonts/heebo-400-hebrew.woff2);font-weight:400;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:H;src:url(../fonts/heebo-400-latin.woff2);font-weight:400;unicode-range:U+0000-024F}
+@font-face{font-family:H;src:url(../fonts/heebo-500-hebrew.woff2);font-weight:500;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:H;src:url(../fonts/heebo-500-latin.woff2);font-weight:500;unicode-range:U+0000-024F}
+@font-face{font-family:H;src:url(../fonts/heebo-700-hebrew.woff2);font-weight:700;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:H;src:url(../fonts/heebo-700-latin.woff2);font-weight:700;unicode-range:U+0000-024F}
+@page{size:297mm 210mm;margin:0}
+:root{--or:#F26A1B;--gr:#16181B;--st:#8D949C;--bo:#EDEBE6;--rd:#D7261E;--pn:#1d2024;--ln:#2d3136}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font:400 13.5pt/1.55 H,sans-serif;color:#d9dce0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;background:var(--gr);padding:20mm 22mm 18mm;page-break-after:always;break-after:page}
+.page.light{background:var(--bo);color:#2b2f35}
+.hex{background-image:url(../assets/system/pattern-tile.svg);background-size:48.5px 84px}
+.en{font-family:BC,sans-serif;direction:ltr;unicode-bidi:isolate}
+.kick{font:600 11pt/1 BC;letter-spacing:.32em;color:var(--or);direction:ltr;unicode-bidi:isolate;display:inline-block;margin-bottom:5mm}
+h1{font:700 30pt/1.1 H;color:#fff;margin-bottom:6mm}
+.light h1{color:var(--gr)}
+h2{font:700 15pt/1.2 H;color:#fff;margin-bottom:2mm}
+.light h2{color:var(--gr)}
+p{max-width:150mm}
+.lead{font-size:15pt;color:#e4e6e9;max-width:170mm}
+.light .lead{color:#2b2f35}
+.foot{position:absolute;bottom:9mm;left:22mm;right:22mm;display:flex;justify-content:space-between;align-items:center;font:600 9pt BC;letter-spacing:.24em;color:#5d636b}
+.foot img{height:7mm}
+.light .foot{color:#9a9ea4}
+.cols{display:grid;gap:8mm}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:3mm;padding:6mm}
+.light .box{background:#e2dfd8;border-color:#d3cfc6}
+.box.or{border-top:1.2mm solid var(--or)}
+.big{font:800 26pt/1 BC;color:#fff;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate;display:block;margin-bottom:3mm}
+.light .big{color:var(--gr)}
+.small{font-size:11pt;color:var(--st)}
+img{display:block}
+ul{padding-inline-start:6mm}li{margin:1.2mm 0}
+table{border-collapse:collapse;width:100%;font-size:11.5pt}
+td,th{text-align:start;padding:2.2mm 2mm;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--st);font-weight:500}
+.tile{border-radius:3mm;display:flex;align-items:center;justify-content:center;position:relative}
+.tile .lb{position:absolute;bottom:3mm;inset-inline-start:4mm;font-size:9.5pt;color:var(--st)}
+.x{position:absolute;top:3mm;left:3mm;width:9mm;height:9mm;border-radius:50%;background:var(--rd);color:#fff;font:700 13pt/9mm BC;text-align:center}
+.photo{width:100%;border-radius:2.5mm;object-fit:cover}
+.num{font:800 46pt/1 BC;color:var(--or);direction:ltr}
+</style>
+</head>
+<body>
+
+<!-- 1 cover -->
+<section class="page hex" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <img src="../assets/logo-dark-transparent.svg" style="width:170mm">
+  <div class="en" style="font:600 16pt BC;letter-spacing:.45em;color:var(--st);margin-top:10mm">FOLD.&nbsp; DEPLOY.&nbsp; BREACH.</div>
+  <div style="position:absolute;bottom:20mm;left:22mm;right:22mm;display:flex;justify-content:space-between;align-items:end">
+    <div class="en" style="font:700 13pt BC;letter-spacing:.28em;color:#fff;text-align:left">BRAND GUIDELINES<br><span style="color:var(--or)">VERSION 1.0 · 2026</span></div>
+    <div style="font:700 16pt H;color:#fff">ספר המותג</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:4mm;background:var(--or)"></div>
+</section>
+
+<!-- 2 contents -->
+<section class="page">
+  <span class="kick">CONTENTS</span>
+  <h1>מה בספר</h1>
+  <div class="cols c3" style="margin-top:4mm">
+    <div><div class="num">01</div><h2>הסיפור והאסטרטגיה</h2><p class="small">השם, ההבטחה, הקהל, הערכים והאישיות.</p></div>
+    <div><div class="num">02</div><h2>הזהות החזותית</h2><p class="small">לוגו, גרסאות, מרווחים, שימוש שגוי, צבע, טיפוגרפיה, אייקונים, דוגמה ותג.</p></div>
+    <div><div class="num">03</div><h2>מוצר, שפה ויישומים</h2><p class="small">שמות דגמים, סימון המוצר, קול המותג, צילום, יישומים והגנה על השם.</p></div>
+  </div>
+  <div class="box" style="margin-top:14mm;max-width:200mm"><p>הספר הזה הוא המקור היחיד לכל מה שנושא את השם <span class="en">KAUFER HAMMER</span>: המוצר, האריזה, האתר, הרשתות והתערוכות. כשמשהו לא מופיע כאן, הכלל הוא פשוט: גרפיט, כתום אחד, הרבה אוויר, ומספרים במקום סופרלטיבים.</p></div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">02</span></div>
+</section>
+
+<!-- 3 story -->
+<section class="page">
+  <span class="kick">01 · BRAND STORY</span>
+  <h1>כוח של פטיש 5 ק״ג, בגודל של ציוד אישי</h1>
+  <div class="cols c2" style="margin-top:2mm">
+    <div>
+      <p class="lead">פטיש פריצה הוא הכלי הכי פשוט והכי אמין בצוות, וגם הכי מסורבל לנשיאה: כמעט מטר של ידית שלא נכנס לשום תיק. <span class="en" style="color:#fff">KAUFER HAMMER</span> נולד מהשאלה: אפשר לקפל את הפטיש בלי לוותר על אף אחוז מהמכה?</p>
+      <p style="margin-top:5mm">התשובה היא מערכת נעילה שמחברת שלושה מקטעים לגוף אחד, דרוך ב-4 kN, בלי שום חופש. במצב נשיאה הוא 40 ס״מ. אחרי שתי שניות הוא 88 ס״מ של פטיש מלא.</p>
+    </div>
+    <div class="box or">
+      <h2>השם</h2>
+      <p><span class="en" style="color:#fff;font-weight:800">KAUFER</span>: שתי הברות, עיצורים קשים, K בהתחלה ו-F באמצע. נשמע כמו מכה, נקרא אותו דבר בעברית ובאנגלית, וקל לזכור. <span class="en" style="color:var(--or);font-weight:700">HAMMER</span> אומר בדיוק מה המוצר.</p>
+      <p style="margin-top:4mm" class="small">הגייה אחידה בכל שפה: <b style="color:#fff">קָאוּ-פֶר הַמֶר</b> (<span class="en">KOW-fer</span>). לא "קופר", לא "קאופמן".</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:8mm;display:flex;gap:8mm;align-items:center">
+    <div class="en" style="font:800 22pt/1 BC;color:var(--or);white-space:nowrap">THE PROMISE</div>
+    <div style="font:700 17pt/1.3 H;color:#fff">כוח מלא. נשיאה קומפקטית. אפס חופש.</div>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">03</span></div>
+</section>
+
+<!-- 4 positioning -->
+<section class="page">
+  <span class="kick">01 · POSITIONING</span>
+  <h1>למי, ובמה אנחנו שונים</h1>
+  <div class="box or" style="margin-bottom:8mm"><p class="lead" style="max-width:none">לצוותים שנכנסים ראשונים, ש<b style="color:#fff">צריכים כוח פריצה מלא אבל נושאים כל גרם על הגוף</b>, <span class="en" style="color:#fff">KAUFER HAMMER</span> הוא פטיש פריצה מתקפל שננעל לגוף אחד בלי חופש, כך שהמכה שלו מרגישה כמו של פטיש רגיל.</p></div>
+  <div class="cols c3">
+    <div class="box"><h2>חילוץ והצלה</h2><p class="small">כוחות כיבוי וצוותי חילוץ מהריסות: פריצת קירות ובלוקים, גישה לנפגעים.</p></div>
+    <div class="box"><h2>צוותי פריצה ואכיפה</h2><p class="small">יחידות שצריכות לפתוח דלתות מהר ולנוע קל: הפטיש בנרתיק MOLLE, לא על הכתף.</p></div>
+    <div class="box"><h2>מקצוענים בשטח</h2><p class="small">קבלני הריסה, צוותי תחזוקה ואנשי שטח שנוסעים עם ציוד מוגבל.</p></div>
+  </div>
+  <table style="margin-top:8mm">
+    <tr><th style="width:30%">על מה אנחנו מתחרים</th><td>אפס חופש במפרקים (4 kN), פריסה ב-2 שניות, 40 ס״מ בנשיאה, חלקים שקשורים תמיד בכבל.</td></tr>
+    <tr><th>על מה לא</th><td>מחיר הכי נמוך, ריבוי פונקציות (גרזן-מוט-פטיש), עיצוב "טקטי" מוגזם.</td></tr>
+    <tr><th>ההוכחה</th><td>מספרים מדידים, חיווי נעילה גלוי, הדמיה הנדסית שמראה בדיוק מה תופס מה.</td></tr>
+  </table>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">04</span></div>
+</section>
+
+<!-- 5 values -->
+<section class="page">
+  <span class="kick">01 · VALUES &amp; PERSONALITY</span>
+  <h1>שלושה ערכים, אישיות אחת</h1>
+  <div class="cols c3">
+    <div class="box or"><span class="big">ENGINEERED</span><h2>מהונדס</h2><p class="small">כל טענה מגובה במספר. אנחנו מראים איך זה עובד, לא רק אומרים שזה עובד.</p></div>
+    <div class="box or"><span class="big">DEPENDABLE</span><h2>אמין</h2><p class="small">נעילה הדדית, חיווי אדום, חלקים שלא הולכים לאיבוד. הכלי לא מפתיע ברגע האמת.</p></div>
+    <div class="box or"><span class="big">READY</span><h2>מוכן</h2><p class="small">בנרתיק, על הגוף, נפרס בשתי שניות. הכלי מגיע לאן שהצוות מגיע.</p></div>
+  </div>
+  <h2 style="margin-top:9mm">האישיות: מהנדס שטח</h2>
+  <table>
+    <tr><th style="width:50%;color:#6fe39b">המותג הוא</th><th style="color:#ff6a58">המותג אינו</th></tr>
+    <tr><td>שקט ובטוח בעצמו</td><td>צעקני, אגרסיבי, "קומנדו"</td></tr>
+    <tr><td>מדויק ועובדתי</td><td>מתרברב, מלא סופרלטיבים</td></tr>
+    <tr><td>מקצועי ופשוט להבנה</td><td>טכני עד כדי עמימות</td></tr>
+    <tr><td>מכבד את המשתמש ואת הבטיחות</td><td>מאדיר אלימות או הרס</td></tr>
+  </table>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">05</span></div>
+</section>
+
+<!-- 6 logo -->
+<section class="page">
+  <span class="kick">02 · LOGO</span>
+  <h1>הלוגו והסמל</h1>
+  <div class="cols c2" style="align-items:center">
+    <div class="tile hex" style="height:105mm;background-color:#121417;border:1px solid var(--ln)"><img src="../assets/logo-dark-transparent.svg" style="width:115mm"></div>
+    <div>
+      <p class="lead">הסמל הוא האות K שבנויה מהפטיש עצמו, בתוך ראש בורג משושה.</p>
+      <ul style="margin-top:4mm">
+        <li><b style="color:#fff">ראש הפטיש</b> יושב בראש ה-K.</li>
+        <li><b style="color:#fff">הגזע הוא הידית</b>, חתוכה ל-3 מקטעים. שני המרווחים הם מפרקים A ו-B.</li>
+        <li><b style="color:#fff">הזרועות</b> יוצאות מהמפרק האמצעי, נקודת הנעילה.</li>
+        <li><b style="color:#fff">המשושה</b> הוא ראש בורג: חוזק ונעילה, בכתום בטיחות.</li>
+      </ul>
+      <p class="small" style="margin-top:4mm">שם המותג: <span class="en">KAUFER</span> ב-Barlow Condensed 800, ומתחתיו <span class="en">HAMMER</span> ב-700, מרווח לאותו רוחב, בכתום. הלוגו הוא קובץ קבוע: לא מקלידים אותו מחדש.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">06</span></div>
+</section>
+
+<!-- 7 variants & clear space -->
+<section class="page">
+  <span class="kick">02 · VARIANTS &amp; CLEAR SPACE</span>
+  <h1>גרסאות, מרווח ביטחון וגודל מינימלי</h1>
+  <div class="cols c4" style="gap:5mm">
+    <div class="tile" style="height:42mm;background:#121417;border:1px solid var(--ln)"><img src="../assets/logo-dark-transparent.svg" style="width:56mm"><span class="lb">ראשי, רקע כהה</span></div>
+    <div class="tile" style="height:42mm;background:var(--bo)"><img src="../assets/logo-light-transparent.svg" style="width:56mm"><span class="lb" style="color:#666">רקע בהיר</span></div>
+    <div class="tile" style="height:42mm;background:var(--or)"><img src="../assets/mark-mono-white.svg" style="width:26mm"><span class="lb" style="color:#3b2a1d">סמל על כתום</span></div>
+    <div class="tile" style="height:42mm;background:#121417;border:1px solid var(--ln)"><img src="../assets/logo-stacked-dark.svg" style="width:30mm"><span class="lb">מוערם</span></div>
+  </div>
+  <div class="cols c2" style="margin-top:8mm;align-items:center">
+    <div class="tile" style="height:70mm;background:#121417;border:1px solid var(--ln)">
+      <div style="position:relative;padding:12mm;outline:1.2px dashed var(--or);outline-offset:0">
+        <img src="../assets/logo-dark-transparent.svg" style="width:80mm">
+        <div style="position:absolute;top:0;right:0;width:12mm;height:12mm;background:rgba(242,106,27,.18)"></div>
+        <div class="en" style="position:absolute;top:1mm;right:2mm;font:700 10pt BC;color:var(--or)">X</div>
+      </div>
+    </div>
+    <div>
+      <h2>מרווח ביטחון</h2><p class="small">סביב הלוגו נשאר ריק לפחות <b style="color:#fff">X</b>, גובה ראש הפטיש בסמל. שום טקסט, קו או תמונה לא נכנסים לאזור הזה.</p>
+      <h2 style="margin-top:6mm">גודל מינימלי</h2>
+      <table><tr><th>לוגו מלא</th><td class="en">120 PX · 30 MM</td></tr><tr><th>סמל לבד</th><td class="en">24 PX · 8 MM</td></tr><tr><th>חריטה על מתכת</th><td class="en">MARK ≥ 10 MM</td></tr></table>
+    </div>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">07</span></div>
+</section>
+
+<!-- 8 misuse -->
+<section class="page">
+  <span class="kick">02 · MISUSE</span>
+  <h1>כך לא משתמשים בלוגו</h1>
+  <div class="cols c3" style="gap:6mm">
+    <div class="tile" style="height:55mm;background:#121417;border:1px solid var(--ln)"><span class="x">✕</span><img src="../assets/logo-dark-transparent.svg" style="width:46mm;transform:scaleX(1.5)"><span class="lb">לא למתוח או לעוות</span></div>
+    <div class="tile" style="height:55mm;background:#121417;border:1px solid var(--ln)"><span class="x">✕</span><img src="../assets/logo-dark-transparent.svg" style="width:62mm;transform:rotate(-14deg)"><span class="lb">לא לסובב</span></div>
+    <div class="tile" style="height:55mm;background:#121417;border:1px solid var(--ln)"><span class="x">✕</span><img src="../assets/logo-dark-transparent.svg" style="width:62mm;filter:hue-rotate(160deg) saturate(1.6)"><span class="lb">לא לשנות צבעים</span></div>
+    <div class="tile" style="height:55mm;background:#121417;border:1px solid var(--ln)"><span class="x">✕</span><img src="../assets/logo-dark-transparent.svg" style="width:62mm;filter:drop-shadow(5px 6px 0 #F26A1B) drop-shadow(0 0 10px #fff)"><span class="lb">לא להוסיף צל או זוהר</span></div>
+    <div class="tile" style="height:55mm;background:var(--or)"><span class="x" style="background:#16181B">✕</span><img src="../assets/logo-dark-transparent.svg" style="width:62mm"><span class="lb" style="color:#3b2a1d">לא לוגו כתום על כתום</span></div>
+    <div class="tile" style="height:55mm;background:url(../photos/brand-billboard.jpg) center/cover"><span class="x">✕</span><img src="../assets/logo-dark-transparent.svg" style="width:62mm"><span class="lb" style="color:#fff">לא על רקע עמוס</span></div>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">08</span></div>
+</section>
+
+<!-- 9 colour -->
+<section class="page">
+  <span class="kick">02 · COLOUR</span>
+  <h1>פלטת הצבעים</h1>
+  <div class="cols" style="grid-template-columns:repeat(5,1fr);gap:5mm">
+    <div class="box" style="padding:0;overflow:hidden"><div style="height:44mm;background:#F26A1B"></div><div style="padding:4mm"><div class="en" style="font:700 14pt BC;color:#fff">KAUFER ORANGE</div><div class="small en" style="text-align:left">HEX #F26A1B<br>RGB 242 106 27<br>CMYK 0 56 89 5</div><div class="small" style="margin-top:2mm">סמל, הדגשה, פעולה</div></div></div>
+    <div class="box" style="padding:0;overflow:hidden"><div style="height:44mm;background:#16181B;border-bottom:1px solid var(--ln)"></div><div style="padding:4mm"><div class="en" style="font:700 14pt BC;color:#fff">GRAPHITE</div><div class="small en" style="text-align:left">HEX #16181B<br>RGB 22 24 27<br>CMYK 19 11 0 89</div><div class="small" style="margin-top:2mm">רקע ראשי, גוף המוצר</div></div></div>
+    <div class="box" style="padding:0;overflow:hidden"><div style="height:44mm;background:#8D949C"></div><div style="padding:4mm"><div class="en" style="font:700 14pt BC;color:#fff">STEEL</div><div class="small en" style="text-align:left">HEX #8D949C<br>RGB 141 148 156<br>CMYK 10 5 0 39</div><div class="small" style="margin-top:2mm">טקסט משני, סיסמה</div></div></div>
+    <div class="box" style="padding:0;overflow:hidden"><div style="height:44mm;background:#EDEBE6"></div><div style="padding:4mm"><div class="en" style="font:700 14pt BC;color:#fff">BONE</div><div class="small en" style="text-align:left">HEX #EDEBE6<br>RGB 237 235 230<br>CMYK 0 1 3 7</div><div class="small" style="margin-top:2mm">טקסט ראשי, רקע בהיר</div></div></div>
+    <div class="box" style="padding:0;overflow:hidden"><div style="height:44mm;background:#D7261E"></div><div style="padding:4mm"><div class="en" style="font:700 14pt BC;color:#fff">SIGNAL RED</div><div class="small en" style="text-align:left">HEX #D7261E<br>RGB 215 38 30<br>CMYK 0 82 86 16</div><div class="small" style="margin-top:2mm">רק חיווי "לא נעול"</div></div></div>
+  </div>
+  <h2 style="margin-top:8mm">יחסי שימוש</h2>
+  <div style="display:flex;direction:ltr;height:12mm;border-radius:2mm;overflow:hidden;margin-top:2mm;border:1px solid #4a4f57">
+    <div style="flex:60;background:#16181B;box-shadow:inset -1px 0 0 #4a4f57"></div><div style="flex:18;background:#EDEBE6"></div><div style="flex:12;background:#8D949C"></div><div style="flex:8;background:#F26A1B"></div><div style="flex:2;background:#D7261E"></div>
+  </div>
+  <div class="small en" style="display:flex;margin-top:2mm;text-align:left;direction:ltr"><span style="flex:60">GRAPHITE 60%</span><span style="flex:18">BONE 18%</span><span style="flex:12">STEEL 12%</span><span style="flex:8">ORANGE 8%</span><span style="flex:2"></span></div>
+  <p class="small" style="margin-top:4mm">ערכי CMYK הם המרה משוערת. לפני הדפסה, לבצע הגהת צבע מול בית הדפוס.</p>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">09</span></div>
+</section>
+
+<!-- 10 typography -->
+<section class="page">
+  <span class="kick">02 · TYPOGRAPHY</span>
+  <h1>טיפוגרפיה</h1>
+  <div class="cols c3">
+    <div class="box"><div class="en" style="font:800 46pt/1 BC;color:#fff">KAUFER</div><div class="en" style="font:700 15pt/1.4 BC;color:var(--or);letter-spacing:.2em;margin:3mm 0">ABCDEFGHIJKLM 0123456789</div><h2>Barlow Condensed</h2><p class="small">700/800. שם המותג, כותרות, שמות דגמים ומספרים. תמיד באותיות גדולות.</p></div>
+    <div class="box"><div class="en" style="font:600 36pt/1.05 B;color:#fff">Fold. Deploy.</div><div class="en" style="font:500 13pt/1.4 B;color:var(--st);margin:3mm 0">Head 5.0 kg · Preload 4 kN · Deploy 2 s</div><h2>Barlow</h2><p class="small">500/600. טקסט באנגלית, מפרטים, תוויות על המוצר והאריזה.</p></div>
+    <div class="box"><div style="font:700 40pt/1.05 H;color:#fff">פריצה</div><div style="font:400 13pt/1.5 H;color:var(--st);margin:3mm 0">נפרס בשתי שניות, ננעל ללא חופש.</div><h2>Heebo</h2><p class="small">400/500/700. כל הטקסט בעברית: אתר, הוראות שימוש, אריזה.</p></div>
+  </div>
+  <div class="box" style="margin-top:8mm">
+    <h2>היררכיה</h2>
+    <div style="display:grid;grid-template-columns:40mm 1fr;gap:3mm 6mm;align-items:baseline;margin-top:3mm">
+      <span class="small en" style="text-align:left">DISPLAY</span><span class="en" style="font:800 30pt/1 BC;color:#fff">ONE PULL. ZERO PLAY.</span>
+      <span class="small en" style="text-align:left">HEADLINE</span><span style="font:700 20pt/1.2 H;color:#fff">מערכת הנעילה: מה ננעל ואיך פותחים</span>
+      <span class="small en" style="text-align:left">BODY</span><span style="font:400 13pt/1.5 H">הכבל מושך את התקע פנימה, התפס הקפיצי נכנס לחריץ, והידית דורכת את המערכת ל-4 kN.</span>
+      <span class="small en" style="text-align:left">LABEL</span><span class="en" style="font:600 11pt BC;letter-spacing:.32em;color:var(--st)">KH-5 PRO · S/N KH5P-26-00127</span>
+    </div>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">10</span></div>
+</section>
+
+<!-- 11 icons, pattern, badge -->
+<section class="page">
+  <span class="kick">02 · ICONS · PATTERN · BADGE</span>
+  <h1>אייקונים, דוגמה ותג</h1>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;align-items:start">
+    <div>
+      <img src="../assets/system/icon-sheet.svg" style="width:100%;border-radius:2.5mm">
+      <p class="small" style="margin-top:3mm">רשת 48, קו 3 פיקסלים, קצוות ישרים. כתום על כהה, או גרפיט על בהיר. כל אייקון מייצג נתון של המוצר: קיפול, נעילה, דריכה, אורך, משקל, זמן פריסה, נשיאה ופריצה.</p>
+      <div class="tile" style="height:40mm;margin-top:6mm;overflow:hidden;border:1px solid var(--ln)"><img src="../assets/system/pattern.svg" style="width:100%;height:100%;object-fit:cover"></div>
+      <p class="small" style="margin-top:3mm">דוגמת המשושים: רקע לאריזה, לאתר ולתערוכה. מדי פעם משושה כתום אחד, לא יותר מאחד ל-20.</p>
+    </div>
+    <div style="text-align:center">
+      <img src="../assets/system/badge-dark.svg" style="width:88mm;margin:0 auto">
+      <p class="small" style="margin-top:4mm;text-align:start">התג: לטלאים, מדבקות, אריזה, חותם על מסמכים ולפרסום ברשתות. הוא לא מחליף את הלוגו הראשי בכותרת או על המוצר.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">11</span></div>
+</section>
+
+<!-- 12 naming & marking -->
+<section class="page">
+  <span class="kick">03 · PRODUCT NAMING &amp; MARKING</span>
+  <h1>שמות דגמים וסימון המוצר</h1>
+  <div class="cols c2">
+    <div>
+      <table>
+        <tr><th>מבנה השם</th><td><span class="en" style="color:#fff">KH-5 PRO</span>: <span class="en">KH</span> = KAUFER HAMMER, <span class="en">5</span> = משקל הראש בק״ג, ואחריו רמת הגימור.</td></tr>
+        <tr><th>הדגמים</th><td><span class="en" style="color:#fff">KH-5 BASIC</span> · <span class="en" style="color:var(--or)">KH-5 PRO</span></td></tr>
+        <tr><th>הרחבה עתידית</th><td><span class="en">KH-3 COMPACT</span> (ראש 3 ק״ג), <span class="en">KH-7</span> (ראש כבד)</td></tr>
+        <tr><th>אביזרים</th><td><span class="en">KH POUCH</span> · <span class="en">KH SLING</span> · <span class="en">KH SERVICE KIT</span> (כבל, דיסקיות בלוויל, קפיץ)</td></tr>
+        <tr><th>מספר סידורי</th><td class="en">KH5P-YY-NNNNN · KH5B-YY-NNNNN</td></tr>
+      </table>
+      <p class="small" style="margin-top:4mm">בכתיבה רציפה: "KAUFER HAMMER KH-5 PRO" בהופעה הראשונה, ואחר כך "KH-5 PRO". לא "Kaufer Pro" ולא "הקאופר".</p>
+    </div>
+    <div>
+      <img src="../assets/system/plate-pro.svg" style="width:100%">
+      <p class="small" style="margin-top:4mm">תווית זיהוי בחריטת לייזר על שרוול הקת: לוגו, דגם, נתונים עיקריים, מספר סידורי וקוד דו-ממדי. חריטה בצבע אחד בלבד, בלי מילוי צבע.</p>
+      <img src="../photos/brand-head.jpg" class="photo" style="height:44mm;margin-top:4mm">
+    </div>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">12</span></div>
+</section>
+
+<!-- 13 voice -->
+<section class="page">
+  <span class="kick">03 · VOICE &amp; MESSAGING</span>
+  <h1>קול המותג ומסרים</h1>
+  <div class="cols c3" style="gap:6mm">
+    <div class="box or"><span class="big" style="font-size:22pt">FOLD. DEPLOY. BREACH.</span><p class="small">הסיסמה הראשית. מופיעה ליד הלוגו, באריזה ובסוף כל סרטון.</p></div>
+    <div class="box or"><span class="big" style="font-size:22pt">ONE PULL. ZERO PLAY.</span><p class="small">מערכת הנעילה: משיכה אחת בידית, אפס חופש.</p></div>
+    <div class="box or"><span class="big" style="font-size:22pt">40 CM TO CARRY. 88 CM TO HIT.</span><p class="small">נשיאה ופריסה. המספרים מדברים בעצמם.</p></div>
+  </div>
+  <div class="cols c2" style="margin-top:8mm">
+    <div>
+      <h2>כללי כתיבה</h2>
+      <ul class="small" style="color:#d9dce0">
+        <li>משפטים קצרים. נושא, פועל, מספר.</li>
+        <li>מספר במקום תואר: "4 kN" ולא "חזק במיוחד".</li>
+        <li>בלי סימני קריאה ובלי "הכי טוב בעולם".</li>
+        <li>בטיחות תמיד בטון ענייני, אף פעם לא כבדיחה.</li>
+        <li>שם המותג באותיות גדולות באנגלית, גם בתוך טקסט עברי.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>לפני ואחרי</h2>
+      <table class="small">
+        <tr><td style="color:#ff6a58">הפטיש הכי חזק והכי מגניב שיש!!!</td><td style="color:#6fe39b">ראש 5 ק״ג. 40 ס״מ בנשיאה. נפרס ב-2 שניות.</td></tr>
+        <tr><td style="color:#ff6a58">נעילה סופר חזקה ובטוחה לגמרי</td><td style="color:#6fe39b">נעילה דרוכה ב-4 kN, עם חיווי אדום כשמפרק פתוח.</td></tr>
+        <tr><td style="color:#ff6a58">Ultimate tactical destroyer</td><td style="color:#6fe39b">The folding 5 kg breaching hammer.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">13</span></div>
+</section>
+
+<!-- 14 photography -->
+<section class="page">
+  <span class="kick">03 · PHOTOGRAPHY</span>
+  <h1>סגנון צילום</h1>
+  <div class="cols c3" style="gap:5mm">
+    <div><img src="../../higgsfield/site/hero.jpg" class="photo" style="height:52mm"><h2 style="margin-top:3mm">המוצר כגיבור</h2><p class="small">רקע גרפיט חלק, תאורה נמוכה וקו אור לאורך המתכת. המוצר שלם ובמרכז.</p></div>
+    <div><img src="../photos/brand-pouch.jpg" class="photo" style="height:52mm"><h2 style="margin-top:3mm">בשטח, על הגוף</h2><p class="small">אור יום מעונן, צבעי אדמה, עומק שדה רדוד. רואים איך הכלי נישא, לא מי נושא אותו.</p></div>
+    <div><img src="../../higgsfield/site/joint.jpg" class="photo" style="height:52mm"><h2 style="margin-top:3mm">פרט הנדסי</h2><p class="small">תקריב על מפרק, תפס או ידית. הכתום והאדום של המוצר הם הצבע היחיד בפריים.</p></div>
+  </div>
+  <div class="box" style="margin-top:7mm"><p class="small"><b style="color:#fff">לא:</b> פיצוצים, אנשים מזוהים בפעולה, נשק בפריים, פילטרים צבעוניים או רקעים לבנים בוהקים. כל תמונה שנוצרה ב-AI מסומנת ככזו ולא מוצגת כצילום של מוצר קיים.</p></div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">14</span></div>
+</section>
+
+<!-- 15 applications -->
+<section class="page">
+  <span class="kick">03 · APPLICATIONS</span>
+  <h1>יישומים</h1>
+  <div class="cols c3" style="gap:4mm">
+    <img src="../applications/out/cards.jpg" class="photo" style="height:46mm">
+    <img src="../applications/out/box.jpg" class="photo" style="height:46mm">
+    <img src="../photos/brand-case.jpg" class="photo" style="height:46mm">
+    <img src="../photos/brand-apparel.jpg" class="photo" style="height:46mm">
+    <img src="../photos/brand-billboard.jpg" class="photo" style="height:46mm">
+    <img src="../photos/brand-booth.jpg" class="photo" style="height:46mm">
+  </div>
+  <div class="cols c3" style="gap:4mm;margin-top:4mm;grid-template-columns:repeat(3,38mm) 1fr">
+    <img src="../applications/out/post1.jpg" class="photo" style="height:38mm">
+    <img src="../applications/out/post2.jpg" class="photo" style="height:38mm">
+    <img src="../applications/out/post3.jpg" class="photo" style="height:38mm">
+    <p class="small" style="align-self:center">כרטיס ביקור, אריזה, מזוודה, ביגוד, שלט חוצות, ביתן תערוכה ופוסטים לרשתות. התמונות הריאליסטיות נוצרו ב-AI להמחשה. הכרטיס, האריזה והפוסטים בנויים מקבצי המותג עצמם ומוכנים לשימוש.</p>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">15</span></div>
+</section>
+
+<!-- 16 legal -->
+<section class="page">
+  <span class="kick">03 · PROTECTING THE NAME</span>
+  <h1>הגנה על השם, לפני ההשקה</h1>
+  <div class="cols c2">
+    <div>
+      <table>
+        <tr><th style="width:36%">רישום סימן מסחר</th><td>להגיש את <span class="en">KAUFER HAMMER</span> ואת הסמל בסיווג 8 (כלי עבודה ידניים), ובהתאם לצורך גם 9 ו-25 (ציוד וביגוד).</td></tr>
+        <tr><th>בדיקת זמינות</th><td>בחיפוש ראשוני לא נמצא מוצר בשם <span class="en">Kaufer Hammer</span>. נמצאה חברה גרמנית בשם <span class="en">Gebr. Käufer GmbH</span> בתחום ציוד גישה לבניינים, עם סימנים רשומים. מומלץ חיפוש מלא של עורך דין לסימני מסחר.</td></tr>
+        <tr><th>משמעות בשפות</th><td>בגרמנית <span class="en">Käufer</span> פירושו "קונה". בלי האומלאוט ההגייה שונה, וזה לא מפריע לשוק המקצועי, אבל כדאי לדעת לפני כניסה לשוק דובר גרמנית.</td></tr>
+        <tr><th>דומיין ורשתות</th><td>לבדוק ולשריין את הדומיין ושמות המשתמש ברשתות לפני כל פרסום. הכתובות בכרטיס הביקור הן דוגמה בלבד.</td></tr>
+      </table>
+    </div>
+    <div class="box or" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <h2>קבצי המותג</h2>
+        <p class="small">כל הקבצים נמצאים בתיקיית <span class="en">brand/</span>: לוגואים ב-SVG וב-PNG, סמל, תג, אייקונים, דוגמה, תווית זיהוי, תבניות לפוסטים ולאריזה, והסקריפטים שמייצרים אותם מחדש.</p>
+      </div>
+      <div style="margin-top:8mm"><img src="../assets/logo-dark-transparent.svg" style="width:70mm"><div class="en" style="font:600 11pt BC;letter-spacing:.32em;color:var(--st);margin-top:3mm;text-align:left">FOLD.&nbsp; DEPLOY.&nbsp; BREACH.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="en">KAUFER HAMMER · BRAND GUIDELINES</span><span class="en">16</span></div>
+</section>
+
+</body>
+</html>

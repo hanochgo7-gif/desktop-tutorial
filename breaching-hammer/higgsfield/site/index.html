@@ -32,6 +32,9 @@ p{margin:.5em 0;max-width:68ch;color:#cfd2d6}
 .hero{position:relative;padding-top:clamp(20px,3vw,40px)}
 .hero .t{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
 .hero .t p{margin:0;color:var(--dim)}
+.hside{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.hbadge{width:150px;height:auto;background:none;border-radius:0}
+@media(max-width:700px){.hbadge{display:none}}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
 .kpi b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;color:#fff}
@@ -133,6 +136,39 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 .foot img{width:auto;height:44px;background:none;border-radius:0}
 .foot .en{letter-spacing:.3em;color:var(--steel);font-weight:600}
+
+/* brand v2 */
+.kpi{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.kpi img{grid-row:span 2;width:36px;height:36px;background:none;border-radius:0}
+.kpi b,.kpi span{grid-column:2}
+#brand{background-image:linear-gradient(180deg,rgba(22,24,27,.0),rgba(22,24,27,.0)),url(brand/system/pattern-tile.svg);background-size:auto,48.5px 84px}
+#brand .wrap>p,#brand .box2{position:relative}
+.promise{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--or);border-radius:8px;padding:18px 22px;margin-top:22px}
+.promise .en{font-size:22px;font-weight:800;color:var(--or);letter-spacing:.06em}
+.promise b{font:700 22px/1.3 Heebo;color:#fff}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.vals>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--or);border-radius:8px;padding:18px}
+.vals .en{display:block;font-size:28px;font-weight:800;color:#fff;letter-spacing:.03em;line-height:1}
+.vals h4{margin:6px 0 4px;font:500 15px Heebo;color:var(--or)}
+.vals p{margin:0;font-size:14.5px;color:var(--dim)}
+.story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;margin-top:22px;align-items:start}
+.story .note p{margin:.3em 0}
+.sting{margin-top:26px}
+.sys{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:18px;margin-top:22px;align-items:center}
+.sys .bd{background:var(--graph);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;justify-content:center}
+.sys .bd img{max-width:300px;background:none;border-radius:0}
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.icons div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:12px;font:700 19px "Barlow Condensed",sans-serif;color:#fff;direction:ltr;letter-spacing:.04em}
+.icons img{width:34px;height:34px;background:none;border-radius:0}
+.plate{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:22px;margin-top:22px;align-items:center}
+.plate img{background:none;border-radius:0}
+.plate table{margin-top:0}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.bookcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(90deg,#2a1a0e,#1d2024 60%);border:1px solid #5a3c20;border-radius:10px;padding:20px 24px;margin-top:22px}
+.bookcta h3{font-size:24px;color:#fff}
+.bookcta p{margin:4px 0 0;color:var(--dim);font-size:15px}
+.bookcta a{background:var(--or);color:#16181B;font:700 16px Heebo;padding:12px 20px;border-radius:6px;text-decoration:none;white-space:nowrap}
+@media(max-width:900px){.vals,.story,.sys,.plate,.posts{grid-template-columns:1fr}.icons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.s3{grid-column:span 12}.anat{grid-template-columns:1fr}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.ty,.voice,.rules{grid-template-columns:1fr}.topbar nav a:not(.cta){display:none}}
 </style>
 </head>
@@ -149,19 +185,20 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
 <header class="wrap hero" id="top">
   <div class="t">
     <div>
-      <span class="tag">קונספט הנדסי · תצורת פרימיום</span>
+      <span class="tag">קונספט הנדסי · <span class="en" lang="en">KH-5 PRO</span></span>
       <h1 class="brandh en" lang="en">KAUFER<span class="h">HAMMER</span></h1>
       <div class="tagline en" lang="en">FOLD.&nbsp; DEPLOY.&nbsp; BREACH.</div>
       <div class="sub-he">פטיש פריצה מתקפל · <span class="acc">ראש 5 ק״ג, 40 ס״מ במצב נשיאה</span></div>
     </div>
-    <p>מתקפל לצרור קומפקטי, נפרס בכ-2 שניות וננעל לידית<br>קשיחה אחת, ללא חופש, לפריצת בלוקים, בטון ודלתות.</p>
+    <div class="hside"><img class="hbadge" src="brand/system/badge-dark.svg" alt="תג KAUFER HAMMER" width="400" height="400">
+  <p>מתקפל לצרור קומפקטי, נפרס בכ-2 שניות וננעל לידית<br>קשיחה אחת, ללא חופש, לפריצת בלוקים, בטון ודלתות.</p></div>
   </div>
   <img src="hero.jpg" alt="פטיש הפריצה במצב פרוס, מבט צד בסטודיו כהה: ראש פלדה גלילי, צוואר טיטניום, שרוולי מפרק עם פסי חיווי אדומים, מקטע קרבון, אחיזת גומי וידית נעילה כתומה" width="2000" height="1116">
   <div class="kpis">
-    <div class="kpi"><b>88 ס״מ</b><span>אורך פרוס ונעול</span></div>
-    <div class="kpi"><b>40 ס״מ</b><span>אורך מקופל</span></div>
-    <div class="kpi"><b>‎≈5.9 ק״ג</b><span>משקל כולל, מתוכו ראש 5 ק״ג</span></div>
-    <div class="kpi"><b>4 kN</b><span>דריכה מוקדמת במפרקים: אפס חופש</span></div>
+    <div class="kpi"><img src="brand/system/icon-length-orange.svg" alt=""><b>88 ס״מ</b><span>אורך פרוס ונעול</span></div>
+    <div class="kpi"><img src="brand/system/icon-fold-orange.svg" alt=""><b>40 ס״מ</b><span>אורך מקופל</span></div>
+    <div class="kpi"><img src="brand/system/icon-weight-orange.svg" alt=""><b>‎≈5.9 ק״ג</b><span>משקל כולל, מתוכו ראש 5 ק״ג</span></div>
+    <div class="kpi"><img src="brand/system/icon-preload-orange.svg" alt=""><b>4 kN</b><span>דריכה מוקדמת במפרקים: אפס חופש</span></div>
   </div>
 </header>
 
@@ -301,7 +338,7 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
   <div class="opts">
     <div class="opt">
       <span class="tag">תצורה A · חסכונית</span>
-      <h3 class="model en" lang="en">KAUFER HAMMER<i>BASIC</i></h3>
+      <h3 class="model en" lang="en">KH-5<i>BASIC</i></h3>
       <div class="price"><span dir="ltr">250–450 ₪</span> <small>ליחידה (הערכה)</small></div>
       <h4>מה בתוכה</h4>
       <ul>
@@ -329,7 +366,7 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
     </div>
     <div class="opt pr">
       <span class="tag">תצורה B · פרימיום (המוצגת בדף)</span>
-      <h3 class="model en" lang="en">KAUFER HAMMER<i>PRO</i></h3>
+      <h3 class="model en" lang="en">KH-5<i>PRO</i></h3>
       <div class="price"><span dir="ltr">1,800–3,500 ₪</span> <small>ליחידה (הערכה)</small></div>
       <h4>מה בתוכה</h4>
       <ul>
@@ -361,7 +398,7 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>מפרט: <span class="en" lang="en">KAUFER HAMMER PRO</span></h2>
+  <h2>מפרט: <span class="en" lang="en">KAUFER HAMMER KH-5 PRO</span></h2>
   <table>
     <tr><th>ראש</th><td>פלדה 4340 מחושלת, Ø65 × 175 מ״מ, ליבות טונגסטן, 5 ק״ג</td></tr>
     <tr><th>פן A</th><td>שטוח עם שוליים מעוגלים, לדלתות ולמנעולים</td></tr>
@@ -382,6 +419,29 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
   <span class="tag">BRAND KIT</span>
   <h2>ערכת המותג: <span class="en" lang="en">KAUFER HAMMER</span></h2>
   <p>שם המוצר, הלוגו והסיסמאות באנגלית, כדי שיעבדו על המוצר, על האריזה ובכל שוק. הסמל מספר את סיפור המוצר: פטיש שהידית שלו מתפרקת לשלושה מקטעים ונועלת את עצמה לגוף אחד.</p>
+  <div class="promise"><span class="en" lang="en">THE PROMISE</span><b>כוח מלא. נשיאה קומפקטית. אפס חופש.</b></div>
+  <div class="story">
+    <div>
+      <h3 style="font-size:24px;color:#fff">הסיפור</h3>
+      <p>פטיש פריצה הוא הכלי הכי פשוט והכי אמין בצוות, וגם הכי מסורבל לנשיאה: כמעט מטר של ידית שלא נכנס לשום תיק. <span class="en" lang="en">KAUFER HAMMER</span> נולד מהשאלה: אפשר לקפל את הפטיש בלי לוותר על אף אחוז מהמכה? התשובה היא נעילה שמחברת שלושה מקטעים לגוף אחד, דרוך ב-4 kN, בלי שום חופש.</p>
+      <p><b style="color:#fff">למי:</b> צוותים שנכנסים ראשונים, כמו חילוץ והצלה, כבאות, צוותי פריצה ואנשי שטח, שצריכים כוח פריצה מלא אבל נושאים כל גרם על הגוף.</p>
+    </div>
+    <div class="note">
+      <p><b style="color:#fff">השם.</b> <span class="en" lang="en" style="color:#fff;font-weight:800">KAUFER</span>: שתי הברות ועיצורים קשים, נשמע כמו מכה, ונקרא אותו דבר בעברית ובאנגלית.</p>
+      <p>הגייה אחידה: <b style="color:#fff">קָאוּ-פֶר הַמֶר</b> (<span class="en" lang="en">KOW-fer</span>).</p>
+      <p><b style="color:#fff">האישיות.</b> מהנדס שטח: שקט, מדויק, לא מתרברב. מספרים במקום סופרלטיבים.</p>
+    </div>
+  </div>
+  <div class="vals">
+    <div><span class="en" lang="en">ENGINEERED</span><h4>מהונדס</h4><p>כל טענה מגובה במספר. אנחנו מראים איך זה עובד.</p></div>
+    <div><span class="en" lang="en">DEPENDABLE</span><h4>אמין</h4><p>נעילה הדדית, חיווי אדום, חלקים שלא הולכים לאיבוד.</p></div>
+    <div><span class="en" lang="en">READY</span><h4>מוכן</h4><p>בנרתיק, על הגוף, ונפרס בשתי שניות.</p></div>
+  </div>
+
+  <figure class="sting">
+    <div class="vid"><video src="brand-sting.mp4" poster="brand-sting-poster.jpg" controls playsinline preload="metadata" width="1920" height="1080"></video><div class="miss">הסרטון לא נטען. אפשר לרענן את הדף.</div></div>
+    <figcaption><b>הלוגו בתנועה, 5 שניות עם סאונד.</b> שלושת מקטעי הידית ננעלים בקליק, הראש נוחת, והמשושה סוגר את הסמל. לפתיחה ולסגירה של סרטונים.</figcaption>
+  </figure>
 
   <div class="bk-grid">
     <div class="tile dark s8"><img src="brand/logo-dark-transparent.svg" alt="לוגו KAUFER HAMMER על רקע גרפיט" width="332" height="124"><span class="lb">לוגו ראשי, על גרפיט</span></div>
@@ -438,16 +498,67 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
     <div class="note"><h3>כך כן</h3><ul><li>לוגו כתום-בהיר על גרפיט, או גרפיט על Bone</li><li>סמל לבן על כתום לאייקונים ולטלאים</li><li>חריטת לייזר חד-צבעית על המתכת</li></ul></div>
     <div class="note" style="border-inline-start-color:var(--red)"><h3>כך לא</h3><ul><li>לא למתוח, לסובב או להוסיף צל ללוגו</li><li>לא לצבוע את הסמל בצבע שאינו בפלטה</li><li>לא להשתמש באדום אלא לחיווי מצב לא-נעול</li></ul></div>
   </div>
+  <h3 style="font-size:24px;color:#fff;margin-top:34px">מערכת הזהות המורחבת</h3>
+  <div class="sys">
+    <div class="bd"><img src="brand/system/badge-dark.svg" alt="תג עגול: KAUFER HAMMER מעל הסמל, FOLD · DEPLOY · BREACH מתחת" width="400" height="400"></div>
+    <div>
+      <p style="margin-top:0">התג משמש לטלאים, מדבקות, אריזה ופוסטים. האייקונים מתרגמים כל נתון של המוצר לסימן אחד: רשת של 48, קו של 3 פיקסלים, כתום על כהה.</p>
+      <div class="icons">
+        <div><img src="brand/system/icon-fold-orange.svg" alt="">FOLD</div>
+        <div><img src="brand/system/icon-lock-orange.svg" alt="">LOCK</div>
+        <div><img src="brand/system/icon-preload-orange.svg" alt="">4 kN</div>
+        <div><img src="brand/system/icon-length-orange.svg" alt="">88 / 40</div>
+        <div><img src="brand/system/icon-weight-orange.svg" alt="">5 KG</div>
+        <div><img src="brand/system/icon-time-orange.svg" alt="">2 S</div>
+        <div><img src="brand/system/icon-carry-orange.svg" alt="">CARRY</div>
+        <div><img src="brand/system/icon-breach-orange.svg" alt="">BREACH</div>
+      </div>
+    </div>
+  </div>
+  <div class="plate">
+    <img src="brand/system/plate-pro.svg" alt="תווית זיהוי בחריטת לייזר: KAUFER HAMMER KH-5 PRO, נתונים ומספר סידורי" width="640" height="240">
+    <div>
+      <h3 style="font-size:21px;color:#fff;font-weight:500">שמות דגמים וסימון</h3>
+      <table>
+        <tr><th>מבנה</th><td><span class="en" lang="en" style="color:#fff">KH-5 PRO</span>: KAUFER HAMMER, ראש 5 ק״ג, רמת גימור</td></tr>
+        <tr><th>דגמים</th><td class="en" lang="en">KH-5 BASIC · <span style="color:var(--or)">KH-5 PRO</span></td></tr>
+        <tr><th>אביזרים</th><td class="en" lang="en">KH POUCH · KH SLING · KH SERVICE KIT</td></tr>
+        <tr><th>סידורי</th><td class="en" lang="en">KH5P-YY-NNNNN</td></tr>
+      </table>
+    </div>
+  </div>
 
   <h3 style="font-size:24px;color:#fff;margin-top:34px">המותג על המוצר</h3>
   <div class="grid">
     <figure class="s12"><img src="brand-head.jpg" alt="ראש הפטיש בתקריב עם לוגו KAUFER HAMMER חרוט בלייזר על הצד" width="2000" height="1116" loading="lazy"><figcaption><b>חריטת לייזר על הראש.</b> הלוגו חד-צבעי, חרוט על הצד השטוח של ראש הפלדה.</figcaption></figure>
     <figure class="s6"><img src="brand-case.jpg" alt="מזוודה קשיחה פתוחה עם הפטיש המקופל בקצף ולוגו KAUFER HAMMER על המכסה" width="2000" height="1116" loading="lazy"><figcaption><b>אריזת פרימיום.</b> מזוודה קשיחה עם שקעי קצף לכל מקטע, הלוגו והסיסמה על המכסה.</figcaption></figure>
     <figure class="s6"><img src="brand-pouch.jpg" alt="נרתיק MOLLE על אפוד עם טלאי גומי של KAUFER HAMMER והפטיש המקופל בתוכו" width="2000" height="1116" loading="lazy"><figcaption><b>נרתיק MOLLE עם טלאי גומי.</b> הסמל הלבן-כתום על טלאי PVC שחור.</figcaption></figure>
+    <figure class="s6"><img src="brand-box.jpg" alt="קופסת מוצר: KAUFER HAMMER KH-5 PRO עם תמונת הפטיש ופס נתונים עם אייקונים" width="1600" height="900" loading="lazy"><figcaption><b>אריזת מוצר.</b> חזית עם הדגם, צד עם נתונים ואייקונים, ברקוד ותג.</figcaption></figure>
+    <figure class="s6"><img src="brand-cards.jpg" alt="כרטיסי ביקור: חזית גרפיט עם דוגמת משושים ולוגו, גב בהיר עם פרטי קשר" width="1600" height="900" loading="lazy"><figcaption><b>כרטיס ביקור.</b> חזית גרפיט עם דוגמת המשושים, גב בהיר עם פס כתום. הפרטים בכרטיס הם דוגמה.</figcaption></figure>
+    <figure class="s4"><img src="brand-apparel.jpg" alt="חולצה שחורה עם הלוגו, כובע עם טלאי משושה כתום, כפפות והפטיש המקופל" width="2000" height="1116" loading="lazy"><figcaption><b>ביגוד צוות.</b> לוגו על החזה, טלאי סמל על הכובע.</figcaption></figure>
+    <figure class="s4"><img src="brand-billboard.jpg" alt="שלט חוצות בעיר בערב: הפטיש, הלוגו והסיסמה FOLD. DEPLOY. BREACH." width="2000" height="1116" loading="lazy"><figcaption><b>שלט חוצות.</b> המוצר, הלוגו והסיסמה. שום דבר נוסף.</figcaption></figure>
+    <figure class="s4"><img src="brand-booth.jpg" alt="ביתן תערוכה גרפיט עם לוגו מואר, פסי אור כתומים ורצפת משושים" width="2000" height="1116" loading="lazy"><figcaption><b>ביתן תערוכה.</b> לוגו מואר, רצפת משושים, הפטיש בוויטרינה.</figcaption></figure>
+  </div>
+  <div class="posts">
+    <figure><img src="brand-post1.jpg" alt="פוסט: 40 CM TO CARRY. 88 CM TO HIT." width="1080" height="1080" loading="lazy"></figure>
+    <figure><img src="brand-post2.jpg" alt="פוסט: ONE PULL. ZERO PLAY. עם הדמיית המפרק" width="1080" height="1080" loading="lazy"></figure>
+    <figure><img src="brand-post3.jpg" alt="פוסט: התג ו-BUILT TO OPEN DOORS" width="1080" height="1080" loading="lazy"></figure>
+  </div>
+  <p style="color:var(--dim);font-size:14.5px">פוסטים לרשתות בגודל 1080×1080. כרטיס הביקור, האריזה והפוסטים בנויים מקבצי המותג עצמם. הצילומים הריאליסטיים נוצרו ב-AI להמחשה.</p>
+
+  <div class="bookcta">
+    <div><h3>ספר המותג המלא</h3><p>16 עמודים: סיפור, ערכים, לוגו, צבעים, טיפוגרפיה, אייקונים, שמות דגמים, קול, צילום, יישומים והגנה על השם.</p></div>
+    <span class="dl" style="margin:0"><a href="brand/KAUFER-HAMMER-brand-book.pdf" download style="background:var(--or);color:#16181B;border:0;font-weight:700"><span style="color:#16181B">PDF</span>להורדת ספר המותג</a></span>
   </div>
 
   <h3 style="font-size:24px;color:#fff;margin-top:34px">הורדת קבצי המותג</h3>
   <div class="dl">
+    <a href="brand/system/badge-dark.svg" download><span>SVG</span>תג עגול</a>
+    <a href="brand/system/badge-dark.png" download><span>PNG</span>תג עגול</a>
+    <a href="brand/system/plate-pro.svg" download><span>SVG</span>תווית זיהוי</a>
+    <a href="brand/system/icon-sheet.png" download><span>PNG</span>דף אייקונים</a>
+    <a href="brand/system/pattern.png" download><span>PNG</span>דוגמת משושים</a>
+    <a href="brand-sting.mp4" download><span>MP4</span>לוגו בתנועה</a>
     <a href="brand/logo-dark.svg" download><span>SVG</span>לוגו, רקע כהה</a>
     <a href="brand/logo-light.svg" download><span>SVG</span>לוגו, רקע בהיר</a>
     <a href="brand/logo-dark-transparent.png" download><span>PNG</span>לוגו שקוף, לרקע כהה</a>
@@ -478,7 +589,8 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
       const href = a.getAttribute('href');
       try {
         const blob = await (await fetch(href)).blob();
-        await dl.save({ filename: 'kaufer-hammer-' + href.split('/').pop(), data: blob });
+        const base = href.split('/').pop();
+        await dl.save({ filename: /^kaufer/i.test(base) ? base : 'kaufer-hammer-' + base, data: blob });
       } catch (err) {
         if (err && (err.code === 'unavailable' || err.code === 'host_unavailable' || err.code === 'not_granted')) {
           a.removeAttribute('download'); a.target = '_blank'; dl = null;

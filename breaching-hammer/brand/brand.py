@@ -53,35 +53,39 @@ def svg(w,h,body,bgc=None):
     b=f'<rect width="{w}" height="{h}" fill="{bgc}"/>' if bgc else ''
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{b}{body}</svg>'
 def save(name,s,png_w=None):
-    os.makedirs(D+'out',exist_ok=True)
+    os.makedirs(D+'assets',exist_ok=True)
     open(D+'assets/'+name+'.svg','w').write(s)
     cairosvg.svg2png(bytestring=s.encode(),write_to=D+'assets/'+name+'.png',output_width=png_w)
-# variants
-save('mark',svg(120,120,mark()),480)
-save('mark-dark',svg(120,120,mark(fg=GRAPH,bg=ORANGE)),480)
-save('mark-mono-white',svg(120,120,mark(fg=GRAPH,bg=BONE)),480)
-for nm,fg,acc,bgc,mfg,mbg in [('logo-dark',BONE,ORANGE,GRAPH,GRAPH,ORANGE),('logo-light',GRAPH,ORANGE,BONE,BONE,ORANGE)]:
-    wm,w=wordmark(fg,acc,140,72)
-    body=mark(fg=mfg,bg=mbg,x=10,y=10,s=0.95)+wm
-    save(nm,svg(int(140+w+16),124,body,bgc),1200)
-    save(nm+'-transparent',svg(int(140+w+16),124,body),1200)
-# stacked
-wm,w=wordmark(BONE,ORANGE,0,0)
-st=f'<g transform="translate({(260-w)/2} 214)">{wm}</g>'
-save('logo-stacked-dark',svg(260,262,mark(GRAPH,ORANGE,70,10,1.0)+st,GRAPH),780)
-print('ok')
-# favicons & social
-save('favicon',svg(120,120,mark()),64)
-cairosvg.svg2png(bytestring=svg(120,120,mark()).encode(),write_to=D+'out/apple-touch-icon.png',output_width=180)
-# wordmark only
-wm,w=wordmark(BONE,ORANGE,4,64)
-save('wordmark-dark',svg(int(w+8),100,wm),1000)
-# logo sheet for AI reference: big logo on white
-wm,w=wordmark(GRAPH,ORANGE,150,80)
-save('logo-ref',svg(int(150+w+30),140,mark(GRAPH,ORANGE,15,10,1.0)+wm,'#ffffff'),1600)
-# social card 1200x630
-wm,w=wordmark(BONE,ORANGE,0,0,h=110)
-body=f'<rect width="1200" height="630" fill="{GRAPH}"/>'+mark(GRAPH,ORANGE,120,190,2.1)+f'<g transform="translate(430 300)">{wm}</g>'
-tg,tw=text_path('FOLD.  DEPLOY.  BREACH.',700,34,430,420,track=0.12)
-body+=f'<path d="{tg}" fill="{STEEL}"/>'+f'<rect x="0" y="610" width="1200" height="20" fill="{ORANGE}"/>'
-save('social-card',svg(1200,630,body),1200)
+def main():
+    # variants
+    save('mark',svg(120,120,mark()),480)
+    save('mark-dark',svg(120,120,mark(fg=GRAPH,bg=ORANGE)),480)
+    save('mark-mono-white',svg(120,120,mark(fg=GRAPH,bg=BONE)),480)
+    for nm,fg,acc,bgc,mfg,mbg in [('logo-dark',BONE,ORANGE,GRAPH,GRAPH,ORANGE),('logo-light',GRAPH,ORANGE,BONE,BONE,ORANGE)]:
+        wm,w=wordmark(fg,acc,140,72)
+        body=mark(fg=mfg,bg=mbg,x=10,y=10,s=0.95)+wm
+        save(nm,svg(int(140+w+16),124,body,bgc),1200)
+        save(nm+'-transparent',svg(int(140+w+16),124,body),1200)
+    # stacked
+    wm,w=wordmark(BONE,ORANGE,0,0)
+    st=f'<g transform="translate({(260-w)/2} 214)">{wm}</g>'
+    save('logo-stacked-dark',svg(260,262,mark(GRAPH,ORANGE,70,10,1.0)+st,GRAPH),780)
+    print('ok')
+    # favicons & social
+    save('favicon',svg(120,120,mark()),64)
+    cairosvg.svg2png(bytestring=svg(120,120,mark()).encode(),write_to=D+'assets/apple-touch-icon.png',output_width=180)
+    # wordmark only
+    wm,w=wordmark(BONE,ORANGE,4,64)
+    save('wordmark-dark',svg(int(w+8),100,wm),1000)
+    # logo sheet for AI reference: big logo on white
+    wm,w=wordmark(GRAPH,ORANGE,150,80)
+    save('logo-ref',svg(int(150+w+30),140,mark(GRAPH,ORANGE,15,10,1.0)+wm,'#ffffff'),1600)
+    # social card 1200x630
+    wm,w=wordmark(BONE,ORANGE,0,0,h=110)
+    body=f'<rect width="1200" height="630" fill="{GRAPH}"/>'+mark(GRAPH,ORANGE,120,190,2.1)+f'<g transform="translate(430 300)">{wm}</g>'
+    tg,tw=text_path('FOLD.  DEPLOY.  BREACH.',700,34,430,420,track=0.12)
+    body+=f'<path d="{tg}" fill="{STEEL}"/>'+f'<rect x="0" y="610" width="1200" height="20" fill="{ORANGE}"/>'
+    save('social-card',svg(1200,630,body),1200)
+
+if __name__=='__main__':
+    main()
