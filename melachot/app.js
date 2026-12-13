@@ -139,6 +139,8 @@
   var LIBID = {}; LIB.forEach(function (l) { LIBID[l.id] = l; });
 
   function srcLabel(id) {
+    var dk = /^deck-(\d+)(b?)$/.exec(id || "");
+    if (dk) return ((META.groups || {}).deck ? META.groups.deck.short : "מצגת") + " · עמ׳ " + (+dk[1]) + (dk[2] ? " (צילום נוסף)" : "");
     var m = /^rec(\d)-(\d+)$/.exec(id || "");
     if (!m) return id;
     var g = (META.groups || {})["rec" + m[1]];
@@ -227,6 +229,21 @@
       addQ({ id: l.id + ":o:" + i, type: "order", lesson: l.id, lib: true, scope: "lib", enrich: true, difficulty: 2, q: o.title, steps: o.steps, explain: "" });
     });
   });
+  // exam prep (_prep.js): lists to memorise, numbers to remember, the night-before sheet.
+  // an ordered list also becomes an "order" question of its lesson (unless the lesson already asks the same order)
+  var PREP = isObj(window.COURSE_PREP) ? window.COURSE_PREP : {};
+  var PLISTS = (Array.isArray(PREP.lists) ? PREP.lists : []).filter(function (x) { return isObj(x) && x.id && Array.isArray(x.items) && x.items.length >= 2 && L[x.lesson]; });
+  var PLID = {}; PLISTS.forEach(function (x) { x.ch = L[x.lesson].ch.id; PLID[x.id] = x; });
+  var PNUMS = (Array.isArray(PREP.numbers) ? PREP.numbers : []).filter(function (x) { return isObj(x) && x.id && x.q && x.a && L[x.lesson]; });
+  PNUMS.forEach(function (x) { x.ch = L[x.lesson].ch.id; });
+  var PNIGHT = {}; if (isObj(PREP.night)) Object.keys(PREP.night).forEach(function (k) { if (CHID[k] && Array.isArray(PREP.night[k]) && PREP.night[k].length) PNIGHT[k] = PREP.night[k]; });
+  PLISTS.forEach(function (x) {
+    if (!x.ordered || x.items.length > 9) return;
+    var same = JSON.stringify(x.items);
+    if (QUESTIONS.some(function (q) { return q.lesson === x.lesson && q.type === "order" && JSON.stringify(q.steps) === same; })) return;
+    addQ({ id: x.lesson + ":order:prep-" + x.id, type: "order", lesson: x.lesson, chapter: x.ch, scope: "course", difficulty: 2, prep: x.id,
+      q: "סדרו לפי הסדר: " + x.title, steps: x.items.slice(), explain: "הסדר הנכון, כמו בשקף: " + x.items.map(function (s, i) { return (i + 1) + ". " + s; }).join(" "), src: x.src });
+  });
   var QBYL = {}, CBYL = {};
   QUESTIONS.forEach(function (q) { (QBYL[q.lesson] = QBYL[q.lesson] || []).push(q); });
   CARDS.forEach(function (c) { (CBYL[c.lesson] = CBYL[c.lesson] || []).push(c); });
@@ -288,7 +305,7 @@
       bookmarks: {}, exams: [], last: null, lvl: {}, lastLesson: null,
       // v3 (UX spec §3.4): plan, resume-to-section, section reads, pretests, cases, resumable run, celebrations once,
       // one-time hints, and the dates activities were last finished (drives plan auto-ticks)
-      plan: blankPlan(), pos: {}, secRead: {}, pretest: {}, cases: {}, activeRun: null, celebrated: {}, seen: {}, acts: {}, auto: null };
+      plan: blankPlan(), pos: {}, secRead: {}, pretest: {}, cases: {}, activeRun: null, celebrated: {}, seen: {}, acts: {}, auto: null, prep: {} };
   }
   function normalize(o) {
     var b = blank();
@@ -312,12 +329,13 @@
       Object.keys(b[k]).forEach(function (id) { if (!isObj(b[k][id])) delete b[k][id]; });
     });
     Object.keys(b.bookmarks).forEach(function (id) { var x = b.bookmarks[id]; if (typeof x.lesson !== "string" || typeof x.anchor !== "string") delete b.bookmarks[id]; });
-    ["done", "read", "secRead", "celebrated", "seen", "mistakes", "days", "lvl", "acts"].forEach(function (k) {
+    ["done", "read", "secRead", "celebrated", "seen", "mistakes", "days", "lvl", "acts", "prep"].forEach(function (k) {
       Object.keys(b[k]).forEach(function (id) { var v = b[k][id]; if (v === null || typeof v === "object") delete b[k][id]; });
     });
     b.exams = b.exams.filter(function (e) { return isObj(e) && e.id; });
     if (!isObj(b.last) || typeof b.last.lesson !== "string") b.last = null;
     if (!isObj(b.newDay)) b.newDay = { d: "", n: 0 };
+    migratePlan(b);
     b.v = 3;
     return b;
   }
@@ -326,6 +344,16 @@
     return blank();
   }
   var S = loadLocal();
+  // plan version 2 added a new day 1 (ניהול ותכנון פרויקט). A plan that was already running keeps the same tasks on the
+  // same dates: its ticks move one day on and the day count shifts by one, so the new day 1 shows as an earlier day.
+  function migratePlan(st) {
+    var p = st.plan;
+    if (!PLAN || (PLAN.version || 1) < 2 || p.pv || !p.start) return;
+    var nd = {}; Object.keys(p.done || {}).forEach(function (d) { if (/^\d+$/.test(d)) nd[+d + 1] = p.done[d]; });
+    p.done = nd; p.shift = (p.shift || 0) - 1;
+    if (isObj(p.carry) && typeof p.carry.day === "number") p.carry.day++;
+    p.pv = 2;
+  }
   function save() {
     S.updatedAt = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked */ }
@@ -380,6 +408,7 @@
     m.celebrated = maxMap(a.celebrated, b.celebrated);
     m.seen = maxMap(a.seen, b.seen);
     m.acts = maxMap(a.acts, b.acts);
+    m.prep = maxMap(a.prep, b.prep);
     m.auto = newer.auto;
     return m;
   }
@@ -706,6 +735,7 @@
     plus: svgI('<path d="M12 5v14M5 12h14"/>'),
     warn: svgI('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>'),
     help: svgI('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>'),
+    target: svgI('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
     half: svgI('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>')
   });
   var TASK_ICON = { lesson: "doc", cards: "cards", practice: "practice", exam: "exam", "case": "hat", summary: "sheetI" };
@@ -723,6 +753,7 @@
     '<nav class="nav" id="nav" aria-label="תפריט ראשי">' +
     '<a href="#home" data-nav="home">' + I.today + "<span>דף הבית</span></a>" +
     '<a href="#course" data-nav="course">' + I.course + "<span>שיעורים</span></a>" +
+    '<a href="#prep" data-nav="prep">' + I.target + "<span>למבחן</span></a>" +
     '<a href="#practice" data-nav="practice">' + I.practice + '<span>תרגול</span><b class="badge" id="due-badge"></b></a>' +
     '<a href="#glossary" data-nav="ref">' + I.ref + "<span>חומרי עזר</span></a>" +
     '<a href="#progress" data-nav="progress">' + I.progress + "<span>התקדמות</span></a>" +
@@ -871,7 +902,7 @@
   // =============================================================== Canva brand set (media/chicon-*, media/*.pdf)
   // chapter icons: decorative (alt=""), always beside the chapter name, never its only label. Fixed size: no layout shift.
   // Only these chapters have files; a new chapter simply shows no icon and no printable sheet.
-  var CANVA_CH = { skeleton: 1, foundations: 1, piles: 1, earthworks: 1, shoring: 1, columns: 1, beams: 1, slabs: 1 };
+  var CANVA_CH = { project: 1, skeleton: 1, foundations: 1, piles: 1, earthworks: 1, shoring: 1, columns: 1, beams: 1, slabs: 1 };
   function chIcon(c, big) {
     if (!c || !CANVA_CH[c.id]) return "";
     var b = MEDIA_BASE + "media/chicon-" + c.id, px = big ? 104 : 44;
@@ -1525,9 +1556,10 @@
   function parts() { var h = route(), i = h.indexOf("-"); return { h: h, head: i > -1 ? h.slice(0, i) : h, arg: i > -1 ? h.slice(i + 1) : "" }; }
   var NAV_OF = { home: "home", plan: "home", course: "course", chapter: "course", lesson: "course", lib: "course", pretest: "course",
     practice: "practice", exams: "practice", cards: "practice", run: "practice", review: "practice", cases: "practice", "case": "practice",
+    prep: "prep", lists: "prep", list: "prep", numbers: "prep", night: "prep",
     glossary: "ref", sheets: "ref", sheet: "ref", sources: "ref", source: "ref", progress: "progress", search: "search", help: "home" };
   var FOCUS = { run: 1, review: 1, pretest: 1, "case": 1 };
-  var READING = { lesson: 1, lib: 1, glossary: 1, source: 1, chapter: 1, sheet: 1 };
+  var READING = { lesson: 1, lib: 1, glossary: 1, source: 1, chapter: 1, sheet: 1, list: 1, night: 1 };
   // keyboard focus is never dropped to <body> by a re-render: the same control (or its closest equivalent) gets it back;
   // after a route change focus goes to the page heading (or <main>) so Tab continues inside the new page
   var booted = false, routing = false;
@@ -1597,6 +1629,11 @@
       case "pretest": if (CHID[arg] && (PRETEST[arg] || []).length) viewPretest(arg); else viewCourse(); break;
       case "lesson": if (L[arg]) viewLesson(L[arg]); else viewCourse(); break;
       case "lib": if (LIBID[arg]) viewLib(LIBID[arg]); else viewCourse(); break;
+      case "prep": viewPrep(); break;
+      case "lists": viewLists(); break;
+      case "list": if (PLID[arg]) viewList(PLID[arg]); else viewLists(); break;
+      case "numbers": viewNumbers(CHID[arg] ? arg : ""); break;
+      case "night": if (Object.keys(PNIGHT).length) viewNight(); else viewPrep(); break;
       case "practice": viewPracticeHub("practice"); break;
       case "exams": viewPracticeHub("exams"); break;
       case "cards": viewPracticeHub("cards"); break;
@@ -1671,6 +1708,11 @@
     exams: "כאן נבחנים על פרק או על כל הקורס. את הציון רואים רק בסוף.",
     cases: "סיפור מאתר בנייה, שלב אחרי שלב. בכל שלב יש שאלה.",
     glossary: "כאן מוצאים פירוש לכל מונח מקצועי. הקלידו מילה בתיבת החיפוש.",
+    prep: "כל מה שצריך לפני המבחן במקום אחד. מתחילים בסבב ההכנה, וחוזרים לכלים כשרוצים.",
+    lists: "השלבים והרשימות מהשקפים, שכדאי לדעת בעל־פה. הקישו על רשימה כדי לתרגל אותה.",
+    list: "נסו להיזכר בכל שורה, ואז גלו אותה. אפשר גם לבדוק את עצמכם בסידור.",
+    numbers: "המספרים והתקנים מהשקפים. נסו להיזכר בתשובה ואז הקישו עליה. סמנו מה ידעתם.",
+    night: "העובדות החשובות ביותר מכל פרק, בעמוד אחד. טוב לקריאה בערב שלפני המבחן.",
     sheets: "דף אחד לכל פרק, עם העובדות החשובות. טוב לחזרה לפני מבחן.",
     sheet: "העובדות החשובות בפרק. אפשר להסתיר אותן ולבדוק את עצמכם.",
     "case": "קראו כל שלב בסיפור, וענו על השאלה שבסופו.",
@@ -1706,6 +1748,7 @@
     if (miss) html += missedBanner(miss);
     if (SET.simple && carryNote === today()) html += '<p class="note-line">הוספנו להיום משימות מאתמול.</p>';
     html += first ? onboardCard() : todayCard();
+    if (!first) html += prepNote();
     html += backupNote();
     if (!SET.simple) html += "</div><aside class=\"home-side\">" + (act0 ? statsStrip() : "") + (planOn() && pn <= PLAN_N ? planMini(pn) : "") + dashFig() + "</aside></div>";
     else html += '<a class="link-more simple-all" href="#course">לכל השיעורים</a></div></div>';
@@ -2081,6 +2124,113 @@
     setTimeout(function () { if (SHEETV && SHEETV.ch === c.id && route() === "sheet-" + c.id) { act("sheet:" + c.id); save(); } }, 30000);
   }
 
+  // =============================================================== exam prep (#prep): the short way to the exam, in one place
+  // one next step (a short mixed round aimed at the weak chapters), three memory tools (lists, numbers, the night-before page),
+  // and how ready each chapter is. Every fact on these pages is quoted from the slides with its source chip.
+  var PREP_RANK = { weak: 0, none: 1, mid: 2, good: 3 };
+  function chReady(c) {
+    var x = chapterM(c), mis = openMistakes().filter(function (id) { return Q[id].chapter === c.id; }).length;
+    return { c: c, x: x, mis: mis, st: x.lv === 0 ? "none" : x.lv === 1 ? "weak" : x.lv === 4 ? "good" : "mid" };
+  }
+  function prepOrder() { return CH.map(chReady).sort(function (a, b) { return PREP_RANK[a.st] - PREP_RANK[b.st] || b.mis - a.mis || a.c.idx - b.c.idx; }); }
+  function prepCrumbs(here, mid) {
+    return '<nav class="crumbs" aria-label="מיקום"><a href="#home">דף הבית</a><span aria-hidden="true">›</span>' +
+      (here ? '<a href="#prep">הכנה למבחן</a><span aria-hidden="true">›</span>' + (mid || "") + "<span>" + esc(here) + "</span>" : "<span>הכנה למבחן</span>") + "</nav>";
+  }
+  function startPrep() {
+    var used = {}, out = [];
+    function take(list, n) { shuffle(list).forEach(function (q) { if (q && out.length < n && !used[q.id] && AUTO_TYPES[q.type]) { used[q.id] = 1; out.push(q); } }); }
+    take(openMistakes().map(function (id) { return Q[id]; }), 3);
+    var focus = prepOrder().filter(function (o) { return o.st !== "good"; }).slice(0, 2).map(function (o) { return o.c.id; });
+    var all = poolFor("mixed", {});
+    if (focus.length) take(spread(all.filter(function (q) { return focus.indexOf(q.chapter) !== -1; }), 12), 8);
+    take(spread(all, 20), 10);
+    startRun("practice", "סבב הכנה למבחן", shuffle(out), "#prep", { scope: "prep" });
+  }
+  function prepCount(prefix, list) { return list.filter(function (x) { return S.prep[prefix + x.id]; }).length; }
+  function viewPrep() {
+    var rows = CH.map(chReady), focus = prepOrder().filter(function (o) { return o.st !== "good"; }).slice(0, 2), rd = readiness();
+    var html = prepCrumbs() + '<div class="page-head"><span class="eyebrow">לקראת המבחן</span><h1 class="display">הכנה למבחן</h1>' + hereLine("prep") + "</div>";
+    html += '<section class="today prep-go" aria-labelledby="pg-h"><div class="today-top"><h2 id="pg-h">הצעד הבא: סבב הכנה קצר</h2><span class="meta">10 שאלות, בערך 7 דקות</span></div>' +
+      "<p>" + (focus.length ? "הסבב מתמקד ב" + focus.map(function (o) { return "פרק " + esc(o.c.letter) + " (" + esc(o.c.title) + ")"; }).join(" וב") + ", ומוסיף שאלות שטעיתם בהן." : "יודעים היטב את כל הפרקים. הסבב מערבב שאלות מכל הקורס.") + "</p>" +
+      '<button type="button" class="btn btn-primary btn-cta" data-act="prep-go">להתחיל סבב הכנה' + I.arrowL + "</button>" +
+      '<p class="field-note">אפשר לעשות כמה סבבים ביום. בכל סבב השאלות מתחלפות.</p></section>';
+    var nl = PLISTS.length, nk = prepCount("l:", PLISTS), nn = PNUMS.length, nnk = prepCount("n:", PNUMS);
+    html += '<section aria-labelledby="pt-h"><div class="section-head"><h2 id="pt-h">כלים שעוזרים לזכור</h2></div><div class="presets prep-tools">' +
+      (nl ? '<a class="preset" href="#lists">' + I.list + "<b>שלבים ורשימות לשינון</b><span>" + plural(nl, "רשימה אחת", "רשימות") + (nk ? " · " + nk + " כבר בעל־פה" : "") + "</span></a>" : "") +
+      (nn ? '<a class="preset" href="#numbers">' + I.grid + "<b>מספרים, מידות ותקנים</b><span>" + plural(nn, "מספר אחד", "מספרים") + " לזכור" + (nnk ? " · ידעתם " + nnk : "") + "</span></a>" : "") +
+      (Object.keys(PNIGHT).length ? '<a class="preset" href="#night">' + I.doc + "<b>דף ערב המבחן</b><span>העובדות החשובות מכל הפרקים, בעמוד אחד</span></a>" : "") +
+      '<a class="preset" href="#exams">' + I.exam + "<b>מבחן לדוגמה</b><span>30 שאלות מכל הפרקים, עם ציון בסוף</span></a></div></section>";
+    html += '<section aria-labelledby="pr-h"><div class="section-head"><h2 id="pr-h">כמה אתם מוכנים, לפי פרק</h2></div>' +
+      (rd ? '<p class="prep-all">בכל הקורס: ' + glyph(rd) + "</p>" : '<p class="muted">המצב של כל פרק מתעדכן כשעונים על שאלות. פרק שעוד לא תרגלתם מסומן ״עוד לא נבדק״.</p>') +
+      '<ul class="prep-ch">' + rows.map(function (o) {
+        var c = o.c;
+        return '<li class="pc-' + o.st + '"><span class="pc-t">' + chIcon(c) + "<span><b>פרק " + esc(c.letter) + ": " + esc(c.title) + "</b><small>" + glyph(o.x) + (o.mis ? " · " + plural(o.mis, "שאלה אחת שטעיתם בה", "שאלות שטעיתם בהן") : "") + "</small></span></span>" +
+          '<span class="btn-row"><button type="button" class="btn btn-sm" data-act="start-scope" data-scope="ch:' + c.id + '">10 שאלות מהפרק</button>' + (X(c.id) && arr(X(c.id).cheatsheet).length ? '<a class="btn btn-sm btn-ghost" href="#sheet-' + c.id + '">דף סיכום</a>' : "") + "</span></li>";
+      }).join("") + "</ul></section>";
+    paint(html);
+  }
+  function memoBtn(word) { return '<button type="button" class="btn btn-sm btn-ghost" data-act="cs-memo" data-w="' + word + '" aria-pressed="true">' + I.eyeOff + "להציג את כל " + word + "</button>"; }
+  function memoNote() { return '<p class="memo-note">השורות מוסתרות. נסו להיזכר, ואז הקישו על שורה כדי לראות אותה.</p>'; }
+  function hiddenText(t) { return '<span class="ct" data-act="reveal-cs" role="button" tabindex="0">' + esc(t) + "</span>"; }
+  function viewLists() {
+    var html = prepCrumbs("שלבים ורשימות לשינון") + '<div class="page-head"><h1 class="display">שלבים ורשימות לשינון</h1>' + hereLine("lists") + "</div>";
+    CH.forEach(function (c) {
+      var ls = PLISTS.filter(function (x) { return x.ch === c.id; });
+      if (!ls.length) return;
+      html += '<section class="pl-sec"><h2 class="pl-ch">' + chIcon(c) + "פרק " + esc(c.letter) + ": " + esc(c.title) + '</h2><div class="sheet-list">' + ls.map(function (x) {
+        return '<a class="sheet-item" href="#list-' + esc(x.id) + '"><span class="num">' + x.items.length + '</span><span class="lt"><b>' + esc(x.title) + "</b><small>" + (x.ordered ? "לפי הסדר · " : "") + plural(x.items.length, "שורה אחת", "שורות") + (S.prep["l:" + x.id] ? " · ✓ בעל־פה" : "") + "</small></span>" + I.arrowL + "</a>";
+      }).join("") + "</div></section>";
+    });
+    paint(html);
+  }
+  function viewList(x) {
+    var i = PLISTS.indexOf(x), prev = PLISTS[i - 1], next = PLISTS[i + 1], known = !!S.prep["l:" + x.id], c = CHID[x.ch], l = L[x.lesson];
+    var html = prepCrumbs(x.title, '<a href="#lists">שלבים ורשימות</a><span aria-hidden="true">›</span>') +
+      '<article class="cheatsheet plist"><div class="page-head"><span class="eyebrow">פרק ' + esc(c.letter) + ": " + esc(c.title) + '</span><h1 class="display">' + esc(x.title) + "</h1>" + hereLine("list") +
+      '<div class="btn-row no-print">' + memoBtn("השורות") + "</div></div>" + memoNote() +
+      '<ol class="cheat memo">' + x.items.map(function (t) { return "<li>" + hiddenText(t) + "</li>"; }).join("") + "</ol>" +
+      '<p class="blk-meta">מקור: ' + srcChips(x.src) + (l ? ' · <a href="#lesson-' + l.id + '">לשיעור ' + esc(l.code) + ": " + esc(l.title) + "</a>" : "") + "</p>" +
+      (x.tip ? '<div class="blk blk-expl"><span class="blk-tag">הסבר משלים</span><div class="prose"><p>' + esc(x.tip) + "</p></div></div>" : "") +
+      '<div class="btn-row">' + (x.ordered && Q[x.lesson + ":order:prep-" + x.id] ? '<button type="button" class="btn btn-primary" data-act="pl-order" data-id="' + esc(x.id) + '">לבדוק את עצמי: לסדר לפי הסדר</button>' : "") +
+      '<button type="button" class="btn" data-act="prep-known" data-k="l:' + esc(x.id) + '" aria-pressed="' + known + '">' + (known ? I.check + "יודעים בעל־פה" : "ידעתי את כל הרשימה בעל־פה") + "</button></div>" +
+      '<nav class="pager" aria-label="רשימות סמוכות">' + (prev ? '<a class="btn btn-ghost" href="#list-' + esc(prev.id) + '">' + I.arrowR + '<span class="pg-in"><small>הרשימה הקודמת</small><span>' + esc(prev.title) + "</span></span></a>" : "") +
+      (next ? '<a class="btn btn-ghost" href="#list-' + esc(next.id) + '"><span class="pg-in"><small>הרשימה הבאה</small><span>' + esc(next.title) + "</span></span>" + I.arrowL + "</a>" : "") + "</nav></article>";
+    paint(html);
+  }
+  function viewNumbers(chId) {
+    var chs = CH.filter(function (c) { return PNUMS.some(function (x) { return x.ch === c.id; }); });
+    var list = PNUMS.filter(function (x) { return !chId || x.ch === chId; }), k = prepCount("n:", list);
+    var html = prepCrumbs("מספרים, מידות ותקנים") + '<article class="cheatsheet"><div class="page-head"><h1 class="display">מספרים, מידות ותקנים</h1>' + hereLine("numbers") +
+      '<div class="seg seg-scroll no-print" role="group" aria-label="מאיזה פרק">' + [["", "כל הפרקים"]].concat(chs.map(function (c) { return [c.id, "פרק " + c.letter]; })).map(function (f) {
+        return '<a class="seg-a" href="#numbers' + (f[0] ? "-" + f[0] : "") + '" aria-current="' + ((chId || "") === f[0] ? "page" : "false") + '">' + esc(f[1]) + "</a>";
+      }).join("") + "</div>" +
+      '<p class="prep-all">ידעתם ' + k + " מתוך " + list.length + '</p><div class="btn-row no-print">' + memoBtn("התשובות") + "</div></div>" + memoNote() +
+      '<ol class="cheat memo nums">' + list.map(function (x) {
+        var on = S.prep["n:" + x.id] === 1;
+        return '<li><b class="nq">' + esc(x.q) + "</b> " + hiddenText(x.a) + " " + srcChips(x.src) +
+          ' <button type="button" class="btn btn-sm btn-ghost nk no-print" data-act="prep-known" data-k="n:' + esc(x.id) + '" aria-pressed="' + on + '" aria-label="ידעתי: ' + esc(x.q) + '">' + (on ? I.check + "ידעתי" : "ידעתי") + "</button></li>";
+      }).join("") + "</ol></article>";
+    paint(html);
+  }
+  function viewNight() {
+    var html = prepCrumbs("דף ערב המבחן") + '<article class="cheatsheet night"><div class="page-head"><span class="eyebrow">כל הקורס בעמוד אחד</span><h1 class="display">דף ערב המבחן</h1>' + hereLine("night") +
+      '<div class="btn-row no-print">' + memoBtnOff() + '<button type="button" class="btn btn-sm btn-ghost" data-act="print">' + I.print + "להדפיס</button></div></div>";
+    CH.forEach(function (c) {
+      var it = arr(PNIGHT[c.id]);
+      if (!it.length) return;
+      html += '<section class="night-ch"><h2>' + chIcon(c) + "פרק " + esc(c.letter) + ": " + esc(c.title) + "</h2>" + cheatList(it, false) + "</section>";
+    });
+    html += '<p class="muted print-note">ליד כל עובדה מופיע השקף שלה. מלכודות נפוצות לכל פרק נמצאות בדף הסיכום של הפרק.</p></article>';
+    paint(html);
+    act("night"); save();
+  }
+  function memoBtnOff() { return '<button type="button" class="btn btn-sm btn-ghost" data-act="cs-memo" data-w="העובדות" aria-pressed="false">' + I.eyeOff + "להסתיר את העובדות</button>"; }
+  function prepNote() {
+    if (!PLISTS.length && !PNUMS.length) return "";
+    return '<a class="banner banner-link prep-note" href="#prep"><span class="rs-t"><b>מתכוננים למבחן?</b><span>סבב הכנה קצר, שלבים לשינון, מספרים לזכור ודף ערב המבחן.</span></span>' + I.arrowL + "</a>";
+  }
+
   // =============================================================== lesson (P0-3, P0-4, P1-3)
   var LEVELS = [["quick", "הבנה מהירה"], ["full", "לימוד מלא"], ["deep", "עומק הנדסי"]];
   var CLOZE_KEY = "melachot-cloze";
@@ -2418,6 +2568,7 @@
     return "תרגול";
   }
   function startScope(scope, n) {
+    if (scope === "prep") { startPrep(); return; }
     var pool = poolFor(scope, {});
     startRun("practice", scopeTitle(scope), scope === "mistakes" ? shuffle(pool).slice(0, n || 15) : spread(pool, n || 10), lastFree, { scope: scope });
   }
@@ -3370,8 +3521,8 @@
       '<div class="page-head"><span class="eyebrow">' + esc(((META.groups || {})[s.id.split("-")[0]] || {}).name || "") + ' · <span class="st st-' + st[1] + '">' + st[0] + "</span></span><h1>" + esc(s.title || "(ללא כותרת)") + "</h1></div>" +
       '<div class="src-view"><figure class="src-full"><span class="src-lbl">שקף מהקורס</span><button type="button" class="zoom" data-act="zoom" aria-label="להגדיל את התמונה"><img src="' + IMG_BASE + esc(s.id) + '.jpg" alt="' + esc(s.title || "צילום שקף מהקורס") + '" data-act="imgfail"><span class="zoom-w">' + I.expand + 'להגדיל</span></button><figcaption class="muted">הקישו על התמונה כדי להגדיל אותה.</figcaption></figure>' +
       '<div class="src-text"><h2>מה כתוב בשקף</h2>' + transcriptHtml(s) +
-      ((s.unclear || []).length ? '<h2>מה לא ברור בשקף</h2><ul class="unclear-list">' + s.unclear.map(function (u) { return "<li><b>" + esc(u.where || "") + ":</b> " + esc(u.best_reading || "") + ((u.alternatives || []).length ? ' <span class="muted">(או: ' + esc(u.alternatives.join(" / ")) + ")</span>" : "") + "</li>"; }).join("") + "</ul>" : "") +
-      (s.notes ? '<h2>הערות על הקריאה</h2><p class="muted">' + esc(s.notes) + "</p>" : "") +
+      ((s.unclear || []).length ? '<h2>מה לא ברור בשקף</h2><ul class="unclear-list">' + s.unclear.map(function (u) { if (typeof u === "string") return "<li>" + esc(u) + "</li>"; return "<li><b>" + esc(u.where || "") + ":</b> " + esc(u.best_reading || "") + ((u.alternatives || []).length ? ' <span class="muted">(או: ' + esc(u.alternatives.join(" / ")) + ")</span>" : "") + "</li>"; }).join("") + "</ul>" : "") +
+      (s.notes && String(s.notes).length ? '<h2>הערות על הקריאה</h2><p class="muted">' + esc(Array.isArray(s.notes) ? s.notes.join(" ") : s.notes) + "</p>" : "") +
       '<h2>מופיע בשיעורים</h2>' + (used.length ? '<ul class="plain">' + used.map(function (l) { return '<li><a href="#lesson-' + l.id + '">' + esc(l.code + " " + l.title) + "</a></li>"; }).join("") + "</ul>" : s.duplicate_of ? '<p class="muted">זהו צילום נוסף של <a href="#source-' + s.duplicate_of + '">' + esc(srcLabel(s.duplicate_of)) + "</a>.</p>" : '<p class="muted">' + esc(s.no_content || "השקף הזה לא נכנס לאף שיעור.") + "</p>") +
       "</div></div>" +
       '<nav class="pager" aria-label="שקפים סמוכים">' + (prev ? '<a class="btn btn-ghost" href="#source-' + prev.id + '">' + I.arrowR + '<span class="pg-in"><small>השקף הקודם</small><span>' + esc(srcLabel(prev.id)) + "</span></span></a>" : "") + (next ? '<a class="btn btn-ghost" href="#source-' + next.id + '"><span class="pg-in"><small>השקף הבא</small><span>' + esc(srcLabel(next.id)) + "</span></span>" + I.arrowL + "</a>" : "") + "</nav>";
@@ -3630,9 +3781,19 @@
       case "goto": pendingScroll = el.getAttribute("data-target"); break;
       case "reveal": if (el.closest(".remember-list.hide")) el.classList.toggle("shown"); break;
       case "reveal-cs": if (el.closest(".cheat.memo")) el.classList.toggle("shown"); break;
+      case "prep-go": e.preventDefault(); startPrep(); break;
+      case "pl-order": e.preventDefault(); var plx = PLID[el.getAttribute("data-id")], plq = plx && Q[plx.lesson + ":order:prep-" + plx.id]; if (plq) startRun("practice", plx.title, [plq], "#list-" + plx.id, { scope: "l:" + plx.lesson }); break;
+      case "prep-known":
+        var pk = el.getAttribute("data-k"), pon = !S.prep[pk]; S.prep[pk] = pon ? 1 : 0; save();
+        el.setAttribute("aria-pressed", String(pon));
+        if (pk.indexOf("l:") === 0) el.innerHTML = pon ? I.check + "יודעים בעל־פה" : "ידעתי את כל הרשימה בעל־פה";
+        else { el.innerHTML = pon ? I.check + "ידעתי" : "ידעתי"; var pa = main.querySelector(".prep-all"); if (pa) { var pls = PNUMS.filter(function (x) { return !parts().arg || x.ch === parts().arg; }); pa.textContent = "ידעתם " + prepCount("n:", pls) + " מתוך " + pls.length; } }
+        announce(pon ? "סומן: ידעתי" : "הסימון בוטל");
+        break;
       case "cs-memo":
         var on = el.getAttribute("aria-pressed") !== "true"; el.setAttribute("aria-pressed", String(on));
-        el.innerHTML = I.eyeOff + (on ? "להציג את כל העובדות" : "להסתיר את העובדות");
+        var mw = el.getAttribute("data-w") || "העובדות";
+        el.innerHTML = I.eyeOff + (on ? "להציג את כל " + mw : "להסתיר את " + mw);
         var mn0 = el.closest(".cs, .cheatsheet"), nt = mn0 && mn0.querySelector(".memo-note");
         if (nt) nt.hidden = !on; else if (on && mn0) { var np = document.createElement("p"); np.className = "memo-note"; np.textContent = "העובדות מוסתרות. הקישו על שורה כדי לראות אותה."; var ol0 = mn0.querySelector(".cheat"); if (ol0) ol0.parentNode.insertBefore(np, ol0); }
         main.querySelectorAll(".cheat").forEach(function (ol) { ol.classList.toggle("memo", on); ol.querySelectorAll(".ct").forEach(function (t) { t.classList.remove("shown"); t.setAttribute("tabindex", on ? "0" : "-1"); if (on) t.setAttribute("role", "button"); else t.removeAttribute("role"); }); });
@@ -3841,7 +4002,7 @@
       case "ob-skip": obStep = 2; render(); focusEl(main.querySelector("#ob-h")); break;
       case "ob-self": S.plan = Object.assign(blankPlan(), { mode: "self", t: Date.now() }); S.auto = null; save(); render(); break;
       case "ob-start":
-        S.plan = Object.assign(blankPlan(), { mode: "plan", start: addDays(today(), +el.getAttribute("data-when") || 0), t: Date.now(), done: S.plan.done || {} });
+        S.plan = Object.assign(blankPlan(), { mode: "plan", start: addDays(today(), +el.getAttribute("data-when") || 0), t: Date.now(), done: S.plan.done || {}, pv: PLAN ? PLAN.version || 1 : 1 });
         obStep = 0; save();
         if (route() === "home") render(); else go("#home");
         window.scrollTo(0, 0); break;

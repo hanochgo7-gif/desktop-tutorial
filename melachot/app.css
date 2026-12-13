@@ -2203,3 +2203,37 @@ img.print-thumb { flex: none; width: 96px; height: 136px; border: 1px solid var(
 @media (max-height: 34em) { .narr-bar.compact .nb-prog { display: none; } }
 @media print { .narr, .narr-bar { display: none !important; } }
 @media (forced-colors: active) { .narr-bar { border-top: 2px solid CanvasText; } .lesson-body > .block.narr-on { outline-color: Highlight; } }
+
+/* ===================================================================== exam prep (#prep, #lists, #numbers, #night) */
+.prep-note { margin-top: 14px; }
+.prep-go p { margin: 6px 0 12px; }
+.prep-tools .preset svg { width: 26px; height: 26px; color: var(--tape-ink); margin-bottom: 2px; }
+.prep-all { font-weight: 700; margin: 4px 0 10px; }
+.prep-ch { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.prep-ch li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--line-strong); border-radius: var(--r); }
+.prep-ch li.pc-weak { border-inline-start-color: var(--bad); }
+.prep-ch li.pc-mid { border-inline-start-color: var(--tape); }
+.prep-ch li.pc-good { border-inline-start-color: var(--ok); }
+.prep-ch .pc-t { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.prep-ch .pc-t > span { display: flex; flex-direction: column; gap: 2px; }
+.prep-ch small { color: var(--muted); font-weight: 600; }
+.prep-ch .btn-row { margin: 0; gap: 6px; }
+.pl-sec { margin-top: 18px; }
+.pl-ch { display: flex; align-items: center; gap: 8px; }
+.plist .cheat li, .nums li { font-size: var(--fs-2); }
+.nums li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.nums .nq { font-weight: 800; }
+.nums .nq::after { content: ":"; }
+.nums .nk { margin-inline-start: auto; }
+.nums .nk[aria-pressed="true"] { border-color: var(--tape-ink); background: var(--tape); color: var(--tape-ink); }
+.seg-a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--line); background: var(--surface); border-radius: 20px; font-weight: 700; font-size: var(--fs-1); color: var(--ink); text-decoration: none; }
+.seg-a[aria-current="page"] { border-color: var(--tape-ink); background: var(--tape); color: var(--tape-ink); }
+.night-ch { break-inside: avoid-page; margin-top: 18px; }
+.night-ch h2 { display: flex; align-items: center; gap: 8px; }
+[data-act="prep-known"][aria-pressed="true"] svg { width: 18px; height: 18px; }
+@media print { .night .cheat li { font-size: 11pt; } .night-ch { margin-top: 8pt; } }
+/* six bottom-nav items (למבחן added): no gaps, and words break only between words where they fit */
+:root[data-nav="bottom"] .nav { gap: 0; padding-left: max(2px, env(safe-area-inset-left, 0px)); padding-right: max(2px, env(safe-area-inset-right, 0px)); }
+:root[data-nav="bottom"] .nav a { padding: 4px 1px; }
+@media (max-width: 26em) { :root[data-nav="bottom"] .nav a span { font-size: min(var(--fs-1), 15px); letter-spacing: -0.01em; } }
+@media (max-width: 21em) { :root[data-nav="bottom"] .nav a span { font-size: min(var(--fs-1), 13.5px); letter-spacing: -0.02em; } }

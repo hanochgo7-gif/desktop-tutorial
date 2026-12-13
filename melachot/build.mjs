@@ -18,7 +18,7 @@ function sourcesJs() {
   const metaTxt = existsSync(join(here, "private/course/_meta.js")) ? read("private/course/_meta.js") : "";
   const order = (metaTxt.match(/groupOrder:\s*\[([^\]]*)\]/) || [, '"rec3","rec1","rec2"'])[1].replace(/["'\s]/g, "").split(",");
   const items = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
-  const key = (s) => { const [g, n] = s.id.split("-"); return order.indexOf(g) * 1000 + Number(n); };
+  const key = (s) => { const [g, n] = s.id.split("-"); return order.indexOf(g) * 1000 + parseInt(n, 10) + (/b$/.test(n) ? 0.5 : 0); };
   items.sort((a, b) => key(a) - key(b));
   const keep = ["id", "status", "kind", "title", "duplicate_of", "blocks", "tables", "english_terms", "numbers", "figures", "unclear", "notes", "footer", "no_content", "items"];
   const slim = items.map((s) => Object.fromEntries(keep.filter((k) => s[k] !== undefined && s[k] !== null).map((k) => [k, s[k]])));

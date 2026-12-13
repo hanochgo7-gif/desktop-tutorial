@@ -208,6 +208,35 @@ for (const [id, a] of Object.entries(ANIM)) {
   if (partsIgnored) notes.push(`anim ${id}: diagram has no parts[] yet, step highlights are ignored until it does`);
 }
 
+// ---------------------------------------------------------------- exam prep (_prep.js): lists, numbers, night-before sheet
+const PREP = ctx.window.COURSE_PREP || {};
+let nPL = 0, nPN = 0, nNight = 0;
+const prepIds = new Set();
+for (const x of PREP.lists || []) {
+  const w = `prep list ${x.id}`; nPL++;
+  if (!x.id || prepIds.has("l" + x.id)) warn(w, "missing or duplicate id"); prepIds.add("l" + x.id);
+  if (!ids.has(x.lesson)) warn(w, `unknown lesson ${x.lesson}`);
+  if (!x.title) warn(w, "missing title");
+  if (!Array.isArray(x.items) || x.items.length < 2) warn(w, "needs >= 2 items");
+  if (!(x.src || []).length) warn(w, "needs src");
+  checkSrc(w, x.src);
+  if (UNCLEAR.test(JSON.stringify([x.title, x.items]))) warn(w, "uncertain reading in a list");
+  if (x.ordered && x.items.length > 9) notes.push(`${w}: ordered list longer than 9, no order question generated`);
+}
+for (const x of PREP.numbers || []) {
+  const w = `prep number ${x.id}`; nPN++;
+  if (!x.id || prepIds.has("n" + x.id)) warn(w, "missing or duplicate id"); prepIds.add("n" + x.id);
+  if (!ids.has(x.lesson)) warn(w, `unknown lesson ${x.lesson}`);
+  if (!x.q || !x.a) warn(w, "needs q and a");
+  if (!(x.src || []).length) warn(w, "needs src");
+  checkSrc(w, x.src);
+  if (UNCLEAR.test(x.q + " " + x.a)) warn(w, "uncertain reading used as a number");
+}
+for (const [ch, items] of Object.entries(PREP.night || {})) {
+  if (!chapterIds.has(ch)) warn(`prep night ${ch}`, "unknown chapter");
+  (items || []).forEach((it, i) => { nNight++; checkFact(`prep night ${ch}[${i}]`, it, it.t); });
+}
+
 // ---------------------------------------------------------------- coverage
 const used = {};
 for (const l of lessons) for (const s of l.sources || []) (used[s] = used[s] || []).push(l.id);
@@ -220,7 +249,7 @@ const rows = sources.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: tr
 });
 const qCount = lessons.reduce((n, l) => n + (l.questions || []).length, 0);
 console.log(`lessons ${lessons.length}, questions ${qCount}, sources ${sources.length}, problems ${problems.length}`);
-console.log(`extras: chapters ${Object.keys(X).length} (cheatsheet ${nCheat}, links ${nLinks}, mnemonics ${nMn}, pretest ${nPre}), cases ${CASES.length} (steps ${nSteps}), plan days ${nDays}, media ${Object.keys(MEDIA).length} (warn ${nWarn}, hidden ${nHide}), anim ${Object.keys(ANIM).length} (steps ${nAnimSteps})`);
+console.log(`extras: chapters ${Object.keys(X).length} (cheatsheet ${nCheat}, links ${nLinks}, mnemonics ${nMn}, pretest ${nPre}), cases ${CASES.length} (steps ${nSteps}), plan days ${nDays}, media ${Object.keys(MEDIA).length} (warn ${nWarn}, hidden ${nHide}), anim ${Object.keys(ANIM).length} (steps ${nAnimSteps}), prep lists ${nPL}, numbers ${nPN}, night facts ${nNight}`);
 notes.forEach((n) => console.log(" note: " + n));
 problems.forEach((p) => console.log(" - " + p));
 const outIdx = process.argv.indexOf("--coverage");
