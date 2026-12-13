@@ -916,7 +916,7 @@
   // On http(s) each file is checked once (HEAD); a file that is not there removes its block, so no link leads to an error page.
   var PRINT_MISS = {}, PRINT_SEEN = {};
   var PRINTS = {
-    planner: { file: "planner.pdf", thumb: "planner-thumb.webp", label: "להדפסת תוכנית הלימוד (PDF)", name: "תוכנית לימוד 14 יום - מלאכות הבנייה.pdf", note: "2 עמודים בגודל A4. בכל יום יש ריבוע גדול לסימון." },
+    planner: { file: "planner.pdf", thumb: "planner-thumb.webp", label: "להדפסת תוכנית הלימוד (PDF)", name: "תוכנית לימוד 15 יום - מלאכות הבנייה.pdf", note: "2 עמודים בגודל A4. בכל יום יש ריבוע גדול לסימון." },
     guide: { file: "install-guide.pdf", thumb: "install-guide-thumb.webp", label: "להדפסת מדריך ההתקנה והגדלת האותיות (PDF)", name: "מדריך התקנה והגדלת האותיות - מלאכות הבנייה.pdf", note: "עמוד אחד בגודל A4: איך מתקינים את האפליקציה בטלפון, ואיך מגדילים את האותיות. אפשר להדפיס ולתת למי שצריך." }
   };
   function printBlock(p) {
@@ -1698,7 +1698,7 @@
   var obStep = 0;   // first-run welcome (copy deck §3.4): 0, 1 = explanation screens, 2 = plan or own pace, 3 = when to start
   var HELP = {
     home: "כאן רואים מה כדאי ללמוד היום. הקישו על משימה כדי להתחיל.",
-    plan: "תוכנית של 14 ימים. בכל יום מחכות משימות מוכנות.",
+    plan: "תוכנית של 15 ימים. בכל יום מחכות משימות מוכנות.",
     course: "כאן כל השיעורים, לפי פרקים. הקישו על שיעור כדי לקרוא אותו.",
     chapter: "כאן כל מה ששייך לפרק אחד: השיעורים, דף סיכום ומבחן.",
     lesson: "קראו את השיעור מלמעלה למטה. בסוף יש בדיקה קצרה.",
@@ -1900,7 +1900,7 @@
     if (!PLAN) { paint('<div class="empty">' + I.level + "<b>התוכנית לא נטענה</b><p>סגרו את הדף ופתחו אותו שוב.</p></div>"); return; }
     var on = planOn(), pn = planDayNow();
     var html = '<nav class="crumbs" aria-label="מיקום"><a href="#home">דף הבית</a><span aria-hidden="true">›</span><span>תוכנית הלימוד</span></nav>' +
-      '<div class="page-head"><span class="eyebrow">תוכנית לימוד</span><h1 class="display">' + esc(PLAN.title || "תוכנית 14 יום") + "</h1>" + hereLine("plan") + (PLAN.intro ? '<p class="lead">' + esc(PLAN.intro) + "</p>" : "") + "</div>";
+      '<div class="page-head"><span class="eyebrow">תוכנית לימוד</span><h1 class="display">' + esc(PLAN.title || "תוכנית 15 יום") + "</h1>" + hereLine("plan") + (PLAN.intro ? '<p class="lead">' + esc(PLAN.intro) + "</p>" : "") + "</div>";
     if (!on) html += '<div class="panel plan-start"><p>בכל יום בתוכנית מחכות משימות: שיעורים, כרטיסיות, שאלות, סיפורים מהאתר ומבחנים.</p><p>משימה שסיימתם מסומנת מעצמה. אפשר גם לסמן אותה בעצמכם.</p><div class="btn-row"><button type="button" class="btn btn-primary" data-act="ob-start" data-when="0">להתחיל את התוכנית היום</button><button type="button" class="btn" data-act="ob-start" data-when="1">להתחיל את התוכנית מחר</button></div></div>';
     else html += '<div class="panel plan-status"><b>' + (pn === 0 ? "התוכנית מתחילה ב-" + fmtDay(planDate(1)) : pn > PLAN_N ? "התוכנית הסתיימה. בהצלחה במבחן." : "התחלתם ב-" + fmtDay(S.plan.start) + " · יום " + pn + " מתוך " + PLAN_N) + "</b>" + planTicks(pn) + "</div>";
     html += printBlock(PRINTS.planner);

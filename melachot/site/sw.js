@@ -1,5 +1,5 @@
 // Offline support for the standalone web build (node build.mjs web). The cache name changes with every build.
-const CACHE = "melachot-1795950992746";
+const CACHE = "melachot-1797189301868";
 const CORE = ["./", "manifest.webmanifest", "favicon-48.png", "icon-192.png"];
 
 self.addEventListener("install", (e) => {
