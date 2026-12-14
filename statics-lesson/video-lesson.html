@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור וידאו: פותרים את עבודת הבית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ea;--ink:#1d2433;--mut:#5b6478;--card:#fff;--line:#e2dccb;--blue:#1f3a6e;--blue2:#2457c5;--ok:#1f8a4c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 "Assistant",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.nav a{font:600 16px "Rubik",sans-serif;color:var(--blue);text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 14px}
+h1{font:800 clamp(26px,4.5vw,40px)/1.2 "Rubik",sans-serif;margin:6px 0 6px}
+.lead{color:var(--mut);margin:0 0 16px;font-size:19px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.player{background:#000;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+video::cue{font-family:"Assistant",sans-serif;font-size:22px;background:rgba(0,0,0,.72);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.bar button{font:700 17px "Rubik",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--blue);border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px}
+.bar button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.bar .sp{flex:1}
+.now{font:700 21px "Rubik",sans-serif;margin:14px 0 2px}
+.hint{color:var(--mut);font-size:17px;margin:0}
+.list{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;max-height:640px;overflow:auto}
+.list h2{font:800 19px "Rubik",sans-serif;margin:6px 8px 8px}
+.ch{display:flex;gap:10px;align-items:center;width:100%;text-align:right;border:0;background:transparent;border-radius:12px;padding:10px;cursor:pointer;font:600 17px/1.3 "Assistant",sans-serif;color:var(--ink);min-height:48px}
+.ch:hover{background:#f1ede1}
+.ch.cur{background:#e5ecfa}
+.ch .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef1f7;color:var(--blue);font:800 16px "Rubik",sans-serif}
+.ch.cur .n{background:var(--blue);color:#fff}
+.ch.done .n{background:var(--ok);color:#fff}
+.ch .t{flex:1}
+.ch .d{flex:none;color:var(--mut);font-size:15px;direction:ltr}
+.tips{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 20px}
+.tips h2{font:800 21px "Rubik",sans-serif;margin:0 0 6px}
+.tips ul{margin:0;padding-inline-start:22px}
+.tips a{color:var(--blue2);font-weight:700}
+.credit{color:var(--mut);font-size:15px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="./"><span aria-hidden="true">→</span> חזרה לשיעור</a><a href="homework2.html">פתרון מפורט</a><a href="notebook2.html">📓 פתרון במחברת</a></div>
+  <h1>שיעור וידאו: איך פותרים את עבודת הבית 12.12</h1>
+  <p class="lead">מההתחלה, בלי ידע קודם: מה כל אות אומרת, למה עושים כל שלב, ואיך פותרים את 4 השאלות. 19 דקות, ב־11 פרקים קצרים.</p>
+  <div class="grid">
+    <div>
+      <div class="player"><video id="v" controls playsinline preload="metadata"></video></div>
+      <div class="bar">
+        <button id="prev">→ פרק קודם</button>
+        <button id="next">פרק הבא ←</button>
+        <span class="sp"></span>
+        <button id="cc" class="on" aria-pressed="true">כתוביות</button>
+        <button id="spd" title="מהירות">מהירות 1×</button>
+      </div>
+      <p class="now" id="now"></p>
+      <p class="hint">אפשר לעצור בכל רגע ולהסתכל על הלוח. בסוף פרק עוברים לבד לפרק הבא.</p>
+    </div>
+    <div class="list" id="list"><h2>פרקים</h2></div>
+  </div>
+  <div class="tips">
+    <h2>איך להשתמש בשיעור</h2>
+    <ul>
+      <li>צפו בפרקים 1–5 פעם אחת, לפי הסדר. הם הבסיס: מה רואים בציור, כוח משופע, עומס מפוזר ומומנט.</li>
+      <li>פרקים 6–9 פותרים את תרגיל 1 עד הסוף: תגובות, גזירה, מומנטים וכוחות ציריים.</li>
+      <li>פרק 10 הוא המתכון. אחריו, פתחו את <a href="notebook2.html">דף המחברת</a>, פתרו תרגיל לבד והשוו.</li>
+    </ul>
+  </div>
+  <p class="credit">איורים וקריינות: Higgsfield. שרטוטים וחישובים: לפי הפתרון במחברת.</p>
+</div>
+<script>
+const CH = [{"i": 0, "name": "פתיחה", "dur": 71.4}, {"i": 1, "name": "מה רואים בציור", "dur": 99.9}, {"i": 2, "name": "הרעיון הגדול: הקורה לא זזה", "dur": 103.7}, {"i": 3, "name": "כוח משופע: מפרקים לשני חלקים", "dur": 93.7}, {"i": 4, "name": "עומס מפוזר: טון למטר", "dur": 90.7}, {"i": 5, "name": "מה זה מומנט", "dur": 86.0}, {"i": 6, "name": "שאלה א: חישוב התגובות", "dur": 167.6}, {"i": 7, "name": "שאלה ב: מהלך גזירה S", "dur": 125.8}, {"i": 8, "name": "שאלה ג: מהלך מומנטים M", "dur": 157.1}, {"i": 9, "name": "שאלה ד: כוחות ציריים N", "dur": 66.2}, {"i": 10, "name": "המתכון לכל תרגיל", "dur": 90.2}];
+const v = document.getElementById('v'), list = document.getElementById('list'), now = document.getElementById('now');
+const ccBtn = document.getElementById('cc'), spdBtn = document.getElementById('spd');
+const SPEEDS = [1, 1.15, 0.85];
+let cur = 0, cc = true, sp = 0, done = {};
+try { done = JSON.parse(localStorage.getItem('vl-done') || '{}'); } catch (e) {}
+try { cur = Math.min(CH.length - 1, +(localStorage.getItem('vl-cur') || 0)); } catch (e) {}
+const pad = n => String(n).padStart(2, '0');
+const mmss = s => Math.floor(s / 60) + ':' + pad(Math.round(s % 60));
+function label(c) { return c.i === 0 ? c.name : 'פרק ' + c.i + ': ' + c.name; }
+CH.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'ch'; b.dataset.i = c.i;
+  b.innerHTML = '<span class="n">' + c.i + '</span><span class="t"></span><span class="d">' + mmss(c.dur) + '</span>';
+  b.querySelector('.t').textContent = c.name;
+  b.onclick = () => load(c.i, true);
+  list.appendChild(b);
+});
+function mark() {
+  list.querySelectorAll('.ch').forEach(b => {
+    const i = +b.dataset.i;
+    b.classList.toggle('cur', i === cur); b.classList.toggle('done', !!done[i] && i !== cur);
+    b.setAttribute('aria-current', i === cur ? 'true' : 'false');
+  });
+}
+function setCC() {
+  for (const t of v.textTracks) t.mode = cc ? 'showing' : 'hidden';
+  ccBtn.classList.toggle('on', cc); ccBtn.setAttribute('aria-pressed', cc);
+}
+function load(i, play) {
+  cur = i; const c = CH[i], f = 'video/ch' + pad(i);
+  v.innerHTML = '<source src="' + f + '.mp4" type="video/mp4"><track kind="captions" srclang="he" label="עברית" src="' + f + '.vtt" default>';
+  v.poster = f + '.jpg'; v.load(); v.playbackRate = SPEEDS[sp];
+  v.textTracks[0] && (v.textTracks[0].mode = cc ? 'showing' : 'hidden');
+  now.textContent = label(c);
+  try { localStorage.setItem('vl-cur', i); } catch (e) {}
+  mark();
+  if (play) v.play().catch(() => {});
+}
+v.addEventListener('loadedmetadata', setCC);
+v.addEventListener('ended', () => {
+  done[cur] = 1; try { localStorage.setItem('vl-done', JSON.stringify(done)); } catch (e) {}
+  if (cur < CH.length - 1) load(cur + 1, true); else mark();
+});
+document.getElementById('prev').onclick = () => cur > 0 && load(cur - 1, true);
+document.getElementById('next').onclick = () => cur < CH.length - 1 && load(cur + 1, true);
+ccBtn.onclick = () => { cc = !cc; setCC(); };
+spdBtn.onclick = () => { sp = (sp + 1) % SPEEDS.length; v.playbackRate = SPEEDS[sp]; spdBtn.textContent = 'מהירות ' + SPEEDS[sp] + '×'; };
+load(cur, false);
+</script>
+</body>
+</html>
