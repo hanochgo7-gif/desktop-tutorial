@@ -213,6 +213,11 @@
 "g": "index",
 "he": "Drone footage of a net house built by MIFTAH",
 "label": "תווית (באנגלית)"
+},
+"fc89fb": {
+"g": "index",
+"he": "Net houses built by MIFTAH, from the air and on the ground",
+"label": "תווית (באנגלית)"
 }
 },
 "10033": {
@@ -7678,6 +7683,11 @@
 "2119b3": {
 "g": "index",
 "he": "צילום רחפן של בית רשת שהקימה מיפתח",
+"label": "תווית"
+},
+"2918b1": {
+"g": "index",
+"he": "בתי רשת שהקימה מיפתח, מהאוויר ומהקרקע",
 "label": "תווית"
 }
 },

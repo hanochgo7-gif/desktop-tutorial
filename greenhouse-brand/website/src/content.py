@@ -317,7 +317,7 @@ PAGES = {
         "lead": ("Galvanized-steel net houses against hail, wind and sun, made in our own plant, built by our crews in Israel and by local crews we train and manage abroad, for more than 20 years. For investors abroad, complete turnkey farms with agricultural partners.",
                  "בתי רשת מפלדה מגולוונת נגד ברד, רוח ושמש, מיוצרים במפעל שלנו ומוקמים בידי הצוותים שלנו בישראל ובידי צוותים מקומיים שאנחנו מדריכים ומנהלים בחו״ל, כבר יותר מ-20 שנה. ולמשקיעים בחו״ל: חוות מפתח שלמות, יחד עם שותפים חקלאיים."),
         "cta2": ("For investors: turnkey farms", "למשקיעים: חוות מפתח"),
-        "vidcap": ("Drone footage of a net house built by MIFTAH", "צילום רחפן של בית רשת שהקימה מיפתח"),
+        "vidcap": ("Net houses built by MIFTAH, from the air and on the ground", "בתי רשת שהקימה מיפתח, מהאוויר ומהקרקע"),
         "routes_h": ("Ways to work with us", "דרכי התקשרות"),
         "r1_who": ("For growers and agricultural companies", "למגדלים ולחברות חקלאיות"),
         "r1_h": ("Net houses and agricultural projects", "בתי רשת ופרויקטים חקלאיים"),
