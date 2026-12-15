@@ -311,6 +311,8 @@ def head(slug, L, crumbs=None, noindex=False, r=None):
     if slug == "index":
         pre += (f'<link rel="preload" as="image" type="image/avif" href="{r}assets/img/hero-portrait-720.avif" imagesrcset="{r}assets/img/hero-portrait-720.avif 720w" imagesizes="100vw" media="(max-width: 720px) and (orientation: portrait)">'
                 f'<link rel="preload" as="image" type="image/avif" href="{r}assets/img/hero-1600.avif" imagesrcset="{r}assets/img/hero-960.avif 960w, {r}assets/img/hero-1600.avif 1600w" imagesizes="100vw" media="not all and (max-width: 720px) and (orientation: portrait)">')
+    if slug == "index":  # the entry screen decides before the first paint whether it shows (Hanoch, 15 Dec 2026)
+        pre += f'<script src="{r}assets/gate.js?v={VER["gate"]}"></script>'
     title, desc = tm(P["title"], L), tm(P["desc"], L)
     return f"""<!DOCTYPE html>
 <html lang="{L}" dir="{"ltr" if L == "en" else "rtl"}">
@@ -362,8 +364,14 @@ def header(slug, L):
     mbar = "" if slug in ("contact", "how-we-build", "profile", "404") else (
         f'<nav class="mbar" id="mbar" aria-label="{"Quick contact" if L == "en" else "יצירת קשר מהירה"}" hidden><a class="btn btn-line" href="tel:{C.SITE["phone_tel"]}" data-where="mbar">{esc(t(C.SITE["call_short"], L))}</a>'
         f'<a class="btn btn-primary" href="contact.html{ctx}" data-track="cta_click" data-label="mbar">{esc(t(C.SITE["cta"], L))}</a></nav>')
+    gate = "" if slug != "index" else (
+        f'<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" style="--gate-bg:url({rel(L)}assets/img/hero-960.webp)"><div class="gate-in">'
+        f'<span class="plate gate-plate">{lockup(L)}</span><h2 class="sr" id="gate-t">{esc(tm(C.SITE["slogan"], L))}</h2>'
+        f'<button class="btn btn-primary gate-go" id="gate-go" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6.5h3l4-3.5v12l-4-3.5H2z" fill="currentColor"/><path d="M12 6a4 4 0 0 1 0 6M14 3.8a7 7 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+        f'<span>{"Enter the site" if L == "en" else "כניסה לאתר"}</span></button>'
+        f'<button class="gate-quiet" id="gate-quiet" type="button">{"Enter without sound" if L == "en" else "כניסה בלי צליל"}</button></div></div>\n')
     return f"""<body{' class="top-dark"' if slug not in ("profile", "404") else ""}>
-<a class="skip" href="#main">{esc(t(C.SITE["skip"], L))}</a>
+{gate}<a class="skip" href="#main">{esc(t(C.SITE["skip"], L))}</a>
 <header class="site-head">
   <div class="wrap head-in">
     <a class="brand" href="./" aria-label="{esc(tm(C.SITE["name"], L))}, {esc(tm(C.SITE["home"], L))}">{lockup(L)}</a>
@@ -1401,6 +1409,7 @@ def main():
     A.mkdir(parents=True, exist_ok=True)
     shutil.copy(SRC / "assets/site.css", A / "site.css")
     shutil.copy(SRC / "assets/site.js", A / "site.js")
+    shutil.copy(SRC / "assets/gate.js", A / "gate.js")
     shutil.copy(SRC / "assets/build-sim.js", A / "build-sim.js")
     shutil.copytree(SRC / "assets/audio", A / "audio", dirs_exist_ok=True)  # the background music (Hanoch, 7 Dec 2026)
     (A / "img").mkdir(exist_ok=True)
@@ -1419,7 +1428,7 @@ def main():
     fc.write_text(re.sub(r"url\(\.\./fonts/([\w-]+\.woff2)\)", lambda m: f"url(../fonts/{m.group(1)}?v={FONTV[m.group(1)]})", fc.read_text()))
     # the @font-face rules go at the top of site.css, so pages load one stylesheet (fonts.css stays for the globe page)
     (A / "site.css").write_text(fc.read_text().replace("url(../fonts/", "url(fonts/") + "\n" + (A / "site.css").read_text())
-    VER.update(css=ver(A / "site.css"), js=ver(A / "site.js"), fonts=ver(fc), sim=ver(A / "build-sim.js"), three=ver(A / "vendor/three.min.js"), audio=ver(A / "audio/background.mp3"))
+    VER.update(css=ver(A / "site.css"), js=ver(A / "site.js"), fonts=ver(fc), sim=ver(A / "build-sim.js"), three=ver(A / "vendor/three.min.js"), audio=ver(A / "audio/background.mp3"), gate=ver(A / "gate.js"))
     from PIL import Image  # /favicon.ico for clients that ask for it by default
     Image.open(A / "favicon-32.png").convert("RGBA").save(PUB / "favicon.ico", sizes=[(16, 16), (32, 32)])
     globe_page()
