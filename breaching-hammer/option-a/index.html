@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אופציה א: פטיש פריצה דו-חלקי בהברגה</title>
+<meta name="claude:search" content="A Hebrew engineering concept page for a two-piece take-down breaching hammer: a forged head on a half-metre shaft that screws onto a second shaft ending in a crowbar claw. It explains the central threaded pin, the ribbed steel locking sleeve with an opposite-hand second thread and a spring lock pin, with a cut-away drawing, assembly steps, preliminary strength figures, weights and a test plan, on a dark graphite page with orange accents and realistic product renders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141619;--panel:#1c1f23;--line:#2d3137;--ink:#eceae5;--dim:#a2a6ad;--or:#f26a1b;--red:#d7261e;--steel:#8d949c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--or)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{font-weight:800;margin-inline-end:auto}
+nav a{color:var(--dim);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--dim);max-width:62ch}
+.hero{padding:40px 0 0}
+.hero .tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--dim);margin-bottom:14px}
+.shot{border-radius:10px;overflow:hidden;background:#101214}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi b{display:block;font:700 32px/1 'Barlow Condensed',sans-serif;color:#fff}
+.kpi span{font-size:14px;color:var(--dim)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.s6{grid-column:span 6}.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card .k{color:var(--or);font-weight:700;font-size:15px}
+.need{border-inline-start:4px solid var(--or);background:var(--panel);padding:16px 20px;border-radius:0 10px 10px 0;font-size:17px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--dim);margin-top:8px}
+.draw{background:#0f1113;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.draw svg{display:block;width:100%;min-width:640px;height:auto;direction:ltr}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;counter-increment:s}
+.step h3::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#141619;font:700 18px 'Barlow Condensed';margin-inline-end:10px}
+.step p{color:var(--dim);font-size:15px;margin:0}
+.state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.state div{border-radius:10px;padding:14px 16px;font-size:15px}
+.bad{background:#2a1513;border:1px solid #5a221d}.good{background:#14231a;border:1px solid #23503a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;width:30%}
+.bars{display:grid;gap:12px;margin-top:14px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 80px;gap:12px;align-items:center;font-size:15px}
+.track{position:relative;height:24px;background:#24282d;border-radius:4px}
+.fill{height:100%;border-radius:4px}
+.yield{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff}
+.num{font:700 20px 'Barlow Condensed';text-align:end}
+.legend{font-size:14px;color:var(--dim);margin-top:10px}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tests .card p{font-size:15px;color:var(--dim);margin:0}
+.note{font-size:14px;color:var(--dim);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;margin-top:24px}
+.acc{color:var(--or)}
+footer{padding:30px 0 50px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.s6,.s7,.s5,.s4,.s8{grid-column:span 12}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.steps,.tests{grid-template-columns:1fr}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.state{grid-template-columns:1fr}.bar{grid-template-columns:96px minmax(0,1fr) 62px}th{width:38%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>אופציה א · פטיש דו-חלקי</b><a href="#problem">הבעיה</a><a href="#parts">שני החלקים</a><a href="#joint">מנגנון החיבור</a><a href="#assembly">הרכבה</a><a href="#calc">חוזק</a><a href="#spec">מפרט</a><a href="#tests">בדיקות</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tag">קונספט הנדסי · אופציה א</span>
+  <h1>פטיש פריצה שמתפרק לשניים<br>ומתחבר בהברגה כפולה</h1>
+  <p class="lead">ראש פטיש על מוט של חצי מטר, ומוט שני עם לום בקצה. מחברים את החלקים בפין הברגה מרכזי, ושרוול פלדה מוברג נועל את החיבור מבחוץ. הנשיאה על הווסט היא בשני חלקים, ובשטח מרכיבים כלי אחד באורך מלא.</p>
+  <figure class="shot"><img src="img/assembled.jpg" alt="הפטיש מורכב: ראש פריצה שחור מימין, מוט פלדה, שרוול נעילה מצולע עם טבעת כתומה באמצע, ומוט שני עם אחיזת גומי ולום מפוצל משמאל" width="1800" height="1005"></figure>
+  <div class="kpis">
+    <div class="kpi"><b>2</b><span>חלקים, כל אחד כ-50 ס״מ</span></div>
+    <div class="kpi"><b>~95 ס״מ</b><span>אורך מורכב</span></div>
+    <div class="kpi"><b>~6 ק״ג</b><span>משקל כולל, מתוכו ראש 3 ק״ג</span></div>
+    <div class="kpi"><b>~10 ש׳</b><span>הרכבה: 3 סיבובים + 3 סיבובים</span></div>
+    <div class="kpi"><b>2 ב-1</b><span>פטיש מצד אחד, לום מהצד השני</span></div>
+  </div>
+</div></header>
+
+<section id="problem"><div class="wrap grid">
+  <div class="s7">
+    <h2>הלוחם צריך את הפטיש, אבל לא סוחב אותו</h2>
+    <p>במלחמת חרבות ברזל לוחמים פרצו דלתות, קירות ומכשולים בפטיש של כ-5 ק״ג. הפטיש חייב להיות ארוך, בשביל מרחק עבודה ומנוף בהנפה, וכבד, בשביל מכה ששוברת.</p>
+    <p>אבל כלי ארוך וכבד בלי מקום נשיאה ייעודי בווסט מסורבל בהתניידות, מגביל את חופש התנועה ותופס מקום בציוד. לכן לוחמים משאירים אותו לפעמים מאחור, גם כשהוא חיוני למשימה.</p>
+  </div>
+  <div class="s5">
+    <p class="need"><b>הצורך המבצעי:</b> פטיש פריצה ששומר על המשקל, האורך ועוצמת המכה, ופותר את הנשיאה, האחסון וההתניידות של הלוחם.</p>
+    <p class="need" style="margin-top:12px"><b>הפתרון:</b> פטיש שמתפרק לשני חלקים, מתחבר במנגנון הברגה חזק ובטוח, ונישא בווסט בכיס ייעודי.</p>
+  </div>
+</div></section>
+
+<section id="parts"><div class="wrap">
+  <h2>שני חלקים, כל אחד עם תפקיד</h2>
+  <div class="grid" style="margin-top:18px">
+    <figure class="s7 shot"><img src="img/parts.jpg" alt="שני החלקים זה לצד זה: למעלה ראש הפטיש על המוט עם פין הברגה בולט בקצה, למטה המוט עם הלום ושרוול הנעילה המצולע" width="1800" height="1005" loading="lazy"></figure>
+    <div class="s5" style="display:grid;gap:14px">
+      <div class="card"><span class="k">חלק א׳ · ראש הפטיש</span>
+        <h3>ראש פריצה על מוט של כ-45 ס״מ</h3>
+        <p>ראש פלדה מחושלת של כ-3 ק״ג. בצד אחד פן מכה שטוח ומלבני לדלתות ולמנעולים, ובצד השני להב משופע עם צלעות, לפתיחת מרווחים ולשבירת קירות. בקצה המוט יושב פין ההברגה המרכזי.</p></div>
+      <div class="card"><span class="k">חלק ב׳ · מוט הארכה עם לום</span>
+        <h3>מוט של כ-45 ס״מ עם לום מפוצל</h3>
+        <p>בקצה אחד לום מפוצל בסגנון Halligan, למנוף ולעקירה. לפניו אזור אחיזה מגומי. בקצה השני השקע המוברג ושרוול הנעילה.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="joint"><div class="wrap">
+  <h2>החיבור: פין מרכזי, ומעליו שרוול עם הברגה הפוכה</h2>
+  <p class="lead">הרעיון לקוח מחצובת מצלמה: פין הברגה במרכז מחבר את שני החלקים. אבל פין לבד לא יעמוד במכות פטיש, ולכן מעליו מוברג שרוול פלדה שעוטף את המפרק ונושא את רוב הכוח.</p>
+  <div class="draw" style="margin-top:18px">
+    <svg viewBox="0 0 1000 400" role="img" aria-label="חתך של המפרק: פין ההברגה של חלק א נכנס לשקע בחלק ב, שרוול הנעילה מוברג מעליהם, ופין נעילה עובר דרך השרוול">
+      <defs>
+        <pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#ffffff22" stroke-width="2"/></pattern>
+      </defs>
+      <line x1="10" y1="200" x2="990" y2="200" stroke="#ffffff30" stroke-dasharray="12 6 2 6"/>
+      <!-- tube B -->
+      <rect x="10" y="140" width="345" height="12" fill="#3b4047"/><rect x="10" y="248" width="345" height="12" fill="#3b4047"/>
+      <!-- tube A -->
+      <rect x="690" y="140" width="300" height="12" fill="#3b4047"/><rect x="690" y="248" width="300" height="12" fill="#3b4047"/>
+      <!-- fitting B with threaded socket -->
+      <path d="M340 128 H500 V176 H405 V224 H500 V272 H340 Z" fill="#5d656e"/><path d="M340 128 H500 V176 H405 V224 H500 V272 H340 Z" fill="url(#h)"/>
+      <!-- fitting A with pin + LH external thread -->
+      <path d="M500 128 H700 V272 H500 Z" fill="#5d656e"/><path d="M500 128 H700 V272 H500 Z" fill="url(#h)"/>
+      <!-- LH thread on A fitting (outside) -->
+      <path d="M522 128 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6" fill="none" stroke="#f26a1b" stroke-width="2"/>
+      <path d="M522 272 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6" fill="none" stroke="#f26a1b" stroke-width="2"/>
+      <!-- pin -->
+      <rect x="410" y="180" width="92" height="40" fill="#c9ced4"/>
+      <path d="M412 180 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 M412 220 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5" fill="none" stroke="#e8eaee" stroke-width="2"/>
+      <!-- red indicator band -->
+      <rect x="618" y="124" width="18" height="152" fill="#d7261e" fill-opacity=".3"/>
+      <!-- sleeve (section, top and bottom) -->
+      <path d="M330 92 H648 V122 H345 V132 H330 Z" fill="#7b828a" stroke="#f26a1b" stroke-width="2"/>
+      <path d="M330 308 H648 V278 H345 V268 H330 Z" fill="#7b828a" stroke="#f26a1b" stroke-width="2"/>
+      <path d="M350 92 v30 M380 92 v30 M410 92 v30 M440 92 v30 M470 92 v30 M500 92 v30 M530 92 v30 M560 92 v30 M590 92 v30 M620 92 v30" stroke="#ffffff1c"/>
+      <rect x="618" y="122" width="18" height="156" fill="none" stroke="#d7261e" stroke-width="2" stroke-dasharray="5 4"/>
+      <!-- lock plunger -->
+      <rect x="372" y="52" width="16" height="84" fill="#c9ced4" stroke="#0f1113"/>
+      <circle cx="380" cy="40" r="16" fill="none" stroke="#f26a1b" stroke-width="5"/>
+      <!-- face line -->
+      <line x1="500" y1="118" x2="500" y2="282" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>
+      <!-- labels -->
+      <g font-family="Heebo,sans-serif" font-size="17" fill="#eceae5">
+        <text x="20" y="128">חלק ב׳ (צינור + לום)</text>
+        <text x="980" y="128" text-anchor="end">חלק א׳ (צינור + ראש)</text>
+        <line x1="455" y1="200" x2="455" y2="340" stroke="#c9ced4"/><text x="455" y="362" text-anchor="middle">הברגה 1: פין מרכזי, ימנית</text>
+        <line x1="560" y1="120" x2="640" y2="36" stroke="#f26a1b"/><text x="648" y="34">הברגה 2: שרוול, שמאלית</text>
+        <line x1="627" y1="276" x2="700" y2="338" stroke="#d7261e"/><text x="708" y="344" fill="#ff7a6e">פס אדום: מוסתר כשהשרוול נעול</text>
+        <line x1="398" y1="40" x2="250" y2="40" stroke="#f26a1b"/><text x="242" y="46" text-anchor="end">פין נעילה קפיצי</text>
+        <line x1="340" y1="300" x2="230" y2="340" stroke="#7b828a"/><text x="222" y="362" text-anchor="end">שרוול פלדה מצולע</text>
+        <text x="500" y="392" text-anchor="middle" font-size="14" fill="#a2a6ad">משטח המגע בין החלקים</text>
+      </g>
+    </svg>
+  </div>
+  <div class="grid" style="margin-top:22px">
+    <div class="s7" style="display:grid;gap:14px">
+      <div class="card"><h3>הברגה 1: פין הברגה מרכזי</h3><p>פין מפלדה מחוסמת יוצא מקצה חלק א׳ ונכנס לשקע מוברג בחלק ב׳. ההברגה דו-התחלתית (Tr20, צעד 4, התקדמות 8 מ״מ לסיבוב), ולכן שלושה סיבובים מספיקים במקום עשרים בהברגה רגילה. התפקיד שלו הוא למשוך את שני החלקים זה לזה ולמרכז אותם.</p></div>
+      <div class="card"><h3>הברגה 2: שרוול הנעילה</h3><p>שרוול פלדה מצולע, כמו הטבעת הצהובה בתמונה ששלחת, יושב על חלק ב׳ ומוברג על חלק א׳. ההברגה שלו <b class="acc">שמאלית</b>, הפוכה לפין. סיבוב שמנסה לשחרר את הפין מהדק את השרוול, וההפך, כך שהחיבור לא נפתח מרעידות. השרוול עוטף כ-7 ס״מ משני צדי המפרק ונושא את כוחות הכיפוף, כך שהפין לא נשבר.</p></div>
+      <div class="card"><h3>פין סגירה</h3><p>פין קפיצי עם טבעת כתומה עובר דרך השרוול ונכנס לאחד מ-8 חורים בחלק ב׳. כשהוא בפנים, השרוול לא מסתובב, ושני החלקים לא יכולים להסתובב זה ביחס לזה בשום כיוון. הפין קבוע לשרוול, כך שאין חלק שאפשר לאבד בשטח.</p></div>
+    </div>
+    <figure class="s5 shot"><img src="img/joint.jpg" alt="תקריב: פין ההברגה בקצה חלק א׳ מול שרוול הנעילה המצולע של חלק ב׳ עם פין נעילה וטבעת כתומה" width="1800" height="1344" loading="lazy"><figcaption style="padding:0 12px 12px">פין ההברגה מול השרוול, רגע לפני החיבור.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="assembly"><div class="wrap">
+  <h2>הרכבה בשלושה צעדים, בכפפות</h2>
+  <div class="steps">
+    <div class="step"><h3>מבריגים את החלקים</h3><p>מסיטים את השרוול לאחור על חלק ב׳, מכניסים את הפין לשקע ומסובבים את חלק ב׳ עם כיוון השעון, כשלושה סיבובים, עד שמשטחי המגע נצמדים.</p></div>
+    <div class="step"><h3>מבריגים את השרוול</h3><p>מסובבים את השרוול נגד כיוון השעון, כשלושה סיבובים, עד שהפס האדום נעלם. השרוול מהדק את המפרק ועוטף אותו.</p></div>
+    <div class="step"><h3>נועלים ובודקים</h3><p>פין הסגירה נכנס עם קליק, והטבעת הכתומה צמודה לשרוול. משיכה וסיבוב קצרים כבדיקה, והכלי מוכן.</p></div>
+  </div>
+  <div class="state">
+    <div class="bad"><b>לא נעול:</b> הפס האדום גלוי, או שהטבעת הכתומה בולטת. אסור להכות.</div>
+    <div class="good"><b>נעול:</b> הפס האדום מוסתר והטבעת צמודה. הכלי מוכן למכה ולמנוף.</div>
+  </div>
+  <p style="margin-top:14px;color:var(--dim)">פירוק: מושכים את הטבעת, משחררים את השרוול עם כיוון השעון, ואז משחררים את חלק ב׳ נגד כיוון השעון.</p>
+</div></section>
+
+<section id="calc"><div class="wrap grid">
+  <div class="s5">
+    <h2>למה השרוול חובה</h2>
+    <p>חישוב מקדים לכיפוף במפרק, לפי מומנט תכנון של 300 N·m. זה בערך לוחם שנשען בכ-60 ק״ג על הידית בזמן מנוף עם הלום, או מכה שנוחתת לא במרכז.</p>
+    <p>פין בקוטר 20 מ״מ שעובד לבד מגיע כמעט לגבול הכניעה של הפלדה כבר במומנט התכנון, ומכות חוזרות ישברו אותו. כשהשרוול עוטף את המפרק, הכיפוף עובר דרכו, והמאמץ יורד פי 9.</p>
+  </div>
+  <div class="s7 card">
+    <h3>מאמץ כיפוף ב-300 N·m (MPa)</h3>
+    <div class="bars">
+      <div class="bar"><span>פין 20 מ״מ לבד</span><div class="track"><div class="fill" style="width:82%;background:var(--red)"></div><i class="yield" style="right:90%"></i></div><span class="num">≈820</span></div>
+      <div class="bar"><span>צינור 30×3</span><div class="track"><div class="fill" style="width:19%;background:var(--steel)"></div><i class="yield" style="right:69%"></i></div><span class="num">≈190</span></div>
+      <div class="bar"><span>שרוול 42/36</span><div class="track"><div class="fill" style="width:9%;background:var(--or)"></div><i class="yield" style="right:90%"></i></div><span class="num">≈90</span></div>
+    </div>
+    <p class="legend">הקו הלבן מסמן את גבול הכניעה של החומר: כ-900 MPa לפלדת 42CrMo4 מחוסמת (הפין והשרוול) וכ-690 MPa לצינור 4130 מחוסם. מקדם הביטחון של הצינור כ-3.6, ושל השרוול כ-10. אלה חישובי כיפוף פשוטים בלבד, ולא מחליפים חישוב של מהנדס ובדיקות.</p>
+  </div>
+</div></section>
+
+<section id="carry"><div class="wrap grid">
+  <div class="s5">
+    <h2>נשיאה בווסט</h2>
+    <p>כל חלק ארוך כ-50 ס״מ ונכנס לנרתיק MOLLE צר משלו, משני צדי הווסט או זה לצד זה. הראש למעלה, כך ששולפים אותו ביד אחת.</p>
+    <p>לנרתיק של חלק ב׳ כדאי להוסיף כיסוי ללום, כדי שקצות הטופר לא יקרעו ציוד.</p>
+  </div>
+  <figure class="s7 shot" id="carryfig"><img src="img/carry.jpg" alt="ווסט טקטי עם שני חלקי הפטיש בנרתיקים: ראש הפטיש בנרתיק אחד ומוט הלום בנרתיק שני" width="1800" height="1344" loading="lazy"></figure>
+</div></section>
+
+<section id="spec"><div class="wrap grid">
+  <div class="s6">
+    <h2>מפרט ראשוני</h2>
+    <table>
+      <tr><th>ראש</th><td>פלדה מחושלת 4140, כ-3 ק״ג. פן מכה שטוח ולהב משופע עם צלעות</td></tr>
+      <tr><th>מוטות</th><td>צינור פלדה 4130 מחוסם, קוטר 30 מ״מ, דופן 3 מ״מ</td></tr>
+      <tr><th>הברגה 1</th><td>פין Tr20 דו-התחלתי, ימני, 42CrMo4 מחוסם, אורך הברגה 24 מ״מ</td></tr>
+      <tr><th>הברגה 2</th><td>שרוול Tr36 שמאלי, פלדה 42CrMo4, קוטר חיצוני 42 עד 44 מ״מ עם צלעות אחיזה</td></tr>
+      <tr><th>נעילה</th><td>פין קפיצי עם טבעת, 8 מצבים, ופס אדום לחיווי</td></tr>
+      <tr><th>חלק ב׳</th><td>לום מפוצל מחושל, אחיזת גומי</td></tr>
+      <tr><th>אורכים</th><td>חלק א׳ כ-50 ס״מ · חלק ב׳ כ-45 ס״מ · מורכב כ-95 ס״מ</td></tr>
+      <tr><th>גימור</th><td>פוספט שחור ושמן נגד קורוזיה, הברגות מצופות</td></tr>
+    </table>
+  </div>
+  <div class="s6">
+    <h2>משקל משוער</h2>
+    <table>
+      <tr><th>ראש</th><td>3.0 ק״ג</td></tr>
+      <tr><th>צינור חלק א׳</th><td>0.9 ק״ג</td></tr>
+      <tr><th>צינור חלק ב׳</th><td>0.85 ק״ג</td></tr>
+      <tr><th>לום</th><td>0.4 ק״ג</td></tr>
+      <tr><th>מנגנון החיבור</th><td>0.7 ק״ג (פין, שקעים, שרוול, פין נעילה)</td></tr>
+      <tr><th>אחיזה</th><td>0.15 ק״ג</td></tr>
+      <tr><th><b>סה״כ</b></th><td><b>כ-6 ק״ג</b></td></tr>
+    </table>
+    <p class="legend">כדי להגיע ל-5 ק״ג אפשר להקטין את הראש ל-2.5 ק״ג (על חשבון עוצמת המכה), או לבנות את חלק ב׳ מאלומיניום 7075 (חיסכון של כ-0.5 ק״ג). זו ההחלטה הראשונה שצריך לקבל.</p>
+  </div>
+</div></section>
+
+<section id="tests"><div class="wrap">
+  <h2>מה צריך לבדוק לפני שמייצרים</h2>
+  <p class="lead">כמו שכתבת: את אורך הפין, ההברגה ועמידות החיבור צריך לאשר מהנדס מכונות ובדיקות בטיחות. אלה הבדיקות שהייתי מציע:</p>
+  <div class="tests" style="margin-top:18px">
+    <div class="card"><h3>כיפוף סטטי</h3><p>תמיכה בשני הקצוות ועומס במפרק, עד פי 2 ממומנט התכנון, בלי שינוי צורה קבוע.</p></div>
+    <div class="card"><h3>500 מכות</h3><p>מכות בבטון ובפלדה, גם לא במרכז. אחרי כל 100 מכות: האם השרוול זז, האם יש חופש, האם הפין נמתח.</p></div>
+    <div class="card"><h3>מנוף עם הלום</h3><p>עקירת דלת והישענות של לוחם במשקל מלא. בדיקה שהמפרק לא נפתח ולא מתעקם.</p></div>
+    <div class="card"><h3>חול ובוץ</h3><p>הרכבה ופירוק אחרי טבילה בחול ובבוץ, בכפפות. ייתכן שיידרש חריץ ניקוי בהברגה.</p></div>
+    <div class="card"><h3>נפילה וקור</h3><p>נפילה מ-2 מטר על המפרק, ובדיקת הרכבה בקור ובחום.</p></div>
+    <div class="card"><h3>שחיקת הברגה</h3><p>1,000 מחזורי הרכבה ופירוק, ובדיקה שההברגה לא נשחקת ולא נתפסת.</p></div>
+  </div>
+  <div class="note">התמונות הריאליסטיות נוצרו ב-AI לפי התיאור והתמונות ששלחת, ופרטים קטנים בהן יכולים להשתנות בין תמונה לתמונה. השרטוטים, המידות, המשקלים והחישובים הם הערכה ראשונית לקונספט, ולא תכנון מאושר.</div>
+</div></section>
+
+<footer><div class="wrap">אופציה א · פטיש פריצה דו-חלקי בהברגה כפולה · קונספט הנדסי</div></footer>
+</body>
+</html>
