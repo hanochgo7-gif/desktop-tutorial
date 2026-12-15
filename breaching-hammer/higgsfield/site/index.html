@@ -73,7 +73,7 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:1fr}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}}
 @media(max-width:900px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){th{width:40%}}
+@media(max-width:600px){th{width:40%}td.n{white-space:normal}}
 @media(prefers-reduced-motion:reduce){video{animation:none}}
 </style>
 </head>
@@ -99,7 +99,7 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
   <span class="tag">החלק החשוב</span>
   <h2>מערכת הנעילה: מה ננעל, מתי, איפה ואיך פותחים</h2>
   <p>הסרטון הבא הוא הדמיה הנדסית בחתך, בהילוך איטי. הוא מציג את כל רכיבי הנעילה בפעולה: פריסה, הכנסת התקעים, "קליק" התפסים, סגירת ידית ה-Cam ודריכת הכבל, ולבסוף פתיחה וקיפול. בפינה מוצג בכל רגע מצב כל מפרק ומתיחת הכבל.</p>
-  <figure style="margin-top:18px" class="vid"><video src="mechanism.mp4" poster="mech-poster.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
+  <figure style="margin-top:18px" class="vid"><video src="mechanism.mp4" poster="mech-poster.jpg" controls playsinline preload="none"></video><div class="miss">הסרטון בהכנה</div>
     <figcaption><b>הדמיה הנדסית, 2:12 דקות, עם קריינות בעברית:</b> אנימציית חתך שחושבה מגאומטריית התכן (לא וידאו AI), והקריינות מסונכרנת לכל שלב. הכבל מסומן בצהוב, קפיץ הדריכה בכחול ודיסקיות הבלוויל בירוק.</figcaption></figure>
 
   <div class="answer">
@@ -183,7 +183,7 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
   <div class="grid">
     <figure class="s12"><img src="deploy-sequence.jpg" alt="שלושה שלבים: מקופל לצרור, באמצע הפתיחה עם הכבל בין החלקים, ופתוח ונעול" loading="lazy" width="2000" height="857">
       <figcaption><b>שלושה מצבים:</b> מקופל · באמצע הפתיחה, הכבל מחזיק את החלקים יחד · נעול וישר.</figcaption></figure>
-    <figure class="s7 vid"><video src="deploy.mp4" poster="folded.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
+    <figure class="s7 vid"><video src="deploy.mp4" poster="folded.jpg" controls playsinline preload="none"></video><div class="miss">הסרטון בהכנה</div>
       <figcaption><b>פריסה (המחשה ריאליסטית, AI):</b> החלקים מסתדרים בקו אחד והכבל מושך כל תקע לשקע. בסרטון ה-AI התנועה נראית טלסקופית יותר מבתכן האמיתי; התנועה המדויקת מוצגת בהדמיה ההנדסית למעלה.</figcaption></figure>
     <div class="s5 lead">
       <h3>פריסה בשלוש פעולות</h3>
@@ -205,9 +205,9 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
   <h2>המנגנונים: המחשה ריאליסטית</h2>
   <p>סרטונים פוטו-ריאליסטיים קצרים (AI) שמראים את המראה והתחושה של הרכיבים. התנועה המכנית המדויקת מוצגת בהדמיה ההנדסית שבסעיף מערכת הנעילה.</p>
   <div class="grid">
-    <figure class="s6 vid"><video src="joint.mp4" poster="joint.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
+    <figure class="s6 vid"><video src="joint.mp4" poster="joint.jpg" controls playsinline preload="none"></video><div class="miss">הסרטון בהכנה</div>
       <figcaption><b>נעילת מפרק:</b> הכבל מושך את התקע, שלוש האונות מתיישרות, התקע מתיישב והתפס ננעל.</figcaption></figure>
-    <figure class="s6 vid"><video src="lever.mp4" poster="cam-lever.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
+    <figure class="s6 vid"><video src="lever.mp4" poster="cam-lever.jpg" controls playsinline preload="none"></video><div class="miss">הסרטון בהכנה</div>
       <figcaption><b>ידית ה-Cam:</b> הידית נסגרת מעבר לנקודה המתה ודורכת את הכבל.</figcaption></figure>
   </div>
 </div></section>
@@ -215,7 +215,7 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
 <section class="band"><div class="wrap">
   <h2>בשטח: פריצה בבטון</h2>
   <div class="grid">
-    <figure class="s8 vid"><video src="breach.mp4" poster="breach.jpg" controls playsinline preload="metadata"></video><div class="miss">הסרטון בהכנה</div>
+    <figure class="s8 vid"><video src="breach.mp4" poster="breach.jpg" controls playsinline preload="none"></video><div class="miss">הסרטון בהכנה</div>
       <figcaption><b>מהתיק לקיר:</b> שליפת הצרור, פריסה ונעילה, ומכות עליונות בבטון. בסרטון ה-AI המטרה היא גושי מחסום בטון, שנסדקים אך לא נפרצים.</figcaption></figure>
     <div class="s4 lead">
       <h3>למה זה עובד</h3>
@@ -300,8 +300,8 @@ footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
     <tr><th>מקטעים</th><td>2 צינורות קרבון, שרוולי מפרק מאלומיניום 7075, תקעי טיטניום בעלי 3 אונות</td></tr>
     <tr><th>נעילת מפרק</th><td>הכנסה צירית (ללא סיבוב), תפס קפיצי אוטומטי, לחצן שחרור, פס חיווי אדום</td></tr>
     <tr><th>דריכה</th><td>כבל פלדה 4 מ״מ, קפיץ דריכה כ-80 N, ידית Cam מעבר לנקודה המתה, דיסקיות בלוויל: 4 kN</td></tr>
-    <tr><th>אורך</th><td class="n">88 ס״מ פרוס (מפן המכה עד קצה הידית) · 40 ס״מ מקופל</td></tr>
-    <tr><th>אורך ידית</th><td class="n">כ-81 ס״מ מתחתית הראש: צוואר כ-22 ס״מ · מקטע קרבון 30 ס״מ · מקטע אחיזה עם פומל כ-30 ס״מ</td></tr>
+    <tr><th>אורך</th><td>88 ס״מ פרוס (מפן המכה עד קצה הידית) · 40 ס״מ מקופל</td></tr>
+    <tr><th>אורך ידית</th><td>כ-81 ס״מ מתחתית הראש: צוואר כ-22 ס״מ · מקטע קרבון 30 ס״מ · מקטע אחיזה עם פומל כ-30 ס״מ</td></tr>
     <tr><th>זמנים</th><td class="n">פריסה כ-2 שניות · קיפול כ-6 שניות</td></tr>
     <tr><th>משקל</th><td class="n">‎≈5.9 ק״ג</td></tr>
     <tr><th>נשיאה</th><td>נרתיק MOLLE, רתמת QD בקת</td></tr>
