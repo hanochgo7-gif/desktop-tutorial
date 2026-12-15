@@ -365,7 +365,7 @@ def header(slug, L):
         f'<nav class="mbar" id="mbar" aria-label="{"Quick contact" if L == "en" else "יצירת קשר מהירה"}" hidden><a class="btn btn-line" href="tel:{C.SITE["phone_tel"]}" data-where="mbar">{esc(t(C.SITE["call_short"], L))}</a>'
         f'<a class="btn btn-primary" href="contact.html{ctx}" data-track="cta_click" data-label="mbar">{esc(t(C.SITE["cta"], L))}</a></nav>')
     gate = "" if slug != "index" else (
-        f'<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" style="--gate-bg:url({rel(L)}assets/img/hero-960.webp)"><div class="gate-in">'
+        f'<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" style="--gate-bg:url(img/hero-960.webp)"><div class="gate-in">'
         f'<span class="plate gate-plate">{lockup(L)}</span><h2 class="sr" id="gate-t">{esc(tm(C.SITE["slogan"], L))}</h2>'
         f'<button class="btn btn-primary gate-go" id="gate-go" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6.5h3l4-3.5v12l-4-3.5H2z" fill="currentColor"/><path d="M12 6a4 4 0 0 1 0 6M14 3.8a7 7 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
         f'<span>{"Enter the site" if L == "en" else "כניסה לאתר"}</span></button>'
@@ -377,7 +377,7 @@ def header(slug, L):
     <a class="brand" href="./" aria-label="{esc(tm(C.SITE["name"], L))}, {esc(tm(C.SITE["home"], L))}">{lockup(L)}</a>
     <p class="tagline">{esc(t(C.SITE["slogan"], L))}</p>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="{esc(tm(C.SITE["menu"], L))}" data-open="{esc(tm(C.SITE["menu"], L))}" data-close="{esc(tm(C.SITE["close"], L))}"><span class="bars" aria-hidden="true"></span><span class="mb-t">{esc(t(C.SITE["menu"], L))}</span></button>
-    <nav class="nav" id="nav" aria-label="{"Main" if L == "en" else "ראשי"}" style="--mm-bg:url({rel(L)}assets/img/hero-960.webp)">
+    <nav class="nav" id="nav" aria-label="{"Main" if L == "en" else "ראשי"}" style="--mm-bg:url(img/hero-960.webp)">
       <div class="mm-top"><span class="mm-logo">{lockup(L)}</span><a class="mm-lang" href="{other}" hreflang="{alt}" lang="{alt}">{"EN" if L == "he" else "עב"}</a>
         <button type="button" class="mm-x" id="mm-x"><span>{esc(t(C.SITE["close"], L))}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
       <div class="mm-card"><div class="mm-clock"><span class="mm-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
