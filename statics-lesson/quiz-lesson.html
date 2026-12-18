@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פותרים יחד את הבוחן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@600;700&family=Playpen+Sans+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ea;--ink:#1d2433;--mut:#5b6478;--card:#fff;--line:#e2dccb;--blue:#1f3a6e;--blue2:#2457c5;--ok:#1f8a4c;--okbg:#e7f5ec;--bad:#b3261e;--badbg:#fdecea;--warn:#8a5a00;--warnbg:#fff4d6;
+--f:#c0392b;--q:#2457c5;--r:#1f8a4c;--c:#d35400;--res:#7d3c98;--amber:#e0a400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.65 "Assistant",sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:16px 16px 60px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.nav a,.nav button{font:600 16px "Rubik",sans-serif;color:var(--blue);text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 14px;cursor:pointer}
+h1{font:800 clamp(25px,4.2vw,38px)/1.2 "Rubik",sans-serif;margin:6px 0 4px}
+.lead{color:var(--mut);margin:0 0 12px}
+.eq{direction:ltr;unicode-bidi:isolate;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.9em;color:var(--blue)}
+.prog{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 14px}
+.prog .part{font:800 15px "Rubik",sans-serif;color:var(--mut);margin-inline:8px 2px}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);font:700 14px "Rubik",sans-serif;color:var(--mut);cursor:pointer;padding:0}
+.dot.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.cur{border-color:var(--blue);background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.tag{display:inline-block;font:800 14px "Rubik",sans-serif;background:#e5ecfa;color:var(--blue);border-radius:999px;padding:2px 12px;margin-bottom:4px}
+h2{font:800 clamp(22px,3.4vw,28px)/1.25 "Rubik",sans-serif;margin:2px 0 10px}
+.fig{margin:6px -6px 10px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.why{background:#f4f1e8;border-radius:14px;padding:10px 14px;margin:10px 0}
+.why b{color:var(--blue)}
+.qs{display:flex;flex-direction:column;gap:12px;margin:14px 0 6px}
+.q{border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.q.ok{border-color:var(--ok);background:var(--okbg)}
+.q .lbl{font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.q input{font:700 20px "JetBrains Mono",monospace;direction:ltr;text-align:left;width:130px;padding:6px 10px;border:2px solid #cfc7b1;border-radius:10px;background:#fff}
+.q input:focus{outline:3px solid #b9cdf5;border-color:var(--blue2)}
+.unit{color:var(--mut);font-weight:700}
+.btn{font:700 17px "Rubik",sans-serif;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:12px;padding:7px 16px;cursor:pointer;min-height:44px}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.small{font-size:15px;padding:4px 12px;min-height:38px}
+.opt{font:700 18px "Assistant",sans-serif;border:2px solid #cfc7b1;background:#fff;color:var(--ink);border-radius:12px;padding:6px 14px;cursor:pointer;min-height:44px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:6px;font-weight:700;min-height:0}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.warn{color:var(--warn)}
+.hint{display:none;background:var(--warnbg);border-radius:12px;padding:8px 12px;margin-top:8px}
+.hint.show{display:block}
+.after{display:none;margin-top:12px;border-inline-start:6px solid var(--ok);background:var(--okbg);border-radius:12px;padding:10px 14px}
+.after.show{display:block}
+.side-q{margin-top:12px;border:2px dashed var(--blue2);background:#eef3fd;border-radius:14px;padding:12px 16px}
+.side-q h3{font:800 19px "Rubik",sans-serif;margin:0 0 4px;color:var(--blue2)}
+.nextbar{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+table.mt{border-collapse:collapse;width:100%;margin:8px 0;font-size:17px}
+table.mt th,table.mt td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+table.mt th{background:#f4f1e8;font:700 16px "Rubik",sans-serif}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.nb{position:sticky;top:12px;background:#fffdf6;border:2px solid var(--line);border-radius:18px;padding:12px 16px 16px;
+ background-image:repeating-linear-gradient(transparent 0 33px,#dbe5f3 33px 34px);font:400 17px/34px "Playpen Sans Hebrew","Assistant",sans-serif}
+.nb h3{font:800 18px/34px "Rubik",sans-serif;margin:0;color:var(--blue)}
+.nb .sub{color:var(--mut);font:600 14px/34px "Assistant",sans-serif;margin:0}
+.nb ol{margin:0;padding:0;list-style:none}
+.nb li{line-height:34px}
+.nb .eq{font-size:15px;color:#22356b}
+.nb .hd{font-weight:600;color:var(--bad)}
+.nb .empty{color:var(--mut)}
+@media (max-width:960px){.nb{position:static}}
+@media print{.nav,.prog,.nextbar,.btn,.opt{display:none!important}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="./"><span aria-hidden="true">→</span> חזרה לשיעור</a><a href="video-lesson.html">🎬 שיעור וידאו</a><a href="notebook2.html">📓 דף מחברת</a><button id="reset" type="button">להתחיל מחדש</button></div>
+  <h1>פותרים יחד: הבוחן בחישוב סטטי</h1>
+  <p class="lead">שלב אחרי שלב. בכל שלב מסבירים מה עושים ולמה, ואז אתה מחשב. אם נתקעת, יש רמז, ואפשר גם לראות את התשובה.</p>
+  <div class="prog" id="prog"></div>
+  <div class="grid">
+    <main class="card" id="step" aria-live="polite"></main>
+    <aside class="nb" id="nb" aria-label="מה כותבים בבוחן"></aside>
+  </div>
+</div>
+<script>
+/* ---------- geometry & numbers (quiz 14.12) ---------- */
+const P = {C:0, D:1, A:2, E:7, B:10, F:12.4};
+const W = 800, PL = 92, PR = 48, SX = (W - PL - PR) / 12.4;
+const X = x => PL + x * SX;
+const YB = 130;
+const e = t => `<span class="eq">${t}</span>`;
+const SVGNS = 'direction="ltr"';
+
+/* vertical forces for S and M (up +) */
+const PTS = [[0,-3],[1,-2],[2,35.81],[7,-10],[10,28.79]];
+const UDL = [[2,7,-8],[10,12.4,-4]];
+function Sx(x){let s=0;for(const[xi,f]of PTS)if(xi<=x)s+=f;for(const[a,b,q]of UDL){const h=Math.min(b,x);if(h>a)s+=q*(h-a);}return s;}
+function Mx(x){let m=0;for(const[xi,f]of PTS)if(xi<x)m+=f*(x-xi);for(const[a,b,q]of UDL){const h=Math.min(b,x);if(h>a)m+=q*(h-a)*(x-(a+h)/2);}return m;}
+const XO = 2 + 30.81/8;   // S = 0 point (O)
+
+/* ---------- drawing the beam ---------- */
+function arrowDefs(){
+  const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
+  return `<defs>${mk('mf','#c0392b')}${mk('mq','#2457c5')}${mk('mr','#1f8a4c')}${mk('mc','#d35400')}${mk('ms','#7d3c98')}${mk('ma','#b07d00')}</defs>`;
+}
+const line=(x1,y1,x2,y2,c,w,m,dash)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}"${m?` marker-end="url(#${m})"`:''}${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const txt=(x,y,s,c,sz,anc='middle',wt=700,fam='JetBrains Mono, monospace')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-size="${sz}" font-weight="${wt}" text-anchor="${anc}" font-family="${fam}">${s}</text>`;
+const htxt=(x,y,s,c,sz,anc='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-size="${sz}" font-weight="700" text-anchor="${anc}" direction="rtl" font-family="Assistant, sans-serif">${s}</text>`;
+
+function beamSVG(o){
+  o = Object.assign({show:[], hl:[], react:null, pivot:null, arms:[]}, o);
+  const has=k=>o.show.includes(k);
+  const op=k=>(o.hl.length && !o.hl.includes(k)) ? ' opacity="0.2"' : '';
+  const G=(k,s)=>has(k)?`<g${op(k)}>${s}</g>`:'';
+  let s='';
+  // distributed loads
+  const udl=(a,b,q,lab)=>{let r=`<rect x="${X(a)}" y="${YB-32}" width="${X(b)-X(a)}" height="32" fill="#2457c5" fill-opacity="0.08" stroke="#2457c5" stroke-width="1.5"/>`;
+    const n=Math.max(3,Math.round((X(b)-X(a))/30));for(let i=0;i<=n;i++){const xi=X(a)+(X(b)-X(a))*i/n;r+=line(xi,YB-32,xi,YB-4,'#2457c5',1.6,'mq');}
+    return r+txt((X(a)+X(b))/2,YB-40,lab,'#2457c5',18);};
+  s+=G('q1',udl(2,7,8,'8 t/m'));
+  s+=G('q2',udl(10,12.4,4,'4 t/m'));
+  // beam
+  s+=line(X(0),YB,X(12.4),YB,'#1d2433',5);
+  // supports
+  const xa=X(2),xb=X(10);
+  s+=`<polygon points="${xa},${YB+3} ${xa-12},${YB+22} ${xa+12},${YB+22}" fill="#fff" stroke="#5b3a8c" stroke-width="2"/>`;
+  for(let i=0;i<5;i++)s+=line(xa-14+i*7,YB+24,xa-20+i*7,YB+31,'#5b3a8c',1.5);
+  s+=line(xa-16,YB+23,xa+16,YB+23,'#5b3a8c',2);
+  s+=`<polygon points="${xb},${YB+3} ${xb-12},${YB+19} ${xb+12},${YB+19}" fill="#fff" stroke="#5b3a8c" stroke-width="2"/><circle cx="${xb-6}" cy="${YB+23}" r="3.5" fill="#fff" stroke="#5b3a8c" stroke-width="1.6"/><circle cx="${xb+6}" cy="${YB+23}" r="3.5" fill="#fff" stroke="#5b3a8c" stroke-width="1.6"/>`;
+  s+=line(xb-16,YB+28,xb+16,YB+28,'#5b3a8c',2);
+  // point labels
+  for(const[n,x]of Object.entries(P)){const dx=(n==='A'||n==='B')?20:0;s+=`<circle cx="${X(x)}" cy="${YB}" r="3.5" fill="#1d2433"/>`+txt(X(x)+dx,YB+(dx?18:24),n,'#1d2433',18,'middle',800,'Rubik, sans-serif');}
+  // point loads
+  const down=(x,lab,c,m,top=62)=>line(X(x),top,X(x),YB-5,c,3,m)+txt(X(x),top-8,lab,c,18);
+  s+=G('p3',down(0,'3t','#c0392b','mf'));
+  s+=G('p2',down(1,'2t','#c0392b','mf'));
+  s+=G('h12',line(X(0),YB,X(0)-62,YB,'#c0392b',3,'mf')+txt(X(0)-40,YB-10,'12t','#c0392b',18));
+  // inclined 20t at E
+  const L=92,a=Math.PI/6,tx=X(7)+L*Math.cos(a),ty=YB-L*Math.sin(a);
+  s+=G('f20',line(tx,ty,X(7)+4*Math.cos(a),YB-4*Math.sin(a),'#c0392b',3,'mf',has('py')?'7 5':null)+txt(tx+6,ty-8,'20t','#c0392b',18,'start')
+     +`<path d="M${X(7)+34},${YB} A34,34 0 0 0 ${(X(7)+34*Math.cos(a)).toFixed(1)},${(YB-34*Math.sin(a)).toFixed(1)}" fill="none" stroke="#5b6478" stroke-width="1.5"/>`+txt(X(7)+52,YB-8,'30°','#5b6478',15));
+  s+=G('py',line(X(7),58,X(7),YB-5,'#d35400',3,'mc')+txt(X(7)-6,52,'Py=10t','#d35400',17,'end'));
+  s+=G('px',line(X(7)+66,YB,X(7)+4,YB,'#d35400',3,'mc')+txt(X(7)+8,YB+40,'Px=17.32t','#d35400',16,'start'));
+  // resultants
+  s+=G('r1',line(X(4.5),54,X(4.5),YB-5,'#7d3c98',3.5,'ms')+txt(X(4.5),46,'R1=40t','#7d3c98',18));
+  s+=G('r2',line(X(11.2),54,X(11.2),YB-5,'#7d3c98',3.5,'ms')+txt(X(11.2),46,'R2=9.6t','#7d3c98',18));
+  // reactions
+  const val=o.react==='val';
+  s+=G('va',line(X(2),222,X(2),YB+36,'#1f8a4c',3,'mr')+txt(X(2),240,val?'VA=35.81t':'VA=?','#1f8a4c',17));
+  s+=G('vb',line(X(10),222,X(10),YB+36,'#1f8a4c',3,'mr')+txt(X(10),240,val?'VB=28.79t':'VB=?','#1f8a4c',17));
+  s+=G('ha',line(X(2),YB+50,X(2)+70,YB+50,'#1f8a4c',3,'mr')+txt(X(2)+78,YB+56,val?'HA=29.32t':'HA=?','#1f8a4c',16,'start'));
+  // dimensions
+  const yd=268;
+  s+=line(X(0),yd,X(12.4),yd,'#8a8f9c',1.3);
+  for(const x of[0,1,2,7,10,12.4])s+=line(X(x),yd-7,X(x),yd+7,'#8a8f9c',1.3);
+  for(const[a,b,l]of[[0,1,'1m'],[1,2,'1m'],[2,7,'5m'],[7,10,'3m'],[10,12.4,'2.4m']])s+=txt((X(a)+X(b))/2,yd+22,l,'#5b6478',16);
+  // pivot & arms
+  let H=300;
+  if(o.pivot){const xp=X(P[o.pivot]);s+=`<circle cx="${xp}" cy="${YB}" r="13" fill="none" stroke="#e0a400" stroke-width="3.5"/>`;
+    o.arms.forEach((ar,i)=>{const y=318+i*30,x2=X(ar.x);s+=line(xp,y,x2,y,'#b07d00',2,null,'6 4')+line(xp,y-6,xp,y+6,'#b07d00',2)+line(x2,y-6,x2,y+6,'#b07d00',2)
+      +line(x2,y-6,x2,YB+4,'#e0a400',1,null,'2 4')+txt((xp+x2)/2,y-5,ar.lab,'#8a5a00',15);});
+    if(o.arms.length)H=318+o.arms.length*30;}
+  return `<svg ${SVGNS} viewBox="0 0 ${W} ${H}" role="img" aria-label="שרטוט הקורה">${arrowDefs()}${s}</svg>`;
+}
+
+/* ---------- N / S / M diagrams with step-by-step reveal ---------- */
+const EV = {
+  N:[{x0:0,x1:2,v:12,lab:'+12',w:'מתיחה'},{x0:2,x1:7,v:-17.32,lab:'−17.32',w:'לחיצה'},{x0:7,x1:12.4,v:0,lab:'0'}],
+  S:[{x0:0,x1:1,lab:[[0,-3,'−3']]},{x0:1,x1:2,lab:[[1,-5,'−5']]},{x0:2,x1:2,lab:[[2,30.81,'+30.81']]},{x0:2,x1:7,lab:[[7,-9.19,'−9.19']]},
+     {x0:7,x1:10,lab:[[7,-19.19,'−19.19']]},{x0:10,x1:10,lab:[[10,9.6,'+9.6']]},{x0:10,x1:12.4,lab:[[12.4,0,'0']]}],
+  M:[{x0:0,x1:1,lab:[[1,'−3']]},{x0:1,x1:2,lab:[[2,'−8']]},{x0:2,x1:XO,lab:[[XO,'+51.33']]},{x0:XO,x1:7,lab:[[7,'+46.05']]},{x0:7,x1:10,lab:[[10,'−11.52']]},{x0:10,x1:12.4,lab:[[12.4,'0']]}]
+};
+function diagSVG(kind, upto, opts={}){
+  const H=210, y0=105, K={N:3.4,S:2.6,M:1.5}[kind], col={N:'#7d3c98',S:'#2457c5',M:'#b0570e'}[kind], fill={N:'#7d3c98',S:'#2457c5',M:'#d35400'}[kind];
+  const sgn = kind==='M' ? 1 : -1;               // M: minus drawn up, plus down (as in class)
+  const Y = v => y0 + sgn * v * K;
+  let s=`${arrowDefs()}`;
+  for(const x of Object.values(P))s+=line(X(x),12,X(x),H-10,'#cfd6e3',1,null,'3 4');
+  s+=line(X(0),y0,X(12.4),y0,'#1d2433',2);
+  const top = kind==='M' ? '−' : '+', bot = kind==='M' ? '+' : '−';
+  s+=txt(28,30,kind,col,24,'middle',800,'Rubik, sans-serif')+txt(60,y0-16,top,'#5b6478',20)+txt(60,y0+28,bot,'#5b6478',20);
+  let pts=[];
+  if(kind==='N'){
+    EV.N.slice(0,upto).forEach(ev=>{const p=`${X(ev.x0)},${y0} ${X(ev.x0)},${Y(ev.v)} ${X(ev.x1)},${Y(ev.v)} ${X(ev.x1)},${y0}`;
+      s+=`<polygon points="${p}" fill="${fill}" fill-opacity="0.14" stroke="${col}" stroke-width="2.5"/>`;
+      const cx=(X(ev.x0)+X(ev.x1))/2;
+      s+= ev.v===0 ? txt(cx,y0-10,'N = 0',col,17) : txt(cx-6,Y(ev.v)+(ev.v>0?-8:22),ev.lab,col,17,'end')+htxt(cx+6,Y(ev.v)+(ev.v>0?-8:22),ev.w,col,17,'end');});
+  } else {
+    const evs=EV[kind].slice(0,upto); if(!evs.length) return `<svg ${SVGNS} viewBox="0 0 ${W} ${H}">${s}</svg>`;
+    const f = kind==='S' ? Sx : Mx;
+    pts.push([0,0]);
+    for(const ev of evs){
+      if(kind==='S'){ // jump at x0 then line to x1
+        pts.push([ev.x0, Sx(ev.x0)]);
+        if(ev.x1>ev.x0) pts.push([ev.x1-1e-6, Sx(ev.x1-1e-6)]);
+      } else { for(let i=1;i<=24;i++){const x=ev.x0+(ev.x1-ev.x0)*i/24; pts.push([x,f(x)]);} }
+    }
+    const last=pts[pts.length-1][0];
+    const poly=pts.map(([x,v])=>`${X(x).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    s+=`<polygon points="${X(0)},${y0} ${poly} ${X(last).toFixed(1)},${y0}" fill="${fill}" fill-opacity="0.13"/>`;
+    s+=`<polyline points="${poly}" fill="none" stroke="${col}" stroke-width="2.8"/>`;
+    for(const ev of evs)for(const lb of ev.lab){
+      const x=lb[0], v= kind==='S'? lb[1] : Mx(x), t= kind==='S'? lb[2] : lb[1];
+      const yy=Y(v), up = yy<y0 || (yy===y0 && kind==='S');
+      s+=`<circle cx="${X(x)}" cy="${yy}" r="3.5" fill="${col}"/>`+txt(Math.min(X(x)+(x===12.4||x===XO?-6:6),W-6),up?yy-8:yy+20,t,col,16,(x===12.4||x===XO)?'end':'start');
+    }
+    if(opts.O){const xo=X(XO);s+=`<circle cx="${xo}" cy="${y0}" r="6" fill="#fff" stroke="#e0a400" stroke-width="3"/>`+txt(xo,y0+(kind==='S'?24:-12),'O','#8a5a00',18,'middle',800,'Rubik, sans-serif');
+      if(kind==='S')s+=line(X(2),y0+36,xo,y0+36,'#b07d00',2,null,'5 4')+line(X(2),y0+30,X(2),y0+42,'#b07d00',2)+line(xo,y0+30,xo,y0+42,'#b07d00',2)+txt((X(2)+xo)/2,y0+56,'x = 3.85m','#8a5a00',15);}
+    if(opts.shade){const[a,b,c]=opts.shade;let pp=[];for(let i=0;i<=30;i++){const x=a+(b-a)*i/30;pp.push(`${X(x).toFixed(1)},${(y0- Sx(Math.min(x,b-1e-6))*K).toFixed(1)}`);}
+      s+=`<polygon points="${X(a)},${y0} ${pp.join(' ')} ${X(b)},${y0}" fill="${c}" fill-opacity="0.55"/>`;}
+  }
+  return `<svg ${SVGNS} viewBox="0 0 ${W} ${H}" role="img" aria-label="מהלך ${kind}">${s}</svg>`;
+}
+
+/* ---------- the steps ---------- */
+const ALL = ['p3','p2','h12','q1','q2','f20'];
+const CALC = ['p3','p2','h12','py','px','r1','r2'];
+const STEPS = [
+{part:'0', title:'מה נתון בבוחן', fig:{beam:{show:ALL}},
+ body:`<p>זאת הקורה מהבוחן. לפני שמחשבים, <b>קוראים את הציור</b>:</p>
+ <ul><li>האותיות <span class="eq">C, D, A, E, B, F</span> הן רק שמות של נקודות על הקורה.</li>
+ <li><span class="eq">t</span> = טון. חץ אדום = כוח שדוחף בכיוון של החץ.</li>
+ <li><span class="eq">8 t/m</span> = עומס מפוזר: 8 טון על <b>כל מטר</b>.</li>
+ <li>המספרים למטה (<span class="eq">1m, 1m, 5m, 3m, 2.4m</span>) הם המרחקים בין הנקודות.</li></ul>
+ <p>נתחיל ממשהו קל: מרחקים. מחברים את המספרים שבשורה למטה.</p>`,
+ qs:[{t:'num',lbl:'המרחק מ־C עד A',ans:2,u:'m'},{t:'num',lbl:'המרחק מ־A עד B',ans:8,u:'m'}],
+ hint:`מ־C עד A: <span class="eq">1 + 1</span>. מ־A עד B: <span class="eq">5 + 3</span>.`,
+ after:`נכון. את המרחק בין הסמכים, <span class="eq">8m</span>, נצטרך הרבה במשוואות המומנטים.`,
+ nb:['נתון: <span class="eq">C—1—D—1—A—5—E—3—B—2.4—F</span>']},
+
+{part:'0', title:'הסמכים: מה אנחנו מחפשים', fig:{beam:{show:[...ALL,'va','ha','vb'],hl:['va','ha','vb']}},
+ body:`<p>הקורה עומדת על שני סמכים, והם <b>דוחפים בחזרה</b> כדי שהקורה לא תזוז. את הכוחות האלה (התגובות) צריך למצוא בשאלה א.</p>
+ <ul><li><b>A = סמך קבוע</b> (משולש עם קווים מתחת). הוא מחזיק גם למעלה וגם הצידה: <span class="eq">VA</span> (אנכי) ו־<span class="eq">HA</span> (אופקי).</li>
+ <li><b>B = סמך נייד</b> (משולש על גלגלים). הוא יכול רק לדחוף למעלה: <span class="eq">VB</span>.</li></ul>
+ <p><span class="eq">V</span> = כוח אנכי (למעלה/למטה). <span class="eq">H</span> = כוח אופקי (הצידה). האות הקטנה אומרת באיזה סמך.</p>`,
+ qs:[{t:'ch',lbl:'כמה כוחות לא ידועים יש לנו?',opts:['2','3','4'],ans:1},
+     {t:'ch',lbl:'באיזה סמך יש כוח אופקי H?',opts:['A (סמך קבוע)','B (סמך נייד)'],ans:0}],
+ hint:`בסמך הקבוע יש 2 תגובות (V ו־H), ובסמך הנייד יש 1 (רק V).`,
+ after:`בדיוק: <span class="eq">VA, HA, VB</span>. יש לנו 3 משוואות (<span class="eq">ΣFx = 0</span>, <span class="eq">ΣMA = 0</span>, <span class="eq">ΣMB = 0</span>), אז אפשר למצוא את שלושתם.`,
+ nb:['נעלמים: <span class="eq">VA, HA</span> (A קבוע), <span class="eq">VB</span> (B נייד)']},
+
+{part:'א', title:'מפרקים את הכוח המשופע 20t', fig:{beam:{show:[...ALL],hl:['f20']}}, figAfter:{beam:{show:[...ALL,'py','px'],hl:['f20','py','px']}},
+ body:`<p>הכוח <span class="eq">20t</span> ב־E בא <b>באלכסון</b>, בזווית <span class="eq">30°</span> מהקורה. כוח באלכסון עושה שני דברים בבת אחת: דוחף <b>למטה</b> וגם דוחף <b>הצידה</b>.</p>
+ <p>לכן מחליפים אותו בשני כוחות פשוטים:</p>
+ <ul><li><span class="eq">Py = 20·sin30°</span> (החלק שדוחף למטה)</li><li><span class="eq">Px = 20·cos30°</span> (החלק שדוחף הצידה)</li></ul>
+ <p>חשוב: המחשבון במצב <span class="eq">DEG</span>. הזווית נמדדת מהקורה (מהקו האופקי), ולכן <span class="eq">sin</span> נותן את החלק האנכי.</p>`,
+ qs:[{t:'num',lbl:'Py = 20·sin30° =',ans:10,u:'t ↓'},{t:'num',lbl:'Px = 20·cos30° =',ans:17.32,u:'t'},
+     {t:'ch',lbl:'לאיזה צד דוחף Px?',opts:['← שמאלה','→ ימינה'],ans:0}],
+ hint:`<span class="eq">sin30° = 0.5</span>, <span class="eq">cos30° = 0.866</span>. החץ מגיע מלמעלה־ימין ונכנס ל־E, אז הוא דוחף למטה ושמאלה.`,
+ after:`<span class="eq">Py = 10t ↓</span>, <span class="eq">Px = 17.32t ←</span>. מעכשיו שוכחים את ה־20t ועובדים רק עם שני החלקים.`,
+ nb:['<span class="hd">א. תגובות</span>','<span class="eq">Px = 20·cos30° = 17.32t ←</span>','<span class="eq">Py = 20·sin30° = 10t ↓</span>']},
+
+{part:'א', title:'עומס מפוזר: מחליפים בכוח אחד', fig:{beam:{show:[...ALL,'py','px'],hl:['q1','q2']}}, figAfter:{beam:{show:CALC,hl:['r1','r2']}},
+ body:`<p><span class="eq">8 t/m</span> על 5 מטרים (מ־A עד E) פירושו 8 טון בכל אחד מ־5 המטרים. כדי לחשב תגובות מחליפים אותו <b>בחץ אחד</b>, שקוראים לו כוח שקול <span class="eq">R</span>:</p>
+ <p style="text-align:center"><span class="eq">R = q · L</span></p>
+ <p><span class="eq">q</span> = העומס בכל מטר, <span class="eq">L</span> = האורך. את החץ שמים <b>באמצע</b> העומס, כי העומס שווה לכל האורך.</p>`,
+ qs:[{t:'num',lbl:'R1 = 8 · 5 =',ans:40,u:'t'},{t:'num',lbl:'המרחק של R1 מ־A (אמצע של 5m)',ans:2.5,u:'m'},
+     {t:'num',lbl:'R2 = 4 · 2.4 =',ans:9.6,u:'t'},{t:'num',lbl:'המרחק של R2 מ־B (אמצע של 2.4m)',ans:1.2,u:'m'}],
+ hint:`האמצע הוא חצי מהאורך: <span class="eq">5 ÷ 2</span> ו־<span class="eq">2.4 ÷ 2</span>.`,
+ after:`<span class="eq">R1 = 40t</span> במרחק <span class="eq">2.5m</span> מ־A, ו־<span class="eq">R2 = 9.6t</span> במרחק <span class="eq">1.2m</span> מ־B. שים לב: את החצים האלה משתמשים <b>רק לתגובות</b>. בגזירה ובמומנטים חוזרים לעומס המפוזר.`,
+ nb:['<span class="eq">R1 = 8·5 = 40t ↓</span> (2.5m מ־A)','<span class="eq">R2 = 4·2.4 = 9.6t ↓</span> (1.2m מ־B)']},
+
+{part:'א', title:'ΣFx = 0: מוצאים את HA', fig:{beam:{show:[...CALC,'ha'],hl:['h12','px','ha']}},
+ body:`<p>החוק הראשון: <b>כל מה שדוחף ימינה שווה לכל מה שדוחף שמאלה</b>. בכתב: <span class="eq">ΣFx = 0</span>.</p>
+ <p><span class="eq">Σ</span> (סיגמא) = סכום של הכל. <span class="eq">F</span> = כוח. <span class="eq">x</span> = הכיוון האופקי. ימינה = פלוס, שמאלה = מינוס.</p>
+ <p>הכוחות האופקיים: <span class="eq">12t ←</span> ב־C, <span class="eq">Px = 17.32t ←</span> ב־E, ו־<span class="eq">HA</span> שלא ידוע.</p>
+ <p style="text-align:center"><span class="eq">−12 − 17.32 + HA = 0</span></p>`,
+ qs:[{t:'num',lbl:'HA =',ans:29.32,u:'t'},{t:'ch',lbl:'לאיזה כיוון HA?',opts:['→ ימינה','← שמאלה'],ans:0}],
+ hint:`שני הכוחות דוחפים שמאלה, ביחד <span class="eq">12 + 17.32</span>. הסמך חייב לדחוף ימינה באותה כמות.`,
+ after:`<span class="eq">HA = 29.32t →</span>. יצא פלוס, ולכן הכיוון שניחשנו (ימינה) נכון.`,
+ nb:['<span class="eq">ΣFx = 0: −12 − 17.32 + HA = 0</span>','<span class="eq">HA = 29.32t →</span>']},
+
+{part:'א', title:'ΣMA = 0: בונים את משוואת המומנטים', fig:{beam:{show:[...CALC,'va','vb'],pivot:'A',arms:[{x:1,lab:'1m'},{x:0,lab:'2m'},{x:4.5,lab:'2.5m'},{x:7,lab:'5m'},{x:10,lab:'8m'},{x:11.2,lab:'9.2m'}]}},
+ body:`<p>החוק השני: <b>הקורה לא מסתובבת</b>. <span class="eq">M</span> = מומנט = כוח שמסובב. <b>מומנט = כוח × זרוע</b>, והזרוע היא המרחק מהנקודה.</p>
+ <p>בוחרים נקודה, <b>A</b>, ובודקים כל כוח: לאיזה צד הוא מסובב סביב A? כמו בכיתה: <b>עם השעון ↻ = פלוס</b>, <b>נגד השעון ↺ = מינוס</b>.</p>
+ <ul><li>כוח למטה <b>מימין</b> לנקודה ← מסובב עם השעון ← <span class="pos">+</span></li>
+ <li>כוח למטה <b>משמאל</b> לנקודה ← מסובב נגד השעון ← <span class="neg">−</span></li>
+ <li>כוח <b>למעלה</b> ← הפוך.</li></ul>
+ <p>למה דווקא A? כי <span class="eq">VA</span> ו־<span class="eq">HA</span> עוברים דרך A, הזרוע שלהם 0, והם נעלמים מהמשוואה. נשאר נעלם אחד: <span class="eq">VB</span>.</p>`,
+ qs:[{t:'ch',lbl:'הכוח 3t נמצא משמאל ל־A ודוחף למטה. איך הוא מסובב סביב A?',opts:['↻ עם השעון (+)','↺ נגד השעון (−)'],ans:1},
+     {t:'ch',lbl:'כמה מומנט עושה הכוח 12t (אופקי, ב־C) סביב A?',opts:['12 · 2 = 24','0'],ans:1},
+     {t:'num',lbl:'הזרוע של Py מ־A',ans:5,u:'m'},{t:'num',lbl:'הזרוע של R2 מ־A',ans:9.2,u:'m'}],
+ hint:`כוח אופקי שנמצא על הקו של הקורה עובר דרך הגובה של A, אין לו זרוע, ולכן המומנט שלו 0 (אותו דבר ל־Px ול־HA). הזרוע של R2: מ־A עד B זה 8m, ועוד 1.2m.`,
+ after:`<table class="mt"><tr><th>כוח</th><th>זרוע מ־A</th><th>סיבוב</th><th>מומנט</th></tr>
+ <tr><td>3t ↓ (C, משמאל)</td><td>2</td><td>↺</td><td class="neg">−6</td></tr>
+ <tr><td>2t ↓ (D, משמאל)</td><td>1</td><td>↺</td><td class="neg">−2</td></tr>
+ <tr><td>R1 = 40t ↓</td><td>2.5</td><td>↻</td><td class="pos">+100</td></tr>
+ <tr><td>Py = 10t ↓</td><td>5</td><td>↻</td><td class="pos">+50</td></tr>
+ <tr><td>VB ↑</td><td>8</td><td>↺</td><td class="neg">−8·VB</td></tr>
+ <tr><td>R2 = 9.6t ↓</td><td>9.2</td><td>↻</td><td class="pos">+88.32</td></tr>
+ <tr><td>12t, Px, HA, VA</td><td>0</td><td>—</td><td>0</td></tr></table>`,
+ nb:['<span class="eq">ΣMA = 0:</span>','<span class="eq">−3·2 − 2·1 + 40·2.5 + 10·5 − 8·VB + 9.6·9.2 = 0</span>']},
+
+{part:'א', title:'ΣMA = 0: מוצאים את VB', fig:{beam:{show:[...CALC,'va','vb'],hl:['vb'],pivot:'A'}}, figAfter:{beam:{show:[...CALC,'va','vb'],hl:['vb'],react:'val'}},
+ body:`<p>המשוואה מהשלב הקודם:</p><p style="text-align:center"><span class="eq">−6 − 2 + 100 + 50 − 8·VB + 88.32 = 0</span></p>
+ <p>מחברים את כל המספרים, ואז מעבירים את <span class="eq">8·VB</span> לצד השני.</p>`,
+ qs:[{t:'num',lbl:'−6 − 2 + 100 + 50 + 88.32 =',ans:230.32,u:''},{t:'num',lbl:'VB = 230.32 ÷ 8 =',ans:28.79,u:'t ↑'}],
+ hint:`<span class="eq">100 + 50 + 88.32 = 238.32</span>, ופחות 8 זה 230.32. אחר כך <span class="eq">8·VB = 230.32</span>.`,
+ after:`<span class="eq">VB = 28.79t ↑</span>. יצא פלוס, ולכן הוא באמת דוחף למעלה.`,
+ side:`<h3>✍️ השאלה שכתבת בצד הדף: "לא אמור במינוס? נגד כיוון"</h3>
+ <p><b>צדקת, לפי השיטה שלמדנו בכיתה.</b> 3t ו־2t נמצאים משמאל ל־A ודוחפים למטה, ולכן הם מסובבים נגד השעון. כשעם השעון = פלוס, הם במינוס: <span class="eq">−3·2 − 2·1</span>.</p>
+ <p>בפתרון שקיבלת בחרו את השיטה ההפוכה: <b>נגד השעון = פלוס</b>. שם כל הסימנים הפוכים: <span class="eq">+3·2 + 2·1 − 40·2.5 − 10·5 + 8·VB − 9.6·9.2 = 0</span>.</p>
+ <p>שתי הדרכים נכונות ונותנות את אותה תשובה, <span class="eq">VB = 28.79</span>, כי הפכנו את הסימן של <b>כל</b> האיברים. הכלל היחיד: <b>באותה משוואה, כל האיברים לפי אותה שיטה</b>. בבוחן כדאי לכתוב כמו בכיתה: עם השעון = פלוס.</p>`,
+ nb:['<span class="eq">230.32 − 8·VB = 0</span>','<span class="eq">VB = 28.79t ↑</span>']},
+
+{part:'א', title:'ΣMB = 0: מוצאים את VA', fig:{beam:{show:[...CALC,'va','vb'],pivot:'B',arms:[{x:11.2,lab:'1.2m'},{x:7,lab:'3m'},{x:4.5,lab:'5.5m'},{x:2,lab:'8m'},{x:1,lab:'9m'},{x:0,lab:'10m'}]}}, figAfter:{beam:{show:[...CALC,'va','vb','ha'],react:'val'}},
+ body:`<p>אותו דבר בדיוק, רק סביב <b>B</b>. עכשיו <span class="eq">VB</span> עובר דרך B ונעלם, ונשאר רק <span class="eq">VA</span>.</p>
+ <p>שים לב: עכשיו כמעט כל הכוחות <b>משמאל</b> ל־B. כוח למטה משמאל = <span class="neg">−</span>. <span class="eq">VA</span> דוחף למעלה משמאל ל־B, ולכן הוא <span class="pos">+</span>. רק <span class="eq">R2</span> מימין ל־B.</p>
+ <p style="text-align:center"><span class="eq">−3·10 − 2·9 + 8·VA − 40·5.5 − 10·3 + 9.6·1.2 = 0</span></p>`,
+ qs:[{t:'num',lbl:'הזרוע של R1 מ־B',ans:5.5,u:'m'},{t:'num',lbl:'VA =',ans:35.81,u:'t ↑'}],
+ hint:`R1 נמצא 2.5m אחרי A, ו־B נמצא 8m אחרי A, אז <span class="eq">8 − 2.5 = 5.5</span>. המספרים: <span class="eq">30 + 18 + 220 + 30 − 11.52 = 286.48</span>, ואז <span class="eq">8·VA = 286.48</span>.`,
+ after:`<span class="eq">VA = 286.48 ÷ 8 = 35.81t ↑</span>.`,
+ nb:['<span class="eq">ΣMB = 0:</span>','<span class="eq">−3·10 − 2·9 + 8·VA − 40·5.5 − 10·3 + 9.6·1.2 = 0</span>','<span class="eq">VA = 286.48 ÷ 8 = 35.81t ↑</span>']},
+
+{part:'א', title:'בדיקה: ΣFy = 0', fig:{beam:{show:[...CALC,'va','vb','ha'],react:'val',hl:['p3','p2','r1','py','r2','va','vb']}},
+ body:`<p>החוק השלישי בודק אם לא טעינו: <b>כל מה שדוחף למעלה = כל מה שדוחף למטה</b>.</p>
+ <p>למעלה: <span class="eq">VA + VB = 35.81 + 28.79 = 64.6</span></p>`,
+ qs:[{t:'num',lbl:'למטה: '+e('3 + 2 + 40 + 10 + 9.6 ='),ans:64.6,u:'t'}],
+ hint:`מחברים את כל הכוחות שמצביעים למטה: 3t, 2t, R1, Py, R2.`,
+ after:`<span class="eq">64.6 = 64.6 ✓</span>. התגובות נכונות, וסיימנו את שאלה א. מעכשיו התגובות הן כוחות רגילים.`,
+ nb:['בדיקה: <span class="eq">35.81 + 28.79 = 64.6 = 3+2+40+10+9.6 ✓</span>']},
+
+{part:'ב', title:'שאלה ב: מהלך כוחות ציריים N', fig:{beam:{show:['p3','p2','h12','q1','q2','px','va','vb','ha'],react:'val',hl:['h12','ha','px']},diag:['N',0]}, figAfter:{beam:{show:['p3','p2','h12','q1','q2','px','va','vb','ha'],react:'val',hl:['h12','ha','px']},diag:['N',3]},
+ body:`<p><span class="eq">N</span> = הכוח <b>לאורך</b> הקורה. מסתכלים רק על הכוחות <b>האופקיים</b>.</p>
+ <ul><li>אם הקורה נמתחת (כמו חבל שמושכים) ← <b>מתיחה, פלוס</b>.</li><li>אם היא נלחצת (כמו קפיץ שלוחצים) ← <b>לחיצה, מינוס</b>.</li></ul>
+ <p>הולכים משמאל לימין ומתחילים מ־0: <b>כוח שמאלה ← ← N עולה</b>. <b>כוח ימינה → ← N יורד</b>.</p>
+ <p>ב־C: <span class="eq">12t ←</span>. ב־A: <span class="eq">HA = 29.32t →</span>. ב־E: <span class="eq">Px = 17.32t ←</span>.</p>`,
+ qs:[{t:'num',lbl:'N בקטע C–A',ans:12,u:'t',rev:1},{t:'num',lbl:'N בקטע A–E',ans:-17.32,u:'t',rev:2},{t:'num',lbl:'N בקטע E–F',ans:0,u:'t',rev:3}],
+ hint:`C: מ־0 עולים 12 ← <span class="eq">+12</span>. A: יורדים 29.32 ← <span class="eq">12 − 29.32</span>. E: עולים 17.32.`,
+ after:`C–A: <span class="eq">+12t</span> (מתיחה, ה־12t מושך את הקצה). A–E: <span class="eq">−17.32t</span> (לחיצה). E–F: <span class="eq">0</span>. בסוף הגענו ל־0 ✓.`,
+ nb:['<span class="hd">ב. כוחות ציריים N</span>','<span class="eq">C–A: N = +12t</span> (מתיחה)','<span class="eq">A–E: N = 12 − 29.32 = −17.32t</span> (לחיצה)','<span class="eq">E–F: N = −17.32 + 17.32 = 0 ✓</span>']},
+
+{part:'ג', title:'שאלה ג: מהלך גזירה S (מ־C עד A)', fig:{beam:{show:['p3','p2','q1','q2','py','va','vb'],react:'val',hl:['p3','p2','va']},diag:['S',0]}, figAfter:{beam:{show:['p3','p2','q1','q2','py','va','vb'],react:'val',hl:['p3','p2','va']},diag:['S',3]},
+ body:`<p><span class="eq">S</span> = גזירה = כמה כוח <b>אנכי</b> יש משמאל לכל נקודה. הולכים משמאל לימין ומתחילים מ־0. שלושה כללים:</p>
+ <ul><li><b>כוח בנקודה</b> ← קפיצה בגודל הכוח (למעלה ↑ = פלוס, למטה ↓ = מינוס).</li>
+ <li><b>עומס מפוזר</b> ← קו משופע: יורדים <span class="eq">q</span> בכל מטר.</li>
+ <li><b>בלי עומס</b> ← קו ישר ושוכב.</li></ul>`,
+ qs:[{t:'num',lbl:'S אחרי C (3t למטה)',ans:-3,u:'t',rev:1},{t:'num',lbl:'S אחרי D (2t למטה)',ans:-5,u:'t',rev:2},{t:'num',lbl:'S אחרי A, כש־'+e('VA = 35.81')+' דוחף למעלה',ans:30.81,u:'t',rev:3}],
+ hint:`<span class="eq">0 − 3 = −3</span>, <span class="eq">−3 − 2 = −5</span>, <span class="eq">−5 + 35.81</span>.`,
+ after:`C: <span class="eq">−3</span>, D: <span class="eq">−5</span>, A: <span class="eq">+30.81</span>. בין הנקודות אין עומס, ולכן הקו שוכב.`,
+ nb:['<span class="hd">ג. גזירה S</span>','<span class="eq">C: 0 − 3 = −3</span>','<span class="eq">D: −3 − 2 = −5</span>','<span class="eq">A: −5 + 35.81 = 30.81</span>']},
+
+{part:'ג', title:'מהלך גזירה S (מ־A עד F)', fig:{beam:{show:['p3','p2','q1','q2','py','va','vb'],react:'val',hl:['q1','py','vb','q2']},diag:['S',3]}, figAfter:{beam:{show:['p3','p2','q1','q2','py','va','vb'],react:'val',hl:['q1','py','vb','q2']},diag:['S',7]},
+ body:`<ul><li>מ־A עד E יש <span class="eq">8 t/m</span> לאורך 5m ← יורדים בשיפוע <span class="eq">8·5 = 40</span>.</li>
+ <li>ב־E: <span class="eq">Py = 10t ↓</span> ← קפיצה למטה.</li>
+ <li>מ־E עד B אין עומס ← קו שוכב. ב־B: <span class="eq">VB = 28.79t ↑</span> ← קפיצה למעלה.</li>
+ <li>מ־B עד F: <span class="eq">4 t/m</span> לאורך 2.4m ← יורדים <span class="eq">9.6</span>.</li></ul>`,
+ qs:[{t:'num',lbl:'S רגע לפני E: '+e('30.81 − 40'),ans:-9.19,u:'t',rev:4},{t:'num',lbl:'S אחרי E',ans:-19.19,u:'t',rev:5},{t:'num',lbl:'S אחרי B',ans:9.6,u:'t',rev:6},{t:'num',lbl:'S בנקודה F',ans:0,u:'t',rev:7}],
+ hint:`<span class="eq">30.81 − 40 = −9.19</span>, <span class="eq">−9.19 − 10</span>, <span class="eq">−19.19 + 28.79</span>, <span class="eq">9.6 − 4·2.4</span>.`,
+ after:`בסוף <span class="eq">S = 0</span> ✓. זה הסימן שהכל נכון. אם לא יוצא 0, יש טעות בדרך.`,
+ nb:['<span class="eq">E⁻: 30.81 − 8·5 = −9.19</span>','<span class="eq">E⁺: −9.19 − 10 = −19.19</span>','<span class="eq">B: −19.19 + 28.79 = 9.6</span>','<span class="eq">F: 9.6 − 4·2.4 = 0 ✓</span>']},
+
+{part:'ג', title:'איפה S חוצה את האפס (נקודה O)', fig:{diag:['S',7]}, figAfter:{diag:['S',7,{O:true}]},
+ body:`<p>בין A ל־E הקו יורד מ־<span class="eq">+30.81</span> ל־<span class="eq">−9.19</span>, אז באמצע הדרך הוא עובר דרך 0. את הנקודה הזאת מסמנים <b>O</b>.</p>
+ <p>למה זה חשוב? <b>במקום שבו S = 0, המומנט M הכי גדול</b>. נצטרך את זה בשאלה ד.</p>
+ <p>הקו יורד <span class="eq">8</span> בכל מטר, ומתחיל מ־<span class="eq">30.81</span>. כמה מטרים עד שהוא מגיע ל־0?</p>
+ <p style="text-align:center"><span class="eq">x = S ÷ q</span></p>`,
+ qs:[{t:'num',lbl:e('x = 30.81 ÷ 8 =')+' (מטרים אחרי A)',ans:3.85,u:'m',tol:.02}],
+ hint:`<span class="eq">30.81 ÷ 8 = 3.851</span>. מעגלים ל־3.85.`,
+ after:`O נמצאת <span class="eq">3.85m</span> אחרי A.`,
+ nb:['<span class="eq">O: x = 30.81 ÷ 8 = 3.85m</span> (מ־A)']},
+
+{part:'ד', title:'שאלה ד: מהלך מומנטים M (מ־C עד A)', fig:{diag:['S',7],diag2:['M',0]}, figAfter:{diag:['S',7],diag2:['M',2]},
+ body:`<p>כלל אחד עושה את כל העבודה: <b>M בנקודה = M הקודם + השטח של S ביניהן</b>.</p>
+ <ul><li>שטח <b>מעל</b> הקו ← מוסיף (<span class="pos">+</span>). שטח <b>מתחת</b> לקו ← מוריד (<span class="neg">−</span>).</li>
+ <li>מלבן = גובה × רוחב. משולש = גובה × רוחב ÷ 2.</li></ul>
+ <p>ב־C (הקצה) <span class="eq">M = 0</span>. כמו בכיתה: <b>מינוס מציירים למעלה, פלוס למטה</b>.</p>`,
+ qs:[{t:'num',lbl:'M ב־D: '+e('0 + (−3)·1'),ans:-3,u:'t·m',rev:1},{t:'num',lbl:'M ב־A: '+e('−3 + (−5)·1'),ans:-8,u:'t·m',rev:2}],
+ hint:`<span class="eq">0 + (−3)·1 = −3</span>, <span class="eq">−3 + (−5)·1 = −8</span>.`,
+ after:`<span class="eq">MD = −3</span>, <span class="eq">MA = −8</span>.`,
+ nb:['<span class="hd">ד. מומנטים M</span>','<span class="eq">MC = 0</span>','<span class="eq">MD = 0 − 3·1 = −3</span>','<span class="eq">MA = −3 − 5·1 = −8</span>']},
+
+{part:'ד', title:'המומנט המקסימלי ב־O, ואז E', fig:{diag:['S',7,{O:true,shade:[2,XO,'#9fd3b0']}],diag2:['M',2]}, figAfter:{diag:['S',7,{O:true}],diag2:['M',4]},
+ body:`<p>מ־A עד O השטח של S הוא <b>משולש מעל הקו</b> (בירוק): גובה <span class="eq">30.81</span>, רוחב <span class="eq">3.85</span>.</p>
+ <p>מ־O עד E יש משולש קטן <b>מתחת</b> לקו: גובה <span class="eq">9.19</span>, רוחב <span class="eq">5 − 3.85 = 1.15</span>.</p>`,
+ qs:[{t:'num',lbl:'שטח המשולש A–O: '+e('30.81 · 3.85 ÷ 2'),ans:59.33,u:'',tol:.1},{t:'num',lbl:'Mmax ב־O: '+e('−8 + 59.33'),ans:51.33,u:'t·m',tol:.1,rev:3},
+     {t:'num',lbl:'M ב־E: '+e('51.33 − 9.19 · 1.15 ÷ 2'),ans:46.05,u:'t·m',tol:.1,rev:4}],
+ hint:`<span class="eq">30.81 · 3.85 = 118.6</span>, ÷ 2 = 59.3. המשולש הקטן: <span class="eq">9.19 · 1.15 ÷ 2 = 5.28</span>.`,
+ after:`<span class="eq">Mmax = 51.33 t·m</span> בנקודה O, ו־<span class="eq">ME = 46.05</span>. מתחת לעומס מפוזר הקו של M <b>מעוקם</b>.`,
+ nb:['<span class="eq">MO = −8 + 30.81·3.85/2 = 51.33</span> (מקסימום)','<span class="eq">ME = 51.33 − 9.19·1.15/2 = 46.05</span>']},
+
+{part:'ד', title:'מהלך מומנטים M (מ־E עד F)', fig:{diag:['S',7],diag2:['M',4]}, figAfter:{diag:['S',7],diag2:['M',6]},
+ body:`<ul><li>מ־E עד B: <b>מלבן מתחת לקו</b>, גובה <span class="eq">19.19</span>, רוחב <span class="eq">3</span>.</li>
+ <li>מ־B עד F: <b>משולש מעל הקו</b>, גובה <span class="eq">9.6</span>, רוחב <span class="eq">2.4</span>.</li></ul>`,
+ qs:[{t:'num',lbl:'M ב־B: '+e('46.05 − 19.19 · 3'),ans:-11.52,u:'t·m',rev:5},{t:'num',lbl:'M ב־F: '+e('−11.52 + 9.6 · 2.4 ÷ 2'),ans:0,u:'t·m',rev:6}],
+ hint:`<span class="eq">19.19 · 3 = 57.57</span>, <span class="eq">9.6 · 2.4 ÷ 2 = 11.52</span>.`,
+ after:`<span class="eq">MB = −11.52</span>, <span class="eq">MF = 0 ✓</span>. בקצה החופשי M חוזר ל־0, וזאת הבדיקה.`,
+ nb:['<span class="eq">MB = 46.05 − 19.19·3 = −11.52</span>','<span class="eq">MF = −11.52 + 9.6·2.4/2 = 0 ✓</span>']},
+
+{part:'✓', title:'סיכום: כל הבוחן פתור', fig:{beam:{show:[...ALL,'va','vb','ha'],react:'val'},diag:['N',3],diag2:['S',7,{O:true}],diag3:['M',6]},
+ body:`<p>כל הכבוד! זה כל הפתרון. בצד (או למטה בטלפון) רואים בדיוק מה כותבים בבוחן.</p>
+ <table class="mt"><tr><th>מה</th><th>תשובה</th></tr>
+ <tr><td>תגובות</td><td><span class="eq">VA = 35.81t ↑ · VB = 28.79t ↑ · HA = 29.32t →</span></td></tr>
+ <tr><td>N</td><td><span class="eq">+12 (C–A) · −17.32 (A–E) · 0 (E–F)</span></td></tr>
+ <tr><td>S</td><td><span class="eq">−3 · −5 · +30.81 · −9.19 · −19.19 · +9.6 · 0</span></td></tr>
+ <tr><td>M</td><td><span class="eq">0 · −3 · −8 · +51.33 (O) · +46.05 · −11.52 · 0</span></td></tr></table>
+ <p><b>המתכון לכל בוחן כזה:</b> (1) מפרקים כוח משופע. (2) עומס מפוזר ← <span class="eq">R = q·L</span> באמצע. (3) <span class="eq">ΣFx = 0</span> ← H. (4) <span class="eq">ΣM</span> סביב סמך אחד ← V של השני. (5) <span class="eq">ΣM</span> סביב השני ← V, ובדיקה <span class="eq">ΣFy = 0</span>. (6) N מהכוחות האופקיים. (7) S בקפיצות ושיפועים. (8) M בשטחים של S.</p>
+ <div class="row"><button class="btn ghost" onclick="window.print()">🖨 הדפסה</button></div>`,
+ qs:[]}
+];
+
+/* ---------- state ---------- */
+let st = {cur:0, done:{}, ans:{}};
+try { const s = JSON.parse(localStorage.getItem('quiz1412') || 'null'); if (s && s.done) st = s; } catch (err) {}
+const save = () => { try { localStorage.setItem('quiz1412', JSON.stringify(st)); } catch (err) {} };
+
+function num(raw){ const t = String(raw).replace(/[−–]/g,'-').replace(',', '.').replace(/[^0-9.\-]/g,''); return t === '' || t === '-' ? NaN : parseFloat(t); }
+
+function figHTML(f){
+  if(!f) return '';
+  let h='';
+  if(f.beam) h+=beamSVG(f.beam);
+  for(const k of ['diag','diag2','diag3']) if(f[k]) h+=diagSVG(f[k][0], f[k][1], f[k][2]||{});
+  return h;
+}
+function figFor(i, live){
+  const s=STEPS[i];
+  if(st.done[i]) return s.figAfter || s.fig;
+  // partial reveal while solving
+  const revs = s.qs.map((q,qi)=> (st.ans[i+'_'+qi] && q.rev) ? q.rev : 0);
+  const r = Math.max(0, ...revs);
+  if(!r) return s.fig;
+  const f = JSON.parse(JSON.stringify(s.fig));
+  for(const k of ['diag','diag2','diag3']) if(f[k] && s.figAfter && s.figAfter[k] && s.figAfter[k][0]===f[k][0]) f[k][1]=Math.max(f[k][1], r);
+  return f;
+}
+
+function render(){
+  const i = st.cur, s = STEPS[i];
+  // progress
+  let ph='', lastPart=null;
+  STEPS.forEach((x,k)=>{ if(x.part!==lastPart){ ph+=`<span class="part">${x.part==='0'?'הכנה':x.part==='✓'?'סיום':'שאלה '+x.part}</span>`; lastPart=x.part; }
+    ph+=`<button class="dot${k===i?' cur':st.done[k]?' done':''}" data-go="${k}" aria-label="שלב ${k+1}: ${x.title}"${k===i?' aria-current="step"':''}>${k+1}</button>`; });
+  document.getElementById('prog').innerHTML = ph;
+  // step card
+  const solved = !!st.done[i] || !s.qs.length;
+  let h = `<span class="tag">${s.part==='0'?'הכנה':s.part==='✓'?'סיום':'שאלה '+s.part} · שלב ${i+1} מתוך ${STEPS.length}</span><h2>${s.title}</h2>`;
+  h += `<div class="fig" id="fig">${figHTML(figFor(i))}</div>`;
+  h += `<div class="why">${s.body}</div>`;
+  if(s.qs.length){
+    h += `<div class="qs">`;
+    s.qs.forEach((q,qi)=>{
+      const key=i+'_'+qi, ok=!!st.ans[key];
+      const heb=/[\u0590-\u05FF]/.test(q.lbl), plain=q.lbl.replace(/<[^>]+>/g,'');
+      h += `<div class="q${ok?' ok':''}" id="q${qi}"><div class="lbl">${q.t==='num'&&!heb?e(q.lbl):q.lbl}</div><div class="row">`;
+      if(q.t==='num'){
+        h += `<input id="in${qi}" inputmode="decimal" autocomplete="off" aria-label="${plain}" value="${ok?q.ans:''}"${ok?' disabled':''}><span class="unit">${q.u||''}</span>`;
+        if(!ok) h += `<button class="btn small" data-check="${qi}">בדיקה</button>`;
+      } else {
+        q.opts.forEach((o,oi)=>{ h += `<button class="opt${ok&&oi===q.ans?' right':''}" data-opt="${qi}_${oi}"${ok?' disabled':''}>${o}</button>`; });
+      }
+      h += `</div><div class="fb${ok?' ok':''}" id="fb${qi}">${ok?'✓ נכון':''}</div></div>`;
+    });
+    h += `</div>`;
+    h += `<div class="row"><button class="btn ghost small" id="hintBtn">💡 רמז</button><button class="btn ghost small" id="showBtn">הראה לי את התשובה</button></div>`;
+    h += `<div class="hint" id="hint">${s.hint||''}</div>`;
+  }
+  if(s.after) h += `<div class="after${solved?' show':''}" id="after"><b>✓ </b>${s.after}</div>`;
+  if(s.side) h += `<div class="side-q" id="side" style="display:${solved?'block':'none'}">${s.side}</div>`;
+  h += `<div class="nextbar"><button class="btn ghost" id="prevBtn"${i===0?' disabled':''}>→ שלב קודם</button>`;
+  if(i<STEPS.length-1) h += `<button class="btn" id="nextBtn"${solved?'':' disabled'}>${solved?'לשלב הבא ←':'פתור כדי להמשיך'}</button>`;
+  h += `</div>`;
+  document.getElementById('step').innerHTML = h;
+  renderNB();
+  wire();
+}
+
+function renderNB(){
+  let h = `<h3>📓 מה כותבים בבוחן</h3><p class="sub">כל שלב שפתרת נכתב כאן</p><ol>`;
+  let any=false;
+  STEPS.forEach((s,k)=>{ if(st.done[k] && s.nb){ any=true; s.nb.forEach(l=>h+=`<li>${l}</li>`); } });
+  if(!any) h += `<li class="empty">עוד לא פתרת שלבים</li>`;
+  h += `</ol>`;
+  document.getElementById('nb').innerHTML = h;
+}
+
+function markSolved(){
+  const i=st.cur, s=STEPS[i];
+  if(s.qs.every((q,qi)=>st.ans[i+'_'+qi])){ st.done[i]=true; save(); render();
+    const a=document.getElementById('after'); if(a) a.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  else { save(); document.getElementById('fig').innerHTML = figHTML(figFor(i)); renderNB(); }
+}
+const tries = {};
+function checkNum(qi){
+  const i=st.cur, q=STEPS[i].qs[qi], inp=document.getElementById('in'+qi), fb=document.getElementById('fb'+qi);
+  const v=num(inp.value), tol=q.tol ?? Math.max(0.02, Math.abs(q.ans)*0.002);
+  if(isNaN(v)){ fb.className='fb warn'; fb.textContent='כתוב מספר (אפשר עם נקודה, למשל 17.32).'; return; }
+  if(Math.abs(v-q.ans)<=tol){ st.ans[i+'_'+qi]=1; fb.className='fb ok'; fb.textContent='✓ נכון'; document.getElementById('q'+qi).classList.add('ok'); inp.disabled=true;
+    const b=document.querySelector(`[data-check="${qi}"]`); if(b) b.remove(); markSolved(); return; }
+  const k=i+'_'+qi; tries[k]=(tries[k]||0)+1;
+  if(q.ans!==0 && Math.abs(-v-q.ans)<=tol){ fb.className='fb warn'; fb.textContent='המספר נכון, אבל בדוק את הסימן (פלוס או מינוס).'; return; }
+  fb.className='fb bad'; fb.textContent = tries[k]>=2 ? 'עוד לא. הרמז נפתח למטה.' : 'עוד לא. נסה שוב, או לחץ על "רמז".';
+  if(tries[k]>=2) document.getElementById('hint').classList.add('show');
+}
+function wire(){
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ st.cur=+b.dataset.go; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>checkNum(+b.dataset.check));
+  document.querySelectorAll('input[id^="in"]').forEach(inp=>inp.onkeydown=ev=>{ if(ev.key==='Enter') checkNum(+inp.id.slice(2)); });
+  document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{
+    const [qi,oi]=b.dataset.opt.split('_').map(Number), i=st.cur, q=STEPS[i].qs[qi], fb=document.getElementById('fb'+qi);
+    if(oi===q.ans){ st.ans[i+'_'+qi]=1; b.classList.add('right'); fb.className='fb ok'; fb.textContent='✓ נכון'; markSolved(); }
+    else { b.classList.add('wrong'); fb.className='fb bad'; fb.textContent='לא בדיוק. נסה את האפשרות השנייה, או לחץ על "רמז".'; }
+  });
+  const hb=document.getElementById('hintBtn'); if(hb) hb.onclick=()=>document.getElementById('hint').classList.toggle('show');
+  const sb=document.getElementById('showBtn'); if(sb) sb.onclick=()=>{ const i=st.cur; STEPS[i].qs.forEach((q,qi)=>st.ans[i+'_'+qi]=1); document.getElementById('hint').classList.add('show'); markSolved(); };
+  const pb=document.getElementById('prevBtn'); if(pb) pb.onclick=()=>{ if(st.cur>0){ st.cur--; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); } };
+  const nb=document.getElementById('nextBtn'); if(nb) nb.onclick=()=>{ st.cur++; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+}
+document.getElementById('reset').onclick=()=>{ st={cur:0,done:{},ans:{}}; save(); render(); };
+render();
+</script>
+</body>
+</html>
