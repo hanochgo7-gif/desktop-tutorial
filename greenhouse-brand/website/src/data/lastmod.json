@@ -13,7 +13,7 @@
  },
  "en/contact": {
   "date": "2026-12-23",
-  "hash": "fabe92ba48166d62"
+  "hash": "eb09ae4f94c34a95"
  },
  "en/how-we-build": {
   "date": "2026-12-23",
@@ -21,15 +21,15 @@
  },
  "en/index": {
   "date": "2026-12-23",
-  "hash": "a4b0dd3ce425244b"
+  "hash": "5413f852fc3cd8f4"
  },
  "en/net-houses": {
   "date": "2026-12-23",
-  "hash": "cd622de253c79823"
+  "hash": "2454dd0ebeaabf4f"
  },
  "en/orchard-hail-nets": {
   "date": "2026-12-23",
-  "hash": "18c36fcf4304a5cb"
+  "hash": "d7c67d4601d410c1"
  },
  "en/privacy": {
   "date": "2026-11-18",
@@ -60,8 +60,8 @@
   "hash": "64ec74a110ffae7b"
  },
  "he/contact": {
-  "date": "2026-12-06",
-  "hash": "339d2d3259af43cd"
+  "date": "2026-12-23",
+  "hash": "3c93731f5e91cab8"
  },
  "he/how-we-build": {
   "date": "2026-12-09",
@@ -69,15 +69,15 @@
  },
  "he/index": {
   "date": "2026-12-23",
-  "hash": "f98c5364391e2f43"
+  "hash": "5d8e8e7b855a1cc2"
  },
  "he/net-houses": {
-  "date": "2026-12-07",
-  "hash": "bf6836ea3e93d715"
+  "date": "2026-12-23",
+  "hash": "e072903fe50ce2e4"
  },
  "he/orchard-hail-nets": {
-  "date": "2026-12-07",
-  "hash": "cba64d707113f326"
+  "date": "2026-12-23",
+  "hash": "9ff39a1e7f80dee9"
  },
  "he/privacy": {
   "date": "2026-11-10",

@@ -282,7 +282,7 @@ TYPES = [  # Net houses page, organized by crop (market research implication 1)
          (("Structure", "מבנה"), ("Large spans between poles. Trellising and plant support are part of the structure.", "מפתחים גדולים בין העמודים. ההדליה ומערכת התמיכה לשתילים הן חלק מהמבנה.")),
      ], "cap": ("A MIFTAH net house in the Galilee", "בית רשת של מיפתח בגליל")},  # 2.2
     {"id": "orchard", "img": "forest",
-     "h": ("Orchard net houses", "בתי רשת למטעים"), "crops": ("Apple, pear, cherry, peach, nectarine, apricot, lemon, kiwi, avocado, persimmon", "תפוח, אגס, דובדבן, אפרסק, נקטרינה, משמש, לימון, קיווי, אבוקדו, אפרסמון"),
+     "h": ("Orchard net houses", "בתי רשת למטעים"), "crops": ("Apple, pear, cherry, peach, apricot, lemon, kiwi, avocado, persimmon", "תפוח, אגס, דובדבן, אפרסק, משמש, לימון, קיווי, אבוקדו, אפרסמון"),
      "rows": [
          (("Net", "רשת"), ("10% to 30% shade, chosen for the crop.", "10% עד 30% צל, לפי הגידול.")),
          (("Protects against", "מגן מפני"), ("Hail and sunburn during flowering and fruit set, when trees are most sensitive and extreme weather can seriously damage the yield.", "ברד וכוויות שמש בפריחה ובחנטה, כשהעצים הכי רגישים ומזג אוויר קיצוני עלול לפגוע משמעותית ביבול.")),
@@ -389,8 +389,8 @@ PAGES = {
     },
     "orchard-hail-nets": {
         "title": ("Orchard hail nets: apples, pears, cherries, peaches, lemons | MIFTAH Projects", "רשת נגד ברד למטעים: תפוחים, אגסים, דובדבנים, אפרסקים, לימונים | מיפתח פרויקטים"),
-        "desc": ("Hail nets for apple, pear, cherry, peach, nectarine, apricot, lemon and kiwi orchards: a 10–30% shade net on a structure that folds away in winter. Designed, manufactured and built by MIFTAH Projects.",
-                 "רשת נגד ברד למטעי תפוחים, אגסים, דובדבנים, אפרסקים, נקטרינות, משמשים, לימונים וקיווי: רשת צל 10%–30% על מבנה שמתקפל בחורף. מתוכננים, מיוצרים ומוקמים בידי מיפתח פרויקטים."),
+        "desc": ("Hail nets for apple, pear, cherry, peach, apricot, lemon and kiwi orchards: a 10–30% shade net on a structure that folds away in winter. Designed, manufactured and built by MIFTAH Projects.",
+                 "רשת נגד ברד למטעי תפוחים, אגסים, דובדבנים, אפרסקים, משמשים, לימונים וקיווי: רשת צל 10%–30% על מבנה שמתקפל בחורף. מתוכננים, מיוצרים ומוקמים בידי מיפתח פרויקטים."),
         "h1": ("Hail nets for orchards", "רשת נגד ברד למטעים"),
         "lead": ("A 10–30% shade net over the orchard, mainly against hail and sunburn at flowering and fruit set. The structure lets the net fold away in winter and spread again in spring.",
                  "רשת צל 10%–30% מעל המטע, בעיקר נגד ברד וכוויות שמש בפריחה ובחנטה. המבנה מאפשר לרשת להתקפל בחורף ולהיפרס שוב באביב."),  # 2.3
@@ -531,7 +531,7 @@ CROP_PAGES = {  # one page per search intent; every line traces to the ledger
         "crop": "apple", "prefill": "", "img": "p-poles", "cap": ("Galvanized poles from our plant, set out to the design", "עמודים מגולוונים מהמפעל שלנו, מוצבים לפי התכנון"),
         "spec_h": ("The net house, in short", "בית הרשת, בקצרה"),
         "rows": [(("Net", "רשת"), ("10% to 30% shade, chosen for the crop", "10% עד 30% צל, לפי הגידול")),
-                 (("Crops", "גידולים"), ("Apples, pears, cherries, peaches, nectarines, apricots, lemons, kiwi and more", "תפוחים, אגסים, דובדבנים, אפרסקים, נקטרינות, משמשים, לימונים, קיווי ועוד")),  # Hanoch, 12 Nov 2026
+                 (("Crops", "גידולים"), ("Apples, pears, cherries, peaches, apricots, lemons, kiwi and more", "תפוחים, אגסים, דובדבנים, אפרסקים, משמשים, לימונים, קיווי ועוד")),  # Hanoch, 12 Nov 2026
                  (("Protection", "הגנה"), ("Against hail, sun and weather damage", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
                  (("Season", "עונה"), ("The net folds away in winter and spreads in spring, by hand or with an automatic system", "הרשת מתקפלת בחורף ונפרסת באביב, ידנית או במערכת אוטומטית")),
                  (("Support", "תמיכה"), ("Fruit walls and crop support", "תמיכה לגידול, קיר פירותי")),  # Merav, 18 Nov 2026 (Q6)  # Merav #94 and #255, word for word (Hanoch, 17 Nov 2026)
@@ -660,7 +660,7 @@ FORM = {  # Merav's two-step "needs discovery" form, 10 Nov 2026: a very short f
     "planting_hint": ("A date, a month or a season", "תאריך, חודש או עונה"),
     "crop": ("Which crop do you want to grow?", "מה סוג הגידול המבוקש?"),  # Merav, #447
     "crop_hint": ("Choose from the list or type, e.g. avocado", "בחרו מהרשימה או הקלידו, למשל אבוקדו"),
-    "crop_list": [("Bananas", "בננות"), ("Apples", "תפוחים"), ("Cherries", "דובדבנים"), ("Pears", "אגסים"), ("Peaches", "אפרסקים"), ("Nectarines", "נקטרינות"), ("Apricots", "משמשים"), ("Lemons", "לימונים"), ("Kiwi", "קיווי"), ("Avocado", "אבוקדו"), ("Persimmon", "אפרסמון")],
+    "crop_list": [("Bananas", "בננות"), ("Apples", "תפוחים"), ("Cherries", "דובדבנים"), ("Pears", "אגסים"), ("Peaches", "אפרסקים"), ("Apricots", "משמשים"), ("Lemons", "לימונים"), ("Kiwi", "קיווי"), ("Avocado", "אבוקדו"), ("Persimmon", "אפרסמון")],
     "message_ph": ("For example: the size of the plot, what you grow today, what the net should protect from", "למשל: גודל החלקה, מה מגדלים היום, ממה הרשת צריכה להגן"),
     "you": ("We'll get back to", "נחזור אל"),
     "edit": ("Edit", "תיקון"),
@@ -816,7 +816,7 @@ OS = {
     ],
     "field_k": ("From the field", "מהשטח"),
     "world_k": ("Where we have built", "איפה בנינו"),
-    "world_more": [(("Israel", "ישראל"), ("Kiwi, apples, pears, cherries, berries and stone fruit in the Upper Galilee and the Golan Heights. Bananas in the Western Galilee, the Carmel coast, the Jordan Valley and the south.", "קיווי בגליל העליון וברמת הגולן, בננות בגליל המערבי, בחוף הכרמל, בבקעת הירדן ובדרום הארץ. תפוחים, אגסים, משמשים, דובדבנים, אוכמניות, פטל, פירות יער, אפרסקים ונקטרינות בגליל העליון וברמת הגולן.")),  # 3.1
+    "world_more": [(("Israel", "ישראל"), ("Kiwi, apples, pears, cherries, berries and stone fruit in the Upper Galilee and the Golan Heights. Bananas in the Western Galilee, the Carmel coast, the Jordan Valley and the south.", "קיווי בגליל העליון וברמת הגולן, בננות בגליל המערבי, בחוף הכרמל, בבקעת הירדן ובדרום הארץ. תפוחים, אגסים, משמשים, דובדבנים, אוכמניות, פטל, פירות יער ואפרסקים בגליל העליון וברמת הגולן.")),  # 3.1
                    (("Portugal", "פורטוגל"), ("A farm growing avocado with advanced methods.", "חווה לגידול אבוקדו בצורה מתקדמת.")),
                    (("Belarus", "בלארוס"), ("A complex project for intensive fish farming.", "פרויקט מורכב לגידול דגים בצורה אינטנסיבית."))],  # 3.3, 3.6
     "owners_k": ("Who you deal with", "מול מי עובדים"),
@@ -868,7 +868,7 @@ CROPS = [  # the crop selector; every row traces to the ledger. Four rows for ev
      "proj": ("Banana net house with 11% net, Western Galilee", "בית רשת לבננות עם רשת 11%, באזור הגליל המערבי")},  # 2.2, 3.1
     {"id": "apple", "alt": ("An apple orchard in bloom under a white anti-hail net, a MIFTAH project", "מטע תפוחים בפריחה מתחת לרשת לבנה נגד ברד, פרויקט של מיפתח"), "label": ("Orchards", "מטעים"),
      "say": ("Nets that protect against hail and sun damage", "רשתות להגנה מפני ברד ופגעי שמש"),
-     "kinds": [("Apples", "תפוחים"), ("Pears", "אגסים"), ("Cherries", "דובדבנים"), ("Peaches", "אפרסקים"), ("Nectarines", "נקטרינות"), ("Apricots", "משמשים"), ("Lemons", "לימונים"), ("and more", "ועוד")],  # Hanoch, 12 Nov 2026: one text each, so each is editable on its own
+     "kinds": [("Apples", "תפוחים"), ("Pears", "אגסים"), ("Cherries", "דובדבנים"), ("Peaches", "אפרסקים"), ("Apricots", "משמשים"), ("Lemons", "לימונים"), ("and more", "ועוד")],  # Hanoch, 12 Nov 2026: one text each, so each is editable on its own
      "rows": [(("Net", "רשת"), ("10–30% shade net", "רשת צל 10%–30%")),
               (("Protection", "הגנה"), ("Against hail, sun and weather damage", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
               (("Structure", "מבנה"), ("Support and trellising systems for the different crops. Fruit walls.", "מערכות תמיכה והדליה לגידולים השונים. קיר פירותי.")),
@@ -888,8 +888,8 @@ CROPS = [  # the crop selector; every row traces to the ledger. Four rows for ev
               (("Structure", "מבנה"), ("Galvanized poles from our plant. Abroad, we train local crews and manage the build", "עמודים מגולוונים מהמפעל שלנו. בחו״ל אנחנו מתכננים את העבודה, מדריכים צוותים מקומיים ומנהלים את הביצוע בשטח")),
               (("Season", "עונה"), ("The net can fold away in winter and spread again in spring", "הרשת יכולה להתקפל בחורף ולהיפרס שוב באביב"))],
      "proj": ("Avocado net house, Portugal", "בית רשת לאבוקדו פורטוגל")},  # 2.3, 3.1, 3.5, 3.6 (the orchard page lists avocado among the orchard crops)
-    {"id": "other", "alt": ("Anemones in a MIFTAH net house, under a white net on galvanized poles", "כלניות בבית רשת של מיפתח, מתחת לרשת לבנה על עמודים מגולוונים"), "label": ("Other crops", "גידולים אחרים"),  # real photo instead of the nectarine illustration (Hanoch, 6 Dec 2026)
-     "say": ("Nectarine and more, plus shade solutions for work areas and windbreaks.", "נקטרינה ועוד, וגם פתרונות הצללה לאזורי תפעול ושוברי רוח."),  # Hanoch, 23 Nov 2026: nectarine instead of persimmon
+    {"id": "other", "alt": ("Anemones in a MIFTAH net house, under a white net on galvanized poles", "כלניות בבית רשת של מיפתח, מתחת לרשת לבנה על עמודים מגולוונים"), "label": ("Other crops", "גידולים אחרים"),  # real photo instead of an illustration (Hanoch, 6 Dec 2026)
+     "say": ("More crops, plus shade solutions for work areas and windbreaks.", "גידולים נוספים, וגם פתרונות הצללה לאזורי תפעול ושוברי רוח."),  # Hanoch, 23 Dec 2026: no nectarine anywhere on the site
      "rows": [(("Net", "רשת"), ("Chosen for the crop and the site", "נבחרת לפי הגידול והאתר")),
               (("Protection", "הגנה"), ("Tell us the crop, and we'll tell you honestly whether a net house fits.", "ספרו לנו מה הגידול וממה צריך להגן עליו. נגיד לכם בכנות אם בית רשת מתאים.")),
               (("Structure", "מבנה"), ("Net houses, shade for work areas, windbreaks and trellising; also dismantling and reusing material for a new structure", "בתי רשת, פתרונות הצללה לאזורי תפעול במפתחים רחבים, שוברי רוח, הדליה; וגם פירוק והכנת החומר למבנה חדש")),

@@ -743,6 +743,11 @@
 }
 },
 "10106": {
+"c48b79": {
+"g": "index",
+"he": "More crops, plus shade solutions for work areas and windbreaks.",
+"label": "פסקה (באנגלית)"
+},
 "f3549c": {
 "g": "index",
 "he": "Nectarine and more, plus shade solutions for work areas and windbreaks.",
@@ -1873,6 +1878,11 @@
 "10be85": {
 "g": "orchard-hail-nets",
 "he": "Hail nets for apple, pear, cherry, peach, nectarine, apricot, lemon and kiwi orchards: a 10–30% shade net on a structure that folds away in winter. Designed, manufactured and built by MIFTAH Projects.",
+"label": "תיאור הדף בתוצאות גוגל (באנגלית)"
+},
+"ebb816": {
+"g": "orchard-hail-nets",
+"he": "Hail nets for apple, pear, cherry, peach, apricot, lemon and kiwi orchards: a 10–30% shade net on a structure that folds away in winter. Designed, manufactured and built by MIFTAH Projects.",
 "label": "תיאור הדף בתוצאות גוגל (באנגלית)"
 }
 },
@@ -3543,6 +3553,11 @@
 "g": "index",
 "he": "אפרסמון ועוד, וגם פתרונות הצללה לאזורי תפעול ושוברי רוח.",
 "label": "פסקה"
+},
+"a556aa": {
+"g": "index",
+"he": "גידולים נוספים, וגם פתרונות הצללה לאזורי תפעול ושוברי רוח.",
+"label": "פסקה"
 }
 },
 "10600": {
@@ -4145,6 +4160,11 @@
 "334a69": {
 "g": "orchard-hail-nets",
 "he": "Apples, pears, cherries, peaches, nectarines, apricots, lemons, kiwi and more",
+"label": "תוכן שורה (באנגלית)"
+},
+"c05c61": {
+"g": "orchard-hail-nets",
+"he": "Apples, pears, cherries, peaches, apricots, lemons, kiwi and more",
 "label": "תוכן שורה (באנגלית)"
 }
 },
@@ -5871,6 +5891,11 @@
 "he": "קיווי בגליל העליון וברמת הגולן, בננות בגליל המערבי, בחוף הכרמל, בבקעת הירדן ובדרום הארץ. תפוחים, דובדבנים, אוכמניות, פטל, פירות יער, אפרסקים ונקטרינות בגליל העליון וברמת הגולן.",
 "label": "תווית"
 },
+"2cd4fa": {
+"g": "index",
+"he": "קיווי בגליל העליון וברמת הגולן, בננות בגליל המערבי, בחוף הכרמל, בבקעת הירדן ובדרום הארץ. תפוחים, אגסים, משמשים, דובדבנים, אוכמניות, פטל, פירות יער ואפרסקים בגליל העליון וברמת הגולן.",
+"label": "תווית"
+},
 "77d0d9": {
 "g": "index",
 "he": "קיווי בגליל העליון וברמת הגולן, בננות בגליל המערבי, בחוף הכרמל, בבקעת הירדן ובדרום הארץ. תפוחים, דובדבנים, אוכמניות, פטל, פירות יער, אפרסקים ונקטרינות בגליל העליון וברמת הגולן. וגם אגסים, משמשים ולימונים.",
@@ -7354,6 +7379,11 @@
 }
 },
 "272": {
+"1b2b78": {
+"g": "orchard-hail-nets",
+"he": "רשת נגד ברד למטעי תפוחים, אגסים, דובדבנים, אפרסקים, משמשים, לימונים וקיווי: רשת צל 10%–30% על מבנה שמתקפל בחורף. מתוכננים, מיוצרים ומוקמים בידי מיפתח פרויקטים.",
+"label": "תיאור הדף בתוצאות גוגל"
+},
 "c2d704": {
 "g": "orchard-hail-nets",
 "he": "רשת נגד ברד למטעי תפוחים, דובדבנים וקיווי: רשת צל 10%–30% על מבנה שמתקפל בחורף. מתוכננים, מיוצרים ומוקמים בידי מיפתח פרויקטים.",
@@ -12845,6 +12875,11 @@
 "7b8370": {
 "g": "orchard-hail-nets",
 "he": "תפוחים, אגסים, דובדבנים, אפרסקים, נקטרינות, משמשים, לימונים, קיווי ועוד",
+"label": "תוכן שורה"
+},
+"96fdf9": {
+"g": "orchard-hail-nets",
+"he": "תפוחים, אגסים, דובדבנים, אפרסקים, משמשים, לימונים, קיווי ועוד",
 "label": "תוכן שורה"
 }
 },
