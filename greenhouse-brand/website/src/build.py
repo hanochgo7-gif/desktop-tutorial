@@ -399,7 +399,7 @@ def office_hours(L, where):
 
 def footer(L, slug=""):
     music = ("" if slug != "index" else  # background music on the home page only (Hanoch, 7 Dec 2026)
-             f'''<button class="music" type="button" id="music" hidden data-src="{rel(L)}assets/audio/background.mp3?v={VER["audio"]}" data-on="{"Mute background music" if L == "en" else "השתקת מוזיקת הרקע"}" data-off="{"Play background music" if L == "en" else "הפעלת מוזיקת הרקע"}" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>''' + "\n")
+             f'''<button class="music" type="button" id="music" hidden data-src="{rel(L)}assets/audio/background.mp3?v={VER["audio"]}" data-on="{"Mute background music" if L == "en" else "השתקת מוזיקת הרקע"}" data-off="{"Play background music" if L == "en" else "הפעלת מוזיקת הרקע"}" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><span class="music-hint" id="music-hint" hidden aria-hidden="true">{"Tap for music" if L == "en" else "הקישו למוזיקה"}</span>''' + "\n")
     S = C.SITE
     nav = "".join(f'<li><a href="{s}.html">{esc(en if L == "en" else he)}</a></li>' for s, en, he in C.NAV)
     tb = "".join(f'<div><b>{esc(t(k, L))}</b>{esc(t(v, L))}</div>' for k, v in S["tb"])
@@ -1446,7 +1446,7 @@ def main():
                                                "icons": [{"src": "/assets/favicon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/favicon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
     EP = " " + "/".join(FORM_ENDPOINT.split("/")[:3]) if FORM_ENDPOINT else ""  # the form endpoint's origin, allowed by the CSP
     # one policy for both hosts (they had drifted apart)
-    csp = ("default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'" + EP +
+    csp = ("default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'" + EP +
            "; frame-src 'self'; frame-ancestors 'self'; form-action 'self'" + EP + "; base-uri 'self'")
     perms = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     # host config for Apache (Nethost): 404 pages per language and cache headers

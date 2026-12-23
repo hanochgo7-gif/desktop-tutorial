@@ -1784,3 +1784,13 @@ body { background: #FBFCFB; }
 /* both languages: air between a heading and the rule under it, and between the project note and its button */
 #values-h { margin-bottom: 28px; }
 .crop-proj { margin-bottom: 18px; }
+
+/* "tap for music", beside the music button until the first tap (browsers hold sound back until then) */
+.music-hint { position: fixed; inset-inline-end: 18px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 39; padding: 7px 14px; border-radius: 999px; background: var(--mint); color: var(--deep); font-size: .9rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+.music-hint[hidden] { display: none; }
+@media (max-width: 760px) {  /* on the button's own row, clear of the film's caption */
+  .music-hint { inset-inline-end: 60px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); padding: 6px 12px; font-size: .85rem; }
+  body:has(.mbar.on) .music-hint { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 350px) { .music-hint { font-size: .75rem; padding-inline: 9px; inset-inline-end: 58px; } }
+@media print { .music-hint { display: none; } }
