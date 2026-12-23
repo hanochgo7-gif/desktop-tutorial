@@ -614,9 +614,11 @@
   var btn = document.getElementById("music");
   if (!btn || !window.Audio || window.self !== window.top) return;
   var KEY = "miftah-music-2",  // a new key (23 Dec 2026): "off" choices left from the entry screen and earlier versions no longer count
-    want = true, asked = 0, au = null, film = document.getElementById("hero-video"), filmBtn = document.querySelector('[data-video="hero-video"]');
+    want = true, asked = 0, au = null, film = document.getElementById("hero-video"), filmBtn = document.querySelector('[data-video="hero-video"]'),
+    hint = document.getElementById("music-hint");
+  function tell(on) { if (hint) hint.hidden = !on; }  // "tap for music", only while the browser is holding the sound back
   try { want = localStorage.getItem(KEY) !== "off"; } catch (x) {}
-  var EV = ["pointerup", "touchend", "click", "keydown"];
+  var EV = ["mousedown", "pointerup", "touchend", "click", "keydown"];
   function listen(on) { EV.forEach(function (n) { document[on ? "addEventListener" : "removeEventListener"](n, first, true); }); }
   function label(on) { btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.setAttribute("aria-label", btn.getAttribute(on ? "data-on" : "data-off")); btn.title = btn.getAttribute("aria-label"); btn.classList.toggle("on", on); }
   function save(v) { want = v; try { localStorage.setItem(KEY, v ? "on" : "off"); } catch (x) {} }
@@ -624,8 +626,14 @@
     if (au) return;
     au = new Audio(btn.getAttribute("data-src")); au.loop = true; au.preload = "auto";
     // the button always shows what is really heard
-    au.addEventListener("playing", function () { label(true); });
+    au.addEventListener("playing", function () { label(true); tell(false); });
     au.addEventListener("pause", function () { label(false); });
+    // iPhones load no sound before the first tap: fetch the file ahead, so the tap starts it with no wait
+    if (window.fetch && window.URL && !(navigator.connection && navigator.connection.saveData)) {
+      fetch(au.src).then(function (x) { if (!x.ok) throw 0; return x.blob(); }).then(function (b) {
+        if (au.paused && !au.currentTime) au.src = URL.createObjectURL(b);
+      }).catch(function () {});
+    }
   }
   function play(together) {
     make(); if (!au.paused) return;
@@ -635,9 +643,9 @@
       listen(false);
       if (together && film && film.getAttribute("src") && !film.paused) { try { film.currentTime = 0; } catch (x) {} }
     }
-    if (p && p.then) p.then(ok, function () {}); else ok();  // refused: the next tap tries again
+    if (p && p.then) p.then(ok, function (x) { if (x && x.name === "NotAllowedError" && want && au.paused) tell(true); }); else ok();  // refused: the next tap tries again
   }
-  function stop() { asked++; if (au) au.pause(); label(false); }
+  function stop() { asked++; tell(false); if (au) au.pause(); label(false); }
   function first(e) {
     if (btn.contains(e.target) || (filmBtn && filmBtn.contains(e.target))) return;  // these two decide for themselves
     if (want) play(true);
