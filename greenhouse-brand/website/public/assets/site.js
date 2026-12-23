@@ -613,7 +613,8 @@
   "use strict";
   var btn = document.getElementById("music");
   if (!btn || !window.Audio || window.self !== window.top) return;
-  var KEY = "miftah-music", want = true, asked = 0, au = null, film = document.getElementById("hero-video"), filmBtn = document.querySelector('[data-video="hero-video"]');
+  var KEY = "miftah-music-2",  // a new key (23 Dec 2026): "off" choices left from the entry screen and earlier versions no longer count
+    want = true, asked = 0, au = null, film = document.getElementById("hero-video"), filmBtn = document.querySelector('[data-video="hero-video"]');
   try { want = localStorage.getItem(KEY) !== "off"; } catch (x) {}
   var EV = ["pointerup", "touchend", "click", "keydown"];
   function listen(on) { EV.forEach(function (n) { document[on ? "addEventListener" : "removeEventListener"](n, first, true); }); }
