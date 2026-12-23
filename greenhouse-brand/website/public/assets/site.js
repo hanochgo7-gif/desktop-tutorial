@@ -617,13 +617,13 @@
    Browsers block sound until the visitor touches the page: the music starts at once where that is allowed, else with the first tap or
    key, and the film goes back to its first frame at that moment, so the two start together. Pausing the film pauses the music, and
    playing it brings the music back. The round button stops the music at once, for good. Leaving the page, or locking the phone, stops it.
-   The file itself is quiet: iPhones ignore audio.volume. */
+   The file itself is quiet and holds the fade: iPhones ignore audio.volume. */
 (function () {
   "use strict";
   var btn = document.getElementById("music");
   if (!btn || !window.Audio || window.self !== window.top) return;
   var KEY = "miftah-music-2",  // a new key (23 Dec 2026): "off" choices left from the entry screen and earlier versions no longer count
-    want = true, asked = 0, au = null, film = document.getElementById("hero-video"), filmBtn = document.querySelector('[data-video="hero-video"]'),
+    want = true, done = false, asked = 0, au = null, film = document.getElementById("hero-video"), filmBtn = document.querySelector('[data-video="hero-video"]'),
     hint = document.getElementById("music-hint");
   function tell(on) { if (hint) hint.hidden = !on; }  // "tap for music", only while the browser is holding the sound back
   try { want = localStorage.getItem(KEY) !== "off"; } catch (x) {}
@@ -633,10 +633,11 @@
   function save(v) { want = v; try { localStorage.setItem(KEY, v ? "on" : "off"); } catch (x) {} }
   function make() {
     if (au) return;
-    au = new Audio(btn.getAttribute("data-src")); au.loop = true; au.preload = "auto";
+    au = new Audio(btn.getAttribute("data-src")); au.preload = "auto";  // plays once: 7 seconds, then a slow fade recorded in the file (Hanoch, 23 Dec 2026)
     // the button always shows what is really heard
     au.addEventListener("playing", function () { label(true); tell(false); });
     au.addEventListener("pause", function () { label(false); });
+    au.addEventListener("ended", function () { done = true; label(false); });  // over: only the button plays it again
     // iPhones load no sound before the first tap: fetch the file ahead, so the tap starts it with no wait
     if (window.fetch && window.URL && !(navigator.connection && navigator.connection.saveData)) {
       fetch(au.src).then(function (x) { if (!x.ok) throw 0; return x.blob(); }).then(function (b) {
@@ -662,11 +663,11 @@
   btn.hidden = false; label(false);
   btn.addEventListener("click", function () {
     listen(false);
-    if (au && !au.paused) { save(false); stop(); } else { save(true); play(false); }
+    if (au && !au.paused) { save(false); stop(); } else { save(true); done = false; play(false); }
   });
   if (filmBtn && film) filmBtn.addEventListener("click", function () {  // runs after the film's own handler
     listen(false);
-    if (film.paused) stop(); else if (want) play(false);
+    if (film.paused) stop(); else if (want && !done) play(false);
   });
   var back = false;  // was it playing when the visitor left?
   function leave() { if (au && !au.paused) back = true; stop(); }
