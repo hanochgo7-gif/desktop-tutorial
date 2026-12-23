@@ -6,6 +6,25 @@
  "cleanUrls": false,
  "redirects": [
   {
+   "source": "/",
+   "has": [
+    {
+     "type": "header",
+     "key": "accept-language",
+     "value": "(?:he|iw)(?:[-,;].*)?"
+    }
+   ],
+   "missing": [
+    {
+     "type": "header",
+     "key": "referer",
+     "value": "https://(?:miftah-site\\.vercel\\.app|(?:www\\.)?miftah\\.co\\.il)/.*"
+    }
+   ],
+   "destination": "/he/",
+   "permanent": false
+  },
+  {
    "source": "/he",
    "destination": "/he/",
    "permanent": true

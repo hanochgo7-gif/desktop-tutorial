@@ -604,7 +604,7 @@ def p_index(L):
   <div class="hero-media" aria-hidden="true">{poster}<video id="hero-video" muted loop playsinline preload="none" {vids}></video></div>
   <div class="wrap hero-in">
     <div class="hero-row">
-      <h1 id="hero-h" data-edit-whole>{slogan_h1}</h1>
+      <h1 id="hero-h" translate="no" class="notranslate" data-edit-whole>{slogan_h1}</h1>
       <div class="actions">
         <a class="btn btn-primary" href="contact.html" data-track="cta_click" data-label="hero">{esc(t(S["cta"], L))}</a>
         <a class="btn btn-line" href="#crop" data-track="route_click" data-label="hero-crop">{esc(t(H["cta2"], L))}</a>
@@ -1464,7 +1464,12 @@ def main():
     write(PUB / "vercel.json", json.dumps({
         "buildCommand": "", "installCommand": "", "outputDirectory": ".", "framework": None, "cleanUrls": False,
         # /he must end in a slash, or the Hebrew pages' relative links would point at the English ones
-        "redirects": [{"source": "/he", "destination": "/he/", "permanent": True}, {"source": "/.htaccess", "destination": "/404.html", "permanent": False}] + old_redirects_vercel(),
+        # the bare address opens in Hebrew for a Hebrew phone or browser (Hanoch, 23 Dec 2026: Chrome machine-translated the English home page).
+        # Coming from the site itself, as with the "English" button, stays in English
+        "redirects": [{"source": "/", "has": [{"type": "header", "key": "accept-language", "value": "(?:he|iw)(?:[-,;].*)?"}],
+                       "missing": [{"type": "header", "key": "referer", "value": "https://(?:miftah-site\\.vercel\\.app|(?:www\\.)?miftah\\.co\\.il)/.*"}],
+                       "destination": "/he/", "permanent": False},
+                      {"source": "/he", "destination": "/he/", "permanent": True}, {"source": "/.htaccess", "destination": "/404.html", "permanent": False}] + old_redirects_vercel(),
         "headers": [
             {"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
                                             {"key": "Content-Security-Policy", "value": csp}, {"key": "Permissions-Policy", "value": perms},

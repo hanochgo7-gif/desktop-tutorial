@@ -1,3 +1,12 @@
+/* A Hebrew browser on an English page: ask it not to machine-translate, the site has its own Hebrew (23 Dec 2026) */
+(function () {
+  "use strict";
+  var h = document.documentElement, m;
+  if (h.lang !== "en" || !/^(he|iw)\b/i.test(navigator.language || "")) return;
+  h.setAttribute("translate", "no"); h.classList.add("notranslate");
+  m = document.createElement("meta"); m.name = "google"; m.content = "notranslate"; document.head.appendChild(m);
+})();
+
 /* MIFTAH Projects — site behaviour. No dependencies.
    Menu, hero video control, the section drawing reveal, the project-review form, and analytics hooks. */
 (function () {
