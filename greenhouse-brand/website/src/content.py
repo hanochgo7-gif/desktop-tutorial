@@ -41,7 +41,7 @@ SITE = {
 NAV = [  # (slug, en, he)
     ("net-houses", "Net houses", "בתי רשת"),
     ("how-we-build", "How we build", "כך בונים"),
-    ("turnkey-farms", "Agricultural farms", "חוות חקלאיות"),
+    ("turnkey-farms", "Turnkey farms", "חוות חקלאיות"),
     ("projects", "Projects", "פרויקטים"),
     ("about", "About", "אודות"),
     ("contact", "Contact", "יצירת קשר"),
@@ -49,27 +49,27 @@ NAV = [  # (slug, en, he)
 
 # ---------------------------------------------------------------- shared blocks
 FACTS = [  # once, under the home hero
-    (("20+", "20+"), ("designing and building agricultural projects since 2003", "מאז 2003 מתכננים ומקימים פרויקטים חקלאיים")),  # 1.6
-    (("Millions of m²", "מיליוני מטרים"), ("of agricultural projects and shade solutions around the world", "מיליוני מ\"ר של פרויקטים חקלאיים ופתרונות הצללה בעולם")),  # 3.2
-    (("Our plant", "מפעל שלנו"), ("materials processed and manufactured, with quality control before they go out to the field", "עיבוד וייצור החומרים ובקרת איכות לפני היציאה השטח")),  # 1.7
+    (("20+", "20+"), ("years of agricultural projects, since 2003", "מאז 2003 מתכננים ומקימים פרויקטים חקלאיים")),  # 1.6
+    (("Millions of m²", "מיליוני מטרים"), ("of projects and shade solutions worldwide", "מיליוני מ\"ר של פרויקטים חקלאיים ופתרונות הצללה בעולם")),  # 3.2
+    (("Our plant", "מפעל שלנו"), ("manufacturing and quality control before anything ships", "עיבוד וייצור החומרים ובקרת איכות לפני היציאה השטח")),  # 1.7
     (("Countries", "מדינות בעולם"), ("Portugal, Spain, Mexico, India, Honduras, Georgia, Belarus, Greece and Israel", "פורטוגל, ספרד, מקסיקו, הודו, הונדורס, גאורגיה, בלארוס, יוון וישראל")),  # 3.1-3.3
 ]
 
 STEPS = [  # OS consult (2.8), one real photo each
-    ("p-site", ("Site visit and needs assessment", "מיפוי צרכים בשטח"),
-     ("We meet on site, map the crop's needs and examine the soil conditions, drainage, access roads and wind regime, so the project can be designed optimally.",
+    ("p-site", ("Site visit", "מיפוי צרכים בשטח"),
+     ("We meet on site, map the crop's needs and check the soil, drainage, access and wind.",
       "אנו נפגשים בשטח, ממפים את צורכי הגידול ובוחנים את תנאי הקרקע, הניקוז, דרכי הגישה ומשטר הרוחות לצורך תכנון מיטבי של הפרויקט."),
      ("The site before construction", "השטח לפני ההקמה")),
     ("p-marking", ("Engineering design", "תכנון הנדסי"),
-     ("Our engineering department is responsible for the static calculations, the structural design and the construction plans, drawings and bills of quantities.",
+     ("Our engineers prepare the static calculations, structural design, drawings and bills of quantities.",
       "מחלקת ההנדסה שלנו אחראית על חישובים סטטיים, תכנון קונסטרוקטיבי והפקת תוכניות ביצוע, שרטוטים וכתבי כמויות."),
      ("Start of works and local crew training, India", "תחילת עבודות והדרכת הצוות המקומי, הודו")),
     ("f-poles", ("Manufacturing in our plant", "ייצור במפעל שלנו"),
-     ("Once the order is approved, every part of the system is made and fitted to the project in our plant, ready for installation on site.",
+     ("Once the order is approved, every part is made for the project in our plant.",
       "לאחר אישור ההזמנה, כל רכיבי המערכת מיוצרים ומותאמים לפרויקט במפעלנו לקראת ההתקנה בשטח."),
      ("Galvanized poles set out to the design", "עמודים מגולוונים מוצבים לפי התכנון")),
     ("p-closed", ("Installation and handover", "הקמה ומסירה"),
-     ("Our installation crews, trained for work at height and with long experience in building projects, carry out the installation with care for safety, quality and professionalism, through to handing over the finished project.",
+     ("Our experienced crews, trained for work at height, build the project and hand it over complete.",
       "צוותי ההקמה שלנו, בעלי הכשרה לעבודה בגובה וניסיון רב בהקמת בפרויקטים, מבצעים את ההתקנה תוך הקפדה על בטיחות, איכות ומקצועיות עד למסירת הפרויקט המושלם ללקוח."),
      ("Insect-proof net house with an entrance door", "בית רשת אטום לחרקים, עם דלת כניסה")),
 ]
@@ -77,14 +77,14 @@ STEPS = [  # OS consult (2.8), one real photo each
 DRAWING = {  # labels for the signature section drawing; numbers match the legend
     "title": ("Section through a MIFTAH net house", "חתך של בית רשת של מיפתח"),
     "items": [
-        (("Net", "רשת"), ("10–30% shade for orchards: against hail and weather damage at every stage of growth. 11% shade for bananas: a light, airy net against wind and weather damage.", "10%–30% צל למטעים: למניעת ברד ופגעי מזג האויר בכל שלבי הגידול. 11% צל לבננות: רשת קלה ואוורירית להגנה מפני רוח ופגעי מזג האויר.")),  # 2.2, 2.3
+        (("Net", "רשת"), ("10–30% shade for orchards, against hail and weather damage. 11% for bananas: light and airy, against wind.", "10%–30% צל למטעים: למניעת ברד ופגעי מזג האויר בכל שלבי הגידול. 11% צל לבננות: רשת קלה ואוורירית להגנה מפני רוח ופגעי מזג האויר.")),  # 2.2, 2.3
         (("Steel cables", "כבלי פלדה"), ("Tensioned across the pole heads to carry the net.", "נמתחים בין ראשי העמודים ונושאים את הרשת.")),  # 2.8
-        (("Galvanized steel poles", "עמודי פלדה מגולוונים"), ("Manufactured to the design and processed in our plant, then set in rows at the span and height specified in the design.", "מיוצרים לפי תכנון ועוברים עיבוד במפעל שלנו, מוצבים בשורות, במפתח ובגובה שנקבעו בתכנון.")),  # 1.7
-        (("Perimeter anchoring", "עיגון היקפי"), ("Edge cables anchor the structure to the ground, to a concrete footing buried in the soil.", "כבלי שוליים מעגנים את המבנה לקרקע ליסוד בטון טמון באדמה.")),
-        (("Trellising and support", "הדליה ותמיכה"), ("Trellising and support are built together with the structure, to suit the crop and the grower's requirements: pergola or T-support trellising for kiwi, trellising in orchards, fruit walls, support for bananas.", "ההדליה והתמיכה מוקמות יחד עם המבנה בהתאם לסוג הגידול ולדרישות המגדל: הדליה בשיטת סוכה או תומכות T לקיווי, הדליה במטעים, קיר פירותי, תמיכה לבננות.")),  # 2.2, 3.1
-        (("Folding", "קיפול"), ("In orchards the net can fold away in winter and spread again in spring, by hand or automatically.", "במטעים הרשת יכולה להתקפל בחורף ולהיפרס באביב, ידנית או אוטומטית.")),  # 2.3
+        (("Galvanized steel poles", "עמודי פלדה מגולוונים"), ("Made in our plant and set at the span and height in the design.", "מיוצרים לפי תכנון ועוברים עיבוד במפעל שלנו, מוצבים בשורות, במפתח ובגובה שנקבעו בתכנון.")),  # 1.7
+        (("Perimeter anchoring", "עיגון היקפי"), ("Edge cables tie the structure to concrete footings buried in the soil.", "כבלי שוליים מעגנים את המבנה לקרקע ליסוד בטון טמון באדמה.")),
+        (("Trellising and support", "הדליה ותמיכה"), ("Built together with the structure: pergola or T-supports for kiwi, orchard trellising, fruit walls, banana support.", "ההדליה והתמיכה מוקמות יחד עם המבנה בהתאם לסוג הגידול ולדרישות המגדל: הדליה בשיטת סוכה או תומכות T לקיווי, הדליה במטעים, קיר פירותי, תמיכה לבננות.")),  # 2.2, 3.1
+        (("Folding", "קיפול"), ("Orchard nets can fold in winter and spread in spring, by hand or automatically.", "במטעים הרשת יכולה להתקפל בחורף ולהיפרס באביב, ידנית או אוטומטית.")),  # 2.3
     ],
-    "caption": ("Illustration. Spans, heights and net type are set per project.", "הדמיה. מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט."),  # photoreal illustration in place of the schematic (Hanoch, 25 Nov 2026)
+    "caption": ("Illustration. Spans, heights and net type are set for each project.", "הדמיה. מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט."),  # photoreal illustration in place of the schematic (Hanoch, 25 Nov 2026)
     "alt": ("Illustration of a MIFTAH net house over a young orchard: the net over steel cables, galvanized poles on concrete blocks, anchored perimeter poles, trellis wires and a bay folded for winter", "הדמיה של בית רשת של מיפתח מעל מטע צעיר: הרשת מעל כבלי הפלדה, עמודים מגולוונים על בלוקי בטון, עמודי שוליים מעוגנים, חוטי הדליה ומפתח שהרשת בו מקופלת לחורף"),
     "span": ("span, set per design", "מפתח, לפי התכנון"),
     "height": ("height, set per crop", "גובה, לפי הגידול"),
@@ -244,7 +244,7 @@ STAGES = [  # (phase, [(title, what it means)]). Merav, 15 Nov 2026 (docs/review
           "תהליך התכנון מביא בחשבון את משאבי הטבע הזמינים באזור הפרויקט, היקף ההשקעה הראשונית, עלויות התפעול הצפויות והתפוקות הנדרשות. על הבסיס הזה הכנת תוכנית עסקית וסיוע במציאת פתרונות מימון.")),
     ]),
     (("Design", "תכנון"), [
-        (("Complete agricultural systems suited to the client's needs and to the environment", "מערכות חקלאיות מלאות המותאמות לצורכי הלקוח ולתנאי הסביבה"),
+        (("Complete agricultural systems for the client and the environment", "מערכות חקלאיות מלאות המותאמות לצורכי הלקוח ולתנאי הסביבה"),
          ("The whole design process follows the highest international standards and brings in innovative technologies and advanced solutions from modern agriculture.",
           "כל תהליך התכנון מבוצע בהתאם לסטנדרטים הבינלאומיים הגבוהים ביותר ומשלב טכנולוגיות חדשניות ופתרונות מתקדמים מעולם החקלאות המודרנית.")),
         (("Innovation and advanced solutions", "חדשנות ופתרונות מתקדמים"),
@@ -290,15 +290,15 @@ TYPES = [  # Net houses page, organized by crop (market research implication 1)
          (("Trellising", "הדליה"), ("Support systems for the crop, such as a pergola-shaped trellis for kiwi.", "מערכות תמיכה לגידול, כמו הדליה בצורת סוכה לקיווי.")),
      ], "cap": ("A MIFTAH net house by a pine forest", "בית רשת של מיפתח לצד יער אורנים")},  # 2.3, 3.1
     {"id": "sheds", "img": None,
-     "h": ("Shade solutions for work areas", "פתרונות הצללה לאזורי תפעול"), "crops": ("Shade for work areas", "יצירת הצללה לאזורי תפעול"),
+     "h": ("Shade solutions for work areas", "פתרונות הצללה לאזורי תפעול"), "crops": ("Loading, unloading and handling", "יצירת הצללה לאזורי תפעול"),
      "rows": [
-         (("Shade solutions for work areas", "פתרונות הצללה לאזורי תפעול"), ("Shade structures for loading, unloading and handling the produce. Wide spans leave room for trucks and carts to maneuver.", "סככות צל להעמסה, לפריקה ולטיפול בתוצרת החקלאית. מפתחים רחבים משאירים מקום לתמרון של משאיות ועגלות.")),
-         (("Net to order", "רשת לפי הזמנה"), ("Shade percentage and color chosen with you. An opening and closing system can be added for bad weather.", "אחוז הצל והצבע נבחרים איתכם. אפשר להוסיף מערכת פתיחה וסגירה למזג אוויר קשה.")),
+         (("Shade structures", "פתרונות הצללה לאזורי תפעול"), ("For loading, unloading and handling produce. Wide spans leave room for trucks and carts.", "סככות צל להעמסה, לפריקה ולטיפול בתוצרת החקלאית. מפתחים רחבים משאירים מקום לתמרון של משאיות ועגלות.")),
+         (("Net to order", "רשת לפי הזמנה"), ("You choose the shade percentage and color. An opening and closing system can be added.", "אחוז הצל והצבע נבחרים איתכם. אפשר להוסיף מערכת פתיחה וסגירה למזג אוויר קשה.")),
      ], "cap": None},  # 2.4, 2.5
     {"id": "service", "img": None,
      "h": ("Windbreaks in the orchard", "שוברי רוח במטע"), "crops": ("Wind protection without a full cover", "להתמודדות עם רוח ללא כיסוי מלא"),
      "rows": [
-         (("Windbreaks", "שוברי רוח"), ("For areas where wind is a problem but the crop does not need a full cover overhead", "בשטחים בהם יש קושי בהתמודדות עם רוחות אך אין צורך בכיסוי מלא מעל הגידול החקלאי")),
+         (("Where they fit", "שוברי רוח"), ("For areas with strong wind, where the crop doesn't need a full cover.", "בשטחים בהם יש קושי בהתמודדות עם רוחות אך אין צורך בכיסוי מלא מעל הגידול החקלאי")),
      ], "cap": None},  # 2.6
 ]
 
@@ -347,14 +347,14 @@ PAGES = {
         "desc": ("Banana net houses with 11% net, orchard net houses with 10–30% net that folds in winter, shade solutions for work areas and windbreaks: designed, manufactured in our plant and installed by MIFTAH.",
                  "בתי רשת לבננות עם רשת 11%, בתי רשת למטעים עם רשת 10%–30% שמתקפלת בחורף, פתרונות הצללה לאזורי תפעול ושוברי רוח: מתוכננים, מיוצרים במפעל שלנו ומוקמים בידי מיפתח."),
         "h1": ("Net houses and agricultural projects", "בתי רשת ופרויקטים חקלאיים"),
-        "lead": ("We design, manufacture and build net houses for agricultural crops, shade solutions for work areas, windbreaks, and trellising and support systems for crops. One address from the first enquiry, through a site visit and understanding the client's needs, manufacturing and preparing the material, to installation and handover to the client.", "אנחנו מתכננים, מייצרים ומקימים בתי רשת לגידולים חקלאיים, פתרונות הצללה לאזורי תפעול, שוברי רוח ומערכות הדליה ותמיכה לגידולים. כתובת אחת החל מהפניה הראשונית דרך ביקור בשטח והבנת צרכי הלקוח, יצור והכנת החומר, התקנה ומסירה ללקוח."),
+        "lead": ("Net houses, shade solutions, windbreaks and trellising. One address, from the first site visit through design and manufacturing to handover.", "אנחנו מתכננים, מייצרים ומקימים בתי רשת לגידולים חקלאיים, פתרונות הצללה לאזורי תפעול, שוברי רוח ומערכות הדליה ותמיכה לגידולים. כתובת אחת החל מהפניה הראשונית דרך ביקור בשטח והבנת צרכי הלקוח, יצור והכנת החומר, התקנה ומסירה ללקוח."),
         "types_h": ("By crop and by use", "לפי גידול ולפי שימוש"),
-        "types_h2": ("Shade solutions, windbreaks and service", "פתרונות הצללה, שוברי רוח ושירות"),
+        "types_h2": ("Shade solutions and windbreaks", "פתרונות הצללה, שוברי רוח ושירות"),
         "draw_h": ("The parts of the structure", "החלקים של המבנה"),
         "steps_h": ("From site visit to handover", "מהביקור בשטח ועד המסירה"),
         "steps_p": ("The same four steps on every project, from the first site visit to handover.", "אותם ארבעה שלבים בכל פרויקט, מהביקור הראשון בשטח ועד המסירה ללקוח."),
         "site_h": ("Designed for the site and the client", "מתוכנן בהתאם השטח וללקוח"),
-        "site_p": ("Before designing a structure, we look at the grower's requirements, the site conditions, the crop's needs, the soil, drainage, the region and the local wind pattern. Each project is fitted to what the site requires, so the client gets the best solution for them.", "לפני שמתכננים מבנה, בודקים את דרישות המגדל, תנאי השטח, צרכי הגידול, הקרקע, הניקוז, אזור גאוגרפי ומשטר הרוחות המקומי לצרכי התכנון. כל פרויקט מותאם ספציפית לדרישות שעולות מהשטח ובכך מייצר אופטימיזציה ללקוח."),
+        "site_p": ("Before we design, we look at the grower's requirements, the crop, the soil, drainage and the local wind. Every project is fitted to its site.", "לפני שמתכננים מבנה, בודקים את דרישות המגדל, תנאי השטח, צרכי הגידול, הקרקע, הניקוז, אזור גאוגרפי ומשטר הרוחות המקומי לצרכי התכנון. כל פרויקט מותאם ספציפית לדרישות שעולות מהשטח ובכך מייצר אופטימיזציה ללקוח."),
         "abroad_h": ("Abroad", "בחו״ל"),
         "abroad_p": ("Abroad, we find the land, design the project and see it built on site.", "בחו״ל אנחנו מאתרים את השטח מתכננים את הפרויקט, ודואגים לביצוע בשטח."),  # 3.2
     },
@@ -363,15 +363,15 @@ PAGES = {
         "desc": ("A complete farm on your land abroad, from a feasibility study, soil survey and financial analysis to design. Delivered with business partners and growers.",
                  "חווה שלמה על הקרקע שלכם בחו״ל, מבדיקת היתכנות, סקר קרקע וניתוח פיננסי ועד תכנון. מיפתח מבצעת יחד עם שותפים עסקיים וחקלאים."),
         "h1": ("Turnkey agricultural farms", "חוות חקלאיות עד מפתח"),
-        "lead": ("For investors, agricultural companies and entrepreneurs who want a working farm on their land, without hiring a contractor, an agronomist and a site manager separately.",
+        "lead": ("For investors, agricultural companies and entrepreneurs who want a working farm, with one address for all of it.",
                  "למשקיעים, לחברות חקלאיות וליזמים שרוצים חווה פעילה על הקרקע שלהם, בלי לשכור בנפרד קבלן, אגרונום ומנהל עבודה."),
-        "honest_h": ("Turnkey agricultural farms", "חוות חקלאיות עד מפתח"),
-        "honest_p": ("MIFTAH Projects, in partnership with Green Arava, provides a complete turnkey agricultural solution: from finding the right land (when needed), through a feasibility study, design, construction and setting up every system, to handing over a working farm ready to run. The infrastructure and structures draw on more than two decades of experience in Israel and around the world.",
+        "honest_h": ("From land to a working farm", "חוות חקלאיות עד מפתח"),
+        "honest_p": ("With our partner Green Arava, we find the land when needed, check feasibility, design, build and set up every system, and hand over a farm ready to run. Behind it are more than two decades of experience in Israel and worldwide.",
                      "מיפתח פרויקטים בשיתוף פעולה עם גרין ערבה מספקת פתרון חקלאי מלא במתכונת \"עד מפתח\" - החל מאיתור השטח המתאים (במקרה בצורך), דרך בדיקת היתכנות, תכנון, הקמה והטמעה של כלל המערכות, ועד למסירת חווה פעילה ומוכנה להפעלה. התשתיות והמבנים מבוססים על ניסיון מצטבר של למעלה משני עשורים בישראל וברחבי העולם."),
         "stages_h": ("Our range of services", "מגוון השירותים שלנו"),
         "cta_tk": ("Discuss your land abroad", "דברו איתנו על הקרקע בחו״ל"),
         "profile_go": ("Company profile", "פרופיל החברה"),  # Hanoch, 23 Nov 2026
-        "stages_p": ("Experts in agronomy, irrigation, livestock, agricultural engineering, aquaculture and economics. All under one roof.", "מומחים באגרונומיה, השקיה, משק חי, הנדסה חקלאית, מדגה וכלכלה. הכל תחת קורת גג אחת."),  # shortened (Hanoch, 6 Dec 2026)
+        "stages_p": ("Agronomy, irrigation, livestock, engineering, aquaculture and economics, under one roof.", "מומחים באגרונומיה, השקיה, משק חי, הנדסה חקלאית, מדגה וכלכלה. הכל תחת קורת גג אחת."),  # shortened (Hanoch, 6 Dec 2026)
         # "What stays with you" and "The most common mistake" removed from the turnkey page (Merav via Hanoch, 23 Nov 2026)
         "core_h": ("Structures at the core of the farm", "המבנים בלב החווה"),
         "core_p": ("The net houses, shade solutions and windbreaks of a turnkey farm are the same structures we design, make and build for growers.",
@@ -399,8 +399,8 @@ PAGES = {
         "title": ("Net houses on three continents: our projects | MIFTAH Projects", "בתי רשת בשלוש יבשות: הפרויקטים | מיפתח פרויקטים"),
         "desc": ("Millions of m² of agricultural projects around the world: Portugal, Spain, Mexico, India, Honduras, Georgia, Belarus and Greece, and in Israel: net houses for kiwi, bananas, apples and cherries.",
                  "מיליוני מ״ר של פרויקטים חקלאיים בעולם: בפורטוגל, בספרד, במקסיקו, בהודו, בהונדורס, בגאורגיה, בבלארוס וביוון, ובישראל: בתי רשת לקיווי, לבננות, לתפוחים ולדובדבנים."),
-        "h1": ("Net-house projects in Israel and around the world", "פרויקטים של בתי רשת בישראל ובעולם"),
-        "lead": ("Net houses on three continents. We design the project and manage the work on site until handover to the client.", "בתי רשת בשלוש יבשות. אנחנו מתכננים את הפרויקט, ומנהלים את הביצוע בשטח עד מסירה ללקוח"),  # 3.2
+        "h1": ("Our projects in Israel and worldwide", "פרויקטים של בתי רשת בישראל ובעולם"),
+        "lead": ("Net houses on three continents, designed and managed by us through to handover.", "בתי רשת בשלוש יבשות. אנחנו מתכננים את הפרויקט, ומנהלים את הביצוע בשטח עד מסירה ללקוח"),  # 3.2
         "map_h": ("Abroad", "בחו״ל"),
         "tbl_cap": ("Projects around the world", "פרויקטים בעולם"),
         "il_h": ("Where we have built in Israel", "איפה עבדנו בישראל"),
@@ -408,8 +408,8 @@ PAGES = {
         "th_country": ("Country", "מדינה"), "th_work": ("Project", "פרויקט"),
         # the Portugal avocado project with Atlantrees, a film of the farm (Hanoch, 23 Dec 2026; until then a YouTube video)
         "atl_k": ("Portugal", "פורטוגל"),
-        "atl_h": ("An agricultural farm and avocado net houses in Portugal", "חווה חקלאית ובתי רשת לגידול אבוקדו בפורטוגל"),  # Hanoch, 6 Dec 2026
-        "atl_p": ("An excellent partnership between MIFTAH and Atlantrees, an avocado grower in central Portugal. In the film: the farm from the air, the net houses, and the avocado trees growing under them.",
+        "atl_h": ("Avocado farm and net houses in Portugal", "חווה חקלאית ובתי רשת לגידול אבוקדו בפורטוגל"),  # Hanoch, 6 Dec 2026
+        "atl_p": ("MIFTAH's partnership with Atlantrees, an avocado grower in central Portugal. The film shows the farm from the air and the trees under the nets.",
                   "שיתוף פעולה מעולה של מיפתח עם Atlantrees, מגדלת אבוקדו במרכז פורטוגל. בסרטון: החווה מהאוויר, בתי הרשת ועצי האבוקדו שגדלים מתחתיהם."),
         "atl_link": ("Atlantrees website", "לאתר של Atlantrees"),
         "atl_play": ("Play the film", "הפעלת הסרטון"),
@@ -417,7 +417,7 @@ PAGES = {
         "feat_h": ("Selected projects", "פרויקטים נבחרים"),
         # "How we work abroad" (four steps) removed with its section (Hanoch, 23 Nov 2026)
         "feat_th": (("Crop", "Structure", "Region"), ("גידול", "מבנה", "אזור")),
-        "feat_p": ("We name clients only with their permission. References from clients in Israel and Portugal on request.",
+        "feat_p": ("References from clients in Israel and Portugal on request.",
                    "שמות לקוחות מופיעים רק באישורם. המלצות מלקוחות בישראל ובפורטוגל, לפי בקשה."),  # q13, O2, 3.5, D6
     },
     "about": {
@@ -425,29 +425,29 @@ PAGES = {
         "desc": ("MIFTAH Projects is a family company at Kibbutz Kfar Masaryk, Israel, owned and run by Yiftach and Merav Hasfel. The company has designed, manufactured and built net houses and agricultural projects since 2003.",
                  "מיפתח פרויקטים היא חברה משפחתית בקיבוץ כפר מסריק, בבעלות ובניהול של יפתח ומרב הספל. החברה מתכננת, מייצרת ומקימה בתי רשת ופרויקטים חקלאיים מאז 2003."),
         "h1": ("A family company for agricultural projects", "חברה משפחתית פרויקטים חקלאים"),
-        "lead": ("Since 2003 we have designed, made and built agricultural projects: net houses for agricultural crops, shade solutions for work areas, windbreaks, and support and trellising solutions, in Israel and all around the world. Our office and plant are at Kibbutz Kfar Masaryk.",
+        "lead": ("Since 2003 we have designed, made and built net houses, shade solutions, windbreaks and trellising, in Israel and worldwide. Our office and plant are at Kibbutz Kfar Masaryk.",
                  "מאז 2003 אנחנו מתכננים, מייצרים ומקימים פרויקטים חקלאיים: בתי רשת לגידולים חקלאיים, פתרונות הצללה לאזורי תפעול, שוברי רוח ופתרונות תמיכה והדליה בישראל ובעולם כולו. המשרד והמפעל שלנו בקיבוץ כפר מסריק."),  # 1.6, 1.7, 1.10, 2.1-2.5
         "people_h": ("Our team", "הצוות שלנו"),  # renamed from "our management" (Hanoch, 6 Dec 2026)
         "yiftach": ("Yiftach Hasfel", "יפתח הספל"), "yiftach_r": ("Owner and Chairman", "בעלים ויו\"ר"),
-        "yiftach_p": ("A Technion-trained construction technician (practical engineer), he heads engineering at the company. Responsible for mapping the client's needs, shaping the engineering solution, managing development, quality control, supervising manufacturing and leading the work on site. Many years of experience managing, integrating and leading complex projects in Israel and around the world, combining engineering thinking, precise design and end-to-end delivery, to the highest standards of professionalism and quality.", "הנדסאי בניין, בוגר הטכניון, ומוביל התחום ההנדסי בחברה. אחראי על מיפוי צורכי הלקוח, גיבוש הפתרון ההנדסי, ניהול הפיתוח, בקרת האיכות, הפיקוח על תהליכי הייצור והובלת הביצוע בשטח. בעל ניסיון רב שנים בניהול, תכלול והובלת פרויקטים מורכבים בארץ ובעולם, תוך שילוב בין חשיבה הנדסית, תכנון מדויק ויכולת ביצוע מקצה לקצה, בסטנדרטים הגבוהים ביותר של מקצועיות ואיכות."),  # 5.1
+        "yiftach_p": ("Technion-trained construction technician (practical engineer), heads engineering at the company: the client's needs, the engineering solution, quality control, manufacturing and work on site. Many years of leading complex projects in Israel and worldwide.", "הנדסאי בניין, בוגר הטכניון, ומוביל התחום ההנדסי בחברה. אחראי על מיפוי צורכי הלקוח, גיבוש הפתרון ההנדסי, ניהול הפיתוח, בקרת האיכות, הפיקוח על תהליכי הייצור והובלת הביצוע בשטח. בעל ניסיון רב שנים בניהול, תכלול והובלת פרויקטים מורכבים בארץ ובעולם, תוך שילוב בין חשיבה הנדסית, תכנון מדויק ויכולת ביצוע מקצה לקצה, בסטנדרטים הגבוהים ביותר של מקצועיות ואיכות."),  # 5.1
         "merav": ("Merav Eyal Hasfel", "מרב איל הספל"), "merav_r": ("CEO", "מנכ״לית"),
         "mgmt_k": ("Management", "הנהלה"),
         "mgmt": ("Yiftach Hasfel, owner and chairman; Merav Eyal Hasfel, CEO; Noam Hasfel, Production and Product Development Manager; Noam Peper, Projects and Field Installation Manager; Miri Elias, Office and Customer Service Manager", "יפתח הספל, בעלים ויו\"ר; מרב איל הספל, מנכ״לית; נועם הספל, מנהל יצור ופיתוח מוצרים; נעם פפר, מנהל פרויקטים והתקנות בשטח; מירי אליאס, מנהלת המשרד ושירות לקוחות"),  # all five are the management (Hanoch, 23 Nov 2026)
-        "merav_p": ("BA in Business Administration. Leads the company's activity and is responsible for finance, business development, marketing and sales. The main contact for new projects, with personal support, strategic thinking and high standards of professionalism and service.", "בעלת תואר ראשון במנהל עסקים, מובילה את פעילות החברה ומופקדת על ניהול הכספים, הפיתוח העסקי, השיווק והמכירות. משמשת כאשת הקשר הראשית לפרויקטים חדשים, תוך מתן ליווי אישי, חשיבה אסטרטגית והקפדה על סטנדרטים גבוהים של מקצועיות ושירות."),  # 5.2, q40
+        "merav_p": ("BA in Business Administration. Leads the company and is responsible for finance, business development, marketing and sales. The main contact for new projects.", "בעלת תואר ראשון במנהל עסקים, מובילה את פעילות החברה ומופקדת על ניהול הכספים, הפיתוח העסקי, השיווק והמכירות. משמשת כאשת הקשר הראשית לפרויקטים חדשים, תוך מתן ליווי אישי, חשיבה אסטרטגית והקפדה על סטנדרטים גבוהים של מקצועיות ושירות."),  # 5.2, q40
         # The three managers under the owners: Merav's text word for word, WhatsApp 22 Nov 2026 (relayed by Hanoch). Heading "הצוות" is ours.
                 "team": [
             (("Noam Hasfel", "נועם הספל"), ("Production and Product Development Manager", "מנהל יצור ופיתוח מוצרים"),
-             ("Manages the production operation, plans the work processes and keeps improving efficiency and quality. Leads the company's industrial development: finds new opportunities and develops products and innovative solutions. Follows the projects from planning, through manufacturing and logistics, to handover to the end client.",
+             ("Runs production, plans the work processes and keeps improving efficiency and quality. Leads new product development, and follows projects from planning through logistics to handover.",
               "אחראי על ניהול מערך הייצור, תכנון תהליכי העבודה ושיפור מתמיד של היעילות והאיכות. מוביל את פעילות הפיתוח התעשייתי של החברה, מאתר הזדמנויות חדשות, מפתח מוצרים ופתרונות חדשניים. מלווה את הפרויקטים החל משלבי התכנון, דרך הייצור והלוגיסטיקה ועד למסירתם ללקוח הקצה.")),
             (("Noam Peper", "נעם פפר"), ("Projects and Field Installation Manager", "מנהל פרויקטים והתקנות בשטח"),
-             ("Manages and runs the projects on site, from construction to handover. Supervises the company's installation crews and subcontractors, manages the schedules, checks the quality of the work and makes sure it meets the client's requirements and the company's professional standards. Many years of knowledge and experience with net houses in Israel and around the world.",
+             ("Runs the projects on site, from construction to handover: crews, subcontractors, schedules and quality. Many years of experience with net houses in Israel and worldwide.",
               "אחראי על ניהול וביצוע הפרויקטים בשטח, משלב ההקמה ועד למסירה. מפקח על צוותי ההתקנה וקבלני המשנה של החברה, מנהל את לוחות הזמנים, מבקר את איכות הביצוע ומוודא עמידה בדרישות הלקוח ובסטנדרטים המקצועיים של החברה. בעל ידע וניסיון רב שנים בתחום בתי הרשת בארץ ובעולם.")),
             (("Miri Elias", "מירי אליאס"), ("Office and Customer Service Manager", "מנהלת המשרד ושירות לקוחות"),
-             ("Manages the day-to-day office work, coordinates between the company's departments and gives its clients professional, courteous service. Supports clients from the first enquiry until the project is complete, with availability, quick answers and full satisfaction. Responsible for all purchasing and logistics at the company.",
+             ("Runs the office and coordinates between departments. Supports clients from the first enquiry until the project is complete, and is responsible for purchasing and logistics.",
               "אחראית על ניהול הפעילות המשרדית השוטפת, תיאום בין מחלקות החברה ומתן שירות מקצועי ואדיב ללקוחותיה. מלווה את הלקוחות משלב הפנייה הראשונית ועד להשלמת הפרויקט, תוך הקפדה על זמינות, מענה מהיר ושביעות רצון מלאה. אחראית על כל תחומי הרכש והלוגיסטיקה בחברה.")),
         ],
         "how_h": ("How we work", "איך אנחנו עובדים"),
-        "how_p": ("Our own plant makes the poles, nets, cables and fittings, and checks them before they ship. Our installation crews are trained for work at height and run several projects in parallel. The team brings together Israelis and agronomy students from abroad who come to study in Israel.",
+        "how_p": ("Our plant makes the poles, nets, cables and fittings, and checks them before they ship. Our crews are trained for work at height. Israelis work alongside agronomy students from abroad.",
                   "המפעל שלנו מייצר את העמודים, הרשתות, הכבלים והאביזרים ובודק אותם לפני היציאה השטח. צוותי ההקמה שלנו בעלי הכשרה לעבודה בגובה ועובדים בכמה פרויקטים במקביל. בצוות עובדים ישראלים לצד סטודנטים לאגרונומיה מחו״ל שמגיעים ללמוד בישראל."),  # 1.7, 1.9, 5.4
         "values_h": ("Why clients stay with us", "למה לקוחות נשארים איתנו"),
         "company_h": ("Company details", "פרטי החברה"),
@@ -457,7 +457,7 @@ PAGES = {
         "desc": ("Tell MIFTAH Projects where your land is, what you grow and how large it is, and we'll arrange a first conversation. Office: +972 4 985 4404, Kibbutz Kfar Masaryk.",
                  "ספרו למיפתח פרויקטים איפה הקרקע, מה מגדלים ומה גודל השטח, ונתאם שיחה ראשונה. משרד: 04-9854404, קיבוץ כפר מסריק."),
         "h1": ("Talk to us about your project", "דברו איתנו על הפרויקט"),
-        "lead_off": ("Call our office. To keep the call short, prepare your project details below: where the land is, what you grow and how large it is.",
+        "lead_off": ("Call our office, or prepare your project details below first.",
                      "התקשרו אלינו למשרד. כדי שהשיחה תהיה קצרה, הכינו כאן את פרטי הפרויקט: איפה הקרקע, מה מגדלים ומה גודל השטח."),  # O1
         "call_pill": ("Call {phone}", "התקשרו: {phone}"),
         "lead": ("Tell us where the land is, what you grow or plan to grow, and how large it is. We'll contact you to arrange a first conversation, and a visit to the site when the project fits.",
@@ -468,7 +468,7 @@ PAGES = {
         "aside_profile_p": ("A one-page company profile to print or save as PDF.", "פרופיל חברה בעמוד אחד, להדפסה או לשמירה כ-PDF."),
         "aside_profile_go": ("Open the company profile", "לפרופיל החברה"),
         "aside_partner_h": ("Partners and investors", "שותפים ומשקיעים"),
-        "aside_partner_p": ("Agri-tech companies? Finding or building farms? Tell us in the form what you would like to do together, or call.", "חברות אגרו-טק? איתור או הקמת חוות? ספרו לנו בטופס מה תרצו לעשות יחד, או התקשרו."),
+        "aside_partner_p": ("Agri-tech, or finding and building farms? Tell us in the form, or call.", "חברות אגרו-טק? איתור או הקמת חוות? ספרו לנו בטופס מה תרצו לעשות יחד, או התקשרו."),
         "aside_office_h": ("Office", "משרד"),
     },
     "profile": {
@@ -478,7 +478,7 @@ PAGES = {
         "h1": ("Company profile", "פרופיל החברה"),
         "print": ("Print or save as PDF", "הדפסה או שמירה כ-PDF"),
         "bar_p": ("One page to attach to a quote or hand out at a meeting.", "עמוד אחד לצרף להצעת מחיר או לחלק בפגישה."),
-        "who": ("MIFTAH Projects is a family company owned and run by Yiftach and Merav Hasfel, based at Kibbutz Kfar Masaryk. It specializes in designing, manufacturing and building advanced agricultural projects in Israel and around the world, among them net houses, support and trellising systems, and finding and developing agricultural farms worldwide. With engineering expertise, its own manufacturing and many years of complex projects, we deliver complete turnkey solutions from the idea to handover, with uncompromising quality, professionalism and personal service.", "מיפתח פרויקטים היא חברה משפחתית בבעלות ובניהול יפתח ומרב הספל, הפועלת מקיבוץ כפר מסריק. החברה מתמחה בתכנון, ייצור והקמה של פרויקטים חקלאיים מתקדמים בארץ ובעולם בהם בתי רשת, מערכות תמיכה והדליה, איתור ופיתוח חוות חקלאיות ברחבי העולם. בזכות שילוב של מומחיות הנדסית, יכולות ייצור עצמאיות וניסיון רב שנים בביצוע פרויקטים מורכבים, אנו מספקים פתרונות מפתח מלאים משלב הרעיון ועד למסירה, תוך הקפדה בלתי מתפשרת על איכות, מקצועיות ושירות אישי."),
+        "who": ("MIFTAH Projects is a family company owned and run by Yiftach and Merav Hasfel, based at Kibbutz Kfar Masaryk. We design, manufacture and build agricultural projects in Israel and worldwide: net houses, support and trellising systems, and complete farms. Our own engineering and manufacturing take each project from the idea to handover.", "מיפתח פרויקטים היא חברה משפחתית בבעלות ובניהול יפתח ומרב הספל, הפועלת מקיבוץ כפר מסריק. החברה מתמחה בתכנון, ייצור והקמה של פרויקטים חקלאיים מתקדמים בארץ ובעולם בהם בתי רשת, מערכות תמיכה והדליה, איתור ופיתוח חוות חקלאיות ברחבי העולם. בזכות שילוב של מומחיות הנדסית, יכולות ייצור עצמאיות וניסיון רב שנים בביצוע פרויקטים מורכבים, אנו מספקים פתרונות מפתח מלאים משלב הרעיון ועד למסירה, תוך הקפדה בלתי מתפשרת על איכות, מקצועיות ושירות אישי."),
         "svc_h": ("What we build", "מה אנחנו בונים"),
         "turn_h": ("Turnkey agricultural farms (with partners)", "חוות חקלאיות עד מפתח (עם שותפים)"),
         "proc_h": ("How a project runs", "איך מתנהל פרויקט"),
@@ -491,7 +491,7 @@ PAGES = {
         "desc": ("Scroll and watch a MIFTAH net house go up: marking out, galvanized poles, cables, net, closing, irrigation and planting, hail and winter.",
                  "גללו וראו איך מקימים בית רשת של מיפתח: סימון, עמודים מגולוונים, כבלים, רשת, סגירה, השקיה ושתילה, ברד וחורף."),
         "h1": ("How a net house is built", "כך בונים בית רשת"),
-        "lead": ("Scroll down and watch one go up: from bare soil, through marking out the site, digging the anchors, pouring concrete for the poles, laying out the cables and raising the poles, and lifting and sewing the net, to a protected orchard.",
+        "lead": ("Scroll down and watch one go up, step by step, from bare soil to a protected orchard.",
                  "גללו למטה וראו אותו עולה: מאדמה חשופה, דרך סימון השטח, חפירת העוגנים, פיזור בטונים לעמודים, פריסת כבלים והעמדת העמודים, והרמת רשת ותפירה, ועד מטע מוגן."),
     },
     "privacy": {
@@ -517,10 +517,10 @@ CROP_PAGES = {  # one page per search intent; every line traces to the ledger
         "crop": "banana", "prefill": "banana", "img": "valley", "cap": ("A MIFTAH net house in the Galilee", "בית רשת של מיפתח בגליל"),
         "spec_h": ("The net house, in short", "בית הרשת, בקצרה"),
         "rows": [(("Net", "רשת"), ("11% shade net, light and airy", "רשת צל 11%, קלה ואוורירית")),
-                 (("Protection", "הגנה"), ("From wind, hail and other weather damage, and it saves water in the hot season by reducing evaporation. Better growing conditions for the plants.", "מפני רוח, ברד ופגעי מזג האויר, ובעונה החמה חוסכת מים כי היא מפחיתה התאדות. תנאי גידול טובים יותר לצמחים.")),
+                 (("Protection", "הגנה"), ("From wind, hail and other weather damage", "מפני רוח, ברד ופגעי מזג האויר, ובעונה החמה חוסכת מים כי היא מפחיתה התאדות. תנאי גידול טובים יותר לצמחים.")),
                  (("Structure", "מבנה"), ("Large spans between poles", "מפתחים גדולים בין העמודים")),
-                 (("Structure and support", "מבנה ותמיכה"), ("Trellising and plant support are part of the structure", "ההדליה ומערכת התמיכה הן חלק מהמבנה")),
-                 (("Season", "עונה"), ("All year; in the hot season it saves water and gives the plants the best conditions, by reducing evaporation and giving shade.", "כל השנה, בעונה החמה חוסך מים ונותן לצמחים את התנאים הטובים ביותר, על ידי הפחתת ההתאדות ומתן הצללה")),
+                 (("Support", "מבנה ותמיכה"), ("Trellising and plant support are part of the structure", "ההדליה ומערכת התמיכה הן חלק מהמבנה")),
+                 (("Season", "עונה"), ("All year. In the hot season, shade and less evaporation save water.", "כל השנה, בעונה החמה חוסך מים ונותן לצמחים את התנאים הטובים ביותר, על ידי הפחתת ההתאדות ומתן הצללה")),
                  (("Scope", "היקף"), ("We design and build the whole structure.", "אנחנו מתכננים ומקימים את כל המבנה."))],  # 2.2, 4.2, CL 28 Oct
         "proj": [(("Western Galilee area, Israel", "באזור הגליל המערבי, ישראל"), ("Banana net house with 11% net", "בית רשת לבננות עם רשת 11%"))],  # 3.1
         "faq": [(("Which net is used over bananas?", "איזו רשת שמים מעל בננות?"), ("An 11% shade net: light and airy, over wide spans.", "רשת צל 11%: קלה ואוורירית, על פני מפתחים רחבים.")),
@@ -532,9 +532,9 @@ CROP_PAGES = {  # one page per search intent; every line traces to the ledger
         "spec_h": ("The net house, in short", "בית הרשת, בקצרה"),
         "rows": [(("Net", "רשת"), ("10% to 30% shade, chosen for the crop", "10% עד 30% צל, לפי הגידול")),
                  (("Crops", "גידולים"), ("Apples, pears, cherries, peaches, nectarines, apricots, lemons, kiwi and more", "תפוחים, אגסים, דובדבנים, אפרסקים, נקטרינות, משמשים, לימונים, קיווי ועוד")),  # Hanoch, 12 Nov 2026
-                 (("Protection", "הגנה"), ("Against hail, sun and weather damage at every stage of growth", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
+                 (("Protection", "הגנה"), ("Against hail, sun and weather damage", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
                  (("Season", "עונה"), ("The net folds away in winter and spreads in spring, by hand or with an automatic system", "הרשת מתקפלת בחורף ונפרסת באביב, ידנית או במערכת אוטומטית")),
-                 (("Support", "תמיכה"), ("Support for the crop: fruit walls", "תמיכה לגידול, קיר פירותי")),  # Merav, 18 Nov 2026 (Q6)  # Merav #94 and #255, word for word (Hanoch, 17 Nov 2026)
+                 (("Support", "תמיכה"), ("Fruit walls and crop support", "תמיכה לגידול, קיר פירותי")),  # Merav, 18 Nov 2026 (Q6)  # Merav #94 and #255, word for word (Hanoch, 17 Nov 2026)
                  (("Scope", "היקף"), ("We design and build the whole structure.", "אנחנו מתכננים ומקימים את כל המבנה."))],  # 2.1, 2.3
         "proj": [(("Golan Heights, Israel", "רמת הגולן, ישראל"), ("Apple net house", "בית רשת לתפוחים")), (("Israel", "ישראל"), ("Cherry orchard net house", "בית רשת למטע דובדבנים")),
                  (("Upper Galilee area, Israel", "באזור הגליל העליון, ישראל"), ("Kiwi net house with a pergola trellis", "בית רשת לקיווי עם הדליית סוכה")), (("Portugal", "פורטוגל"), ("Agricultural farm and net houses", "חווה חקלאית ובתי רשת"))],  # 3.1
@@ -578,7 +578,7 @@ NET_FAQ += [EXISTING_Q, GRANT_Q]
 
 FAQ = [  # every answer is a ledger fact (numbers in comments)
     (("How is the price set?", "איך נקבע המחיר?"),
-     ("Each project and structure is designed carefully to the needs and requirements the client presents, and the quote follows from that.", "כל פרויקט ומבנה מתוכנן בקפידה לפי הצרכים והדרישות שהוצגו על ידי הלקוח והצעת המחיר יוצאת בהתאם לכך.")),  # 2.8, 4.3
+     ("Every project is designed to the client's needs, and the quote follows from the design.", "כל פרויקט ומבנה מתוכנן בקפידה לפי הצרכים והדרישות שהוצגו על ידי הלקוח והצעת המחיר יוצאת בהתאם לכך.")),  # 2.8, 4.3
     (("Do you work outside Israel?", "אתם עובדים מחוץ לישראל?"),
      ("Yes. We have worked in Portugal, Spain, Mexico, India, Honduras, Georgia, Belarus and Greece, and managed complex projects including design, manufacturing and building on site. Abroad, we design the project and manage the work on site.", "כן. עבדנו בפורטוגל, בספרד, במקסיקו, בהודו, בהונדורס, בגאורגיה, בבלארוס וביוון, וניהלנו פרויקטים מורכבים כולל תכנון, יצור והקמה בשטח. בחו״ל אנחנו מתכננים את הפרויקט ומנהלים את הביצוע בשטח.")),  # 3.2, 3.3
     (("Who delivers a turnkey farm?", "מי מבצע חוות מפתח?"),
@@ -589,10 +589,10 @@ FAQ = [  # every answer is a ledger fact (numbers in comments)
 NEXT_H = ("What happens after you get in touch", "מה קורה אחרי שפונים")
 NEXT = [  # 2.8, 4.3, 1.7 (no response-time promise until the owners give one)
     (("A first conversation", "שיחה ראשונה"), ("We talk about the crop, the land and your timing.", "מדברים על הגידול, הקרקע ולוח הזמנים שלכם.")),
-    (("A visit to the site", "ביקור בשטח"), ("Defining the project, mapping the site and understanding the needs of the crop and the project.", "איפיון הפרויקט, מיפוי השטח והבנת צרכי הגידול והפרויקט.")),
+    (("A visit to the site", "ביקור בשטח"), ("Mapping the site and the needs of the crop.", "איפיון הפרויקט, מיפוי השטח והבנת צרכי הגידול והפרויקט.")),
     (("Design and quote", "תכנון והצעת מחיר"), ("A preliminary design to prepare the quote.", "הכנת תוכנית ראשונית לצורך מתן הצעת מחיר.")),
-    (("Approval and go-ahead", "אישור ויציאה לדרך"), ("Approving the quote, agreeing the schedule and the payment terms.", "אישור הצעת המחיר, סגירת לוחות זמנים והסדר תשלומים.")),
-    (("Manufacture and installation", "ייצור והקמה"), ("Once the quote is approved: detailed design, procurement, manufacturing and building on site.", "לאחר אישור ההצעה, תכנון מפורט, רכש, יצור והקמה בשטח.")),
+    (("Approval and go-ahead", "אישור ויציאה לדרך"), ("Agreeing the quote, schedule and payment terms.", "אישור הצעת המחיר, סגירת לוחות זמנים והסדר תשלומים.")),
+    (("Manufacture and installation", "ייצור והקמה"), ("Detailed design, procurement, manufacturing and building on site.", "לאחר אישור ההצעה, תכנון מפורט, רכש, יצור והקמה בשטח.")),
 ]
 NEXT_ABROAD = ("Abroad, the steps run a little differently.", "בחו״ל השלבים מתנהלים בצורה קצת שונה")  # 3.2
 
@@ -612,7 +612,7 @@ CTA_BAND = {
     "h": ("Tell us about your land.", "ספרו לנו על הקרקע."),
     "p": ("Send the location, the crop and the area, and we'll get back to you to arrange a first conversation.",
           "שלחו מיקום, גידול ושטח, ונחזור אליכם כדי לתאם שיחה ראשונה."),
-    "p_off": ("Call us with the location, the crop and the area, or prepare your project details here first.",
+    "p_off": ("Call us, or prepare your project details here first.",
               "התקשרו אלינו עם המיקום, הגידול והשטח, או הכינו קודם את פרטי הפרויקט באתר."),  # while the form has no endpoint (O1)
 }
 
@@ -639,12 +639,12 @@ FORM = {  # Merav's two-step "needs discovery" form, 10 Nov 2026: a very short f
     "name_hint": ("Who are you?", "מי אתם?"),
     "company": ("Company / organization", "חברה / ארגון"),
     "role": ("What is your role?", "מה התפקיד שלכם?"),
-    "role_hint": ("The role you hold in your organization", "מה התפקיד שממלאים בארגון?"),
+    "role_hint": ("", "מה התפקיד שממלאים בארגון?"),
     "phone": ("Phone *", "טלפון *"),
     "phone_hint": ("Your phone number; outside Israel, with the country code (+…)", "מה הטלפון שלכם? מחוץ לישראל, עם קידומת המדינה"),  # Merav, #412
     "email": ("Email *", "דואר אלקטרוני *"),
     "email_hint": ("An email address we can reply to", "כתובת דואר אלקטרוני ליצירת קשר"),
-    "country": ("Which country are you contacting us from? *", "מאיזו מדינה אתם פונים אלינו? *"),
+    "country": ("Country *", "מאיזו מדינה אתם פונים אלינו? *"),
     "country_pick": ("Choose a country", "בחירת מדינה"),
     "country_top": ["IL", "PT", "ES"],  # shown first; the full list (src/data/countries.json) follows in alphabetical order
     "project": ("Which project are you interested in? *", "איזה פרויקט מעניין אתכם? *"),
@@ -759,13 +759,13 @@ SIM = {  # the 3D page; every line traces to the ledger (numbers in comments)
     "go": ("See how a net house is built, step by step", "ראו איך בונים בית רשת, שלב אחרי שלב"),
     "chapters": [
         (("Design", "תכנון"), ("Site planning", "תכנון השטח"),
-         ("Soil, drainage, wind, the crop's needs and the client's requirements. The structure is designed from these.", "קרקע, ניקוז, משטר רוחות, צורכי הגידול ודרישות הלקוח. על בסיסם מתוכנן המבנה.")),  # 2.8, steps
+         ("Soil, drainage, wind, crop and client: the structure is designed from these.", "קרקע, ניקוז, משטר רוחות, צורכי הגידול ודרישות הלקוח. על בסיסם מתוכנן המבנה.")),  # 2.8, steps
         (("On site", "בשטח"), ("Marking out", "סימון"),
          ("Pole lines are staked out from the engineering design.", "קווי העמודים מסומנים בשטח לפי התכנון ההנדסי.")),
         (("From our plant", "מהמפעל שלנו"), ("Galvanized poles", "עמודים מגולוונים"),
          ("Made to the project in our plant, set at the design span and height.", "מיוצרים לפרויקט במפעל שלנו ומוצבים במפתח ובגובה שנקבעו בתכנון.")),  # 1.7
         (("At height", "עבודה בגובה"), ("Cables and anchoring", "כבלים ועיגון"),
-         ("Steel cables are tensioned between the poles and anchored to the ground. Crews trained for work at height.", "כבלי פלדה נמתחים בין העמודים ומעוגנים לקרקע. צוותים בעלי הכשרה לעבודה בגובה.")),  # 2.8
+         ("Steel cables, tensioned between the poles and anchored to the ground.", "כבלי פלדה נמתחים בין העמודים ומעוגנים לקרקע. צוותים בעלי הכשרה לעבודה בגובה.")),  # 2.8
         (("The net", "הרשת"), ("Spreading the net", "פריסת הרשת"),
          ("Unrolled over the cables and fixed with dedicated fittings, bay by bay.", "נפרסת מעל הכבלים ומחוברת באביזרי חיבור ייעודיים, מפתח אחרי מפתח.")),
         (("Closing", "סגירה"), ("Side nets", "רשתות צד"),  # Merav 15 Nov 2026 (#290): no door; the wall net lies on the anchor cables
@@ -774,10 +774,10 @@ SIM = {  # the 3D page; every line traces to the ledger (numbers in comments)
          ("Drip lines first, then planting under the net.", "קווי טפטוף, ואחריהם שתילה מתחת לרשת.")),  # stages 5, 7
         # chapter "What the net does" (hail storm, exterior) removed with its picture: too close to the next one (Hanoch, 7 Dec 2026)
         (("Hail release", "פורק ברד"), ("Hail release", "פריקת ברד"),
-         ("Hail rolls to the release lines between the rows and drops to the ground through dedicated fittings. Less load on the structure, the crop protected.",
+         ("Hail rolls to the release lines between the rows and drops to the ground through dedicated fittings.",
           "הברד מתגלגל לקווי הפריקה שבין השורות ויורד לקרקע דרך אביזרי פריקה ייעודיים. פחות עומס על המבנה, הגידול מוגן.")),  # Hanoch 8 Nov 2026; Merav ch08 wording; for Yiftach to confirm
         (("Autumn", "סתיו"), ("Seasonal folding", "קיפול עונתי"),
-         ("In orchards the net folds for winter and spreads again in spring, or the reverse, as the crop needs. Manual or automatic.", "במטעים הרשת מתקפלת לחורף ונפרסת באביב, או להפך לפי הגידול. ידנית או אוטומטית.")),  # 2.3
+         ("The net folds for winter and spreads in spring, or the reverse, as the crop needs.", "במטעים הרשת מתקפלת לחורף ונפרסת באביב, או להפך לפי הגידול. ידנית או אוטומטית.")),  # 2.3
         (("One address", "כתובת אחת"), ("From design to handover", "מהתכנון ועד המסירה"),
          ("Design, manufacturing, installation and support, in Israel and worldwide.", "תכנון, ייצור, הקמה וליווי, בישראל ובעולם.")),
     ],
@@ -797,26 +797,26 @@ OS = {
     "ticker_label": ("What we build", "מה אנחנו בונים"),
     "ticker": [("Banana net houses", "בתי רשת לבננות"), ("Orchard net houses", "בתי רשת למטעים"), ("Kiwi net houses", "בתי רשת לקיווי"),
                ("Avocado net houses", "בתי רשת לאבוקדו"), ("Shade solutions for work areas", "פתרונות הצללה לאזורי תפעול"), ("Windbreaks", "שוברי רוח"), ("Trellising and support", "הדליה ותמיכה"),
-               ("Agricultural planning and development", "תכנון ופיתוח בחקלאות"), ("Turnkey agricultural farms", "חוות חקלאיות עד מפתח")],  # 2.1-2.6, 1.3
+               ("Agricultural planning", "תכנון ופיתוח בחקלאות"), ("Turnkey agricultural farms", "חוות חקלאיות עד מפתח")],  # 2.1-2.6, 1.3
     "ticker_pause": ("Pause the scrolling list", "עצירת הרשימה הנגללת"), "ticker_play": ("Play the scrolling list", "הפעלת הרשימה הנגללת"),
     "who_k": ("Who we are", "מי אנחנו"),
     "statement_b": ("Agricultural projects and net houses,", "פרויקטים חקלאיים ובתי רשת"),
-    "statement": (" one address from design to handover, in Israel and around the world.", " כתובת אחת, החל מהתכנון ועד המסירה, בישראל ובעולם כולו."),  # 1.6, 1.7, 2.1
+    "statement": (" from design to handover, in Israel and worldwide.", " כתובת אחת, החל מהתכנון ועד המסירה, בישראל ובעולם כולו."),  # 1.6, 1.7, 2.1
     "sol_h": ("Ways to work with us", "דרכי התקשרות"),
     "sol_p": ("Net houses and agricultural projects, in Israel and abroad. Turnkey farms abroad, delivered with business partners.",
               "בתי רשת ופרויקטים חקלאיים, בישראל ובחו״ל. הקמת חוות עד מפתח בחו״ל, יחד עם שותפים עסקיים."),  # 1.2-1.4, 2.8, D4
     "sols": [
         {"k": ("Structures", "מבנים"), "h": ("Net houses and agricultural projects", "בתי רשת ופרויקטים חקלאיים"), "img": "forest",
          "alt": ("A large white net house below a wooded hillside", "בית רשת לבן וגדול מתחת לגבעה מיוערת"),
-         "p": ("Net houses for every crop, windbreaks, trellising and shade for work areas. From design to installation, in Israel and abroad.", "בתי רשת לכל הגידולים, שוברי רוח, הדליה והצללה לאזורי תפעול. מתכנון ועד הקמה, בארץ ובחו\"ל."),
+         "p": ("Net houses for every crop, windbreaks, trellising and shade. From design to installation.", "בתי רשת לכל הגידולים, שוברי רוח, הדליה והצללה לאזורי תפעול. מתכנון ועד הקמה, בארץ ובחו\"ל."),
          "chips": [], "href": "net-houses.html"},  # 1.7, 2.1-2.4
         {"k": ("Turnkey agricultural farms", "חוות חקלאיות עד מפתח"), "h": ("Complete farms worldwide", "חוות שלמות בעולם"), "img": "farm-aerial", "alt": ("Illustration: a complete turnkey farm from the air, with net houses, orchards, a water reservoir and a packhouse", "הדמיה: חווה חקלאית שלמה ממבט על, עם בתי רשת, מטעים, מאגר מים ובית אריזה"),  # AI illustration, Hanoch 25 Nov 2026  # no photo until a delivered farm can be shown (1.3; registry O1 is a banana net house)
-         "p": ("Finding and testing land, preparing a business plan, structures and irrigation, and project support. Finding business partners.", "איתור ובדיקת קרקע, הכנת תוכנית עסקית, מבנים והשקיה, ליווי של הפרויקט. מציאת שותפים עסקיים."),
+         "p": ("Finding land and partners, a business plan, structures, irrigation and project support.", "איתור ובדיקת קרקע, הכנת תוכנית עסקית, מבנים והשקיה, ליווי של הפרויקט. מציאת שותפים עסקיים."),
          "chips": [("For investors", "למשקיעים")], "href": "turnkey-farms.html"},  # 1.3, 1.4, 4.2
     ],
     "field_k": ("From the field", "מהשטח"),
     "world_k": ("Where we have built", "איפה בנינו"),
-    "world_more": [(("Israel", "ישראל"), ("Kiwi in the Upper Galilee and the Golan Heights; bananas in the Western Galilee, the Carmel coast, the Jordan Valley and the south. Apples, pears, apricots, cherries, blueberries, raspberries, berries, peaches and nectarines in the Upper Galilee and the Golan Heights.", "קיווי בגליל העליון וברמת הגולן, בננות בגליל המערבי, בחוף הכרמל, בבקעת הירדן ובדרום הארץ. תפוחים, אגסים, משמשים, דובדבנים, אוכמניות, פטל, פירות יער, אפרסקים ונקטרינות בגליל העליון וברמת הגולן.")),  # 3.1
+    "world_more": [(("Israel", "ישראל"), ("Kiwi, apples, pears, cherries, berries and stone fruit in the Upper Galilee and the Golan Heights. Bananas in the Western Galilee, the Carmel coast, the Jordan Valley and the south.", "קיווי בגליל העליון וברמת הגולן, בננות בגליל המערבי, בחוף הכרמל, בבקעת הירדן ובדרום הארץ. תפוחים, אגסים, משמשים, דובדבנים, אוכמניות, פטל, פירות יער, אפרסקים ונקטרינות בגליל העליון וברמת הגולן.")),  # 3.1
                    (("Portugal", "פורטוגל"), ("A farm growing avocado with advanced methods.", "חווה לגידול אבוקדו בצורה מתקדמת.")),
                    (("Belarus", "בלארוס"), ("A complex project for intensive fish farming.", "פרויקט מורכב לגידול דגים בצורה אינטנסיבית."))],  # 3.3, 3.6
     "owners_k": ("Who you deal with", "מול מי עובדים"),
@@ -830,30 +830,30 @@ HOME3 = {
     "lead": ("We design, manufacture and build agricultural projects in Israel and around the world.",
              "אנחנו מתכננים, מייצרים ומקימים פרויקטים חקלאיים בישראל ובעולם כולו."),  # 1.6, 1.7, 2.1-2.3
     "cta2": ("Which net is right for you?", "איזו רשת מתאימה לכם?"),
-    "invest": ("Looking for an agricultural investment abroad? Complete farms, turnkey.", "מחפשים השקעה חקלאית בחו״ל? חוות שלמות עד מפתח."),  # shortened, the hero was crowded (Hanoch, 6 Dec 2026)
+    "invest": ("Investing in agriculture abroad? Complete turnkey farms.", "מחפשים השקעה חקלאית בחו״ל? חוות שלמות עד מפתח."),  # shortened, the hero was crowded (Hanoch, 6 Dec 2026)
     "crop_h": ("Which net house for your crop?", "איזה בית רשת מתאים לגידול שלכם?"),
     # "crop_p" (the line under the heading) removed by Hanoch, 23 Nov 2026
     "crop_proj": ("On a MIFTAH project", "בפרויקט של מיפתח"),
-    "crop_cta": ("Discuss a project for this crop", "דברו איתנו על פרויקט לגידול הזה"),
+    "crop_cta": ("Talk to us about this crop", "דברו איתנו על פרויקט לגידול הזה"),
     "crop_ask": ("Ask about your crop", "שאלו על הגידול שלכם"),
     "crop_ill": ("Illustration", "הדמיה"),
-    "crop_note": ("Spans, heights and net type are set per project, by the crop and the client's requirements.", "מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט לפי הגידול ודרישות הלקוח."),
+    "crop_note": ("Spans, heights and net type are set for each project.", "מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט לפי הגידול ודרישות הלקוח."),
     "proof_h": ("Net houses on three continents.", "בתי רשת בשלוש יבשות."),  # 3.2
     "proof_p": ("Abroad, we find the land, design the project and see it built on site.", "בחו״ל אנחנו מאתרים את השטח מתכננים את הפרויקט, ודואגים לביצוע בשטח."),  # 3.2, 3.3
     "proof_go": ("All projects, on the globe", "כל הפרויקטים, על הגלובוס"),
     "steps_swipe": ("Swipe sideways for all four steps", "החליקו לצד כדי לראות את ארבעת השלבים"),
     "steps_h": ("From bare soil to a closed net house.", "מאדמה חשופה ועד בית רשת סגור."),
     "steps_p": ("The same four steps on every project, in Israel or abroad.", "אותם ארבעה שלבים בכל פרויקט, בישראל ובחו״ל."),
-    "who_h": ("You work directly with the owners, who stand personally behind every commitment.", "עבודה ישירה מול הבעלים, עם אחריות אישית על כל התחייבות."),  # 4.5
+    "who_h": ("You work directly with the owners, who personally stand behind every commitment.", "עבודה ישירה מול הבעלים, עם אחריות אישית על כל התחייבות."),  # 4.5
     "who_p": ("MIFTAH is a family company at Kibbutz Kfar Masaryk, run by Merav Eyal Hasfel and Yiftach Hasfel. Yiftach, a Technion-trained construction technician, leads design, production and execution; Merav runs the company, finance, marketing and sales.",
               "מיפתח היא חברה משפחתית בקיבוץ כפר מסריק, בניהול מרב איל הספל ויפתח הספל. יפתח, הנדסאי בניין, מוביל את התכנון, הייצור והביצוע; מרב מנהלת את החברה, הכספים, השיווק והמכירות."),  # 5.1, 5.2
-    "who_peace": ("What you get: peace of mind, and time to focus on your crop and on growing your business.", "מה אתם מקבלים: שקט, וזמן להתמקד בגידול ובפיתוח העסק."),  # q25, 4.6
-    "who_refs": ("Clients in Israel and around the world already recommend us. Ask, and we'll put you in touch.", "לקוחות בישראל ובעולם כבר ממליצים, בקשו ונפגיש ביניכם."),  # 3.5
+    "who_peace": ("Peace of mind, and time to focus on your crop and your business.", "מה אתם מקבלים: שקט, וזמן להתמקד בגידול ובפיתוח העסק."),  # q25, 4.6
+    "who_refs": ("Our clients recommend us. Ask, and we'll put you in touch.", "לקוחות בישראל ובעולם כבר ממליצים, בקשו ונפגיש ביניכם."),  # 3.5
     "who_go": ("About MIFTAH", "על מיפתח"),
     "inv_h": ("Investing in a farm abroad?", "משקיעים בחווה בחו״ל?"),
     "inv_p": ("A complete farm on your land, delivered by MIFTAH with business partners and growers.",
               "חווה שלמה על הקרקע שלכם, שמיפתח מבצעת יחד עם שותפים עסקיים וחקלאים."),  # q3, 1.4, 4.2
-    "inv_note": ("The most common mistake: trying to set up the farm alone to save money.", "הטעות הנפוצה ביותר: לנסות להקים את החווה לבד כדי לחסוך."),  # 4.7
+    "inv_note": ("The most common mistake: setting up the farm alone to save money.", "הטעות הנפוצה ביותר: לנסות להקים את החווה לבד כדי לחסוך."),  # 4.7
     "inv_go": ("How a turnkey farm works", "איך עובדת חוות מפתח"),
     "sim_go": ("Watch the build, step by step", "צפו בהקמה, שלב אחרי שלב"),
 }
@@ -864,35 +864,35 @@ CROPS = [  # the crop selector; every row traces to the ledger. Four rows for ev
      "rows": [(("Net", "רשת"), ("11% shade net, light and airy", "רשת צל 11%, קלה ואוורירית")),
               (("Protection", "הגנה"), ("From wind, hail and other weather damage", "מפני רוח, ברד, ופגעי מזג האויר")),
               (("Structure", "מבנה"), ("Wide spans, with trellising and support built in", "מפתחים רחבים, עם הדליה ותמיכה מובנות")),
-              (("Season", "עונה"), ("All year; in the hot season it saves water and gives the plants the best conditions, by reducing evaporation and giving shade.", "כל השנה, בעונה החמה חוסכת מים ומאפשרת תנאים מיטביים לצמח כי היא מפחיתה התאדות ונותנת צל."))],
-     "proj": ("Banana net house with 11% net, in the Western Galilee area", "בית רשת לבננות עם רשת 11%, באזור הגליל המערבי")},  # 2.2, 3.1
+              (("Season", "עונה"), ("All year. In the hot season, shade and less evaporation save water.", "כל השנה, בעונה החמה חוסכת מים ומאפשרת תנאים מיטביים לצמח כי היא מפחיתה התאדות ונותנת צל."))],
+     "proj": ("Banana net house with 11% net, Western Galilee", "בית רשת לבננות עם רשת 11%, באזור הגליל המערבי")},  # 2.2, 3.1
     {"id": "apple", "alt": ("An apple orchard in bloom under a white anti-hail net, a MIFTAH project", "מטע תפוחים בפריחה מתחת לרשת לבנה נגד ברד, פרויקט של מיפתח"), "label": ("Orchards", "מטעים"),
      "say": ("Nets that protect against hail and sun damage", "רשתות להגנה מפני ברד ופגעי שמש"),
      "kinds": [("Apples", "תפוחים"), ("Pears", "אגסים"), ("Cherries", "דובדבנים"), ("Peaches", "אפרסקים"), ("Nectarines", "נקטרינות"), ("Apricots", "משמשים"), ("Lemons", "לימונים"), ("and more", "ועוד")],  # Hanoch, 12 Nov 2026: one text each, so each is editable on its own
      "rows": [(("Net", "רשת"), ("10–30% shade net", "רשת צל 10%–30%")),
-              (("Protection", "הגנה"), ("Against hail, sun and weather damage at every stage of growth", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
+              (("Protection", "הגנה"), ("Against hail, sun and weather damage", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
               (("Structure", "מבנה"), ("Support and trellising systems for the different crops. Fruit walls.", "מערכות תמיכה והדליה לגידולים השונים. קיר פירותי.")),
               (("Season", "עונה"), ("Spread in spring and folded before winter, by hand or automatically", "נפרסת באביב ומתקפלת לפני החורף, ידנית או אוטומטית"))],
      "proj": ("Apple net house, Golan Heights", "בית רשת לתפוחים, רמת הגולן")},  # 2.3, 3.1, Hanoch 8 Nov
     {"id": "kiwi", "alt": ("Kiwi on a pergola trellis under the net, a MIFTAH project", "קיווי על הדליית סוכה מתחת לרשת, פרויקט של מיפתח"), "label": ("Kiwi", "קיווי"),
      "say": ("Net and trellis built as one, for kiwi", "רשת והדליה כמבנה אחד לקיווי"),
-     "rows": [(("Net", "רשת"), ("Chosen for the growing region and the grower's requirements", "נבחרת לפי אזור הגידול ודרישות המגדל")),
-              (("Protection", "הגנה"), ("Against hail, sun and weather damage at every stage of growth", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
+     "rows": [(("Net", "רשת"), ("Chosen for the region and the grower's needs", "נבחרת לפי אזור הגידול ודרישות המגדל")),
+              (("Protection", "הגנה"), ("Against hail, sun and weather damage", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
               (("Structure", "מבנה"), ("Structure and trellis built together, as a pergola or with T-supports", "המבנה וההדליה בשיטת סוכה או בשיטת תומכות T מוקמות יחד")),
               (("Season", "עונה"), ("The net can fold away in winter and spread again in spring", "הרשת יכולה להתקפל בחורף ולהיפרס שוב באביב"))],
-     "proj": ("Kiwi net house with a pergola trellis, in the Upper Galilee area", "בית רשת לקיווי עם הדליית סוכה, באזור הגליל העליון")},  # 2.3, 2.5, 3.1 (the orchard page lists kiwi among the orchard crops)
+     "proj": ("Kiwi net house with a pergola trellis, Upper Galilee", "בית רשת לקיווי עם הדליית סוכה, באזור הגליל העליון")},  # 2.3, 2.5, 3.1 (the orchard page lists kiwi among the orchard crops)
     {"id": "avocado", "alt": ("Illustration: avocado trees in a net house", "הדמיה: עצי אבוקדו בבית רשת"), "label": ("Avocado", "אבוקדו"),
      "say": ("An agricultural farm and net houses", "חווה חקלאית ובתי רשת"),
-     "rows": [(("Net", "רשת"), ("Chosen for the growing region and the grower's requirements", "נבחרת לפי אזור הגידול ודרישות המגדל")),
-              (("Protection", "הגנה"), ("Against hail, sun and weather damage at every stage of growth", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
-              (("Structure", "מבנה"), ("Galvanized poles from our plant. Abroad, we plan the work, train local crews and manage the build on site", "עמודים מגולוונים מהמפעל שלנו. בחו״ל אנחנו מתכננים את העבודה, מדריכים צוותים מקומיים ומנהלים את הביצוע בשטח")),
+     "rows": [(("Net", "רשת"), ("Chosen for the region and the grower's needs", "נבחרת לפי אזור הגידול ודרישות המגדל")),
+              (("Protection", "הגנה"), ("Against hail, sun and weather damage", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),
+              (("Structure", "מבנה"), ("Galvanized poles from our plant. Abroad, we train local crews and manage the build", "עמודים מגולוונים מהמפעל שלנו. בחו״ל אנחנו מתכננים את העבודה, מדריכים צוותים מקומיים ומנהלים את הביצוע בשטח")),
               (("Season", "עונה"), ("The net can fold away in winter and spread again in spring", "הרשת יכולה להתקפל בחורף ולהיפרס שוב באביב"))],
      "proj": ("Avocado net house, Portugal", "בית רשת לאבוקדו פורטוגל")},  # 2.3, 3.1, 3.5, 3.6 (the orchard page lists avocado among the orchard crops)
     {"id": "other", "alt": ("Anemones in a MIFTAH net house, under a white net on galvanized poles", "כלניות בבית רשת של מיפתח, מתחת לרשת לבנה על עמודים מגולוונים"), "label": ("Other crops", "גידולים אחרים"),  # real photo instead of the nectarine illustration (Hanoch, 6 Dec 2026)
      "say": ("Nectarine and more, plus shade solutions for work areas and windbreaks.", "נקטרינה ועוד, וגם פתרונות הצללה לאזורי תפעול ושוברי רוח."),  # Hanoch, 23 Nov 2026: nectarine instead of persimmon
      "rows": [(("Net", "רשת"), ("Chosen for the crop and the site", "נבחרת לפי הגידול והאתר")),
-              (("Protection", "הגנה"), ("Tell us the crop and what it needs protecting from. We'll tell you honestly whether a net house fits.", "ספרו לנו מה הגידול וממה צריך להגן עליו. נגיד לכם בכנות אם בית רשת מתאים.")),
-              (("Structure", "מבנה"), ("Net houses, shade solutions for work areas with wide spans, windbreaks, trellising; also dismantling and preparing the material for a new structure", "בתי רשת, פתרונות הצללה לאזורי תפעול במפתחים רחבים, שוברי רוח, הדליה; וגם פירוק והכנת החומר למבנה חדש")),
+              (("Protection", "הגנה"), ("Tell us the crop, and we'll tell you honestly whether a net house fits.", "ספרו לנו מה הגידול וממה צריך להגן עליו. נגיד לכם בכנות אם בית רשת מתאים.")),
+              (("Structure", "מבנה"), ("Net houses, shade for work areas, windbreaks and trellising; also dismantling and reusing material for a new structure", "בתי רשת, פתרונות הצללה לאזורי תפעול במפתחים רחבים, שוברי רוח, הדליה; וגם פירוק והכנת החומר למבנה חדש")),
               (("Season", "עונה"), ("Planned for the crop, for example a net that folds in winter and spreads in spring", "לפי הגידול, למשל רשת שמתקפלת בחורף ונפרסת באביב"))],
      "proj": None},  # 2.1, 2.4-2.6
 ]

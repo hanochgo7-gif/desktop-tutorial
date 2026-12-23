@@ -185,6 +185,11 @@
 "g": "site",
 "he": "Call us with the location, the crop and the area, or prepare your project details here first.",
 "label": "פסקה (באנגלית)"
+},
+"fa2bc2": {
+"g": "site",
+"he": "Call us, or prepare your project details here first.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10026": {
@@ -202,6 +207,11 @@
 }
 },
 "10030": {
+"338f5d": {
+"g": "index",
+"he": "Investing in agriculture abroad? Complete turnkey farms.",
+"label": "קישור (באנגלית)"
+},
 "4b88df": {
 "g": "index",
 "he": "Looking for an agricultural investment abroad? Complete farms, turnkey.",
@@ -251,6 +261,11 @@
 }
 },
 "10038": {
+"11ebdf": {
+"g": "index",
+"he": "Where they fit",
+"label": "תווית (באנגלית)"
+},
 "8428fa": {
 "g": "index",
 "he": "Windbreaks",
@@ -265,6 +280,11 @@
 }
 },
 "10040": {
+"57649a": {
+"g": "index",
+"he": "Agricultural planning",
+"label": "תווית (באנגלית)"
+},
 "7c01e0": {
 "g": "index",
 "he": "Agricultural planning and development",
@@ -286,6 +306,11 @@
 }
 },
 "10043": {
+"31975f": {
+"g": "index",
+"he": " from design to handover, in Israel and worldwide.",
+"label": "טקסט (באנגלית)"
+},
 "9853cb": {
 "g": "index",
 "he": " one address from design to handover, in Israel and around the world.",
@@ -296,6 +321,16 @@
 "a143a8": {
 "g": "index",
 "he": "designing and building agricultural projects since 2003",
+"label": "תווית (באנגלית)"
+},
+"bd6a21": {
+"g": "index",
+"he": "years of agricultural projects, since 2003",
+"label": "תווית (באנגלית)"
+},
+"f36837": {
+"g": "index",
+"he": "agricultural projects since 2003",
 "label": "תווית (באנגלית)"
 }
 },
@@ -311,6 +346,11 @@
 "g": "index",
 "he": "of agricultural projects and shade solutions around the world",
 "label": "תווית (באנגלית)"
+},
+"89e845": {
+"g": "index",
+"he": "of projects and shade solutions worldwide",
+"label": "תווית (באנגלית)"
 }
 },
 "10047": {
@@ -324,6 +364,11 @@
 "03c49b": {
 "g": "index",
 "he": "materials processed and manufactured, with quality control before they go out to the field",
+"label": "תווית (באנגלית)"
+},
+"e5ad6f": {
+"g": "index",
+"he": "manufacturing and quality control before anything ships",
 "label": "תווית (באנגלית)"
 }
 },
@@ -356,6 +401,11 @@
 }
 },
 "10053": {
+"12b5ba": {
+"g": "index",
+"he": "Net houses for every crop, windbreaks, trellising and shade. From design to installation.",
+"label": "פסקה (באנגלית)"
+},
 "b3cee2": {
 "g": "index",
 "he": "Net houses for every crop, windbreaks, trellising and shade for work areas. From design to installation, in Israel and abroad.",
@@ -384,6 +434,11 @@
 }
 },
 "10061": {
+"23c1e1": {
+"g": "index",
+"he": "Finding land and partners, a business plan, structures, irrigation and project support.",
+"label": "פסקה (באנגלית)"
+},
 "9de9ec": {
 "g": "index",
 "he": "Finding and testing land, preparing a business plan, structures and irrigation, and project support. Finding business partners.",
@@ -500,12 +555,27 @@
 "g": "index",
 "he": "Banana net house with 11% net, in the Western Galilee area",
 "label": "טקסט (באנגלית)"
+},
+"97f876": {
+"g": "index",
+"he": "Banana net house with 11% net, Western Galilee",
+"label": "טקסט (באנגלית)"
 }
 },
 "10081": {
 "643ff7": {
 "g": "index",
 "he": "Discuss a project for this crop",
+"label": "כפתור (באנגלית)"
+},
+"abdbf6": {
+"g": "index",
+"he": "Discuss this crop",
+"label": "כפתור (באנגלית)"
+},
+"fd3a7e": {
+"g": "index",
+"he": "Talk to us about this crop",
 "label": "כפתור (באנגלית)"
 }
 },
@@ -577,9 +647,19 @@
 "g": "index",
 "he": "Chosen for the growing region and the grower's requirements",
 "label": "תוכן שורה (באנגלית)"
+},
+"73a15a": {
+"g": "index",
+"he": "Chosen for the region and the grower's needs",
+"label": "תוכן שורה (באנגלית)"
 }
 },
 "10096": {
+"288111": {
+"g": "index",
+"he": "Against hail, sun and weather damage",
+"label": "תוכן שורה (באנגלית)"
+},
 "ade1ba": {
 "g": "index",
 "he": "Against hail, sun and weather damage at every stage of growth",
@@ -590,6 +670,11 @@
 "22b6a8": {
 "g": "banana-net-houses",
 "he": "Structure and support",
+"label": "שם שורה (באנגלית)"
+},
+"f32d5a": {
+"g": "banana-net-houses",
+"he": "Support",
 "label": "שם שורה (באנגלית)"
 }
 },
@@ -604,6 +689,11 @@
 "35bf8e": {
 "g": "index",
 "he": "Kiwi net house with a pergola trellis, in the Upper Galilee area",
+"label": "טקסט (באנגלית)"
+},
+"f60ca1": {
+"g": "index",
+"he": "Kiwi net house with a pergola trellis, Upper Galilee",
 "label": "טקסט (באנגלית)"
 }
 },
@@ -634,6 +724,11 @@
 }
 },
 "10104": {
+"2bdbaf": {
+"g": "index",
+"he": "Galvanized poles from our plant. Abroad, we train local crews and manage the build",
+"label": "תוכן שורה (באנגלית)"
+},
 "65c320": {
 "g": "index",
 "he": "Galvanized poles from our plant. Abroad, we plan the work, train local crews and manage the build on site",
@@ -666,12 +761,22 @@
 "g": "index",
 "he": "Tell us the crop and what it needs protecting from. We'll tell you honestly whether a net house fits.",
 "label": "תוכן שורה (באנגלית)"
+},
+"ac47a9": {
+"g": "index",
+"he": "Tell us the crop, and we'll tell you honestly whether a net house fits.",
+"label": "תוכן שורה (באנגלית)"
 }
 },
 "10111": {
 "5c07a0": {
 "g": "index",
 "he": "Net houses, shade solutions for work areas with wide spans, windbreaks, trellising; also dismantling and preparing the material for a new structure",
+"label": "תוכן שורה (באנגלית)"
+},
+"b4be17": {
+"g": "index",
+"he": "Net houses, shade for work areas, windbreaks and trellising; also dismantling and reusing material for a new structure",
 "label": "תוכן שורה (באנגלית)"
 }
 },
@@ -692,6 +797,11 @@
 "g": "index",
 "he": "Spans, heights and net type are set per project, by the crop and the client's requirements.",
 "label": "כיתוב מתחת לתמונה (באנגלית)"
+},
+"d85401": {
+"g": "index",
+"he": "Spans, heights and net type are set for each project.",
+"label": "כיתוב מתחת לתמונה (באנגלית)"
 }
 },
 "10114": {
@@ -709,6 +819,11 @@
 }
 },
 "10117": {
+"016650": {
+"g": "index",
+"he": "Site visit",
+"label": "כותרת משנה (באנגלית)"
+},
 "dd589d": {
 "g": "index",
 "he": "Site visit and needs assessment",
@@ -719,6 +834,11 @@
 "040953": {
 "g": "index",
 "he": "We meet on site, map the crop's needs and examine the soil conditions, drainage, access roads and wind regime, so the project can be designed optimally.",
+"label": "פסקה (באנגלית)"
+},
+"767f48": {
+"g": "index",
+"he": "We meet on site, map the crop's needs and check the soil, drainage, access and wind.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -734,6 +854,11 @@
 "g": "index",
 "he": "Our engineering department is responsible for the static calculations, the structural design and the construction plans, drawings and bills of quantities.",
 "label": "פסקה (באנגלית)"
+},
+"e08a8e": {
+"g": "index",
+"he": "Our engineers prepare the static calculations, structural design, drawings and bills of quantities.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10121": {
@@ -744,6 +869,11 @@
 }
 },
 "10122": {
+"db2b15": {
+"g": "index",
+"he": "Once the order is approved, every part is made for the project in our plant.",
+"label": "פסקה (באנגלית)"
+},
 "f8b229": {
 "g": "index",
 "he": "Once the order is approved, every part of the system is made and fitted to the project in our plant, ready for installation on site.",
@@ -773,6 +903,11 @@
 "a4c189": {
 "g": "index",
 "he": "Our installation crews, trained for work at height and with long experience in building projects, carry out the installation with care for safety, quality and professionalism, through to handing over the finished project.",
+"label": "פסקה (באנגלית)"
+},
+"f43c92": {
+"g": "index",
+"he": "Our experienced crews, trained for work at height, build the project and hand it over complete.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -823,6 +958,11 @@
 "g": "index",
 "he": "Kiwi in the Upper Galilee and the Golan Heights; bananas in the Western Galilee, the Carmel coast, the Jordan Valley and the south. Apples, pears, apricots, cherries, blueberries, raspberries, berries, peaches and nectarines in the Upper Galilee and the Golan Heights.",
 "label": "תווית (באנגלית)"
+},
+"f836d7": {
+"g": "index",
+"he": "Kiwi, apples, pears, cherries, berries and stone fruit in the Upper Galilee and the Golan Heights. Bananas in the Western Galilee, the Carmel coast, the Jordan Valley and the south.",
+"label": "תווית (באנגלית)"
 }
 },
 "10139": {
@@ -840,13 +980,28 @@
 }
 },
 "10142": {
+"1bc9d8": {
+"g": "index",
+"he": "You work directly with the owners, who stand behind every commitment.",
+"label": "כותרת (באנגלית)"
+},
 "77f59b": {
 "g": "index",
 "he": "You work directly with the owners, who stand personally behind every commitment.",
 "label": "כותרת (באנגלית)"
+},
+"f89c10": {
+"g": "index",
+"he": "You work directly with the owners, who personally stand behind every commitment.",
+"label": "כותרת (באנגלית)"
 }
 },
 "10143": {
+"d73ca6": {
+"g": "index",
+"he": "Peace of mind, and time to focus on your crop and your business.",
+"label": "פסקה (באנגלית)"
+},
 "e887f3": {
 "g": "index",
 "he": "What you get: peace of mind, and time to focus on your crop and on growing your business.",
@@ -857,6 +1012,11 @@
 "439685": {
 "g": "index",
 "he": "Clients in Israel and around the world already recommend us. Ask, and we'll put you in touch.",
+"label": "פסקה (באנגלית)"
+},
+"ae1c83": {
+"g": "index",
+"he": "Our clients recommend us. Ask, and we'll put you in touch.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -882,6 +1042,11 @@
 }
 },
 "10149": {
+"5394ac": {
+"g": "index",
+"he": "The most common mistake: setting up the farm alone to save money.",
+"label": "פסקה (באנגלית)"
+},
 "f77262": {
 "g": "index",
 "he": "The most common mistake: trying to set up the farm alone to save money.",
@@ -906,6 +1071,11 @@
 "a1e65d": {
 "g": "index",
 "he": "Complete agricultural systems suited to the client's needs and to the environment",
+"label": "טקסט (באנגלית)"
+},
+"b724a5": {
+"g": "index",
+"he": "Complete agricultural systems for the client and the environment",
 "label": "טקסט (באנגלית)"
 }
 },
@@ -1012,6 +1182,11 @@
 "g": "net-houses",
 "he": "We design, manufacture and build net houses for agricultural crops, shade solutions for work areas, windbreaks, and trellising and support systems for crops. One address from the first enquiry, through a site visit and understanding the client's needs, manufacturing and preparing the material, to installation and handover to the client.",
 "label": "פסקה (באנגלית)"
+},
+"5d7b37": {
+"g": "net-houses",
+"he": "Net houses, shade solutions, windbreaks and trellising. One address, from the first site visit through design and manufacturing to handover.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10177": {
@@ -1031,6 +1206,11 @@
 "g": "net-houses",
 "he": "Shade solutions, windbreaks and service",
 "label": "כותרת (באנגלית)"
+},
+"e45efe": {
+"g": "net-houses",
+"he": "Shade solutions and windbreaks",
+"label": "כותרת (באנגלית)"
 }
 },
 "10180": {
@@ -1038,9 +1218,19 @@
 "g": "net-houses",
 "he": "Shade for work areas",
 "label": "פסקה (באנגלית)"
+},
+"7ffe33": {
+"g": "net-houses",
+"he": "Loading, unloading and handling",
+"label": "פסקה (באנגלית)"
 }
 },
 "10181": {
+"388fe5": {
+"g": "net-houses",
+"he": "For loading, unloading and handling produce. Wide spans leave room for trucks and carts.",
+"label": "תוכן שורה (באנגלית)"
+},
 "3937c8": {
 "g": "net-houses",
 "he": "Shade structures for loading, unloading and handling the produce. Wide spans leave room for trucks and carts to maneuver.",
@@ -1059,6 +1249,11 @@
 "g": "net-houses",
 "he": "Shade percentage and color chosen with you. An opening and closing system can be added for bad weather.",
 "label": "תוכן שורה (באנגלית)"
+},
+"ecd00c": {
+"g": "net-houses",
+"he": "You choose the shade percentage and color. An opening and closing system can be added.",
+"label": "תוכן שורה (באנגלית)"
 }
 },
 "10185": {
@@ -1076,6 +1271,11 @@
 }
 },
 "10187": {
+"6bc4ed": {
+"g": "net-houses",
+"he": "For areas with strong wind, where the crop doesn't need a full cover.",
+"label": "תוכן שורה (באנגלית)"
+},
 "e36ee1": {
 "g": "net-houses",
 "he": "For areas where wind is a problem but the crop does not need a full cover overhead",
@@ -1095,6 +1295,11 @@
 "he": "Illustration. Spans, heights and net type are set by each project's requirements.",
 "label": "תווית (באנגלית)"
 },
+"8cd7af": {
+"g": "net-houses",
+"he": "Illustration. Spans, heights and net type are set for each project.",
+"label": "תווית (באנגלית)"
+},
 "a8e29e": {
 "g": "net-houses",
 "he": "Illustration. Spans, heights and net type are set per project.",
@@ -1105,6 +1310,11 @@
 "7277a1": {
 "g": "net-houses",
 "he": "10–30% shade for orchards: against hail and weather damage at every stage of growth. 11% shade for bananas: a light, airy net against wind and weather damage.",
+"label": "תווית (באנגלית)"
+},
+"f37da2": {
+"g": "net-houses",
+"he": "10–30% shade for orchards, against hail and weather damage. 11% for bananas: light and airy, against wind.",
 "label": "תווית (באנגלית)"
 }
 },
@@ -1130,6 +1340,11 @@
 }
 },
 "10196": {
+"2f2662": {
+"g": "net-houses",
+"he": "Made in our plant and set at the span and height in the design.",
+"label": "תווית (באנגלית)"
+},
 "fb1ada": {
 "g": "net-houses",
 "he": "Manufactured to the design and processed in our plant, then set in rows at the span and height specified in the design.",
@@ -1148,9 +1363,19 @@
 "g": "net-houses",
 "he": "Edge cables anchor the structure to the ground, to a concrete footing buried in the soil.",
 "label": "תווית (באנגלית)"
+},
+"f89eb1": {
+"g": "net-houses",
+"he": "Edge cables tie the structure to concrete footings buried in the soil.",
+"label": "תווית (באנגלית)"
 }
 },
 "10199": {
+"0f55e4": {
+"g": "net-houses",
+"he": "Built together with the structure: pergola or T-supports for kiwi, orchard trellising, fruit walls, banana support.",
+"label": "תווית (באנגלית)"
+},
 "2b33fb": {
 "g": "net-houses",
 "he": "Trellising and support are built together with the structure, to suit the crop and the grower's requirements: pergola or T-support trellising for kiwi, trellising in orchards, fruit walls, support for bananas.",
@@ -1176,6 +1401,11 @@
 "g": "net-houses",
 "he": "In orchards the net can fold away in winter and spread again in spring, by hand or automatically.",
 "label": "תווית (באנגלית)"
+},
+"544209": {
+"g": "net-houses",
+"he": "Orchard nets can fold in winter and spread in spring, by hand or automatically.",
+"label": "תווית (באנגלית)"
 }
 },
 "10202": {
@@ -1186,6 +1416,11 @@
 }
 },
 "10203": {
+"523d3e": {
+"g": "net-houses",
+"he": "Before we design, we look at the grower's requirements, the crop, the soil, drainage and the local wind. Every project is fitted to its site.",
+"label": "פסקה (באנגלית)"
+},
 "53fa26": {
 "g": "net-houses",
 "he": "Before designing a structure, we look at the grower's requirements, the site conditions, the crop's needs, the soil, drainage, the region and the local wind pattern. Each project is fitted to what the site requires, so the client gets the best solution for them.",
@@ -1378,6 +1613,11 @@
 }
 },
 "10231": {
+"3b1553": {
+"g": "banana-net-houses",
+"he": "From wind, hail and other weather damage",
+"label": "תוכן שורה (באנגלית)"
+},
 "74173c": {
 "g": "banana-net-houses",
 "he": "From wind, hail and other weather damage, and it saves water in the hot season by reducing evaporation. Better growing conditions for the plants.",
@@ -1648,6 +1888,11 @@
 "g": "how-we-build",
 "he": "Scroll down and watch one go up: from bare soil, through marking out the site, digging the anchors, pouring concrete for the poles, laying out the cables and raising the poles, and lifting and sewing the net, to a protected orchard.",
 "label": "פסקה (באנגלית)"
+},
+"d28111": {
+"g": "how-we-build",
+"he": "Scroll down and watch one go up, step by step, from bare soil to a protected orchard.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10275": {
@@ -1665,6 +1910,11 @@
 }
 },
 "10277": {
+"1052f2": {
+"g": "how-we-build",
+"he": "Soil, drainage, wind, crop and client: the structure is designed from these.",
+"label": "פסקה (באנגלית)"
+},
 "a7596a": {
 "g": "how-we-build",
 "he": "Mapping the soil, the client's requirements and the crop's needs, drainage and the wind pattern, and then designing the structure.",
@@ -1739,6 +1989,11 @@
 "1e563d": {
 "g": "how-we-build",
 "he": "Steel cables are tensioned between the poles. All our crews are trained to work at height, and we take care over quality and safety.",
+"label": "פסקה (באנגלית)"
+},
+"5cfb3e": {
+"g": "how-we-build",
+"he": "Steel cables, tensioned between the poles and anchored to the ground.",
 "label": "פסקה (באנגלית)"
 },
 "d71319": {
@@ -1902,6 +2157,11 @@
 }
 },
 "10302": {
+"096ed7": {
+"g": "how-we-build",
+"he": "The net folds for winter and spreads in spring, or the reverse, as the crop needs.",
+"label": "פסקה (באנגלית)"
+},
 "9a58fa": {
 "g": "how-we-build",
 "he": "In orchards the net can fold away in winter and spread again in spring, or the other way round as the crop needs, by hand or automatically.",
@@ -1963,6 +2223,11 @@
 }
 },
 "10310": {
+"359f33": {
+"g": "turnkey-farms",
+"he": "For investors, agricultural companies and entrepreneurs who want a working farm, with one address for all of it.",
+"label": "פסקה (באנגלית)"
+},
 "55ac2d": {
 "g": "turnkey-farms",
 "he": "For investors, agricultural companies and entrepreneurs who want a working farm on their land, without hiring a contractor, an agronomist and a site manager separately.",
@@ -1984,6 +2249,11 @@
 }
 },
 "10314": {
+"1901af": {
+"g": "turnkey-farms",
+"he": "With our partner Green Arava, we find the land when needed, check feasibility, design, build and set up every system, and hand over a farm ready to run. Behind it are more than two decades of experience in Israel and worldwide.",
+"label": "פסקה (באנגלית)"
+},
 "b9ecac": {
 "g": "turnkey-farms",
 "he": "MIFTAH Projects, in partnership with Green Arava, provides a complete turnkey agricultural solution: from finding the right land (when needed), through a feasibility study, design, construction and setting up every system, to handing over a working farm ready to run. The infrastructure and structures draw on more than two decades of experience in Israel and around the world.",
@@ -2037,12 +2307,22 @@
 "g": "projects",
 "he": "Net-house projects in Israel and around the world",
 "label": "פריט ברשימה (באנגלית)"
+},
+"f77195": {
+"g": "projects",
+"he": "Our projects in Israel and worldwide",
+"label": "פריט ברשימה (באנגלית)"
 }
 },
 "10340": {
 "177f50": {
 "g": "projects",
 "he": "Net houses on three continents. We design the project and manage the work on site until handover to the client.",
+"label": "פסקה (באנגלית)"
+},
+"1e741d": {
+"g": "projects",
+"he": "Net houses on three continents, designed and managed by us through to handover.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -2191,6 +2471,11 @@
 "g": "about",
 "he": "Since 2003 we have designed, made and built agricultural projects: net houses for agricultural crops, shade solutions for work areas, windbreaks, and support and trellising solutions, in Israel and all around the world. Our office and plant are at Kibbutz Kfar Masaryk.",
 "label": "פסקה (באנגלית)"
+},
+"f36fa7": {
+"g": "about",
+"he": "Since 2003 we have designed, made and built net houses, shade solutions, windbreaks and trellising, in Israel and worldwide. Our office and plant are at Kibbutz Kfar Masaryk.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10374": {
@@ -2208,6 +2493,11 @@
 }
 },
 "10376": {
+"4a23a4": {
+"g": "about",
+"he": "BA in Business Administration. Leads the company and is responsible for finance, business development, marketing and sales. The main contact for new projects.",
+"label": "פסקה (באנגלית)"
+},
 "7d7bd6": {
 "g": "about",
 "he": "BA in Business Administration. Leads the company's activity and is responsible for finance, business development, marketing and sales. The main contact for new projects, with personal support, strategic thinking and high standards of professionalism and service.",
@@ -2233,6 +2523,11 @@
 "g": "about",
 "he": "A Technion-trained construction technician (practical engineer), he heads engineering at the company. Responsible for mapping the client's needs, shaping the engineering solution, managing development, quality control, supervising manufacturing and leading the work on site. Many years of experience managing, integrating and leading complex projects in Israel and around the world, combining engineering thinking, precise design and end-to-end delivery, to the highest standards of professionalism and quality.",
 "label": "פסקה (באנגלית)"
+},
+"9f9b68": {
+"g": "about",
+"he": "Technion-trained construction technician (practical engineer), heads engineering at the company: the client's needs, the engineering solution, quality control, manufacturing and work on site. Many years of leading complex projects in Israel and worldwide.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10380": {
@@ -2243,6 +2538,11 @@
 }
 },
 "10381": {
+"b6bc25": {
+"g": "about",
+"he": "Our plant makes the poles, nets, cables and fittings, and checks them before they ship. Our crews are trained for work at height. Israelis work alongside agronomy students from abroad.",
+"label": "פסקה (באנגלית)"
+},
 "daca74": {
 "g": "about",
 "he": "Our own plant makes the poles, nets, cables and fittings, and checks them before they ship. Our installation crews are trained for work at height and run several projects in parallel. The team brings together Israelis and agronomy students from abroad who come to study in Israel.",
@@ -2360,6 +2660,11 @@
 }
 },
 "10398": {
+"45ab50": {
+"g": "contact",
+"he": "Call our office, or prepare your project details below first.",
+"label": "פסקה (באנגלית)"
+},
 "c5cfef": {
 "g": "contact",
 "he": "Call our office. To keep the call short, prepare your project details below: where the land is, what you grow and how large it is.",
@@ -2421,6 +2726,11 @@
 }
 },
 "10423": {
+"0f9662": {
+"g": "contact",
+"he": "Country *",
+"label": "שם של שדה בטופס (באנגלית)"
+},
 "2ffa9b": {
 "g": "contact",
 "he": "Which country are you contacting us from? *",
@@ -2572,6 +2882,11 @@
 "g": "contact",
 "he": "Defining the project, mapping the site and understanding the needs of the crop and the project.",
 "label": "תווית (באנגלית)"
+},
+"cddeb0": {
+"g": "contact",
+"he": "Mapping the site and the needs of the crop.",
+"label": "תווית (באנגלית)"
 }
 },
 "10473": {
@@ -2599,6 +2914,11 @@
 "3515d4": {
 "g": "contact",
 "he": "Once the quote is approved: detailed design, procurement, manufacturing and building on site.",
+"label": "תווית (באנגלית)"
+},
+"ade854": {
+"g": "contact",
+"he": "Detailed design, procurement, manufacturing and building on site.",
 "label": "תווית (באנגלית)"
 }
 },
@@ -2656,6 +2976,11 @@
 "g": "contact",
 "he": "Agri-tech companies? Finding or building farms? Tell us in the form what you would like to do together, or call.",
 "label": "פסקה (באנגלית)"
+},
+"cc7bca": {
+"g": "contact",
+"he": "Agri-tech, or finding and building farms? Tell us in the form, or call.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10489": {
@@ -2673,6 +2998,11 @@
 }
 },
 "10493": {
+"85cd34": {
+"g": "contact",
+"he": "Every project is designed to the client's needs, and the quote follows from the design.",
+"label": "פסקה (באנגלית)"
+},
 "daea4b": {
 "g": "contact",
 "he": "Each project and structure is designed carefully to the needs and requirements the client presents, and the quote follows from that.",
@@ -2765,6 +3095,11 @@
 "387526": {
 "g": "profile",
 "he": "MIFTAH Projects is a family company owned and run by Yiftach and Merav Hasfel, based at Kibbutz Kfar Masaryk. It specializes in designing, manufacturing and building advanced agricultural projects in Israel and around the world, among them net houses, support and trellising systems, and finding and developing agricultural farms worldwide. With engineering expertise, its own manufacturing and many years of complex projects, we deliver complete turnkey solutions from the idea to handover, with uncompromising quality, professionalism and personal service.",
+"label": "פסקה (באנגלית)"
+},
+"b50a56": {
+"g": "profile",
+"he": "MIFTAH Projects is a family company owned and run by Yiftach and Merav Hasfel, based at Kibbutz Kfar Masaryk. We design, manufacture and build agricultural projects in Israel and worldwide: net houses, support and trellising systems, and complete farms. Our own engineering and manufacturing take each project from the idea to handover.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -3635,6 +3970,11 @@
 }
 },
 "10685": {
+"83470f": {
+"g": "banana-net-houses",
+"he": "All year. In the hot season, shade and less evaporation save water.",
+"label": "תוכן שורה (באנגלית)"
+},
 "e8c6df": {
 "g": "banana-net-houses",
 "he": "All year; in the hot season it saves water and gives the plants the best conditions, by reducing evaporation and giving shade.",
@@ -3649,6 +3989,11 @@
 }
 },
 "10688": {
+"605efb": {
+"g": "contact",
+"he": "Agreeing the quote, schedule and payment terms.",
+"label": "תווית (באנגלית)"
+},
 "990c99": {
 "g": "contact",
 "he": "Approving the quote, agreeing the schedule and the payment terms.",
@@ -4407,6 +4752,11 @@
 "g": "orchard-hail-nets",
 "he": "Support for the crop: fruit walls",
 "label": "תוכן שורה (באנגלית)"
+},
+"e83069": {
+"g": "orchard-hail-nets",
+"he": "Fruit walls and crop support",
+"label": "תוכן שורה (באנגלית)"
 }
 },
 "10856": {
@@ -4435,9 +4785,19 @@
 "g": "about",
 "he": "Production and Product Development Manager",
 "label": "פסקה (באנגלית)"
+},
+"630dcd": {
+"g": "about",
+"he": "Production and Development Manager",
+"label": "פסקה (באנגלית)"
 }
 },
 "10862": {
+"0cf2f1": {
+"g": "about",
+"he": "Runs production, plans the work processes and keeps improving efficiency and quality. Leads new product development, and follows projects from planning through logistics to handover.",
+"label": "פסקה (באנגלית)"
+},
 "9f9af8": {
 "g": "about",
 "he": "Manages the production operation, plans the work processes and keeps improving efficiency and quality. Leads the company's industrial development: finds new opportunities and develops products and innovative solutions. Follows the projects from planning, through manufacturing and logistics, to handover to the end client.",
@@ -4463,6 +4823,11 @@
 "g": "about",
 "he": "Manages and runs the projects on site, from construction to handover. Supervises the company's installation crews and subcontractors, manages the schedules, checks the quality of the work and makes sure it meets the client's requirements and the company's professional standards. Many years of knowledge and experience with net houses in Israel and around the world.",
 "label": "פסקה (באנגלית)"
+},
+"cd321f": {
+"g": "about",
+"he": "Runs the projects on site, from construction to handover: crews, subcontractors, schedules and quality. Many years of experience with net houses in Israel and worldwide.",
+"label": "פסקה (באנגלית)"
 }
 },
 "10866": {
@@ -4483,6 +4848,11 @@
 "00724e": {
 "g": "about",
 "he": "Manages the day-to-day office work, coordinates between the company's departments and gives its clients professional, courteous service. Supports clients from the first enquiry until the project is complete, with availability, quick answers and full satisfaction. Responsible for all purchasing and logistics at the company.",
+"label": "פסקה (באנגלית)"
+},
+"cbd4f6": {
+"g": "about",
+"he": "Runs the office and coordinates between departments. Supports clients from the first enquiry until the project is complete, and is responsible for purchasing and logistics.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -4819,6 +5189,11 @@
 }
 },
 "10904": {
+"243619": {
+"g": "about",
+"he": "Yiftach Hasfel, owner and chairman; Merav Eyal Hasfel, CEO; Noam Hasfel, Production and Development Manager; Noam Peper, Projects and Field Installation Manager; Miri Elias, Office and Customer Service Manager",
+"label": "תא בטבלה (באנגלית)"
+},
 "364164": {
 "g": "about",
 "he": "Yiftach Hasfel, owner and chairman; Merav Eyal Hasfel, CEO; Noam Hasfel, Production and Product Development Manager; Noam Peper, Projects and Field Installation Manager; Miri Elias, Office and Customer Service Manager",
@@ -4871,6 +5246,11 @@
 }
 },
 "10914": {
+"00fa02": {
+"g": "turnkey-farms",
+"he": "Avocado farm and net houses in Portugal",
+"label": "כותרת (באנגלית)"
+},
 "d66d95": {
 "g": "turnkey-farms",
 "he": "An agricultural farm and avocado net houses in Portugal",
@@ -4886,6 +5266,11 @@
 "97697d": {
 "g": "turnkey-farms",
 "he": "An excellent partnership between MIFTAH and Atlantrees, an avocado grower in central Portugal. In the video: the field before, and the same field after, under the net houses.",
+"label": "פסקה (באנגלית)"
+},
+"bde69b": {
+"g": "turnkey-farms",
+"he": "MIFTAH's partnership with Atlantrees, an avocado grower in central Portugal. The film shows the farm from the air and the trees under the nets.",
 "label": "פסקה (באנגלית)"
 }
 },
@@ -5013,6 +5398,11 @@
 }
 },
 "10933": {
+"b712c0": {
+"g": "turnkey-farms",
+"he": "Agronomy, irrigation, livestock, engineering, aquaculture and economics, under one roof.",
+"label": "פסקה (באנגלית)"
+},
 "e34533": {
 "g": "turnkey-farms",
 "he": "Experts in agronomy, irrigation, livestock, agricultural engineering, aquaculture and economics. All under one roof.",
@@ -5142,6 +5532,11 @@
 "7f482b": {
 "g": "how-we-build",
 "he": "Hail rolls to the release lines between the rows and drops to the ground through dedicated fittings. Less load on the structure, the crop protected.",
+"label": "פסקה (באנגלית)"
+},
+"86ea9a": {
+"g": "how-we-build",
+"he": "Hail rolls to the release lines between the rows and drops to the ground through dedicated fittings.",
 "label": "פסקה (באנגלית)"
 }
 },

@@ -1772,3 +1772,15 @@ body { background: #FBFCFB; }
 
 /* ---- the film of the Portugal farm: our own file, loaded only on play (Hanoch, 23 Dec 2026) ---- */
 .yt video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #061613; }
+
+/* ---------- 23 Dec 2026: the English pages match the calm of the Hebrew ones (Hanoch) ---------- */
+[dir="ltr"] .page-head h1 { font-size: clamp(2.4rem, 6vw, 5.25rem); line-height: 1.04; letter-spacing: -.022em; max-width: 20ch; }
+[dir="ltr"] h2, [dir="ltr"] .owners h2 { letter-spacing: -.018em; line-height: 1.07; }
+[dir="ltr"] .site-foot h2 { letter-spacing: 0; }
+[dir="ltr"] .page-head .lead { max-width: 54ch; }
+@media (min-width: 1181px) { [dir="ltr"] .head-in { gap: 16px; } [dir="ltr"] .nav a { padding-inline: 10px; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) { [dir="ltr"] .ticker-track { font-size: 1rem; } [dir="ltr"] .ticker-track span:not(.dup) { margin-inline-end: 22px; } }
+@media (max-width: 760px) { [dir="ltr"] .page-head h1 { font-size: clamp(2rem, 9.4vw, 2.6rem); } }
+/* both languages: air between a heading and the rule under it, and between the project note and its button */
+#values-h { margin-bottom: 28px; }
+.crop-proj { margin-bottom: 18px; }
