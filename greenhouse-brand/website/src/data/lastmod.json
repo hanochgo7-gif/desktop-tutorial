@@ -20,8 +20,8 @@
   "hash": "ae6e2d077190cbbf"
  },
  "en/index": {
-  "date": "2026-12-15",
-  "hash": "183b3f3ed7b35558"
+  "date": "2026-12-23",
+  "hash": "533e5e07b6c43a84"
  },
  "en/net-houses": {
   "date": "2026-12-07",
@@ -40,12 +40,12 @@
   "hash": "4fd8e68970026859"
  },
  "en/projects": {
-  "date": "2026-12-08",
-  "hash": "b356d1bf69b8238b"
+  "date": "2026-12-23",
+  "hash": "db5ba56cb3db701d"
  },
  "en/turnkey-farms": {
-  "date": "2026-12-06",
-  "hash": "ac8175c154afc370"
+  "date": "2026-12-23",
+  "hash": "ca1a738af987dce7"
  },
  "he/about": {
   "date": "2026-12-07",
@@ -68,8 +68,8 @@
   "hash": "3f558fa0ace9342a"
  },
  "he/index": {
-  "date": "2026-12-15",
-  "hash": "e32656812de3f0e9"
+  "date": "2026-12-23",
+  "hash": "f98c5364391e2f43"
  },
  "he/net-houses": {
   "date": "2026-12-07",
@@ -88,11 +88,11 @@
   "hash": "713e72f90f98fcb7"
  },
  "he/projects": {
-  "date": "2026-12-08",
-  "hash": "83f678c437d910e6"
+  "date": "2026-12-23",
+  "hash": "64bd0b14c9369ae3"
  },
  "he/turnkey-farms": {
-  "date": "2026-12-06",
-  "hash": "498414f8e5bee445"
+  "date": "2026-12-23",
+  "hash": "cc244983fc83eec4"
  }
 }

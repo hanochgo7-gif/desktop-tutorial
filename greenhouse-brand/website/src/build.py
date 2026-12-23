@@ -281,7 +281,7 @@ def jsonld(slug, L, crumbs):
         graph.append({"@type": "Service", "name": tm(C.PAGES[slug]["h1"], L), "provider": {"@id": f"{DOMAIN}/#org"}, "serviceType": kind})
     if slug == "index":
         graph.append({"@type": "VideoObject", "name": tm(C.PAGES["index"]["vidcap"], L), "description": tm(C.PAGES["index"]["vidcap"], L) + (". MIFTAH Projects, Kibbutz Kfar Masaryk, Israel." if L == "en" else ". מיפתח פרויקטים, קיבוץ כפר מסריק."),
-                      "thumbnailUrl": f"{DOMAIN}/assets/img/hero-1600.jpg", "contentUrl": f"{DOMAIN}/assets/video/hero-wide.mp4", "uploadDate": "2026-10-26", "duration": "PT1M11S",
+                      "thumbnailUrl": f"{DOMAIN}/assets/img/hero-1600.jpg", "contentUrl": f"{DOMAIN}/assets/video/hero-wide.mp4", "uploadDate": "2026-10-26", "duration": "PT12S",
                       "publisher": {"@id": f"{DOMAIN}/#org"}, "inLanguage": L})
     if slug == "how-we-build":
         graph.append({"@type": "CreativeWork", "name": tm(C.PAGES[slug]["h1"], L), "description": tm(C.PAGES[slug]["desc"], L), "creator": {"@id": f"{DOMAIN}/#org"},
@@ -311,8 +311,6 @@ def head(slug, L, crumbs=None, noindex=False, r=None):
     if slug == "index":
         pre += (f'<link rel="preload" as="image" type="image/avif" href="{r}assets/img/hero-portrait-720.avif" imagesrcset="{r}assets/img/hero-portrait-720.avif 720w" imagesizes="100vw" media="(max-width: 720px) and (orientation: portrait)">'
                 f'<link rel="preload" as="image" type="image/avif" href="{r}assets/img/hero-1600.avif" imagesrcset="{r}assets/img/hero-960.avif 960w, {r}assets/img/hero-1600.avif 1600w" imagesizes="100vw" media="not all and (max-width: 720px) and (orientation: portrait)">')
-    if slug == "index":  # the entry screen decides before the first paint whether it shows (Hanoch, 15 Dec 2026)
-        pre += f'<script src="{r}assets/gate.js?v={VER["gate"]}"></script>'
     title, desc = tm(P["title"], L), tm(P["desc"], L)
     return f"""<!DOCTYPE html>
 <html lang="{L}" dir="{"ltr" if L == "en" else "rtl"}">
@@ -364,14 +362,8 @@ def header(slug, L):
     mbar = "" if slug in ("contact", "how-we-build", "profile", "404") else (
         f'<nav class="mbar" id="mbar" aria-label="{"Quick contact" if L == "en" else "יצירת קשר מהירה"}" hidden><a class="btn btn-line" href="tel:{C.SITE["phone_tel"]}" data-where="mbar">{esc(t(C.SITE["call_short"], L))}</a>'
         f'<a class="btn btn-primary" href="contact.html{ctx}" data-track="cta_click" data-label="mbar">{esc(t(C.SITE["cta"], L))}</a></nav>')
-    gate = "" if slug != "index" else (
-        f'<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" style="--gate-bg:url(img/hero-960.webp)"><div class="gate-in">'
-        f'<span class="plate gate-plate">{lockup(L)}</span><h2 class="sr" id="gate-t">{esc(tm(C.SITE["slogan"], L))}</h2>'
-        f'<button class="btn btn-primary gate-go" id="gate-go" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6.5h3l4-3.5v12l-4-3.5H2z" fill="currentColor"/><path d="M12 6a4 4 0 0 1 0 6M14 3.8a7 7 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
-        f'<span>{"Enter the site" if L == "en" else "כניסה לאתר"}</span></button>'
-        f'<button class="gate-quiet" id="gate-quiet" type="button">{"Enter without sound" if L == "en" else "כניסה בלי צליל"}</button></div></div>\n')
     return f"""<body{' class="top-dark"' if slug not in ("profile", "404") else ""}>
-{gate}<a class="skip" href="#main">{esc(t(C.SITE["skip"], L))}</a>
+<a class="skip" href="#main">{esc(t(C.SITE["skip"], L))}</a>
 <header class="site-head">
   <div class="wrap head-in">
     <a class="brand" href="./" aria-label="{esc(tm(C.SITE["name"], L))}, {esc(tm(C.SITE["home"], L))}">{lockup(L)}</a>
@@ -776,13 +768,13 @@ def p_sim(L):
 
 
 def atl_section(L):
-    """The Atlantrees (Portugal) before-and-after video from YouTube: on the projects page, and since 6 Dec 2026 also on the turnkey page (Hanoch)."""
+    """The film of the Atlantrees farm (Portugal), our own file, in place of the YouTube video whose title carried years (Hanoch, 23 Dec 2026): on the projects page, and since 6 Dec 2026 also on the turnkey page (Hanoch)."""
     P = C.PAGES["projects"]
     return f"""<section class="section atl" aria-labelledby="atl-h">
   <div class="wrap split atl-in">
     <div><span class="atl-k">{esc(t(P["atl_k"], L))}</span><h2 id="atl-h">{esc(t(P["atl_h"], L))}</h2><p class="lead" style="margin-top:14px">{esc(t(P["atl_p"], L))}</p>
       <p style="margin-top:18px"><a class="btn btn-line" href="https://www.atlantrees.com/" target="_blank" rel="noopener" data-track="partner_click" data-label="atlantrees">{esc(t(P["atl_link"], L))}</a></p></div>
-    <div class="yt" data-yt="FZxSaZLNt_k" data-title="{esc(tm(P["atl_title"], L))}">{picture("atlantrees", "", L, sizes="(max-width: 960px) 100vw, 640px", widths=(640, 1024))}
+    <div class="yt" data-film="{rel(L)}assets/video/portugal-farm.mp4" data-film-small="{rel(L)}assets/video/portugal-farm-540.mp4" data-title="{esc(tm(P["atl_title"], L))}">{picture("atlantrees", "", L, sizes="(max-width: 960px) 100vw, 640px", widths=(640, 1024))}
       <button type="button" class="yt-play" aria-label="{esc(tm(P["atl_play"], L))}"><svg width="28" height="28" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7.5 4.5L3 10.5z" fill="currentColor"/></svg></button></div>
   </div>
 </section>"""
@@ -1409,7 +1401,6 @@ def main():
     A.mkdir(parents=True, exist_ok=True)
     shutil.copy(SRC / "assets/site.css", A / "site.css")
     shutil.copy(SRC / "assets/site.js", A / "site.js")
-    shutil.copy(SRC / "assets/gate.js", A / "gate.js")
     shutil.copy(SRC / "assets/build-sim.js", A / "build-sim.js")
     shutil.copytree(SRC / "assets/audio", A / "audio", dirs_exist_ok=True)  # the background music (Hanoch, 7 Dec 2026)
     (A / "img").mkdir(exist_ok=True)
@@ -1428,7 +1419,7 @@ def main():
     fc.write_text(re.sub(r"url\(\.\./fonts/([\w-]+\.woff2)\)", lambda m: f"url(../fonts/{m.group(1)}?v={FONTV[m.group(1)]})", fc.read_text()))
     # the @font-face rules go at the top of site.css, so pages load one stylesheet (fonts.css stays for the globe page)
     (A / "site.css").write_text(fc.read_text().replace("url(../fonts/", "url(fonts/") + "\n" + (A / "site.css").read_text())
-    VER.update(css=ver(A / "site.css"), js=ver(A / "site.js"), fonts=ver(fc), sim=ver(A / "build-sim.js"), three=ver(A / "vendor/three.min.js"), audio=ver(A / "audio/background.mp3"), gate=ver(A / "gate.js"))
+    VER.update(css=ver(A / "site.css"), js=ver(A / "site.js"), fonts=ver(fc), sim=ver(A / "build-sim.js"), three=ver(A / "vendor/three.min.js"), audio=ver(A / "audio/background.mp3"))
     from PIL import Image  # /favicon.ico for clients that ask for it by default
     Image.open(A / "favicon-32.png").convert("RGBA").save(PUB / "favicon.ico", sizes=[(16, 16), (32, 32)])
     globe_page()
@@ -1456,7 +1447,7 @@ def main():
     EP = " " + "/".join(FORM_ENDPOINT.split("/")[:3]) if FORM_ENDPOINT else ""  # the form endpoint's origin, allowed by the CSP
     # one policy for both hosts (they had drifted apart)
     csp = ("default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'" + EP +
-           "; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors 'self'; form-action 'self'" + EP + "; base-uri 'self'")
+           "; frame-src 'self'; frame-ancestors 'self'; form-action 'self'" + EP + "; base-uri 'self'")
     perms = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     # host config for Apache (Nethost): 404 pages per language and cache headers
     write(PUB / ".htaccess", old_redirects_htaccess() + "ErrorDocument 404 /404.html\n<If \"%{REQUEST_URI} =~ m#^/he/#\">\n  ErrorDocument 404 /he/404.html\n</If>\n"

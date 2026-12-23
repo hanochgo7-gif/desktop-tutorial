@@ -524,16 +524,16 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
 })();
 
-/* YouTube, loaded only when the visitor presses play (no YouTube request or cookie before that) */
+/* The film of the Portugal farm (our own file): nothing is loaded until the visitor presses play; then the browser's own controls */
 (function () {
-  [].forEach.call(document.querySelectorAll(".yt[data-yt]"), function (box) {
+  [].forEach.call(document.querySelectorAll(".yt[data-film]"), function (box) {
     var b = box.querySelector(".yt-play"); if (!b) return;
     b.addEventListener("click", function () {
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + box.getAttribute("data-yt") + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-      f.title = box.getAttribute("data-title") || ""; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
-      f.referrerPolicy = "strict-origin-when-cross-origin";
-      box.innerHTML = ""; box.appendChild(f); box.classList.add("on"); f.focus();
+      var v = document.createElement("video"), small = window.matchMedia("(max-width: 720px)").matches;
+      v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-label", box.getAttribute("data-title") || "");
+      v.src = box.getAttribute(small ? "data-film-small" : "data-film"); v.tabIndex = 0;
+      box.innerHTML = ""; box.appendChild(v); box.classList.add("on"); v.focus();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
     });
   });
 })();
@@ -604,82 +604,57 @@
 
 })();
 
-  // ---- background music (Hanoch, 7 Dec 2026): quiet, fades in, carries on from the same moment on the next page, and the round
-  // button turns it off for good. Browsers block sound until the visitor touches the page, so a fresh visit opens on the entry
-  // screen (gate.js, 15 Dec 2026) whose button starts the music and the film in the same moment; otherwise it starts where the
-  // browser allows sound, else with the first tap or key. The volume goes through Web Audio, because iPhones ignore audio.volume
-  // (it would play at full loudness there). ----
+/* Background music on the home page, tied to the opening film (Hanoch, 7 Dec 2026; reworked 23 Dec 2026 after it did not stop on a phone).
+   Browsers block sound until the visitor touches the page: the music starts at once where that is allowed, else with the first tap or
+   key, and the film goes back to its first frame at that moment, so the two start together. Pausing the film pauses the music, and
+   playing it brings the music back. The round button stops the music at once, for good. Leaving the page, or locking the phone, stops it.
+   The file itself is quiet: iPhones ignore audio.volume. */
 (function () {
   "use strict";
-    var btn = document.getElementById("music");
-    if (!btn || !window.Audio || window.self !== window.top) return;
-    var KEY = "miftah-music", POS = "miftah-music-at", VOL = 0.16, au = null, fade = 0, want = true, ctx = null, gain = null;
-    try { want = localStorage.getItem(KEY) !== "off"; } catch (x) {}
-    btn.hidden = false;
-    function label(on) { btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.setAttribute("aria-label", btn.getAttribute(on ? "data-on" : "data-off")); btn.title = btn.getAttribute("aria-label"); btn.classList.toggle("on", on); }
-    function vol() { return gain ? gain.gain.value : au.volume; }
-    function setv(v) { if (gain) gain.gain.value = v; else au.volume = v; }
-    function ramp(to, ms, done) {
-      cancelAnimationFrame(fade); var from = vol(), t0 = performance.now();
-      (function step(now) { var k = Math.min(1, (now - t0) / ms); setv(from + (to - from) * k); if (k < 1) fade = requestAnimationFrame(step); else if (done) done(); })(t0);
+  var btn = document.getElementById("music");
+  if (!btn || !window.Audio || window.self !== window.top) return;
+  var KEY = "miftah-music", want = true, asked = 0, au = null, film = document.getElementById("hero-video"), filmBtn = document.querySelector('[data-video="hero-video"]');
+  try { want = localStorage.getItem(KEY) !== "off"; } catch (x) {}
+  var EV = ["pointerup", "touchend", "click", "keydown"];
+  function listen(on) { EV.forEach(function (n) { document[on ? "addEventListener" : "removeEventListener"](n, first, true); }); }
+  function label(on) { btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.setAttribute("aria-label", btn.getAttribute(on ? "data-on" : "data-off")); btn.title = btn.getAttribute("aria-label"); btn.classList.toggle("on", on); }
+  function save(v) { want = v; try { localStorage.setItem(KEY, v ? "on" : "off"); } catch (x) {} }
+  function make() {
+    if (au) return;
+    au = new Audio(btn.getAttribute("data-src")); au.loop = true; au.preload = "auto";
+    // the button always shows what is really heard
+    au.addEventListener("playing", function () { label(true); });
+    au.addEventListener("pause", function () { label(false); });
+  }
+  function play(together) {
+    make(); if (!au.paused) return;
+    var mine = ++asked, p = au.play();
+    function ok() {
+      if (mine !== asked || !want || document.hidden) { au.pause(); return; }  // stopped while it was still starting
+      listen(false);
+      if (together && film && film.getAttribute("src") && !film.paused) { try { film.currentTime = 0; } catch (x) {} }
     }
-    function load() {
-      if (au) return au;
-      au = new Audio(btn.getAttribute("data-src")); au.loop = true; au.preload = "auto"; au.volume = 0;
-      var at = 0; try { at = parseFloat(sessionStorage.getItem(POS)) || 0; } catch (x) {}
-      if (at) au.addEventListener("loadedmetadata", function () { try { au.currentTime = at % (au.duration || 1e9); } catch (x) {} }, { once: true });
-      return au;
-    }
-    // only inside a tap or key (an audio context made earlier stays silent): route the sound through a gain node
-    function wire() {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (gain || !AC || !au.paused) return;
-      try { ctx = new AC(); var src = ctx.createMediaElementSource(au); gain = ctx.createGain(); gain.gain.value = 0; src.connect(gain); gain.connect(ctx.destination); au.volume = 1; if (ctx.resume) ctx.resume(); }
-      catch (x) { gain = null; }
-    }
-    function play(ms) { load(); wire(); var p = au.play(); label(true); if (p && p.then) p.then(function () { ramp(VOL, ms || 2500); }, function () { label(false); }); else ramp(VOL, ms || 2500); }
-    function stop() { label(false); if (au) ramp(0, 600, function () { au.pause(); }); }
-    function save(v) { try { localStorage.setItem(KEY, v); } catch (x) {} }
-    label(false);
-    btn.addEventListener("click", function () { if (au && !au.paused && btn.classList.contains("on")) { stop(); save("off"); } else { play(); save("on"); } });
-    var EV = ["pointerdown", "touchend", "click", "keydown"];
-    function first(e) {
-      if (e && btn.contains(e.target)) return;
-      EV.forEach(function (n) { document.removeEventListener(n, first, true); });
-      if (want && (!au || au.paused)) play();
-    }
-    var html = document.documentElement, gate = document.getElementById("gate");
-    if (gate && html.classList.contains("gate-on")) {
-      // the entry screen: its button starts the music (a short fade, so it is heard at once) and the film from its first frame
-      load();
-      var go = document.getElementById("gate-go"), quiet = document.getElementById("gate-quiet"), keep = document.activeElement;
-      var close = function () {
-        gate.classList.add("out");
-        setTimeout(function () { html.classList.remove("gate-on"); gate.hidden = true; }, 650);
-        if (keep && keep.focus && keep !== document.body) keep.focus();
-      };
-      go.addEventListener("click", function () {
-        play(900); save("on");
-        var v = document.getElementById("hero-video");
-        if (v && v.getAttribute("src")) { try { v.currentTime = 0; } catch (x) {} var vp = v.play(); if (vp && vp.catch) vp.catch(function () {}); }
-        close();
-      });
-      quiet.addEventListener("click", function () { save("off"); close(); });
-      gate.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { e.preventDefault(); quiet.click(); }
-        else if (e.key === "Tab") { e.preventDefault(); (document.activeElement === go ? quiet : go).focus(); }
-      });
-      go.focus();
-    } else {
-      EV.forEach(function (n) { document.addEventListener(n, first, true); });
-      if (want) {
-        load(); var tryNow = au.play();
-        if (tryNow && tryNow.then) tryNow.then(function () { label(true); ramp(VOL, 2500); EV.forEach(function (n) { document.removeEventListener(n, first, true); }); }, function () {});
-      }
-    }
-    document.addEventListener("visibilitychange", function () {
-      if (!au) return;
-      if (document.hidden) au.pause(); else if (btn.classList.contains("on")) { if (ctx && ctx.resume) ctx.resume(); au.play().catch(function () {}); }
-    });
-    window.addEventListener("pagehide", function () { if (au) try { sessionStorage.setItem(POS, String(au.currentTime)); } catch (x) {} });
+    if (p && p.then) p.then(ok, function () {}); else ok();  // refused: the next tap tries again
+  }
+  function stop() { asked++; if (au) au.pause(); label(false); }
+  function first(e) {
+    if (btn.contains(e.target) || (filmBtn && filmBtn.contains(e.target))) return;  // these two decide for themselves
+    if (want) play(true);
+  }
+  btn.hidden = false; label(false);
+  btn.addEventListener("click", function () {
+    listen(false);
+    if (au && !au.paused) { save(false); stop(); } else { save(true); play(false); }
+  });
+  if (filmBtn && film) filmBtn.addEventListener("click", function () {  // runs after the film's own handler
+    listen(false);
+    if (film.paused) stop(); else if (want) play(false);
+  });
+  var back = false;  // was it playing when the visitor left?
+  function leave() { if (au && !au.paused) back = true; stop(); }
+  function again() { if (back && want && !document.hidden) { back = false; play(false); } }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) leave(); else again(); });
+  window.addEventListener("pagehide", leave);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) again(); });
+  if (want) { listen(true); play(true); }
 })();

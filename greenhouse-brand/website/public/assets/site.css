@@ -1784,17 +1784,5 @@ body { background: #FBFCFB; }
 }
 @media print { .music { display: none; } }
 
-/* ---- entry screen on the home page (Hanoch, 15 Dec 2026): its button starts the music and the film together ---- */
-.gate { display: none; position: fixed; inset: 0; z-index: 100; place-items: center; padding: 24px 16px;
-  background: linear-gradient(rgba(14, 66, 57, .84), rgba(11, 51, 45, .92)), var(--gate-bg) center / cover no-repeat var(--deep); color: var(--on-dark); }
-html.gate-on .gate { display: grid; }
-html.gate-on body { overflow: hidden; }
-.gate-in { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
-.gate-plate { padding: 18px 24px; }
-.gate-plate svg { height: clamp(64px, 11vw, 96px); width: auto; display: block; }
-.gate-go { min-width: 220px; font-size: 1.125rem; }
-.gate-go:focus-visible, .gate-quiet:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
-.gate-quiet { background: none; border: 0; padding: 10px 14px; min-height: 44px; color: var(--on-dark-2); font: 500 .9375rem/1.2 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.gate-quiet:hover { color: var(--white); }
-.gate.out { opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) { .gate { transition: opacity .6s ease; } }
+/* ---- the film of the Portugal farm: our own file, loaded only on play (Hanoch, 23 Dec 2026) ---- */
+.yt video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #061613; }

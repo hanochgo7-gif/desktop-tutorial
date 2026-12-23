@@ -29,7 +29,7 @@ JOBS = {
     **{f"k{n:02d}": (f"gallery/k{n:02d}.jpg", None) for n in (1, 2, 3)},  # kiwi, Hanoch 24 Nov 2026 (portrait phone photos, cut to 4:3)
     "parts-photo": ("parts-photo.jpg", None),  # the parts of a net house, photoreal illustration (Hanoch, 25 Nov 2026)
     "farm-aerial": ("farm-aerial.jpg", None),  # AI illustration of a complete turnkey farm from the air (Hanoch, 25 Nov 2026)
-    "atlantrees": ("atlantrees-poster.jpg", None),  # a frame of the Atlantrees YouTube video without the years (Hanoch, 24 Nov 2026)
+    "atlantrees": ("atlantrees-poster.jpg", None),  # a frame of the farm film, 29.5 s in (Hanoch, 23 Dec 2026)
     "g-india": ("gallery/g-india.jpg", None),  # old site world.jpg (gallery "פרויקטים בעולם"), AI upscale of the 900px original kept beside it; Hanoch approved it with the children, 16 Nov 2026
     "s001": ("gallery/s001.jpg", None), "s005": ("gallery/s005.jpg", None),
     # 22 Nov 2026: 25 stills ("סטילס מצלמה") and 5 drone stills ("סטילס רחפן"), chosen by Hanoch and Merav (near-duplicates cut to two per scene: 19, 21, 45, 48, 173 out); resized, lightly sharpened, portraits cropped

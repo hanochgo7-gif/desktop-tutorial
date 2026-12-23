@@ -317,7 +317,7 @@ PAGES = {
         "lead": ("Galvanized-steel net houses against hail, wind and sun, made in our own plant, built by our crews in Israel and by local crews we train and manage abroad, for more than 20 years. For investors abroad, complete turnkey farms with agricultural partners.",
                  "בתי רשת מפלדה מגולוונת נגד ברד, רוח ושמש, מיוצרים במפעל שלנו ומוקמים בידי הצוותים שלנו בישראל ובידי צוותים מקומיים שאנחנו מדריכים ומנהלים בחו״ל, כבר יותר מ-20 שנה. ולמשקיעים בחו״ל: חוות מפתח שלמות, יחד עם שותפים חקלאיים."),
         "cta2": ("For investors: turnkey farms", "למשקיעים: חוות מפתח"),
-        "vidcap": ("Net houses built by MIFTAH, from the air and on the ground", "בתי רשת שהקימה מיפתח, מהאוויר ומהקרקע"),
+        "vidcap": ("Drone footage of a net house built by MIFTAH", "צילום רחפן של בית רשת שהקימה מיפתח"),
         "routes_h": ("Ways to work with us", "דרכי התקשרות"),
         "r1_who": ("For growers and agricultural companies", "למגדלים ולחברות חקלאיות"),
         "r1_h": ("Net houses and agricultural projects", "בתי רשת ופרויקטים חקלאיים"),
@@ -406,14 +406,14 @@ PAGES = {
         "il_h": ("Where we have built in Israel", "איפה עבדנו בישראל"),
         "il_p": ("Kibbutzim, moshavim and farms, from the Golan Heights to Eilat.", "קיבוצים, מושבים וחוות, מרמת הגולן ועד אילת."),  # Hanoch, 12 Nov 2026
         "th_country": ("Country", "מדינה"), "th_work": ("Project", "פרויקט"),
-        # the Portugal avocado project with Atlantrees, the partner's own before-and-after video from YouTube (Hanoch, 24 Nov 2026)
+        # the Portugal avocado project with Atlantrees, a film of the farm (Hanoch, 23 Dec 2026; until then a YouTube video)
         "atl_k": ("Portugal", "פורטוגל"),
         "atl_h": ("An agricultural farm and avocado net houses in Portugal", "חווה חקלאית ובתי רשת לגידול אבוקדו בפורטוגל"),  # Hanoch, 6 Dec 2026
-        "atl_p": ("An excellent partnership between MIFTAH and Atlantrees, an avocado grower in central Portugal. In the video: the field before, and the same field after, under the net houses.",
-                  "שיתוף פעולה מעולה של מיפתח עם Atlantrees, מגדלת אבוקדו במרכז פורטוגל. בסרטון: השטח לפני, ואותו שטח אחרי, מתחת לבתי הרשת."),
+        "atl_p": ("An excellent partnership between MIFTAH and Atlantrees, an avocado grower in central Portugal. In the film: the farm from the air, the net houses, and the avocado trees growing under them.",
+                  "שיתוף פעולה מעולה של מיפתח עם Atlantrees, מגדלת אבוקדו במרכז פורטוגל. בסרטון: החווה מהאוויר, בתי הרשת ועצי האבוקדו שגדלים מתחתיהם."),
         "atl_link": ("Atlantrees website", "לאתר של Atlantrees"),
-        "atl_play": ("Play the video (from YouTube)", "הפעלת הסרטון (מיוטיוב)"),
-        "atl_title": ("Atlantrees field, before and after", "השטח של Atlantrees, לפני ואחרי"),
+        "atl_play": ("Play the film", "הפעלת הסרטון"),
+        "atl_title": ("The avocado farm in Portugal, from the air and under the nets", "חוות האבוקדו בפורטוגל, מהאוויר ומתחת לרשת"),
         "feat_h": ("Selected projects", "פרויקטים נבחרים"),
         # "How we work abroad" (four steps) removed with its section (Hanoch, 23 Nov 2026)
         "feat_th": (("Crop", "Structure", "Region"), ("גידול", "מבנה", "אזור")),
