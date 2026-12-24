@@ -48,8 +48,8 @@
   "hash": "824be7707cefa677"
  },
  "he/about": {
-  "date": "2026-12-07",
-  "hash": "18bf1a8ba011ef23"
+  "date": "2026-12-24",
+  "hash": "a87ee7bca0f134fe"
  },
  "he/accessibility": {
   "date": "2026-11-18",
@@ -57,11 +57,11 @@
  },
  "he/banana-net-houses": {
   "date": "2026-12-24",
-  "hash": "5fd5e2494baf7f52"
+  "hash": "ce353853653ad53e"
  },
  "he/contact": {
-  "date": "2026-12-23",
-  "hash": "3c93731f5e91cab8"
+  "date": "2026-12-24",
+  "hash": "0333fbbfdca34b1a"
  },
  "he/how-we-build": {
   "date": "2026-12-24",
@@ -69,30 +69,30 @@
  },
  "he/index": {
   "date": "2026-12-24",
-  "hash": "f99557bab9a2c300"
+  "hash": "52eb4fdd8215c6bc"
  },
  "he/net-houses": {
   "date": "2026-12-24",
-  "hash": "d78222ef249a4403"
+  "hash": "efdb8515eba89c8c"
  },
  "he/orchard-hail-nets": {
   "date": "2026-12-24",
-  "hash": "5747bd218371d6fa"
+  "hash": "bb719bcf68c1f3b8"
  },
  "he/privacy": {
   "date": "2026-11-10",
   "hash": "d2aee2e7af3ea946"
  },
  "he/profile": {
-  "date": "2026-12-06",
-  "hash": "713e72f90f98fcb7"
+  "date": "2026-12-24",
+  "hash": "5d53e533d862719b"
  },
  "he/projects": {
-  "date": "2026-12-23",
-  "hash": "64bd0b14c9369ae3"
+  "date": "2026-12-24",
+  "hash": "ccf20a89d49338bc"
  },
  "he/turnkey-farms": {
-  "date": "2026-12-23",
-  "hash": "cc244983fc83eec4"
+  "date": "2026-12-24",
+  "hash": "29684e7b2fe39645"
  }
 }

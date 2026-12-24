@@ -51,7 +51,7 @@ NAV = [  # (slug, en, he)
 FACTS = [  # once, under the home hero
     (("20+", "20+"), ("years of agricultural projects, since 2003", "מאז 2003 מתכננים ומקימים פרויקטים חקלאיים")),  # 1.6
     (("Millions of m²", "מיליוני מטרים"), ("of projects and shade solutions worldwide", "מיליוני מ\"ר של פרויקטים חקלאיים ופתרונות הצללה בעולם")),  # 3.2
-    (("Our plant", "מפעל שלנו"), ("manufacturing and quality control before anything ships", "עיבוד וייצור החומרים ובקרת איכות לפני היציאה השטח")),  # 1.7
+    (("Our plant", "מפעל שלנו"), ("manufacturing and quality control before anything ships", "עיבוד וייצור החומרים ובקרת איכות לפני היציאה לשטח")),  # 1.7
     (("Countries", "מדינות בעולם"), ("Portugal, Spain, Mexico, India, Honduras, Georgia, Belarus, Greece and Israel", "פורטוגל, ספרד, מקסיקו, הודו, הונדורס, גאורגיה, בלארוס, יוון וישראל")),  # 3.1-3.3
 ]
 
@@ -70,7 +70,7 @@ STEPS = [  # OS consult (2.8), one real photo each
      ("Galvanized poles set out to the design", "עמודים מגולוונים מוצבים לפי התכנון")),
     ("p-closed", ("Installation and handover", "הקמה ומסירה"),
      ("Our experienced crews, trained for work at height, build the project and hand it over complete.",
-      "צוותי ההקמה שלנו, בעלי הכשרה לעבודה בגובה וניסיון רב בהקמת בפרויקטים, מבצעים את ההתקנה תוך הקפדה על בטיחות, איכות ומקצועיות עד למסירת הפרויקט המושלם ללקוח."),
+      "צוותי ההקמה שלנו, בעלי הכשרה לעבודה בגובה וניסיון רב בהקמת פרויקטים, מבצעים את ההתקנה תוך הקפדה על בטיחות, איכות ומקצועיות עד למסירת הפרויקט המושלם ללקוח."),
      ("Insect-proof net house with an entrance door", "בית רשת אטום לחרקים, עם דלת כניסה")),
 ]
 
@@ -216,7 +216,7 @@ PROJECT_ROWS = [  # projects table
     ("Spain", "ספרד", ("Agricultural project and net houses", "פרויקט חקלאי ובתי רשת"), 60000),
     ("Georgia", "גאורגיה", ("Agricultural project and net houses", "פרויקט חקלאי ובתי רשת"), 50000),
     ("Portugal", "פורטוגל", ("Agricultural farm and net houses", "חווה חקלאית ובתי רשת"), None),
-    ("Belarus", "בלארוס", ("Advanced fish-farming systems", "מערכות מתקדמת לגידול דגים"), None),
+    ("Belarus", "בלארוס", ("Advanced fish-farming systems", "מערכות מתקדמות לגידול דגים"), None),
     ("Greece", "יוון", ("Agricultural project", "פרויקט חקלאי"), None),  # Hanoch, 12 Nov 2026
 ]
 
@@ -353,7 +353,7 @@ PAGES = {
         "draw_h": ("The parts of the structure", "החלקים של המבנה"),
         "steps_h": ("From site visit to handover", "מהביקור בשטח ועד המסירה"),
         "steps_p": ("The same four steps on every project, from the first site visit to handover.", "אותם ארבעה שלבים בכל פרויקט, מהביקור הראשון בשטח ועד המסירה ללקוח."),
-        "site_h": ("Designed for the site and the client", "מתוכנן בהתאם השטח וללקוח"),
+        "site_h": ("Designed for the site and the client", "מתוכנן בהתאם לשטח וללקוח"),
         "site_p": ("Before we design, we look at the grower's requirements, the crop, the soil, drainage and the local wind. Every project is fitted to its site.", "לפני שמתכננים מבנה, בודקים את דרישות המגדל, תנאי השטח, צרכי הגידול, הקרקע, הניקוז, אזור גאוגרפי ומשטר הרוחות המקומי לצרכי התכנון. כל פרויקט מותאם ספציפית לדרישות שעולות מהשטח ובכך מייצר אופטימיזציה ללקוח."),
         "abroad_h": ("Abroad", "בחו״ל"),
         "abroad_p": ("Abroad, we find the land, design the project and see it built on site.", "בחו״ל אנחנו מאתרים את השטח מתכננים את הפרויקט, ודואגים לביצוע בשטח."),  # 3.2
@@ -367,7 +367,7 @@ PAGES = {
                  "למשקיעים, לחברות חקלאיות וליזמים שרוצים חווה פעילה על הקרקע שלהם, בלי לשכור בנפרד קבלן, אגרונום ומנהל עבודה."),
         "honest_h": ("From land to a working farm", "חוות חקלאיות עד מפתח"),
         "honest_p": ("With our partner Green Arava, we find the land when needed, check feasibility, design, build and set up every system, and hand over a farm ready to run. Behind it are more than two decades of experience in Israel and worldwide.",
-                     "מיפתח פרויקטים בשיתוף פעולה עם גרין ערבה מספקת פתרון חקלאי מלא במתכונת \"עד מפתח\" - החל מאיתור השטח המתאים (במקרה בצורך), דרך בדיקת היתכנות, תכנון, הקמה והטמעה של כלל המערכות, ועד למסירת חווה פעילה ומוכנה להפעלה. התשתיות והמבנים מבוססים על ניסיון מצטבר של למעלה משני עשורים בישראל וברחבי העולם."),
+                     "מיפתח פרויקטים בשיתוף פעולה עם גרין ערבה מספקת פתרון חקלאי מלא במתכונת \"עד מפתח\" - החל מאיתור השטח המתאים (במקרה הצורך), דרך בדיקת היתכנות, תכנון, הקמה והטמעה של כלל המערכות, ועד למסירת חווה פעילה ומוכנה להפעלה. התשתיות והמבנים מבוססים על ניסיון מצטבר של למעלה משני עשורים בישראל וברחבי העולם."),
         "stages_h": ("Our range of services", "מגוון השירותים שלנו"),
         "cta_tk": ("Discuss your land abroad", "דברו איתנו על הקרקע בחו״ל"),
         "profile_go": ("Company profile", "פרופיל החברה"),  # Hanoch, 23 Nov 2026
@@ -421,10 +421,10 @@ PAGES = {
                    "שמות לקוחות מופיעים רק באישורם. המלצות מלקוחות בישראל ובפורטוגל, לפי בקשה."),  # q13, O2, 3.5, D6
     },
     "about": {
-        "title": ("About MIFTAH Projects: a family company building for growers", "אודות מיפתח פרויקטים: חברה משפחתית פרויקטים חקלאים"),
+        "title": ("About MIFTAH Projects: a family company building for growers", "אודות מיפתח פרויקטים: חברה משפחתית לפרויקטים חקלאיים"),
         "desc": ("MIFTAH Projects is a family company at Kibbutz Kfar Masaryk, Israel, owned and run by Yiftach and Merav Hasfel. The company has designed, manufactured and built net houses and agricultural projects since 2003.",
                  "מיפתח פרויקטים היא חברה משפחתית בקיבוץ כפר מסריק, בבעלות ובניהול של יפתח ומרב הספל. החברה מתכננת, מייצרת ומקימה בתי רשת ופרויקטים חקלאיים מאז 2003."),
-        "h1": ("A family company for agricultural projects", "חברה משפחתית פרויקטים חקלאים"),
+        "h1": ("A family company for agricultural projects", "חברה משפחתית לפרויקטים חקלאיים"),
         "lead": ("Since 2003 we have designed, made and built net houses, shade solutions, windbreaks and trellising, in Israel and worldwide. Our office and plant are at Kibbutz Kfar Masaryk.",
                  "מאז 2003 אנחנו מתכננים, מייצרים ומקימים פרויקטים חקלאיים: בתי רשת לגידולים חקלאיים, פתרונות הצללה לאזורי תפעול, שוברי רוח ופתרונות תמיכה והדליה בישראל ובעולם כולו. המשרד והמפעל שלנו בקיבוץ כפר מסריק."),  # 1.6, 1.7, 1.10, 2.1-2.5
         "people_h": ("Our team", "הצוות שלנו"),  # renamed from "our management" (Hanoch, 6 Dec 2026)
@@ -448,7 +448,7 @@ PAGES = {
         ],
         "how_h": ("How we work", "איך אנחנו עובדים"),
         "how_p": ("Our plant makes the poles, nets, cables and fittings, and checks them before they ship. Our crews are trained for work at height. Israelis work alongside agronomy students from abroad.",
-                  "המפעל שלנו מייצר את העמודים, הרשתות, הכבלים והאביזרים ובודק אותם לפני היציאה השטח. צוותי ההקמה שלנו בעלי הכשרה לעבודה בגובה ועובדים בכמה פרויקטים במקביל. בצוות עובדים ישראלים לצד סטודנטים לאגרונומיה מחו״ל שמגיעים ללמוד בישראל."),  # 1.7, 1.9, 5.4
+                  "המפעל שלנו מייצר את העמודים, הרשתות, הכבלים והאביזרים ובודק אותם לפני היציאה לשטח. צוותי ההקמה שלנו בעלי הכשרה לעבודה בגובה ועובדים בכמה פרויקטים במקביל. בצוות עובדים ישראלים לצד סטודנטים לאגרונומיה מחו״ל שמגיעים ללמוד בישראל."),  # 1.7, 1.9, 5.4
         "values_h": ("Why clients stay with us", "למה לקוחות נשארים איתנו"),
         "company_h": ("Company details", "פרטי החברה"),
     },
@@ -582,7 +582,7 @@ FAQ = [  # every answer is a ledger fact (numbers in comments)
     (("Do you work outside Israel?", "אתם עובדים מחוץ לישראל?"),
      ("Yes. We have worked in Portugal, Spain, Mexico, India, Honduras, Georgia, Belarus and Greece, and managed complex projects including design, manufacturing and building on site. Abroad, we design the project and manage the work on site.", "כן. עבדנו בפורטוגל, בספרד, במקסיקו, בהודו, בהונדורס, בגאורגיה, בבלארוס וביוון, וניהלנו פרויקטים מורכבים כולל תכנון, יצור והקמה בשטח. בחו״ל אנחנו מתכננים את הפרויקט ומנהלים את הביצוע בשטח.")),  # 3.2, 3.3
     (("Who delivers a turnkey farm?", "מי מבצע חוות מפתח?"),
-     ("MIFTAH, with business partners and growers. Finding, designing and building the project from start to finish, under one roof.", "מיפתח, יחד עם שותפים עסקיים וחקלאים. איתור, תכנון , הקמת הפרויקט מתחילתו ועד סופו תחת קורת גג אחת.")),  # 1.4, q3
+     ("MIFTAH, with business partners and growers. Finding, designing and building the project from start to finish, under one roof.", "מיפתח, יחד עם שותפים עסקיים וחקלאים. איתור, תכנון והקמת הפרויקט מתחילתו ועד סופו תחת קורת גג אחת.")),  # 1.4, q3
     (("Can I talk to one of your clients?", "אפשר לדבר עם לקוח שלכם?"),
      ("Certainly. We will gladly give you the names of clients who work with us.", "כן בהחלט, נשמח לתת שמות של לקוחות שעובדים איתנו.")),  # 3.5
 ]

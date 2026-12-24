@@ -38,6 +38,8 @@ Read this before applying a review round, and again before reporting one as done
 - Every Hebrew change gets the matching English change in the same build.
 - A question in a note ("מה הכוונה?") gets an answer in the editor (`REPLY` in `text_review.py`), not just a change.
 
+- 24 Dec 2026: Hanoch approved fixing seven typos in her exact texts (לפני היציאה לשטח, בהתאם לשטח וללקוח, בהקמת פרויקטים, במקרה הצורך, לפרויקטים חקלאיים, מערכות מתקדמות, תכנון והקמת הפרויקט). Do not turn them back to her literal spelling; the audit lists them as differences.
+
 ## 4. Before saying a round is done
 
 1. `python3 src/build.py && python3 src/tools/review_audit.py`.
