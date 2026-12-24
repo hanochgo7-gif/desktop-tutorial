@@ -42,3 +42,17 @@ for s, i, n, cur in notes: print(f" [{s}] #{i}: {n[:230]}\n      text now: {cur[
 print("\nADDS:", len(adds_all))
 for s, a in adds_all: print(f" [{s}]", json.dumps(a, ensure_ascii=False)[:300])
 print("\nOTHER:", others[:20])
+
+# Things the owners asked to take off the site: none of them may come back on any page, Hebrew or English (24 Dec 2026).
+GONE = {"working directly with the owners": r"מול הבעלים|directly with the owners", "comma after שקט": r"שקט, וזמן",
+        "the most common mistake": r"הטעות הנפוצה|most common mistake", "what stays with you": r"מה נשאר אצלכם|What stays with you",
+        "how we work abroad": r"איך אנחנו עובדים בחו|How we work abroad", "nectarine": r"נקטרינ|[Nn]ectarine",
+        "tobacco": r"טבק|[Tt]obacco", "cherry project": r"למטע דובדבנים|Cherry orchard net", "maintenance": r"תחזוקה|[Mm]aintenance",
+        "WhatsApp": r"וואטסאפ|WhatsApp", "loading sheds": r"[Ll]oading shed", "co-CEO": r"מנכ״ל משותף|[Cc]o-CEO",
+        "visible illustration label": r">\s*(?:הדמיה\.|Illustration\.)", "Fruit Logistica": r"Fruit Logistica",
+        "slogan with a dash": r"מיפתח פרויקטים [-–] חקלאות", "project sizes": r"\d\s*(?:דונם|dunam)"}
+back = [(k, str(p.relative_to(W / "public"))) for p in sorted((W / "public").glob("*.html")) + sorted((W / "public/he").glob("*.html"))
+        for k, rx in GONE.items() if re.search(rx, re.sub(r"<(script|style|svg)\b.*?</\1>", "", p.read_text(encoding="utf-8"), flags=re.S))]
+print("\nREMOVED THINGS THAT CAME BACK:", len(back))
+for b in back: print("  %s: %s" % b)
+sys.exit(1 if back else 0)

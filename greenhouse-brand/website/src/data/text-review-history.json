@@ -990,6 +990,11 @@
 "he": "You work directly with the owners, who stand behind every commitment.",
 "label": "כותרת (באנגלית)"
 },
+"641eda": {
+"g": "index",
+"he": "One address, with personal responsibility for every commitment.",
+"label": "כותרת (באנגלית)"
+},
 "77f59b": {
 "g": "index",
 "he": "You work directly with the owners, who stand personally behind every commitment.",
@@ -1002,6 +1007,11 @@
 }
 },
 "10143": {
+"b30fbb": {
+"g": "index",
+"he": "Peace of mind and time to focus on your crop and your business.",
+"label": "פסקה (באנגלית)"
+},
 "d73ca6": {
 "g": "index",
 "he": "Peace of mind, and time to focus on your crop and your business.",
@@ -1308,6 +1318,11 @@
 "a8e29e": {
 "g": "net-houses",
 "he": "Illustration. Spans, heights and net type are set per project.",
+"label": "תווית (באנגלית)"
+},
+"d85401": {
+"g": "net-houses",
+"he": "Spans, heights and net type are set for each project.",
 "label": "תווית (באנגלית)"
 }
 },
@@ -5961,6 +5976,11 @@
 "he": "עבודה ישירה מול הבעלים, עם אחריות אישית על כל התחייבות.",
 "label": "כותרת"
 },
+"767811": {
+"g": "index",
+"he": "כתובת אחת, עם אחריות אישית על כל התחייבות.",
+"label": "כותרת"
+},
 "83d067": {
 "g": "index",
 "he": "אתם עובדים מול הבעלים, ומילה זו מילה.",
@@ -5968,6 +5988,11 @@
 }
 },
 "143": {
+"a23da7": {
+"g": "index",
+"he": "מה אתם מקבלים: שקט וזמן להתמקד בגידול ובפיתוח העסק.",
+"label": "פסקה"
+},
 "f0bc6e": {
 "g": "index",
 "he": "מה אתם מקבלים: שקט, וזמן להתמקד בגידול ובפיתוח העסק.",
@@ -6517,6 +6542,11 @@
 "b0ed98": {
 "g": "net-houses",
 "he": "הדמיה. המפתחים, הגבהים וסוג הרשת נקבעים לפי דרישות כל פרויקט.",
+"label": "תווית"
+},
+"c597c2": {
+"g": "net-houses",
+"he": "מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט.",
 "label": "תווית"
 },
 "f068d0": {

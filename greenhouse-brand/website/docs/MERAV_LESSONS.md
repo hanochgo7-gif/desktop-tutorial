@@ -13,6 +13,7 @@ Read this before applying a review round, and again before reporting one as done
 | Step 3 still had its poles leaning the wrong way after we fixed steps 4–11. Her notes named steps 4, 6, 8 and 11. | A structural rule (pole lean, footings, side net) applies to every picture where that part shows, not only the ones she named. Check the whole series against the rules in section 2. |
 | The AI flipped the pole lean again and again, and wrote "NETFARM" on a shirt. | AI pictures break geometry and text. Check every shirt logo and every lean direction by eye. Use a picture that is already right (step 4) as the reference image. |
 | Caption cards covered the people in the sim. Photo headers were so dark you could not tell what they showed. | Text never covers people or the subject of a picture. Shade only behind the text. |
+| 24 Dec: "The most common mistake" and the cherry project were taken off one page and stayed on another. "Working directly with the owners" went back in during a rewording on 6 Dec. | Every removal gets a line in `GONE` at the end of `src/tools/review_audit.py`. The audit fails if it shows up on any page, in Hebrew or English. |
 
 ## 2. Net house rules (her engineering notes; the illustrations must follow them)
 

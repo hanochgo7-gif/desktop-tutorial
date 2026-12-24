@@ -658,7 +658,7 @@ def p_index(L):
 
 <section class="section path-os" aria-labelledby="inv-h">
   <div class="wrap">
-    <div class="os-head"><h2 id="inv-h">{esc(t(O["path_h"], L))}</h2><div><p class="lead">{esc(t(H["inv_p"], L))}</p><p class="inv-note">{esc(t(H["inv_note"], L))}</p></div></div>
+    <div class="os-head"><h2 id="inv-h">{esc(t(O["path_h"], L))}</h2><div><p class="lead">{esc(t(H["inv_p"], L))}</p></div></div>
     <div class="path-phases">{path}</div>
     <div class="actions"><a class="btn btn-primary" href="turnkey-farms.html" data-track="route_click" data-label="investors">{esc(t(H["inv_go"], L))}</a></div>
   </div>

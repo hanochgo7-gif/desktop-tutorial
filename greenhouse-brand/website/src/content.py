@@ -84,7 +84,7 @@ DRAWING = {  # labels for the signature section drawing; numbers match the legen
         (("Trellising and support", "הדליה ותמיכה"), ("Built together with the structure: pergola or T-supports for kiwi, orchard trellising, fruit walls, banana support.", "ההדליה והתמיכה מוקמות יחד עם המבנה בהתאם לסוג הגידול ולדרישות המגדל: הדליה בשיטת סוכה או תומכות T לקיווי, הדליה במטעים, קיר פירותי, תמיכה לבננות.")),  # 2.2, 3.1
         (("Folding", "קיפול"), ("Orchard nets can fold in winter and spread in spring, by hand or automatically.", "במטעים הרשת יכולה להתקפל בחורף ולהיפרס באביב, ידנית או אוטומטית.")),  # 2.3
     ],
-    "caption": ("Illustration. Spans, heights and net type are set for each project.", "הדמיה. מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט."),  # photoreal illustration in place of the schematic (Hanoch, 25 Nov 2026)
+    "caption": ("Spans, heights and net type are set for each project.", "מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט."),  # photoreal illustration in place of the schematic (Hanoch, 25 Nov 2026)
     "alt": ("Illustration of a MIFTAH net house over a young orchard: the net over steel cables, galvanized poles on concrete blocks, anchored perimeter poles, trellis wires and a bay folded for winter", "הדמיה של בית רשת של מיפתח מעל מטע צעיר: הרשת מעל כבלי הפלדה, עמודים מגולוונים על בלוקי בטון, עמודי שוליים מעוגנים, חוטי הדליה ומפתח שהרשת בו מקופלת לחורף"),
     "span": ("span, set per design", "מפתח, לפי התכנון"),
     "height": ("height, set per crop", "גובה, לפי הגידול"),
@@ -339,7 +339,7 @@ PAGES = {
                   "בתי רשת במקסיקו, בהודו, בהונדורס, בספרד ובגאורגיה, בית רשת לאבוקדו בפורטוגל, פרויקט מורכב בבלארוס ופרויקט ביוון."),
         "map_go": ("All projects", "לכל הפרויקטים"),
         "why_h": ("Clients stay because a word is a word.", "לקוחות נשארים, כי מילה זו מילה."),
-        "why_statement": ("You get peace of mind, and time to focus on your crop and your business.", "אתם מרוויחים שקט, וזמן להתמקד בגידול ובפיתוח העסק."),  # 4.6
+        "why_statement": ("You get peace of mind and time to focus on your crop and your business.", "אתם מרוויחים שקט וזמן להתמקד בגידול ובפיתוח העסק."),  # 4.6
         "why_refs": ("References from clients in Israel and Portugal are available after a first conversation.", "המלצות מלקוחות בישראל ובפורטוגל זמינות אחרי שיחה ראשונה."),  # 3.5
     },
     "net-houses": {
@@ -536,7 +536,7 @@ CROP_PAGES = {  # one page per search intent; every line traces to the ledger
                  (("Season", "עונה"), ("The net folds away in winter and spreads in spring, by hand or with an automatic system", "הרשת מתקפלת בחורף ונפרסת באביב, ידנית או במערכת אוטומטית")),
                  (("Support", "תמיכה"), ("Fruit walls and crop support", "תמיכה לגידול, קיר פירותי")),  # Merav, 18 Nov 2026 (Q6)  # Merav #94 and #255, word for word (Hanoch, 17 Nov 2026)
                  (("Scope", "היקף"), ("We design and build the whole structure.", "אנחנו מתכננים ומקימים את כל המבנה."))],  # 2.1, 2.3
-        "proj": [(("Golan Heights, Israel", "רמת הגולן, ישראל"), ("Apple net house", "בית רשת לתפוחים")), (("Israel", "ישראל"), ("Cherry orchard net house", "בית רשת למטע דובדבנים")),
+        "proj": [(("Golan Heights, Israel", "רמת הגולן, ישראל"), ("Apple net house", "בית רשת לתפוחים")),
                  (("Upper Galilee area, Israel", "באזור הגליל העליון, ישראל"), ("Kiwi net house with a pergola trellis", "בית רשת לקיווי עם הדליית סוכה")), (("Portugal", "פורטוגל"), ("Agricultural farm and net houses", "חווה חקלאית ובתי רשת"))],  # 3.1
         "faq": [(("Which net protects apples and cherries from hail?", "איזו רשת מגינה על תפוחים ודובדבנים מברד?"), ("A 10–30% shade net, mainly against hail and sunburn at flowering and fruit set.", "רשת צל 10%–30%, בעיקר נגד ברד וכוויות שמש בפריחה ובחנטה.")),
                 (("Can the net fold away in winter?", "הרשת יכולה להתקפל בחורף?"), ("Yes. The structure is built so the net folds away in winter and spreads in spring, by hand or automatically.", "כן. המבנה בנוי כך שהרשת מתקפלת בחורף ונפרסת באביב, ידנית או אוטומטית.")),
@@ -779,7 +779,7 @@ SIM = {  # the 3D page; every line traces to the ledger (numbers in comments)
         (("Autumn", "סתיו"), ("Seasonal folding", "קיפול עונתי"),
          ("The net folds for winter and spreads in spring, or the reverse, as the crop needs.", "במטעים הרשת מתקפלת לחורף ונפרסת באביב, או להפך לפי הגידול. ידנית או אוטומטית.")),  # 2.3
         (("One address", "כתובת אחת"), ("From design to handover", "מהתכנון ועד המסירה"),
-         ("Design, manufacturing, installation and support, in Israel and worldwide.", "תכנון, ייצור, הקמה וליווי, בישראל ובעולם.")),
+         ("Design, manufacturing, installation and support, in Israel and all around the world.", "תכנון, ייצור, הקמה וליווי, בישראל ובעולם כולו.")),
     ],
 }
 
@@ -844,16 +844,15 @@ HOME3 = {
     "steps_swipe": ("Swipe sideways for all four steps", "החליקו לצד כדי לראות את ארבעת השלבים"),
     "steps_h": ("From bare soil to a closed net house.", "מאדמה חשופה ועד בית רשת סגור."),
     "steps_p": ("The same four steps on every project, in Israel or abroad.", "אותם ארבעה שלבים בכל פרויקט, בישראל ובחו״ל."),
-    "who_h": ("You work directly with the owners, who personally stand behind every commitment.", "עבודה ישירה מול הבעלים, עם אחריות אישית על כל התחייבות."),  # 4.5
+    "who_h": ("One address, with personal responsibility for every commitment.", "כתובת אחת, עם אחריות אישית על כל התחייבות."),  # not "working directly with the owners" (Merav, 24 Dec 2026)
     "who_p": ("MIFTAH is a family company at Kibbutz Kfar Masaryk, run by Merav Eyal Hasfel and Yiftach Hasfel. Yiftach, a Technion-trained construction technician, leads design, production and execution; Merav runs the company, finance, marketing and sales.",
               "מיפתח היא חברה משפחתית בקיבוץ כפר מסריק, בניהול מרב איל הספל ויפתח הספל. יפתח, הנדסאי בניין, מוביל את התכנון, הייצור והביצוע; מרב מנהלת את החברה, הכספים, השיווק והמכירות."),  # 5.1, 5.2
-    "who_peace": ("Peace of mind, and time to focus on your crop and your business.", "מה אתם מקבלים: שקט, וזמן להתמקד בגידול ובפיתוח העסק."),  # q25, 4.6
+    "who_peace": ("Peace of mind and time to focus on your crop and your business.", "מה אתם מקבלים: שקט וזמן להתמקד בגידול ובפיתוח העסק."),  # q25, 4.6
     "who_refs": ("Our clients recommend us. Ask, and we'll put you in touch.", "לקוחות בישראל ובעולם כבר ממליצים, בקשו ונפגיש ביניכם."),  # 3.5
     "who_go": ("About MIFTAH", "על מיפתח"),
     "inv_h": ("Investing in a farm abroad?", "משקיעים בחווה בחו״ל?"),
     "inv_p": ("A complete farm on your land, delivered by MIFTAH with business partners and growers.",
               "חווה שלמה על הקרקע שלכם, שמיפתח מבצעת יחד עם שותפים עסקיים וחקלאים."),  # q3, 1.4, 4.2
-    "inv_note": ("The most common mistake: setting up the farm alone to save money.", "הטעות הנפוצה ביותר: לנסות להקים את החווה לבד כדי לחסוך."),  # 4.7
     "inv_go": ("How a turnkey farm works", "איך עובדת חוות מפתח"),
     "sim_go": ("Watch the build, step by step", "צפו בהקמה, שלב אחרי שלב"),
 }
