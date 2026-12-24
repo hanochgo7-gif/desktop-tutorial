@@ -63,3 +63,5 @@ Read this before applying a review round, and again before reporting one as done
 - Place names still unresolved: עמק, צבר, קמה, יצור, חוות מתיתיהו, חוות פיכמן, מו״פ צפון.
 - What was done in Greece.
 - #304: the sim note that says the pictures are AI. It is held because Hanoch asked for no visible "הדמיה" labels.
+
+- 24 Dec 2026: the banana and avocado pictures in the crop selector must be real photos, not illustrations. Bananas: a photo from the client (`media-src/banana-net.jpg`), also on the banana page in place of the parts illustration. Avocado: a frame of the Atlantrees film (50 s). The old illustrations are in `media-src/crops/old/`; do not bring them back.

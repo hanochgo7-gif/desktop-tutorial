@@ -1812,3 +1812,8 @@ body { background: #FBFCFB; }
 /* building clips over the simulation pictures (24 Dec 2026): same frame, same place; they fade out onto the picture they end on */
 .sim-ph .sim-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; opacity: 0; transition: opacity .35s; pointer-events: none; }
 .sim-ph .sim-v.on { opacity: 1; }
+
+/* banana page: a real photo beside the facts (24 Dec 2026) */
+.crop-real { margin: 0; }
+.crop-real img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+.crop-real figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--ink-2); }

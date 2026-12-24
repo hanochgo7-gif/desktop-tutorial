@@ -1,4 +1,4 @@
-"""Exports the crop selector's illustrations (AI-generated, labelled as such on the page).
+"""Exports the crop selector's pictures. All are real photos: bananas from the client, avocado a frame of the Atlantrees film (Hanoch, 24 Dec 2026).
 media-src/crops/<crop>.png -> public/assets/img/crop-<crop>-{640,960,1280}.{avif,webp,jpg}, cropped to 4:3.
 Run: python3 src/tools/crop_images.py"""
 from pathlib import Path

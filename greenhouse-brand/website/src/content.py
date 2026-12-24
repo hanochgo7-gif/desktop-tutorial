@@ -858,7 +858,7 @@ HOME3 = {
 }
 
 CROPS = [  # the crop selector; every row traces to the ledger. Four rows for every crop: net, protection, structure, season (Hanoch, 10 Nov 2026)
-    {"id": "banana", "alt": ("Large white net houses in a valley, from above: a MIFTAH project", "בתי רשת לבנים גדולים בעמק, ממבט מלמעלה: פרויקט של מיפתח"), "label": ("Bananas", "בננות"),
+    {"id": "banana", "alt": ("Rows of bananas under a net house", "שורות בננות מתחת לבית רשת"), "label": ("Bananas", "בננות"),
      "say": ("An 11% net, light and airy, over wide spans.", "רשת 11%, קלה ואוורירית, על פני מפתחים רחבים."),
      "rows": [(("Net", "רשת"), ("11% shade net, light and airy", "רשת צל 11%, קלה ואוורירית")),
               (("Protection", "הגנה"), ("From wind, hail and other weather damage", "מפני רוח, ברד, ופגעי מזג האויר")),
@@ -880,7 +880,7 @@ CROPS = [  # the crop selector; every row traces to the ledger. Four rows for ev
               (("Structure", "מבנה"), ("Structure and trellis built together, as a pergola or with T-supports", "המבנה וההדליה בשיטת סוכה או בשיטת תומכות T מוקמות יחד")),
               (("Season", "עונה"), ("The net can fold away in winter and spread again in spring", "הרשת יכולה להתקפל בחורף ולהיפרס שוב באביב"))],
      "proj": ("Kiwi net house with a pergola trellis, Upper Galilee", "בית רשת לקיווי עם הדליית סוכה, באזור הגליל העליון")},  # 2.3, 2.5, 3.1 (the orchard page lists kiwi among the orchard crops)
-    {"id": "avocado", "alt": ("Illustration: avocado trees in a net house", "הדמיה: עצי אבוקדו בבית רשת"), "label": ("Avocado", "אבוקדו"),
+    {"id": "avocado", "alt": ("Avocado orchard under the net, Atlantrees, Portugal", "מטע אבוקדו מתחת לרשת, Atlantrees, פורטוגל"), "label": ("Avocado", "אבוקדו"),
      "say": ("An agricultural farm and net houses", "חווה חקלאית ובתי רשת"),
      "rows": [(("Net", "רשת"), ("Chosen for the region and the grower's needs", "נבחרת לפי אזור הגידול ודרישות המגדל")),
               (("Protection", "הגנה"), ("Against hail, sun and weather damage", "מפני ברד ופגעי שמש ומזג האויר בכל שלבי הגידול")),

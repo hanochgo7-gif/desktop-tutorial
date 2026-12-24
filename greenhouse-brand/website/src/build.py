@@ -1108,6 +1108,9 @@ def p_crop(slug, L):
     D = C.CROP_PAGES[slug]; G = C.CROP_PAGE
     fig, _ = drawing(L, animate=False, sfx="p")
     fig = fig.replace('<figure class="drawing"', f'<figure class="drawing crop-dw" data-crop="{D["crop"]}"', 1)
+    if D["crop"] == "banana":  # a real photo, not the illustration (Merav via Hanoch, 24 Dec 2026)
+        fig = (f'<figure class="crop-real">{picture("banana-net", tm(C.CROPS[0]["alt"], L), L, sizes="(max-width: 900px) 100vw, 560px")}'
+               f'<figcaption>{esc(t(C.CROPS[0]["alt"], L))}</figcaption></figure>')
     rows = "".join(f'<div><dt>{esc(t(k, L))}</dt><dd>{esc(t(v, L))}</dd></div>' for k, v in D["rows"])
     proj = "".join(f'<li><b>{esc(t(w, L))}</b><span>{esc(t(r_, L))}</span></li>' for r_, w in D["proj"])
     faq = D["faq"]
