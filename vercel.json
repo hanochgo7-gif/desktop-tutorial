@@ -4,7 +4,9 @@
   "installCommand": "true",
   "buildCommand": "rm -rf dist && mkdir dist && cp -r *.html robots.txt sitemap.xml articles css docs en fonts images js services sim vendor video dist/",
   "outputDirectory": "dist",
-  "trailingSlash": false,
+  "redirects": [
+    { "source": "/en", "destination": "/en/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
