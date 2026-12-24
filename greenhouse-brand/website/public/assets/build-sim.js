@@ -26,9 +26,24 @@
       if (p.dataset.mavif) { src(p.dataset.mavif, "image/avif", PH); src(p.dataset.mwebp, "image/webp", PH); src(p.dataset.mjpg, "", PH); }
       ["avif", "webp"].forEach(function (t) { if (p.dataset[t]) src(p.dataset[t], "image/" + t, ""); });
       if (im.dataset.srcset) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; }
-      var done = function () { p.dataset.ready = "1"; kick(); };
+      var done = function () { p.dataset.ready = "1"; kick(); if (pCur === i) play(i); };
       if (im.decode) im.decode().then(done, done); else if (im.complete) done(); else im.addEventListener("load", done);
     }
+    // ---- building clips (24 Dec 2026): each chapter builds itself for a moment when its card arrives and ends on the chapter's own picture.
+    // The picture alone is shown with reduced motion, with data saving on, and until a clip is ready.
+    var clips = !reduce && !(navigator.connection && navigator.connection.saveData) && !!document.createElement("video").canPlayType;
+    function clip(i) {
+      var p = phs[i]; if (!clips || !p || !p.dataset.clip || p._v) return;
+      var v = document.createElement("video"); p._v = v;
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.setAttribute("aria-hidden", "true"); v.tabIndex = -1; v.disablePictureInPicture = true; v.preload = "auto"; v.className = "sim-v";
+      v.addEventListener("canplaythrough", function () { if (v._ok) return; v._ok = 1; if (!v._done) v.classList.add("on"); if (pCur === i) play(i); });
+      v.addEventListener("ended", function () { rest(v); });
+      v.addEventListener("error", function () { rest(v); });
+      v.src = p.dataset.clip.replace("{w}", small ? "960" : "1600");
+      p.appendChild(v); v.load();
+    }
+    function rest(v) { v._done = 1; v.classList.remove("on"); }  // the picture under the clip takes over
+    function play(i) { var v = phs[i] && phs[i]._v; if (!v || !v._ok || v._done || !phs[i].dataset.ready) return; var q = v.play(); if (q && q.catch) q.catch(function () { rest(v); }); }
     // a dot goes straight to its chapter: far jumps are instant, so the pictures in between are not downloaded
     pRail.forEach(function (b, n) { b.addEventListener("click", function () { want(n); want(n + 1); var far = Math.abs(n - pCur) > 2; window.scrollTo({ top: window.scrollY + pTrack.getBoundingClientRect().top + n * (pCards[0] ? pCards[0].offsetHeight : innerHeight) + 4, behavior: reduce || far ? "auto" : "smooth" }); }); });
     phs.forEach(function (p) { var im = p.querySelector("img"); if (!im.dataset.srcset) want(+p.dataset.i); });  // the first picture is in the HTML
@@ -52,6 +67,7 @@
         p._o = o;
       });
       want(s); want(s + 1); if (loaded) want(s + 2);
+      if (loaded) { clip(s); clip(s + 1); }
       phs.forEach(function (p, i) {
         var show = p._o * (p.dataset.ready ? 1 : 0);
         p.style.opacity = show;
@@ -60,7 +76,9 @@
       var P = Math.max(0, Math.min(N, (-r.top + vh * .5) / ((pCards[0] && pCards[0].offsetHeight) || vh)));
       if (!reduce && pWrap) pWrap.style.transform = "scale(" + (1 + .05 * P / N).toFixed(4) + ")";  // one slow push-in over the whole story
       if (s !== pCur) {
-        pCur = s; pRail.forEach(function (b, n) { if (n === s) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+        var pv = phs[pCur] && phs[pCur]._v; if (pv && !pv.paused) { pv.pause(); rest(pv); }
+        for (var k = 0; k < s; k++) if (phs[k]._v) rest(phs[k]._v);
+        pCur = s; play(s); pRail.forEach(function (b, n) { if (n === s) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
         if (pStep) pStep.textContent = (s + 1 < 10 ? "0" : "") + (s + 1) + " / " + (N < 10 ? "0" : "") + N;
       }
       if (pBar) pBar.style.transform = "scaleX(" + (P / N).toFixed(4) + ")";
