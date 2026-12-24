@@ -20,7 +20,7 @@ Read this before applying a review round, and again before reporting one as done
 - **Anchors** are concrete buried in the ground. Only the metal eye shows above the ground. The anchor cable runs from the pole top to that eye, with no second pole in between.
 - **Side (wall) net** lies on the anchor cables, from the roof edge down to the line of anchor eyes, like a sloped wall. There is no door.
 - **Roof net** is laid in continuous strips the full length of the structure, along the crop rows, never in squares. During installation, part of the roof is fully covered and part only partly.
-- **Hail-release clips** sit along the seams between strips. Hail rolls into the seams and drops to the ground between the tree rows. The net opens to both sides.
+- **Hail-release clips** sit along the seams between strips. Hail rolls into the seams and drops to the ground between the tree rows. The net opens to both sides. The clips let go: when hail is released no clip bridges the opening, each one stays on the hem of its own strip (Hanoch, 24 Dec 2026).
 - **Folding** happens only along the rows: tight, rolled on the cable "like a sausage", never loose drapes.
 - **Marking out** uses stakes only, no strings. One worker holds the measuring (GPS) rod and the other drives the stakes.
 - **Workers**:

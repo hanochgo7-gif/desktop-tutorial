@@ -504,7 +504,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .sim-track { position: relative; }
 .sim-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #E3E7D4 center / cover no-repeat; }
 /* a 0.3 KB blurred stand-in of the first picture, shown until it arrives (written by tools/sim_images.py) */
-.sim.photo .sim-stage { background-image: url("data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBQCdASogABIAPrVKnkmnJCKhMAgA4BaJQBXHl/hgN/kCF6fEuu1QAyOPS48P89mqNd+GAAD+1RA2NmR6ZckOrkYb0Wh0l3OPpQGzCmIOGFBKGpt3dh+2upKzyRtnyFTDImIOuTfyglAMR9XLLWBCkZm+LOG3nkYFPdZpPcthoxJCM/EyAQQktrFdhxPXnJP6iHRnVOVIuttYImMJMYMBdCBEAAAA"); }
+.sim.photo .sim-stage { background-image: url("data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASogABIAPrVMn0snJCKhsBgIAOAWiWMAtsgQ8Qe4uFHB5Qqlg1viOnAll4/gAPx8Q/1TtEvUioXzsQLH7m/JOkgDNmoybXkOGbuvCsgmX2h1yT6gGFBhj7h68xWeiRq7UHBt7tNXEXIvlmqLxsK1SitQmGLP0CGD/aIvG2CJIM19RFcLhMgeXZf41pPxpUAA"); }
 .sim-stage canvas { opacity: 0; transition: opacity .5s; }
 .sim.live .sim-stage canvas { opacity: 1; }
 .sim-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -1794,3 +1794,7 @@ body { background: #FBFCFB; }
 }
 @media (max-width: 350px) { .music-hint { font-size: .75rem; padding-inline: 9px; inset-inline-end: 58px; } }
 @media print { .music-hint { display: none; } }
+
+/* building clips over the simulation pictures (24 Dec 2026): same frame, same place; they fade out onto the picture they end on */
+.sim-ph .sim-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.sim-ph .sim-v.on { opacity: 1; }

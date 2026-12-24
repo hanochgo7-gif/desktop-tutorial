@@ -736,11 +736,13 @@ def p_sim(L):
         ss = lambda ext: ", ".join(f"{r}assets/img/sim-r{i + 1:02d}-{w}.{ext}{v} {w}w" for w in (960, 1600, 2400))
         ms = ss  # phones show the whole 16:9 picture too (Hanoch, 24 Nov 2026: the 9:16 cut hid the structure)
         PHQ = "(max-width: 760px) and (orientation: portrait)"
+        clp = SRC.parent / "public" / "assets" / "video" / f"sim-{i + 1:02d}-1600.mp4"
+        cl = f' data-clip="{r}assets/video/sim-{i + 1:02d}-{{w}}.mp4?v={hashlib.md5(clp.read_bytes()).hexdigest()[:8]}"' if clp.exists() else ""
         if i == 0:
-            return (f'<picture class="ph" data-i="0"><source type="image/avif" media="{PHQ}" srcset="{ms("avif")}" sizes="100vw"><source type="image/webp" media="{PHQ}" srcset="{ms("webp")}" sizes="100vw">'
+            return (f'<picture class="ph" data-i="0"{cl}><source type="image/avif" media="{PHQ}" srcset="{ms("avif")}" sizes="100vw"><source type="image/webp" media="{PHQ}" srcset="{ms("webp")}" sizes="100vw">'
                     f'<source media="{PHQ}" srcset="{ms("jpg")}" sizes="100vw"><source type="image/avif" srcset="{ss("avif")}" sizes="100vw"><source type="image/webp" srcset="{ss("webp")}" sizes="100vw">'
                     f'<img src="{r}assets/img/sim-r01-1600.jpg{v}" srcset="{ss("jpg")}" sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high" decoding="async"></picture>')
-        return (f'<picture class="ph" data-i="{i}" data-mavif="{ms("avif")}" data-mwebp="{ms("webp")}" data-mjpg="{ms("jpg")}" data-avif="{ss("avif")}" data-webp="{ss("webp")}">'
+        return (f'<picture class="ph" data-i="{i}"{cl} data-mavif="{ms("avif")}" data-mwebp="{ms("webp")}" data-mjpg="{ms("jpg")}" data-avif="{ss("avif")}" data-webp="{ss("webp")}">'
                 f'<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-srcset="{ss("jpg")}" data-src="{r}assets/img/sim-r{i + 1:02d}-1600.jpg{v}" '
                 f'sizes="100vw" width="2400" height="1350" alt="" decoding="async"></picture>')
     photos = "".join(ph(i) for i in range(n))
