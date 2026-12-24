@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gotovski.co.il/sitemap.xml
+Sitemap: https://gotovski.com/sitemap.xml

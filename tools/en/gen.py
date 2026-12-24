@@ -30,7 +30,7 @@ except ImportError:  # pragma: no cover
 
 TOOL = Path(__file__).resolve().parent
 ROOT = TOOL.parent.parent
-SITE = "https://gotovski.co.il/"
+SITE = "https://gotovski.com/"
 
 PAGES = [
     "index.html", "about.html", "projects.html", "contact.html", "story.html",
@@ -253,7 +253,7 @@ def prepare(page, soup):
             m["content"] = url
         share = SHARE.get("en/" + page)
         if share:
-            img = "https://gotovski.co.il/" + share["image"]
+            img = "https://gotovski.com/" + share["image"]
             for prop, val in (("og:image", img), ("og:image:alt", share["alt"])):
                 m = head.find("meta", property=prop)
                 if m:
