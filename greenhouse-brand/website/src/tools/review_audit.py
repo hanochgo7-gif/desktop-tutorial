@@ -50,7 +50,7 @@ GONE = {"working directly with the owners": r"מול הבעלים|directly with 
         "tobacco": r"טבק|[Tt]obacco", "cherry project": r"למטע דובדבנים|Cherry orchard net", "maintenance": r"תחזוקה|[Mm]aintenance",
         "WhatsApp": r"וואטסאפ|WhatsApp", "loading sheds": r"[Ll]oading shed", "co-CEO": r"מנכ״ל משותף|[Cc]o-CEO",
         "visible illustration label": r">\s*(?:הדמיה\.|Illustration\.)", "Fruit Logistica": r"Fruit Logistica",
-        "slogan with a dash": r"מיפתח פרויקטים [-–] חקלאות", "project sizes": r"\d\s*(?:דונם|dunam)"}
+        "slogan with a dash": r"מיפתח פרויקטים [-–] חקלאות", "photo taken off the gallery (Merav, 24 Dec 2026)": r"/(?:s005|s150|s153)-\d", "project sizes": r"\d\s*(?:דונם|dunam)"}
 back = [(k, str(p.relative_to(W / "public"))) for p in sorted((W / "public").glob("*.html")) + sorted((W / "public/he").glob("*.html"))
         for k, rx in GONE.items() if re.search(rx, re.sub(r"<(script|style|svg)\b.*?</\1>", "", p.read_text(encoding="utf-8"), flags=re.S))]
 print("\nREMOVED THINGS THAT CAME BACK:", len(back))

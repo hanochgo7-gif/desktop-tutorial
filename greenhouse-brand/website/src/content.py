@@ -954,7 +954,6 @@ GALLERY = {
         (("Under the net", "מתחת לרשת"), [  # stills from the Drive folder "סטילס מצלמה", Hanoch 12 Nov 2026
             ("s089", ("Net strips over the rows, low angle", "רצועות רשת מעל השורות, צילום מלמטה")),
             ("s001", ("Wide angle under the net", "צילום רחב מתחת לרשת")),
-            ("s005", ("Young orchard under the net, turbine behind", "מטע צעיר מתחת לרשת, טורבינה ברקע")),
             ("s124", ("A tree through the net", "עץ מבעד לרשת")),
             ("s143", ("Ridge clips against the sun", "תפסי רכס מול השמש")),
             ("s110", ("Pergola trellis under the net", "הדליית סוכה מתחת לרשת")),
@@ -994,8 +993,6 @@ GALLERY = {
             ("s280", ("Net house corner and a wind turbine", "פינת בית רשת וטורבינת רוח")),
             ("s235", ("Net house corner, side net closed", "פינת בית רשת, רשת צד סגורה")),
             ("s148", ("Net house along a dirt road", "בית רשת לאורך דרך עפר")),
-            ("s150", ("Net house front, from the road", "חזית בית רשת מהדרך")),
-            ("s153", ("Net house in the landscape", "בית רשת בנוף")),
         ]),
     ],
 }
