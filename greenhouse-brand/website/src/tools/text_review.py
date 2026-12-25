@@ -19,7 +19,7 @@ SITE = "https://miftah-site.vercel.app"
 
 # the visitor's order; the names are what Merav calls the pages
 PAGES = [("index", "עמוד הבית"), ("net-houses", "בתי רשת"), ("banana-net-houses", "בתי רשת לבננות"),
-         ("orchard-hail-nets", "רשתות ברד למטעים"), ("how-we-build", "כך בונים (ההדמיה)"), ("turnkey-farms", "חוות מפתח בחו״ל"),
+         ("orchard-hail-nets", "רשתות ברד למטעים"), ("how-we-build", "הרשת בפעולה (ההדמיה)"), ("turnkey-farms", "חוות מפתח בחו״ל"),
          ("projects", "פרויקטים"), ("about", "אודות"), ("contact", "יצירת קשר"), ("profile", "פרופיל החברה (להדפסה)"),
          ("globe", "הגלובוס"), ("404", "עמוד ״הדף לא נמצא״"), ("privacy", "מדיניות פרטיות"), ("accessibility", "הצהרת נגישות")]
 OPTIONAL = {"404", "privacy", "accessibility", "profile"}
@@ -117,7 +117,7 @@ def english_for(path):
 
 
 COND = {"FORM_MSG", "FORM", "FORM_BRIEF_KEYS", "FORM_OFFLINE", "GLOBE", "SIM"}  # shown only in some states (a form error, the globe's hint)
-USE = "".join((SRC / f).read_text(encoding="utf-8") for f in ("assets/site.js", "assets/build-sim.js"))
+USE = "".join((SRC / f).read_text(encoding="utf-8") for f in ("assets/site.js", "assets/use.js"))
 
 
 def keys(path):
@@ -230,7 +230,7 @@ NEWS = [  # what changed since her last round (18-23 Nov 2026), page by page, fo
     {"p": "net-houses", "t": "בתי רשת", "i": [
         "״החלקים של המבנה״: הדמיה מציאותית של בית רשת עם 6 מספרים שתואמים לרשימה, במקום השרטוט.",
         "הנוסח החדש שלך: כבלי שוליים מעגנים ליסוד בטון, ההדליה והתמיכה מוקמות יחד עם המבנה, פתרונות הצללה לאזורי תפעול, ״ספרו לנו על התוכניות שלכם״."]},
-    {"p": "how-we-build", "t": "כך בונים (ההדמיה)", "i": [
+    {"p": "how-we-build", "t": "הרשת בפעולה (ההדמיה)", "i": [
         "כל 11 השקופיות תוקנו לפי ההערות והצילומים של חנוך: עמודים על בטון, עיגון עם עין ומהדקי 8, הרשת מעל הכבלים, שורות לאורך, לוגו קטן בחולצה.",
         "הכיתוב תמיד בצד אחד ולא מסתיר את התמונה. בטלפון רואים את התמונה המלאה.",
         "״מהשטח״: שלוש תמונות אמיתיות חדשות, ותמונת הכלניות עם עמודים ורשת ישרים."]},

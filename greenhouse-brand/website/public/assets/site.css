@@ -514,49 +514,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .drawing .dw-fold { fill: none; stroke: var(--mint); stroke-width: 3; stroke-linejoin: round; }
 
 /* ---------- 3D: how a net house is built ---------- */
-.sim { position: relative; background: #DCE6E2; }
-.sim-track { position: relative; }
-.sim-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #E3E7D4 center / cover no-repeat; }
 /* a 0.3 KB blurred stand-in of the first picture, shown until it arrives (written by tools/sim_images.py) */
-.sim.photo .sim-stage { background-image: url("data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASogABIAPrVMn0snJCKhsBgIAOAWiWMAtsgQ8Qe4uFHB5Qqlg1viOnAll4/gAPx8Q/1TtEvUioXzsQLH7m/JOkgDNmoybXkOGbuvCsgmX2h1yT6gGFBhj7h68xWeiRq7UHBt7tNXEXIvlmqLxsK1SitQmGLP0CGD/aIvG2CJIM19RFcLhMgeXZf41pPxpUAA"); }
-.sim-stage canvas { opacity: 0; transition: opacity .5s; }
-.sim.live .sim-stage canvas { opacity: 1; }
-.sim-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.sim-badge { position: absolute; top: 84px; inset-inline-start: 16px; font-size: .8125rem; font-weight: 600; color: var(--forest); background: rgba(255, 255, 255, .88); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
-.sim-hud { position: absolute; top: 86px; inset-inline-end: 16px; display: flex; align-items: center; gap: 10px; font-size: .8125rem; color: var(--forest); background: rgba(255, 255, 255, .88); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; }
-.sim-barw { width: 90px; height: 3px; background: var(--line); overflow: hidden; border-radius: 2px; }
-.sim-barw span { display: block; height: 100%; background: var(--canopy); transform: scaleX(0); transform-origin: left; }
-[dir="rtl"] .sim-barw span { transform-origin: right; }
-.sim-rail { position: absolute; inset-inline-end: 2px; top: 50%; transform: translateY(-50%); display: grid; gap: 0; }
-.sim-rail button { all: unset; cursor: pointer; width: 44px; height: 40px; display: grid; place-items: center; }
-.sim-rail button span { width: 8px; height: 8px; border-radius: 50%; background: rgba(14, 66, 57, .3); box-shadow: 0 0 0 2px rgba(255, 255, 255, .7); transition: transform .2s, background .2s; }
-.sim-rail button[aria-current="step"] span { background: var(--forest); transform: scale(1.5); }
-.sim-rail button:focus-visible { outline: 3px solid var(--forest); outline-offset: -4px; border-radius: 50%; box-shadow: inset 0 0 0 7px rgba(255, 255, 255, .85); }
-.sim-scroll { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: .8125rem; font-weight: 600; color: var(--forest); background: rgba(255, 255, 255, .85); padding: 4px 12px; border-radius: 999px; }
-.sim-chs { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
-.sim-ch { height: 80vh; height: 80svh; display: flex; align-items: center; padding-inline: max(var(--gutter), calc((100vw - 1240px) / 2)) 56px; }
-.sim-card { pointer-events: auto; width: min(400px, 100%); background: rgba(255, 255, 255, .97); border: 1px solid rgba(14, 66, 57, .12); border-radius: 12px; padding: 22px 24px; box-shadow: 0 18px 40px rgba(14, 42, 37, .14); }
-.sim-card .k { display: block; font-size: .8125rem; font-weight: 600; color: var(--canopy); }
-.sim-card .k .num { font-family: var(--mono); margin-inline-end: 6px; }
-.sim-card h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); margin-top: 6px; }
-.sim-card p { margin-top: 10px; color: var(--ink-2); }
-.sim-card .actions { margin-top: 18px; }
-.sim-fallback { display: none; padding-block: 40px; }
-.sim-fallback .notice { margin-bottom: 20px; }
 .sim-note { padding-block: 22px 44px; font-size: var(--fs-small); color: var(--ink-2); }
-.sim.nogl .sim-stage, .sim.nogl .sim-chs { display: none; }
-.sim.nogl .sim-fallback { display: block; }
 .sim-link { margin-top: 28px; }
-@media (max-width: 760px) {
-  .sim-ch { align-items: flex-end; padding: 0 12px max(54px, env(safe-area-inset-bottom, 0px)); }
-  .sim-card { width: 100%; padding: 16px 18px; }
-  .sim-card p { font-size: .9375rem; }
-  .sim-badge { top: 76px; }
-  .sim-hud { top: 76px; }
-  .sim-rail { display: none; }
-  .sim-scroll { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .sim-barw span { transition: none; } }
 
 /* ---------- globe on Projects ---------- */
 .globe-frame { position: relative; border-radius: 10px; overflow: hidden; background: #061A16; aspect-ratio: 16 / 9; max-height: 720px; }
@@ -564,7 +524,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .globe-go { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); }
 .globe-frame.on img, .globe-frame.on .globe-go { display: none; }
 @media (max-width: 760px) { .globe-frame { aspect-ratio: 4 / 5; } }
-.sim-hud .num { direction: ltr; unicode-bidi: isolate; }
 
 /* ---------- page transitions (browsers that support cross-document view transitions) ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -750,7 +709,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .feat-cards b { font-size: 1.25rem; color: var(--forest); }
 .feat-cards span { color: var(--ink-2); }
 .feat-cards .reg { font-size: var(--fs-small); color: var(--canopy); font-weight: 600; }
-.sim.live .sim-scroll { display: none; }
 .who-peace { margin-top: 18px; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; font-weight: 600; color: var(--forest); }
 .hero-slogan { margin: 0 0 14px; font-size: clamp(1rem, 1.6vw, 1.25rem); font-weight: 600; color: var(--mint); }
 @media (prefers-reduced-motion: no-preference) { .hero3 .hero-slogan { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; } }
@@ -1049,7 +1007,6 @@ body:not(.top-dark) main { padding-top: calc(var(--head-h) + 8px); }
 .site-foot { background: var(--ink); border-top: 0; }
 .plate { border-radius: var(--radius); }
 .mbar { background: var(--white); }
-.sim-badge, .sim-hud { top: calc(var(--head-h) + 12px); }
 .sheet { border-radius: 10px; }
 /* the slogan always fits its line: Heebo Black runs ~8.9 em wide in Hebrew, ~7.1 em in English */
 .hero-os h1 { font-size: min(9.5rem, calc(min(100vw - 2 * var(--gutter), var(--max)) / 7.4)); }
@@ -1278,25 +1235,14 @@ ul.bars { container-type: inline-size; }  /* ul: the menu icon is also called .b
 /* V16: the Hebrew block first on a missing /he/ address */
 .nf-he.first { margin: 0 0 28px; padding: 0 0 24px; border-top: 0; border-bottom: 1px solid var(--line); }
 /* one corner radius for containers; pills stay round */
-.form, .choice, .sheet, .sim-card { border-radius: var(--radius); }
+.form, .choice, .sheet { border-radius: var(--radius); }
 /* T6: focus rings over photos and the globe: white with a deep-green edge, visible on light and dark pixels (3:1 or more either way) */
 body.top-dark .site-head:not(.solid) :focus-visible, .globe-frame :focus-visible { outline: 2px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 5px var(--deep); }
 /* the build illustration in photo mode: one picture per chapter, stacked; the script sets opacity and a slow push-in */
-.sim-ph { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
-.sim-ph .ph { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
-.sim-ph .ph:first-child { opacity: 1; }
-.sim-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sim.photo .sim-fallback { display: none; }
 /* phones: the picture is a little taller than the screen and anchored to its foot, so the crew (about 55-60% down) rises above the chapter card */
-@media (max-width: 760px) { .sim-ph img { position: absolute; left: 0; bottom: 0; height: 120%; } }
 /* upright phones get a 9:16 cut of every chapter (one shared window, so the fades line up); 118% tall, anchored to the foot, lifts the crew above the card */
-@media (max-width: 760px) and (orientation: portrait) { .sim-ph img { height: 118%; object-position: 50% 100%; } }
 /* the dots read on any picture: a white pill behind them */
-.sim.photo .sim-rail { background: rgba(255, 255, 255, .82); border-radius: 999px; padding-block: 4px; inset-inline-end: 8px; box-shadow: 0 4px 14px rgba(14, 42, 37, .12); }
-.sim.photo .sim-rail button span { background: rgba(14, 66, 57, .55); box-shadow: none; }
-.sim.photo .sim-rail button[aria-current="step"] span { background: var(--forest); }
 /* every card says it is an illustration, on desktop too */
-.sim.photo .k-ill { display: inline; }
 /* the crop selector shows an AI illustration of each crop under its net (the tab sets data-crop) */
 .crop-ph { margin: 0; }
 .cp-stack { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: #DCE6E2; box-shadow: 0 0 0 1px rgba(27, 110, 98, .2), 0 10px 28px rgba(14, 42, 37, .1); }
@@ -1466,13 +1412,6 @@ html[lang="en"] .hero-os h1 { font-size: clamp(1.75rem, calc((100vw - 2 * var(--
 }
 
 /* sim cards beside the people, not over them (Merav, 16 Nov 2026): per chapter, the card goes to the free side of the picture */
-@media (min-width: 761px) {
-  .sim-ch.at-left, .sim-ch.at-right, .sim-ch.at-center { padding-inline: max(calc(var(--gutter) + 52px), calc((100vw - 1240px) / 2)); }
-  .sim-ch.at-left { justify-content: left; }
-  .sim-ch.at-right { justify-content: right; }
-  .sim-ch.at-center { justify-content: center; }
-}
-@media (max-width: 760px) { .sim-ch.ph-top { align-items: flex-start; padding-top: calc(var(--head-h) + 52px); } }
 
 /* Photo headers lighter (Hanoch, 16 Nov 2026: the projects header was too dark to read the picture). On wide screens only the side
    that carries the text is shaded; the rest of the photo shows at full light. Phones keep a fuller shade, as the text spans the width. */
@@ -1492,14 +1431,6 @@ html[lang="en"] .hero-os h1 { font-size: clamp(1.75rem, calc((100vw - 2 * var(--
 
 /* Phones (review team, 18 Nov 2026): the picture fills the top of the screen and the step's card sits below it, on the page colour,
    so a card never covers the people in the picture */
-@media (max-width: 760px) and (orientation: portrait) {
-  .sim.photo .sim-stage { background: #0E4239; }
-  .sim-ph { inset: 0 0 40% 0; }
-  .sim-ph img { position: static !important; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 78%; }
-  .sim-ch { align-items: flex-end; padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
-  .sim-card { max-height: calc(40svh - 24px); overflow: auto; }
-}
-@media (max-width: 760px) and (orientation: portrait) { .sim-ph .ph:nth-child(11) img { object-position: 50% 30%; } }  /* step 11: the faces and the handshake */
 
 /* Crop chooser, 23 Nov 2026 (Hanoch): one heading, then crop buttons that show the crop, then the answer beside its picture */
 .crop-head { grid-template-columns: minmax(0, 1fr); }
@@ -1535,15 +1466,6 @@ html[lang="en"] .hero-os h1 { font-size: clamp(1.75rem, calc((100vw - 2 * var(--
 
 /* Build illustration, wide screens (Hanoch, 23 Nov 2026): the step's text always comes up on the same side, in its own column,
    and the whole picture shows beside it, so the text never hides any part of the picture */
-@media (min-width: 761px) {
-  .sim { --simpanel: clamp(360px, 32vw, 470px); }
-  .sim.photo .sim-stage { background: var(--mist); }
-  .sim.photo .sim-ph { inset: var(--head-h, 72px) 0 0 0; inset-inline-start: var(--simpanel); inset-inline-end: 52px; transform: none !important; }  /* 52px: the step dots sit beside the picture, not on it */
-  .sim.photo .sim-ph img { object-fit: contain; object-position: 50% 50%; }
-  .sim.photo .sim-ch, .sim.photo .sim-ch.at-left, .sim.photo .sim-ch.at-right, .sim.photo .sim-ch.at-center { justify-content: flex-start; padding-inline: var(--gutter); }
-  .sim.photo .sim-card { width: calc(var(--simpanel) - 2 * var(--gutter)); box-shadow: 0 10px 28px rgba(14, 42, 37, .1); }
-  .sim.photo .sim-badge { inset-inline-start: calc(var(--simpanel) + 16px); }
-}
 
 /* footer: the logo, and the slogan centred under it (Merav #3, 23 Nov 2026) */
 .foot-brand { display: inline-flex; flex-direction: column; align-items: center; }
@@ -1628,13 +1550,6 @@ html.lb-open { overflow: hidden; }
 
 /* Phones (Hanoch, 24 Nov 2026): the whole picture at the top, under the header, never cropped; the step's card below it.
    site.js fades a card out as it scrolls up to the picture, so no card ever lies over the picture. */
-@media (max-width: 760px) and (orientation: portrait) {
-  .sim-ph { inset: calc(var(--head-h) + 10px) 0 auto 0 !important; height: 56.25vw; transform: none !important; }
-  .sim-ph .ph img, .sim-ph .ph:nth-child(11) img { object-fit: contain !important; object-position: 50% 50% !important; }
-  .sim-badge, .sim-hud { top: calc(var(--head-h) + 56.25vw + 20px); }
-  .sim-ch { align-items: flex-end; }
-  .sim-card { max-height: calc(100svh - var(--head-h) - 56.25vw - 90px); }
-}
 
 /* The phone menu (Hanoch, 24 Nov 2026): a full-screen dark panel over the opening photo: the logo, language and close on top;
    a live card (time in Israel, a greeting, whether the office is open, the two ways to reach us); then the pages, numbered, each with a photo. */
@@ -1810,10 +1725,57 @@ body { background: #FBFCFB; }
 @media print { .music-hint { display: none; } }
 
 /* building clips over the simulation pictures (24 Dec 2026): same frame, same place; they fade out onto the picture they end on */
-.sim-ph .sim-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; opacity: 0; transition: opacity .35s; pointer-events: none; }
-.sim-ph .sim-v.on { opacity: 1; }
 
 /* banana page: a real photo beside the facts (24 Dec 2026) */
 .crop-real { margin: 0; }
 .crop-real img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
 .crop-real figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--ink-2); }
+
+/* The net house in action (25 Dec 2026): one picture, four states */
+.use { background: var(--white); }
+.page-head:has(+ .use) { padding-block: calc(var(--head-h) + clamp(16px, 2vw, 28px)) clamp(20px, 2.2vw, 30px); }
+.page-head:has(+ .use) h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); max-width: none; }
+.page-head:has(+ .use) .lead { max-width: none; margin-top: 10px; }
+.use-stage { position: relative; aspect-ratio: 16 / 9; max-height: calc(100svh - 362px); min-height: 340px; width: 100%; overflow: hidden; background: #6f8794; }
+.use-stage img, .use-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
+.use-stage video { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.use-stage video.on { opacity: 1; }
+.use-pic { position: absolute; inset: 0; }
+.use-pic:not(.on) { opacity: 0; }
+.use.js .use-pic { opacity: 0; transition: opacity .5s ease; }
+.use.js .use-pic.on { opacity: 1; z-index: 0; }
+.use-views { position: absolute; inset-block-start: 16px; inset-inline-start: 16px; display: flex; padding: 4px; gap: 4px; background: rgba(255, 255, 255, .92); border-radius: 999px; }
+.use-views button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; padding: 8px 18px; border-radius: 999px; font-weight: 600; font-size: 1rem; color: var(--ink); text-align: center; }
+.use-views button[aria-pressed="true"] { background: var(--forest); color: var(--white); }
+.use-play { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; inset-block-end: 16px; inset-inline-end: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 18px 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink); font-weight: 600; }
+.use-play[hidden] { display: none; }
+.use-play svg { width: 22px; height: 22px; fill: currentColor; }
+.use-play .i-play, .use-play.paused .i-pause { display: none; }
+.use-play.paused .i-play { display: block; }
+.use-tabs { display: none; }
+.use.js .use-tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--deep); }
+.use-tabs button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 72px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; font-size: clamp(1.0625rem, 1.5vw, 1.375rem); font-weight: 600; border-block-start: 4px solid transparent; }
+.use-tabs button svg { width: 28px; height: 28px; flex: none; }
+.use-tabs button:hover { background: rgba(255, 255, 255, .08); }
+.use-tabs button[aria-selected="true"] { background: var(--white); color: var(--forest); border-block-start-color: var(--mint); }
+.use :is(.use-tabs, .use-views, .use-play) button:focus-visible, .use-play:focus-visible { outline: 3px solid var(--mint); outline-offset: -5px; box-shadow: inset 0 0 0 7px var(--forest); }
+.use-panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 5vw, 72px); padding-block: clamp(28px, 3.6vw, 52px) 12px; }
+.use-panel[hidden] { display: none; }
+.use-panel h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+.use-panel p { margin-top: 12px; font-size: var(--fs-lead); max-width: 34em; }
+.use-panel h3 { font-size: 1rem; color: var(--canopy); }
+.use-panel ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.use-panel li { padding-block: 11px; border-block-end: 1px solid var(--line); font-size: 1.125rem; font-weight: 600; }
+.use-panel li:last-child { border: 0; }
+.use + .field { padding-block-start: 24px; }
+@media (max-width: 760px) {
+  .use-stage { aspect-ratio: 1 / 1; max-height: 58svh; }
+  .use-pic[data-view="out"] img { object-position: 44% 50%; }
+  .use-views { inset-block-start: 10px; inset-inline-start: 10px; }
+  .use-views button { padding-inline: 14px; }
+  .use-play { inset-block-end: 10px; inset-inline-end: 10px; }
+  .use-tabs button { min-height: 68px; flex-direction: column; gap: 3px; font-size: 1.0625rem; }
+  .use-tabs button svg { width: 24px; height: 24px; }
+  .use-panel { grid-template-columns: 1fr; gap: 18px; padding-block-start: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .use-stage video, .use.js .use-pic { transition: none; } }

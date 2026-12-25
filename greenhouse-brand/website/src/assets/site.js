@@ -597,22 +597,6 @@
   });
 })();
 
-/* Phones: a step card fades out before it reaches the picture at the top, so it never covers it */
-(function () {
-  var sim = document.getElementById("sim"); if (!sim) return;
-  var mq = window.matchMedia("(max-width: 760px) and (orientation: portrait)"), ph = sim.querySelector(".sim-ph"), cards = [].slice.call(sim.querySelectorAll(".sim-card"));
-  var raf = 0;
-  function run() {
-    raf = 0;
-    if (!mq.matches) { cards.forEach(function (c) { c.style.opacity = ""; }); return; }
-    var lim = ph.getBoundingClientRect().bottom + 12;
-    cards.forEach(function (c) { var t = c.getBoundingClientRect().top; c.style.opacity = t >= lim + 40 ? "" : String(Math.max(0, (t - lim) / 40)); });
-  }
-  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
-  window.addEventListener("resize", run); run();
-
-})();
-
 /* Background music on the home page, tied to the opening film (Hanoch, 7 Dec 2026; reworked 23 Dec 2026 after it did not stop on a phone).
    Browsers block sound until the visitor touches the page: the music starts at once where that is allowed, else with the first tap or
    key, and the film goes back to its first frame at that moment, so the two start together. Pausing the film pauses the music, and

@@ -40,7 +40,7 @@ SITE = {
 
 NAV = [  # (slug, en, he)
     ("net-houses", "Net houses", "בתי רשת"),
-    ("how-we-build", "How we build", "כך בונים"),
+    ("how-we-build", "In action", "הרשת בפעולה"),
     ("turnkey-farms", "Turnkey farms", "חוות חקלאיות"),
     ("projects", "Projects", "פרויקטים"),
     ("about", "About", "אודות"),
@@ -486,13 +486,13 @@ PAGES = {
         "contact_h": ("Contact", "יצירת קשר"),
         "web": ("www.miftah.co.il", "www.miftah.co.il"),
     },
-    "how-we-build": {
-        "title": ("How a net house is built, step by step | MIFTAH Projects", "כך בונים בית רשת, שלב אחרי שלב | מיפתח פרויקטים"),
-        "desc": ("Scroll and watch a MIFTAH net house go up: marking out, galvanized poles, cables, net, closing, irrigation and planting, hail and winter.",
-                 "גללו וראו איך מקימים בית רשת של מיפתח: סימון, עמודים מגולוונים, כבלים, רשת, סגירה, השקיה ושתילה, ברד וחורף."),
-        "h1": ("How a net house is built", "כך בונים בית רשת"),
-        "lead": ("Scroll down and watch one go up, step by step, from bare soil to a protected orchard.",
-                 "גללו למטה וראו אותו עולה: מאדמה חשופה, דרך סימון השטח, חפירת העוגנים, פיזור בטונים לעמודים, פריסת כבלים והעמדת העמודים, והרמת רשת ותפירה, ועד מטע מוגן."),
+    "how-we-build": {  # 25 Dec 2026 (Hanoch): one finished net house in four states, in place of the step-by-step build. The address stays.
+        "title": ("A net house in action: summer, hail, wind, winter | MIFTAH Projects", "בית הרשת בפעולה: קיץ, ברד, רוח וחורף | מיפתח פרויקטים"),
+        "desc": ("One finished MIFTAH net house in four states: spread in summer, releasing hail, holding in wind and folded for winter. See what each one gives the crop.",
+                 "בית רשת גמור אחד בארבעה מצבים: פרוס בקיץ, פורק ברד, עומד ברוח ומקופל בחורף. ראו מה כל מצב נותן לגידול."),
+        "h1": ("The net house in action", "בית הרשת בפעולה"),
+        "lead": ("One finished net house, four states. Choose one and see what the net does and what the crop gets.",
+                 "בית רשת גמור אחד, ארבעה מצבים. בחרו מצב וראו מה הרשת עושה ומה הגידול מקבל."),
     },
     "privacy": {
         "title": ("Privacy policy | MIFTAH Projects", "מדיניות פרטיות | מיפתח פרויקטים"),
@@ -743,10 +743,6 @@ FORM_BRIEF_KEYS = [  # summary labels, in order
 ]
 
 SIM = {  # the 3D page; every line traces to the ledger (numbers in comments)
-    "badge": ("Illustration", "הדמיה"),
-    "aria": ("Photorealistic illustration, made with AI, of a MIFTAH net house being built, step by step", "הדמיה מציאותית, שנוצרה בבינה מלאכותית, של הקמת בית רשת של מיפתח, שלב אחרי שלב"),
-    "scroll": ("Scroll to build", "גללו כדי לבנות"),
-    "step": ("Step", "שלב"),
     "note": ("An AI-generated illustration made from our 3D model, not a photo of a real project. Sizes, spacing and height are not a specification: every project is designed for its crop, the grower's needs, the soil and drainage, and the wind on site.",
              "הדמיה שנוצרה בבינה מלאכותית מהמודל התלת-ממדי שלנו, לא צילום של פרויקט אמיתי. המידות, המרווחים והגובה אינם מפרט: כל פרויקט מתוכנן לפי הגידול, צרכי המגדל, הקרקע והניקוז, משטרי הרוחות באתר."),  # Merav #304, approved by Hanoch 17 Nov 2026
     "field_h": ("From the field", "מהשטח"),
@@ -755,31 +751,35 @@ SIM = {  # the 3D page; every line traces to the ledger (numbers in comments)
               ("s043", ("Ridge work from the lift, between the net walls", "עבודה ברכס מבמת הרמה, בין דפנות הרשת")),
               ("f-flowers", ("Anemone net house: a light structure, put up and taken down by season", "בית רשת לכלניות: מבנה קל, מוקם ומפורק לפי העונה")),
               ("s075", ("A long alley under the net", "מעבר ארוך מתחת לרשת"))],  # Hanoch, 23 Nov 2026: stronger real photos from the Drive; the anemones stay, poles and net straightened
-    "nogl": ("This browser can't show the 3D illustration, so here is the section drawing instead.", "הדפדפן הזה לא מציג את ההדמיה התלת-ממדית, אז הנה שרטוט החתך במקומה."),
-    "go": ("See how a net house is built, step by step", "ראו איך בונים בית רשת, שלב אחרי שלב"),
-    "chapters": [
-        (("Design", "תכנון"), ("Site planning", "תכנון השטח"),
-         ("Soil, drainage, wind, crop and client: the structure is designed from these.", "קרקע, ניקוז, משטר רוחות, צורכי הגידול ודרישות הלקוח. על בסיסם מתוכנן המבנה.")),  # 2.8, steps
-        (("On site", "בשטח"), ("Marking out", "סימון"),
-         ("Pole lines are staked out from the engineering design.", "קווי העמודים מסומנים בשטח לפי התכנון ההנדסי.")),
-        (("From our plant", "מהמפעל שלנו"), ("Galvanized poles", "עמודים מגולוונים"),
-         ("Made to the project in our plant, set at the design span and height.", "מיוצרים לפרויקט במפעל שלנו ומוצבים במפתח ובגובה שנקבעו בתכנון.")),  # 1.7
-        (("At height", "עבודה בגובה"), ("Cables and anchoring", "כבלים ועיגון"),
-         ("Steel cables, tensioned between the poles and anchored to the ground.", "כבלי פלדה נמתחים בין העמודים ומעוגנים לקרקע. צוותים בעלי הכשרה לעבודה בגובה.")),  # 2.8
-        (("The net", "הרשת"), ("Spreading the net", "פריסת הרשת"),
-         ("Unrolled over the cables and fixed with dedicated fittings, bay by bay.", "נפרסת מעל הכבלים ומחוברת באביזרי חיבור ייעודיים, מפתח אחרי מפתח.")),
-        (("Closing", "סגירה"), ("Side nets", "רשתות צד"),  # Merav 15 Nov 2026 (#290): no door; the wall net lies on the anchor cables
-         ("Laid on the anchor cables, closing the structure.", "נפרסות על כבלי העיגון וסוגרות את המבנה.")),
-        (("", ""), ("Irrigation and planting", "השקיה ושתילה"),  # label removed by Merav in the editor, 16 Nov 2026
-         ("Drip lines first, then planting under the net.", "קווי טפטוף, ואחריהם שתילה מתחת לרשת.")),  # stages 5, 7
-        # chapter "What the net does" (hail storm, exterior) removed with its picture: too close to the next one (Hanoch, 7 Dec 2026)
-        (("Hail release", "פורק ברד"), ("Hail release", "פריקת ברד"),
+    "go": ("See the net house in action", "ראו את בית הרשת בפעולה"),
+    "tabs": ("Choose a state", "בחירת מצב"),
+    "views": (("Inside", "מבפנים"), ("Outside", "מבחוץ")),
+    "view_l": ("Point of view", "נקודת מבט"),
+    "pause": ("Pause", "עצירה"), "play": ("Play", "הפעלה"),
+    "gives": ("What it gives", "מה זה נותן"),
+    # id, button, heading, text, what it gives, alt inside, alt outside. The hail and winter texts are Merav's own words (chapters of the earlier page).
+    "states": [
+        ("summer", ("Summer", "קיץ"), ("The net is spread", "הרשת פרוסה"),
+         ("The net covers the orchard, shades it and protects the fruit from sun damage.", "הרשת מכסה את המטע, נותנת צל ומגינה על הפרי מפני פגעי שמש."),
+         [("Light shade, 10%–30% by crop", "צל קל, 10%–30% לפי הגידול"), ("Less sun damage to the fruit", "פחות פגעי שמש בפרי"), ("Less evaporation in the hot season", "פחות התאדות בעונה החמה")],
+         ("Inside a net house in summer: apple trees with fruit under a spread white net", "בתוך בית רשת בקיץ: עצי תפוח עם פרי מתחת לרשת לבנה פרוסה"),
+         ("The closed net house from outside on a summer day", "בית הרשת הסגור מבחוץ ביום קיץ")),  # 2.2, 2.3
+        ("hail", ("Hail", "ברד"), ("Hail release", "פריקת ברד"),
          ("Hail rolls to the release lines between the rows and drops to the ground through dedicated fittings.",
-          "הברד מתגלגל לקווי הפריקה שבין השורות ויורד לקרקע דרך אביזרי פריקה ייעודיים. פחות עומס על המבנה, הגידול מוגן.")),  # Hanoch 8 Nov 2026; Merav ch08 wording; for Yiftach to confirm
-        (("Autumn", "סתיו"), ("Seasonal folding", "קיפול עונתי"),
-         ("The net folds for winter and spreads in spring, or the reverse, as the crop needs.", "במטעים הרשת מתקפלת לחורף ונפרסת באביב, או להפך לפי הגידול. ידנית או אוטומטית.")),  # 2.3
-        (("One address", "כתובת אחת"), ("From design to handover", "מהתכנון ועד המסירה"),
-         ("Design, manufacturing, installation and support, in Israel and all around the world.", "תכנון, ייצור, הקמה וליווי, בישראל ובעולם כולו.")),
+          "הברד מתגלגל לקווי הפריקה שבין השורות ויורד לקרקע דרך אביזרי פריקה ייעודיים."),
+         [("The crop is protected", "הגידול מוגן"), ("Hail lands between the rows, not on the trees", "הברד יורד בין השורות ולא על העצים"), ("Less load on the structure", "פחות עומס על המבנה")],
+         ("A hailstorm from inside: the seam above the aisle opens and hail drops between the rows, the fruit is intact", "סופת ברד מבפנים: התפר שמעל המעבר נפתח והברד יורד בין השורות, הפרי שלם"),
+         ("The net house in a hailstorm from outside: hail gathered in white lines along the seams", "בית הרשת בסופת ברד מבחוץ: הברד נאסף בקווים לבנים לאורך התפרים")),  # M8
+        ("wind", ("Wind", "רוח"), ("Protection from wind", "הגנה מפני רוח"),
+         ("The net is held by steel cables, and perimeter cables anchor the structure to the ground.", "הרשת מחוברת לכבלי פלדה, וכבלי שוליים מעגנים את המבנה לקרקע."),
+         [("The trees and the fruit are protected", "העצים והפרי מוגנים"), ("Side nets close the structure", "רשתות צד סוגרות את המבנה"), ("Galvanized steel poles", "עמודי פלדה מגולוונים")],
+         ("Inside on a windy day: the net ripples between the cables and the trees below are sheltered", "מבפנים ביום של רוח: הרשת מתנועעת בין הכבלים והעצים מתחתיה מוגנים"),
+         ("The net house from outside on a windy day", "בית הרשת מבחוץ ביום של רוח")),  # 2.2, 2.3, drawing
+        ("winter", ("Winter", "חורף"), ("Seasonal folding", "קיפול עונתי"),
+         ("The net folds for winter and spreads in spring, or the reverse, as the crop needs. By hand or automatically.", "במטעים הרשת מתקפלת לחורף ונפרסת באביב, או להפך לפי הגידול. ידנית או אוטומטית."),
+         [("Open sky: rain and light reach the trees", "שמיים פתוחים: גשם ואור מגיעים לעצים"), ("The net is kept folded on the cables", "הרשת נשמרת מקופלת על הכבלים"), ("Spread again in spring", "נפרסת שוב באביב")],
+         ("Winter from inside: the net folded and tied along the cables above bare apple trees", "חורף מבפנים: הרשת מקופלת וקשורה לאורך הכבלים מעל עצי תפוח בשלכת"),
+         ("Winter from outside: the poles and cables stand, the net is folded along the rows", "חורף מבחוץ: העמודים והכבלים עומדים והרשת מקופלת לאורך השורות")),  # M9
     ],
 }
 
@@ -854,7 +854,7 @@ HOME3 = {
     "inv_p": ("A complete farm on your land, delivered by MIFTAH with business partners and growers.",
               "חווה שלמה על הקרקע שלכם, שמיפתח מבצעת יחד עם שותפים עסקיים וחקלאים."),  # q3, 1.4, 4.2
     "inv_go": ("How a turnkey farm works", "איך עובדת חוות מפתח"),
-    "sim_go": ("Watch the build, step by step", "צפו בהקמה, שלב אחרי שלב"),
+    "sim_go": ("See the net house in action", "ראו את בית הרשת בפעולה"),
 }
 
 CROPS = [  # the crop selector; every row traces to the ledger. Four rows for every crop: net, protection, structure, season (Hanoch, 10 Nov 2026)

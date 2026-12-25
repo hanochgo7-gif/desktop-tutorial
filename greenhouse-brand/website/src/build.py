@@ -285,7 +285,7 @@ def jsonld(slug, L, crumbs):
                       "publisher": {"@id": f"{DOMAIN}/#org"}, "inLanguage": L})
     if slug == "how-we-build":
         graph.append({"@type": "CreativeWork", "name": tm(C.PAGES[slug]["h1"], L), "description": tm(C.PAGES[slug]["desc"], L), "creator": {"@id": f"{DOMAIN}/#org"},
-                      "image": f"{DOMAIN}/assets/img/sim-poster.jpg", "inLanguage": L, "genre": "Illustration (AI-generated)"})
+                      "image": f"{DOMAIN}/assets/img/use-in-summer-1600.jpg", "inLanguage": L, "genre": "Illustration (AI-generated)"})
     if slug in ("contact", "net-houses") or slug in C.CROP_PAGES:
         faq = C.FAQ if slug == "contact" else C.NET_FAQ if slug == "net-houses" else C.CROP_PAGES[slug]["faq"]
         if slug == "net-houses":  # a question shown on a crop page too is marked up only there (Google: one instance per site)
@@ -347,7 +347,7 @@ def head(slug, L, crumbs=None, noindex=False, r=None):
 def header(slug, L):
     alt = "he" if L == "en" else "en"
     other = ("he/" if L == "en" else "../") + ("" if slug in ("index", "404") else f"{slug}.html")  # home is "/" and "/he/", never index.html (one URL per page)
-    MM_IMG = {"net-houses": "forest-640", "how-we-build": "sim-r05-960", "turnkey-farms": "valley-640", "projects": "a04-640", "about": "g-team-640", "contact": "s174-640"}
+    MM_IMG = {"net-houses": "forest-640", "how-we-build": "use-out-summer-960", "turnkey-farms": "valley-640", "projects": "a04-640", "about": "g-team-640", "contact": "s174-640"}
     arrow = '<svg class="mm-go" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     items = "".join(f'<li><a href="{s}.html"{" aria-current=" + chr(34) + "page" + chr(34) if s == slug else ""}>'
                     f'<span class="mm-ic" aria-hidden="true"><img src="{rel(L)}assets/img/{MM_IMG[s]}.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span>'
@@ -703,70 +703,48 @@ def p_net(L):
 </main>"""
 
 
-# Which side of the screen each chapter's card sits on (wide screens), so it never covers the people in that picture
-# (Merav, 16 Nov 2026). Physical sides, the same in Hebrew and English; set from where the people stand in media-src/sim-real/chNN.png.
-SIM_SIDE = {}  # 23 Nov 2026 (Hanoch): the card always sits in its own column on one side, beside the picture, never over it
-SIM_PHONE_TOP = set()  # phones: the card sits at the top in these chapters, where the people are low in the picture
-
-
 def p_sim(L):
-    """The 3D build illustration. Cards scroll over a sticky canvas; build-sim.js maps the scroll to the scene.
-    Without WebGL the page shows the section drawing instead (.nogl)."""
-    S = C.SIM; n = len(S["chapters"])
-    rail = "".join(f'<button type="button" aria-label="{esc(tm(S["step"], L))} {i + 1}: {esc(tm(h, L))}"><span></span></button>' for i, (_, h, _p) in enumerate(S["chapters"]))
-    chs = []
-    for i, (k, h, p) in enumerate(S["chapters"]):
-        cta = ""
-        if i == n - 1:
-            cta = (f'<div class="actions"><a class="btn btn-primary" href="contact.html" data-track="cta_click" data-label="sim">{esc(t(C.SITE["cta"], L))}</a>'
-                   f'<a class="btn btn-line" href="tel:{C.SITE["phone_tel"]}" data-where="sim">{esc(t(C.SITE["call"], L))} <bdi class="ltr">{esc(t(C.SITE["phone_display"], L))}</bdi></a></div>')
-        side = SIM_SIDE.get(i + 1, "")
-        cls = ("sim-ch" + (" at-" + side if side else "") + (" ph-top" if i + 1 in SIM_PHONE_TOP else ""))
-        chs.append(f'<section class="{cls}" aria-labelledby="sim-h{i}"><div class="sim-card"><span class="k"><span class="num">{i + 1:02d}</span> {esc(t(k, L))}</span>'
-                   f'<h2 id="sim-h{i}">{esc(t(h, L))}</h2><p>{esc(t(p, L))}</p>{cta}</div></section>')
-    fig, legend = drawing(L, animate=False)
-    r = rel(L)
-    steps_label = "Steps" if L == "en" else "שלבים"
-    # one photoreal illustration per chapter (made with AI from the 3D model's frames, 31 Oct 2026); the first two load with the page, the rest as the visitor scrolls near
-    # the first picture is in the HTML; the rest are added by build-sim.js as the visitor scrolls near (phones get a 9:16 cut of each)
-    def ph(i):
-        # the picture's version (from its source file), so browsers that kept an older picture for a week fetch the new one at once
-        src_png = SRC.parent / "media-src" / "sim-real" / f"ch{i + 1:02d}.png"
-        v = "?v=" + hashlib.md5(src_png.read_bytes()).hexdigest()[:8] if src_png.exists() else ""
-        ss = lambda ext: ", ".join(f"{r}assets/img/sim-r{i + 1:02d}-{w}.{ext}{v} {w}w" for w in (960, 1600, 2400))
-        ms = ss  # phones show the whole 16:9 picture too (Hanoch, 24 Nov 2026: the 9:16 cut hid the structure)
-        PHQ = "(max-width: 760px) and (orientation: portrait)"
-        clp = SRC.parent / "public" / "assets" / "video" / f"sim-{i + 1:02d}-1600.mp4"
-        cl = f' data-clip="{r}assets/video/sim-{i + 1:02d}-{{w}}.mp4?v={hashlib.md5(clp.read_bytes()).hexdigest()[:8]}"' if clp.exists() else ""
-        if i == 0:
-            return (f'<picture class="ph" data-i="0"{cl}><source type="image/avif" media="{PHQ}" srcset="{ms("avif")}" sizes="100vw"><source type="image/webp" media="{PHQ}" srcset="{ms("webp")}" sizes="100vw">'
-                    f'<source media="{PHQ}" srcset="{ms("jpg")}" sizes="100vw"><source type="image/avif" srcset="{ss("avif")}" sizes="100vw"><source type="image/webp" srcset="{ss("webp")}" sizes="100vw">'
-                    f'<img src="{r}assets/img/sim-r01-1600.jpg{v}" srcset="{ss("jpg")}" sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high" decoding="async"></picture>')
-        return (f'<picture class="ph" data-i="{i}"{cl} data-mavif="{ms("avif")}" data-mwebp="{ms("webp")}" data-mjpg="{ms("jpg")}" data-avif="{ss("avif")}" data-webp="{ss("webp")}">'
-                f'<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-srcset="{ss("jpg")}" data-src="{r}assets/img/sim-r{i + 1:02d}-1600.jpg{v}" '
-                f'sizes="100vw" width="2400" height="1350" alt="" decoding="async"></picture>')
-    photos = "".join(ph(i) for i in range(n))
+    """One finished net house in four states, inside and outside (Hanoch, 25 Dec 2026). Stills carry the page; use.js adds the switching and three short clips.
+    Without JavaScript all four states are listed one under another."""
+    S = C.SIM; r = rel(L)
+    def pic(view, sid, alt, first):
+        n = f"use-{view}-{sid}"; v = "?v=" + ver(PUB / f"assets/img/{n}-1600.jpg")
+        ss = lambda ext: ", ".join(f"{r}assets/img/{n}-{w}.{ext}{v} {w}w" for w in (960, 1600, 2400))
+        load = ' fetchpriority="high"' if first else ' loading="lazy"'
+        return (f'<picture class="use-pic{" on" if first else ""}" data-view="{view}" data-state="{sid}"><source type="image/avif" srcset="{ss("avif")}" sizes="100vw"><source type="image/webp" srcset="{ss("webp")}" sizes="100vw">'
+                f'<img src="{r}assets/img/{n}-1600.jpg{v}" srcset="{ss("jpg")}" sizes="100vw" width="2400" height="1350" alt="{esc(tm(alt, L))}" decoding="async"{load}></picture>')
+    pics = "".join(pic(view, st[0], st[5 + k], k == 0 and i == 0) for k, view in enumerate(("in", "out")) for i, st in enumerate(S["states"]))
+    clips = " ".join(f'data-{c}="{r}assets/video/use-{c}-{{w}}.mp4?v={ver(PUB / f"assets/video/use-{c}-1600.mp4")}"' for c in ("hail", "wind", "winter"))
+    tabs = "".join(f'<button type="button" role="tab" id="use-t-{st[0]}" aria-controls="use-p-{st[0]}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"} data-state="{st[0]}">{USE_ICON[st[0]]}<span>{esc(t(st[1], L))}</span></button>' for i, st in enumerate(S["states"]))
+    panels = "".join(f'<div class="use-panel" role="tabpanel" id="use-p-{sid}" aria-labelledby="use-t-{sid}"><div><h2>{esc(t(h, L))}</h2><p>{esc(t(p, L))}</p></div>'
+                     f'<div><h3>{esc(t(S["gives"], L))}</h3><ul>{"".join(f"<li>{esc(t(g, L))}</li>" for g in gs)}</ul></div></div>' for sid, _b, h, p, gs, _i, _o in S["states"])
+    views = "".join(f'<button type="button" data-view="{v}" aria-pressed="{"true" if v == "in" else "false"}">{esc(t(x, L))}</button>' for v, x in zip(("in", "out"), S["views"]))
     return f"""
 <main id="main">
 {page_head("how-we-build", L)}
-<div class="sim photo" id="sim">
-  <div class="sim-track" id="sim-track">
-    <div class="sim-stage" id="sim-stage">
-      <div class="sim-ph" role="img" aria-label="{esc(tm(S["aria"], L))}">{photos}</div>
-      <div class="sim-hud" aria-hidden="true"><span class="num" id="sim-step">01 / {n:02d}</span><span class="sim-barw"><span id="sim-bar"></span></span></div>
-      <nav class="sim-rail" aria-label="{steps_label}">{rail}</nav>
-      <span class="sim-scroll" aria-hidden="true">{esc(t(S["scroll"], L))}</span>
-    </div>
-    <div class="sim-chs">{"".join(chs)}</div>
+<section class="use" id="use" {clips} data-pause="{esc(tm(S["pause"], L))}" data-play="{esc(tm(S["play"], L))}">
+  <div class="use-stage">{pics}
+    <div class="use-views" role="group" aria-label="{esc(tm(S["view_l"], L))}">{views}</div>
+    <button class="use-play" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg><span></span></button>
   </div>
-  <div class="wrap sim-fallback"><p class="notice">{esc(t(S["nogl"], L))}</p>{fig}<div class="legend-wrap">{legend}</div></div>
+  <div class="use-tabs" role="tablist" aria-label="{esc(tm(S["tabs"], L))}">{tabs}</div>
+  <div class="wrap use-panels" aria-live="polite">{panels}</div>
   <p class="wrap sim-note">{esc(t(S["note"], L))}</p>
-  <section class="wrap field" aria-labelledby="field-h"><h2 id="field-h">{esc(t(S["field_h"], L))}</h2><p class="lead">{esc(t(S["field_p"], L))}</p>
-    <ul class="field-grid">{"".join(f'<li><figure>{picture(n, "", L, sizes="(max-width: 760px) 100vw, 50vw")}<figcaption>{esc(t(c, L))}</figcaption></figure></li>' for n, c in S["field"])}</ul></section>
-</div>
+</section>
+<section class="wrap field" aria-labelledby="field-h"><h2 id="field-h">{esc(t(S["field_h"], L))}</h2><p class="lead">{esc(t(S["field_p"], L))}</p>
+  <ul class="field-grid">{"".join(f'<li><figure>{picture(n, "", L, sizes="(max-width: 760px) 100vw, 50vw")}<figcaption>{esc(t(c, L))}</figcaption></figure></li>' for n, c in S["field"])}</ul></section>
 {cta_band(L, "sim")}
-<script src="{r}assets/build-sim.js?v={VER["sim"]}" defer></script>
+<script src="{r}assets/use.js?v={VER["use"]}" defer></script>
 </main>"""
+
+
+_ic = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+USE_ICON = {
+    "summer": _ic('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>'),
+    "hail": _ic('<path d="M7 14a4 4 0 010-8 5.5 5.5 0 0110.5 1.5A3.3 3.3 0 0117 14z"/><circle cx="8" cy="18" r=".9"/><circle cx="12" cy="20" r=".9"/><circle cx="16" cy="18" r=".9"/>'),
+    "wind": _ic('<path d="M3 9h11a2.5 2.5 0 10-2.5-2.5M3 13h15a2.5 2.5 0 11-2.5 2.5M3 17h7a2 2 0 11-2 2"/>'),
+    "winter": _ic('<path d="M12 21v-9M12 14L7 9M12 12l5-5M9.500 11.500L6 12M9 11V6M14.800 9.200L15 4M14.500 9.500l4.500 1M4 21h16"/>'),
+}
 
 
 def atl_section(L):
@@ -1157,7 +1135,7 @@ SITEMAP_IMAGES = {  # the real photos on each page (and the 3D still), largest s
     "index": ["hero-1600.jpg", "p-site-1600.jpg", "p-marking-1600.jpg", "p-poles-1600.jpg", "p-closed-1600.jpg"],
     "net-houses": ["forest-1600.jpg", "p-poles-1600.jpg"], "turnkey-farms": ["valley-1600.jpg"],
     "banana-net-houses": ["valley-1600.jpg"], "orchard-hail-nets": ["forest-1600.jpg"],
-    "projects": ["p-closed-1600.jpg", "p-site-1600.jpg"], "about": ["p-marking-1600.jpg"], "how-we-build": ["sim-poster.jpg"],
+    "projects": ["p-closed-1600.jpg", "p-site-1600.jpg"], "about": ["p-marking-1600.jpg"], "how-we-build": ["use-in-summer-1600.jpg"],
 }
 
 
@@ -1406,7 +1384,7 @@ def main():
     A.mkdir(parents=True, exist_ok=True)
     shutil.copy(SRC / "assets/site.css", A / "site.css")
     shutil.copy(SRC / "assets/site.js", A / "site.js")
-    shutil.copy(SRC / "assets/build-sim.js", A / "build-sim.js")
+    shutil.copy(SRC / "assets/use.js", A / "use.js")
     shutil.copytree(SRC / "assets/audio", A / "audio", dirs_exist_ok=True)  # the background music (Hanoch, 7 Dec 2026)
     (A / "img").mkdir(exist_ok=True)
     for f in (SRC / "assets/posters").iterdir():
@@ -1424,7 +1402,7 @@ def main():
     fc.write_text(re.sub(r"url\(\.\./fonts/([\w-]+\.woff2)\)", lambda m: f"url(../fonts/{m.group(1)}?v={FONTV[m.group(1)]})", fc.read_text()))
     # the @font-face rules go at the top of site.css, so pages load one stylesheet (fonts.css stays for the globe page)
     (A / "site.css").write_text(fc.read_text().replace("url(../fonts/", "url(fonts/") + "\n" + (A / "site.css").read_text())
-    VER.update(css=ver(A / "site.css"), js=ver(A / "site.js"), fonts=ver(fc), sim=ver(A / "build-sim.js"), three=ver(A / "vendor/three.min.js"), audio=ver(A / "audio/background.mp3"))
+    VER.update(css=ver(A / "site.css"), js=ver(A / "site.js"), fonts=ver(fc), use=ver(A / "use.js"), three=ver(A / "vendor/three.min.js"), audio=ver(A / "audio/background.mp3"))
     from PIL import Image  # /favicon.ico for clients that ask for it by default
     Image.open(A / "favicon-32.png").convert("RGBA").save(PUB / "favicon.ico", sizes=[(16, 16), (32, 32)])
     globe_page()
@@ -1483,7 +1461,7 @@ def main():
             # everything else keeps frame-ancestors 'self'
             {"source": "/site-editor/(.*)", "headers": [{"key": "Content-Security-Policy", "value": csp.replace("; frame-ancestors 'self'", "")}]},
             {"source": "/(.*)", "has": [{"type": "query", "key": "mfe"}], "headers": [{"key": "Content-Security-Policy", "value": csp.replace("; frame-ancestors 'self'", "")}]},
-            {"source": "/assets/(site.css|site.js|build-sim.js|vendor/.*|fonts/.*)", "headers": long_cache},
+            {"source": "/assets/(site.css|site.js|use.js|vendor/.*|fonts/.*)", "headers": long_cache},
             {"source": "/assets/(img|video|audio)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
             {"source": "/globe/globe.js", "headers": long_cache},  # versioned with ?v= like the other scripts
             {"source": "/text-review/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}, {"key": "Cache-Control", "value": "no-cache"}]},  # the owners' copy-review page

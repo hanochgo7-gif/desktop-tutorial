@@ -82,6 +82,13 @@
 "label": "הודעה שמופיעה רק במצב מסוים (באנגלית)"
 }
 },
+"10008": {
+"8deed4": {
+"g": "how-we-build",
+"he": "Inside",
+"label": "כפתור (באנגלית)"
+}
+},
 "10009": {
 "b054b5": {
 "g": "index",
@@ -1148,6 +1155,11 @@
 "g": "site",
 "he": "Galvanized poles",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"ea1cef": {
+"g": "how-we-build",
+"he": "The trees and the fruit are protected",
+"label": "פריט ברשימה (באנגלית)"
 }
 },
 "10168": {
@@ -1453,6 +1465,11 @@
 }
 },
 "10204": {
+"73af8e": {
+"g": "index",
+"he": "See the net house in action",
+"label": "קישור (באנגלית)"
+},
 "832532": {
 "g": "net-houses",
 "he": "See how a net house is built, step by step",
@@ -1907,6 +1924,11 @@
 }
 },
 "10273": {
+"a1a789": {
+"g": "how-we-build",
+"he": "The net house in action",
+"label": "פריט ברשימה (באנגלית)"
+},
 "cbcc03": {
 "g": "how-we-build",
 "he": "How a net house is built",
@@ -1964,6 +1986,11 @@
 }
 },
 "10279": {
+"2a0ced": {
+"g": "how-we-build",
+"he": "The crop is protected",
+"label": "פריט ברשימה (באנגלית)"
+},
 "5ba584": {
 "g": "how-we-build",
 "he": "Marking out",
@@ -1987,6 +2014,11 @@
 "g": "how-we-build",
 "he": "From our plant",
 "label": "טקסט (באנגלית)"
+},
+"5d12bd": {
+"g": "more",
+"he": "Play",
+"label": "הודעה שמופיעה רק במצב מסוים (באנגלית)"
 }
 },
 "10282": {
@@ -2037,6 +2069,11 @@
 "g": "how-we-build",
 "he": "The net",
 "label": "טקסט (באנגלית)"
+},
+"f9de49": {
+"g": "how-we-build",
+"he": "The net is spread",
+"label": "כותרת (באנגלית)"
 }
 },
 "10287": {
@@ -2078,6 +2115,11 @@
 }
 },
 "10291": {
+"209a13": {
+"g": "how-we-build",
+"he": "Side nets close the structure",
+"label": "פריט ברשימה (באנגלית)"
+},
 "b3903b": {
 "g": "how-we-build",
 "he": "Laid on the anchor cables, closing the structure.",
@@ -2140,6 +2182,11 @@
 }
 },
 "10297": {
+"13d132": {
+"g": "how-we-build",
+"he": "Hail",
+"label": "תווית (באנגלית)"
+},
 "a254dd": {
 "g": "how-we-build",
 "he": "Hail release",
@@ -2150,6 +2197,11 @@
 "9d6d88": {
 "g": "how-we-build",
 "he": "How the hail comes off the net",
+"label": "כותרת (באנגלית)"
+},
+"a254dd": {
+"g": "how-we-build",
+"he": "Hail release",
 "label": "כותרת (באנגלית)"
 }
 },
@@ -2192,6 +2244,11 @@
 "he": "The net folds for winter and spreads in spring, or the reverse, as the crop needs.",
 "label": "פסקה (באנגלית)"
 },
+"2e936a": {
+"g": "how-we-build",
+"he": "The net folds for winter and spreads in spring, or the reverse, as the crop needs. By hand or automatically.",
+"label": "פסקה (באנגלית)"
+},
 "9a58fa": {
 "g": "how-we-build",
 "he": "In orchards the net can fold away in winter and spread again in spring, or the other way round as the crop needs, by hand or automatically.",
@@ -2228,6 +2285,11 @@
 "08c7fc": {
 "g": "how-we-build",
 "he": "How a net house is built, step by step | MIFTAH Projects",
+"label": "כותרת בלשונית הדפדפן ובגוגל (באנגלית)"
+},
+"8bd014": {
+"g": "how-we-build",
+"he": "A net house in action: summer, hail, wind, winter | MIFTAH Projects",
 "label": "כותרת בלשונית הדפדפן ובגוגל (באנגלית)"
 }
 },
@@ -4616,6 +4678,11 @@
 }
 },
 "10833": {
+"b7efb7": {
+"g": "how-we-build",
+"he": "Outside",
+"label": "כפתור (באנגלית)"
+},
 "c4632a": {
 "g": "projects",
 "he": "From the outside",
@@ -5615,6 +5682,202 @@
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 }
 },
+"10958": {
+"0e0b6b": {
+"g": "how-we-build",
+"he": "One finished net house, four states. Choose one and see what the net does and what the crop gets.",
+"label": "פסקה (באנגלית)"
+}
+},
+"10959": {
+"5b790b": {
+"g": "how-we-build",
+"he": "One finished MIFTAH net house in four states: spread in summer, releasing hail, holding in wind and folded for winter. See what each one gives the crop.",
+"label": "תיאור הדף בתוצאות גוגל (באנגלית)"
+}
+},
+"10960": {
+"7ab719": {
+"g": "how-we-build",
+"he": "Choose a state",
+"label": "תווית לקוראי מסך (לא מוצגת) (באנגלית)"
+}
+},
+"10961": {
+"31cec2": {
+"g": "how-we-build",
+"he": "Point of view",
+"label": "תווית לקוראי מסך (לא מוצגת) (באנגלית)"
+}
+},
+"10962": {
+"781961": {
+"g": "more",
+"he": "Pause",
+"label": "הודעה שמופיעה רק במצב מסוים (באנגלית)"
+}
+},
+"10963": {
+"ec7fb8": {
+"g": "how-we-build",
+"he": "What it gives",
+"label": "כותרת משנה (באנגלית)"
+}
+},
+"10964": {
+"7c92fc": {
+"g": "how-we-build",
+"he": "Summer",
+"label": "תווית (באנגלית)"
+}
+},
+"10965": {
+"ebb17f": {
+"g": "how-we-build",
+"he": "The net covers the orchard, shades it and protects the fruit from sun damage.",
+"label": "פסקה (באנגלית)"
+}
+},
+"10966": {
+"516814": {
+"g": "how-we-build",
+"he": "Light shade, 10%–30% by crop",
+"label": "פריט ברשימה (באנגלית)"
+}
+},
+"10967": {
+"d00801": {
+"g": "how-we-build",
+"he": "Less sun damage to the fruit",
+"label": "פריט ברשימה (באנגלית)"
+}
+},
+"10968": {
+"34ae47": {
+"g": "how-we-build",
+"he": "Less evaporation in the hot season",
+"label": "פריט ברשימה (באנגלית)"
+}
+},
+"10969": {
+"07be54": {
+"g": "how-we-build",
+"he": "Inside a net house in summer: apple trees with fruit under a spread white net",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+}
+},
+"10970": {
+"34f967": {
+"g": "how-we-build",
+"he": "The closed net house from outside on a summer day",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+}
+},
+"10971": {
+"4b44b0": {
+"g": "how-we-build",
+"he": "Hail lands between the rows, not on the trees",
+"label": "פריט ברשימה (באנגלית)"
+}
+},
+"10972": {
+"9c410a": {
+"g": "how-we-build",
+"he": "Less load on the structure",
+"label": "פריט ברשימה (באנגלית)"
+}
+},
+"10973": {
+"1b4b10": {
+"g": "how-we-build",
+"he": "A hailstorm from inside: the seam above the aisle opens and hail drops between the rows, the fruit is intact",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+}
+},
+"10974": {
+"00b133": {
+"g": "how-we-build",
+"he": "The net house in a hailstorm from outside: hail gathered in white lines along the seams",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+}
+},
+"10975": {
+"142b57": {
+"g": "how-we-build",
+"he": "Wind",
+"label": "תווית (באנגלית)"
+}
+},
+"10976": {
+"448eff": {
+"g": "how-we-build",
+"he": "Protection from wind",
+"label": "כותרת (באנגלית)"
+}
+},
+"10977": {
+"3e8077": {
+"g": "how-we-build",
+"he": "The net is held by steel cables, and perimeter cables anchor the structure to the ground.",
+"label": "פסקה (באנגלית)"
+}
+},
+"10978": {
+"36f3c5": {
+"g": "how-we-build",
+"he": "Inside on a windy day: the net ripples between the cables and the trees below are sheltered",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+}
+},
+"10979": {
+"f6528a": {
+"g": "how-we-build",
+"he": "The net house from outside on a windy day",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+}
+},
+"10980": {
+"24615d": {
+"g": "how-we-build",
+"he": "Winter",
+"label": "תווית (באנגלית)"
+}
+},
+"10981": {
+"ddca1f": {
+"g": "how-we-build",
+"he": "Open sky: rain and light reach the trees",
+"label": "פריט ברשימה (באנגלית)"
+}
+},
+"10982": {
+"863f2d": {
+"g": "how-we-build",
+"he": "The net is kept folded on the cables",
+"label": "פריט ברשימה (באנגלית)"
+}
+},
+"10983": {
+"f8d37c": {
+"g": "how-we-build",
+"he": "Spread again in spring",
+"label": "פריט ברשימה (באנגלית)"
+}
+},
+"10984": {
+"b8dfc7": {
+"g": "how-we-build",
+"he": "Winter from inside: the net folded and tied along the cables above bare apple trees",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+}
+},
+"10985": {
+"057992": {
+"g": "how-we-build",
+"he": "Winter from outside: the poles and cables stand, the net is folded along the rows",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+}
+},
 "11": {
 "4f50d9": {
 "g": "site",
@@ -6257,6 +6520,11 @@
 }
 },
 "167": {
+"11d368": {
+"g": "how-we-build",
+"he": "העצים והפרי מוגנים",
+"label": "פריט ברשימה"
+},
 "753b38": {
 "g": "index",
 "he": "עמודים מגולוונים",
@@ -6724,6 +6992,11 @@
 "1aad4e": {
 "g": "net-houses",
 "he": "ראו איך בונים בית רשת, שלב אחרי שלב",
+"label": "קישור"
+},
+"8864a3": {
+"g": "index",
+"he": "ראו את בית הרשת בפעולה",
 "label": "קישור"
 }
 },
@@ -7447,6 +7720,11 @@
 "g": "how-we-build",
 "he": "כך בונים בית רשת",
 "label": "פריט ברשימה"
+},
+"bcefb0": {
+"g": "how-we-build",
+"he": "בית הרשת בפעולה",
+"label": "פריט ברשימה"
 }
 },
 "274": {
@@ -7520,6 +7798,11 @@
 }
 },
 "279": {
+"a20b05": {
+"g": "how-we-build",
+"he": "הגידול מוגן",
+"label": "פריט ברשימה"
+},
 "bfa5c5": {
 "g": "how-we-build",
 "he": "סימון",
@@ -7555,6 +7838,11 @@
 "g": "how-we-build",
 "he": "מהמפעל שלנו",
 "label": "טקסט"
+},
+"fa2240": {
+"g": "more",
+"he": "הפעלה",
+"label": "הודעה שמופיעה רק במצב מסוים"
 }
 },
 "282": {
@@ -7620,6 +7908,11 @@
 "g": "how-we-build",
 "he": "הרשת",
 "label": "טקסט"
+},
+"8b29db": {
+"g": "how-we-build",
+"he": "הרשת פרוסה",
+"label": "כותרת"
 }
 },
 "287": {
@@ -7702,6 +7995,11 @@
 "g": "how-we-build",
 "he": "נפרסות על כבלי העיגון וסוגרות את המבנה.",
 "label": "פסקה"
+},
+"c86594": {
+"g": "how-we-build",
+"he": "רשתות צד סוגרות את המבנה",
+"label": "פריט ברשימה"
 }
 },
 "292": {
@@ -7799,6 +8097,11 @@
 "g": "how-we-build",
 "he": "פורק ברד",
 "label": "טקסט"
+},
+"b77846": {
+"g": "how-we-build",
+"he": "ברד",
+"label": "תווית"
 }
 },
 "298": {
@@ -7980,6 +8283,11 @@
 "0bb0ed": {
 "g": "how-we-build",
 "he": "כך בונים בית רשת, שלב אחרי שלב | מיפתח פרויקטים",
+"label": "כותרת בלשונית הדפדפן ובגוגל"
+},
+"a02b70": {
+"g": "how-we-build",
+"he": "בית הרשת בפעולה: קיץ, ברד, רוח וחורף | מיפתח פרויקטים",
 "label": "כותרת בלשונית הדפדפן ובגוגל"
 }
 },
@@ -13086,6 +13394,11 @@
 "g": "site",
 "he": "כך בונים",
 "label": "קישור"
+},
+"f485e0": {
+"g": "how-we-build",
+"he": "מבפנים",
+"label": "כפתור"
 }
 },
 "80": {
@@ -14609,6 +14922,11 @@
 "g": "how-we-build",
 "he": "הברד מתגלגל לקווי הפריקה שבין השורות ויורד לקרקע דרך אביזרי פריקה ייעודיים. פחות עומס על המבנה, הגידול מוגן.",
 "label": "פסקה"
+},
+"dcb92a": {
+"g": "how-we-build",
+"he": "הברד מתגלגל לקווי הפריקה שבין השורות ויורד לקרקע דרך אביזרי פריקה ייעודיים.",
+"label": "פסקה"
 }
 },
 "952": {
@@ -14646,6 +14964,27 @@
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 }
 },
+"957": {
+"968d0b": {
+"g": "site",
+"he": "הרשת בפעולה",
+"label": "תווית"
+}
+},
+"958": {
+"1215b2": {
+"g": "how-we-build",
+"he": "בית רשת גמור אחד, ארבעה מצבים. בחרו מצב וראו מה הרשת עושה ומה הגידול מקבל.",
+"label": "פסקה"
+}
+},
+"959": {
+"312a1e": {
+"g": "how-we-build",
+"he": "בית רשת גמור אחד בארבעה מצבים: פרוס בקיץ, פורק ברד, עומד ברוח ומקופל בחורף. ראו מה כל מצב נותן לגידול.",
+"label": "תיאור הדף בתוצאות גוגל"
+}
+},
 "96": {
 "5848e7": {
 "g": "index",
@@ -14668,6 +15007,76 @@
 "label": "תוכן שורה"
 }
 },
+"960": {
+"5e0646": {
+"g": "how-we-build",
+"he": "בחירת מצב",
+"label": "תווית לקוראי מסך (לא מוצגת)"
+}
+},
+"961": {
+"2a6990": {
+"g": "how-we-build",
+"he": "נקודת מבט",
+"label": "תווית לקוראי מסך (לא מוצגת)"
+}
+},
+"962": {
+"f4423c": {
+"g": "more",
+"he": "עצירה",
+"label": "הודעה שמופיעה רק במצב מסוים"
+}
+},
+"963": {
+"6c0013": {
+"g": "how-we-build",
+"he": "מה זה נותן",
+"label": "כותרת משנה"
+}
+},
+"964": {
+"e4fc1c": {
+"g": "how-we-build",
+"he": "קיץ",
+"label": "תווית"
+}
+},
+"965": {
+"c60252": {
+"g": "how-we-build",
+"he": "הרשת מכסה את המטע, נותנת צל ומגינה על הפרי מפני פגעי שמש.",
+"label": "פסקה"
+}
+},
+"966": {
+"4def5e": {
+"g": "how-we-build",
+"he": "צל קל, 10%–30% לפי הגידול",
+"label": "פריט ברשימה"
+}
+},
+"967": {
+"7aaa99": {
+"g": "how-we-build",
+"he": "פחות פגעי שמש בפרי",
+"label": "פריט ברשימה"
+}
+},
+"968": {
+"946822": {
+"g": "how-we-build",
+"he": "פחות התאדות בעונה החמה",
+"label": "פריט ברשימה"
+}
+},
+"969": {
+"0c0971": {
+"g": "how-we-build",
+"he": "בתוך בית רשת בקיץ: עצי תפוח עם פרי מתחת לרשת לבנה פרוסה",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+}
+},
 "97": {
 "19cb77": {
 "g": "banana-net-houses",
@@ -14678,6 +15087,76 @@
 "g": "banana-net-houses",
 "he": "תמיכה",
 "label": "שם שורה"
+}
+},
+"970": {
+"d67f35": {
+"g": "how-we-build",
+"he": "בית הרשת הסגור מבחוץ ביום קיץ",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+}
+},
+"971": {
+"9bcf29": {
+"g": "how-we-build",
+"he": "הברד יורד בין השורות ולא על העצים",
+"label": "פריט ברשימה"
+}
+},
+"972": {
+"442f2e": {
+"g": "how-we-build",
+"he": "פחות עומס על המבנה",
+"label": "פריט ברשימה"
+}
+},
+"973": {
+"65f462": {
+"g": "how-we-build",
+"he": "סופת ברד מבפנים: התפר שמעל המעבר נפתח והברד יורד בין השורות, הפרי שלם",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+}
+},
+"974": {
+"10ab94": {
+"g": "how-we-build",
+"he": "בית הרשת בסופת ברד מבחוץ: הברד נאסף בקווים לבנים לאורך התפרים",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+}
+},
+"975": {
+"cd7294": {
+"g": "how-we-build",
+"he": "רוח",
+"label": "תווית"
+}
+},
+"976": {
+"56ef90": {
+"g": "how-we-build",
+"he": "הגנה מפני רוח",
+"label": "כותרת"
+}
+},
+"977": {
+"747a81": {
+"g": "how-we-build",
+"he": "הרשת מחוברת לכבלי פלדה, וכבלי שוליים מעגנים את המבנה לקרקע.",
+"label": "פסקה"
+}
+},
+"978": {
+"41638d": {
+"g": "how-we-build",
+"he": "מבפנים ביום של רוח: הרשת מתנועעת בין הכבלים והעצים מתחתיה מוגנים",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+}
+},
+"979": {
+"84265d": {
+"g": "how-we-build",
+"he": "בית הרשת מבחוץ ביום של רוח",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 }
 },
 "98": {
@@ -14695,6 +15174,48 @@
 "g": "index",
 "he": "ההדליה והתמיכה הן חלק מהמבנה",
 "label": "תוכן שורה"
+}
+},
+"980": {
+"34f807": {
+"g": "how-we-build",
+"he": "חורף",
+"label": "תווית"
+}
+},
+"981": {
+"5f795e": {
+"g": "how-we-build",
+"he": "שמיים פתוחים: גשם ואור מגיעים לעצים",
+"label": "פריט ברשימה"
+}
+},
+"982": {
+"46436e": {
+"g": "how-we-build",
+"he": "הרשת נשמרת מקופלת על הכבלים",
+"label": "פריט ברשימה"
+}
+},
+"983": {
+"820a79": {
+"g": "how-we-build",
+"he": "נפרסת שוב באביב",
+"label": "פריט ברשימה"
+}
+},
+"984": {
+"53bcf9": {
+"g": "how-we-build",
+"he": "חורף מבפנים: הרשת מקופלת וקשורה לאורך הכבלים מעל עצי תפוח בשלכת",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+}
+},
+"985": {
+"c7279f": {
+"g": "how-we-build",
+"he": "חורף מבחוץ: העמודים והכבלים עומדים והרשת מקופלת לאורך השורות",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 }
 },
 "99": {
