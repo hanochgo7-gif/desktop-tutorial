@@ -852,7 +852,7 @@
    ]
   },
   {
-   "source": "/assets/(site.css|site.js|build-sim.js|vendor/.*|fonts/.*)",
+   "source": "/assets/(site.css|site.js|use.js|vendor/.*|fonts/.*)",
    "headers": [
     {
      "key": "Cache-Control",
