@@ -723,11 +723,11 @@ def p_sim(L):
 <main id="main">
 {page_head("how-we-build", L)}
 <section class="use" id="use" {clips} data-pause="{esc(tm(S["pause"], L))}" data-play="{esc(tm(S["play"], L))}">
+  <div class="use-tabs" role="tablist" aria-label="{esc(tm(S["tabs"], L))}">{tabs}</div>
   <div class="use-stage">{pics}
     <div class="use-views" role="group" aria-label="{esc(tm(S["view_l"], L))}">{views}</div>
     <button class="use-play" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg><span></span></button>
   </div>
-  <div class="use-tabs" role="tablist" aria-label="{esc(tm(S["tabs"], L))}">{tabs}</div>
   <div class="wrap use-panels" aria-live="polite">{panels}</div>
   <p class="wrap sim-note">{esc(t(S["note"], L))}</p>
 </section>

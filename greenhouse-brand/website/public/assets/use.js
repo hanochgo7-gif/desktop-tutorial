@@ -6,7 +6,7 @@
   root.classList.add("js");
   var all = function (q) { return [].slice.call(root.querySelectorAll(q)); };
   var stage = root.querySelector(".use-stage"), pics = all(".use-pic"), tabs = all('[role="tab"]'), panels = all(".use-panel"), views = all(".use-views button"), play = root.querySelector(".use-play");
-  var calm = window.matchMedia("(prefers-reduced-motion: reduce)"), vids = {}, state = "summer", view = "in", cur = null, stopped = calm.matches, seen = false;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)"), vids = {}, state = "summer", view = "in", cur = null, stopped = calm.matches, seen = false, timer = 0;
   // hail: opens once, then the falling part repeats; wind: a loop; winter: the net folds once and stays folded
   var LOOP = { hail: 2.5, wind: 0, winter: null };
 
@@ -18,7 +18,10 @@
     v.src = root.dataset[s].replace("{w}", stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2) > 1100 ? "1600" : "960");
     v.loop = LOOP[s] === 0;
     v.addEventListener("ended", function () { if (LOOP[s] === null) { label(); return; } v.currentTime = LOOP[s]; v.play().catch(function () {}); });
-    v.addEventListener("playing", function () { if (cur === v) { v.classList.add("on"); label(); } });
+    v.addEventListener("playing", function () { if (cur !== v) return;
+      if (!v.classList.contains("on")) { v.classList.add("on"); clearTimeout(timer); timer = setTimeout(paint, 400); }  // the still changes underneath, once the clip covers it
+      label();
+    });
     v.addEventListener("pause", label);
     stage.insertBefore(v, stage.querySelector(".use-views")); vids[s] = v; return v;
   }
@@ -31,22 +34,28 @@
   function start(again) {
     var v = view === "in" ? video(state) : null;
     if (!v) { label(); return; }
-    cur = v; if (again || v.ended) v.currentTime = 0;
-    var p = v.play(); if (p) p.catch(function () { label(); });
+    stage.insertBefore(v, stage.querySelector(".use-views")); cur = v; if (again || v.ended) v.currentTime = 0;
+    var p = v.play(); if (p) p.catch(function () { if (cur === v) { paint(); label(); } });
     label();
   }
-  function show(first) {
+  // the still of the current state; clips of other states go away
+  function paint() {
+    clearTimeout(timer);
     pics.forEach(function (p) {
       var on = p.dataset.state === state && p.dataset.view === view, im = p.querySelector("img");
       if (p.dataset.view === view) im.loading = "eager";
       p.classList.toggle("on", on); im.setAttribute("aria-hidden", on ? "false" : "true");
     });
-    Object.keys(vids).forEach(function (k) { if (k !== state || view !== "in") { vids[k].classList.remove("on"); vids[k].pause(); } });
+    Object.keys(vids).forEach(function (k) { if (vids[k] !== cur) { vids[k].classList.remove("on"); vids[k].pause(); } });
+  }
+  function show(first) {
+    if (cur) cur.pause();
     cur = null;
     tabs.forEach(function (t) { var on = t.dataset.state === state; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; });
     panels.forEach(function (p) { p.hidden = p.id !== "use-p-" + state; });
     views.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false"); });
     if (!first && !stopped) start(true); else label();
+    if (cur) { clearTimeout(timer); timer = setTimeout(paint, 1200); } else paint();  // slow line: the still is shown without waiting for the clip
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { if (state !== t.dataset.state) { state = t.dataset.state; show(); } else if (!stopped) start(true); });

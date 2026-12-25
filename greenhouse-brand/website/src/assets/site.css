@@ -1722,11 +1722,12 @@ body { background: #FBFCFB; }
 .page-head:has(+ .use) { padding-block: calc(var(--head-h) + clamp(16px, 2vw, 28px)) clamp(20px, 2.2vw, 30px); }
 .page-head:has(+ .use) h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); max-width: none; }
 .page-head:has(+ .use) .lead { max-width: none; margin-top: 10px; }
-.use-stage { position: relative; aspect-ratio: 16 / 9; max-height: calc(100svh - 362px); min-height: 340px; width: 100%; overflow: hidden; background: #6f8794; }
-.use-stage img, .use-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
+.use-stage { position: relative; aspect-ratio: 16 / 9; max-height: calc(100svh - var(--head-h) - 100px); min-height: 340px; width: 100%; overflow: hidden; background: #6f8794; }
+.use-stage img, .use-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
 .use-stage video { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 .use-stage video.on { opacity: 1; }
 .use-pic { position: absolute; inset: 0; }
+.use-pic[data-view="out"] img { object-position: 50% 45%; }
 .use-pic:not(.on) { opacity: 0; }
 .use.js .use-pic { opacity: 0; transition: opacity .5s ease; }
 .use.js .use-pic.on { opacity: 1; z-index: 0; }
@@ -1740,10 +1741,10 @@ body { background: #FBFCFB; }
 .use-play.paused .i-play { display: block; }
 .use-tabs { display: none; }
 .use.js .use-tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--deep); }
-.use-tabs button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 72px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; font-size: clamp(1.0625rem, 1.5vw, 1.375rem); font-weight: 600; border-block-start: 4px solid transparent; }
+.use-tabs button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 72px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; font-size: clamp(1.0625rem, 1.5vw, 1.375rem); font-weight: 600; border-block-end: 4px solid transparent; }
 .use-tabs button svg { width: 28px; height: 28px; flex: none; }
 .use-tabs button:hover { background: rgba(255, 255, 255, .08); }
-.use-tabs button[aria-selected="true"] { background: var(--white); color: var(--forest); border-block-start-color: var(--mint); }
+.use-tabs button[aria-selected="true"] { background: var(--white); color: var(--forest); border-block-end-color: var(--mint); }
 .use :is(.use-tabs, .use-views, .use-play) button:focus-visible, .use-play:focus-visible { outline: 3px solid var(--mint); outline-offset: -5px; box-shadow: inset 0 0 0 7px var(--forest); }
 .use-panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 5vw, 72px); padding-block: clamp(28px, 3.6vw, 52px) 12px; }
 .use-panel[hidden] { display: none; }
