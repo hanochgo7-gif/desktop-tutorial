@@ -689,13 +689,12 @@ def p_index(L):
 
 def p_net(L):
     P = C.PAGES["net-houses"]
-    # the parts as a list; the working net house stands in for the old numbered picture (Hanoch, 28 Dec 2026)
+    # the parts as a list, no numbered picture; the working net house is only on "In action" (Hanoch, 28 Dec 2026)
     legend = "".join(f"<li><div><b>{esc(t(a_, L))}</b><span>{esc(t(b_, L))}</span></div></li>" for a_, b_ in C.DRAWING["items"])
     return f"""
 <main id="main">
 {page_head("net-houses", L, img=("forest", C.TYPES[1]["cap"]))}
 {crop_selector(L, "net")}
-{use_stage(L, "h3")}
 <section class="section white" aria-labelledby="draw-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="draw-h">{esc(t(P["draw_h"], L))}</h2></div>
@@ -713,24 +712,23 @@ def p_net(L):
 </main>"""
 
 
-def use_stage(L, h="h2"):
-    """One finished net house in four states, inside and outside (Hanoch, 25 Dec 2026). Stills carry the page; use.js adds the switching and three short clips.
+def use_stage(L):
+    """One finished net house in four states, inside and outside (Hanoch, 25 Dec 2026). Stills carry the page; use.js adds the switching and a short clip for each state and view.
     Without JavaScript all four states are listed one under another."""
-    S = C.SIM; r = rel(L); sub = "h3" if h == "h2" else "h4"; top = h == "h2"  # h3: inside another page, under its own heading, nothing fetched early
+    S = C.SIM; r = rel(L)
     def pic(view, sid, alt, first):
         n = f"use-{view}-{sid}"; v = "?v=" + ver(PUB / f"assets/img/{n}-1600.jpg")
         ss = lambda ext: ", ".join(f"{r}assets/img/{n}-{w}.{ext}{v} {w}w" for w in (960, 1600, 2400))
-        load = ' fetchpriority="high"' if first and top else ' loading="lazy"'
+        load = ' fetchpriority="high"' if first else ' loading="lazy"'
         return (f'<picture class="use-pic{" on" if first else ""}" data-view="{view}" data-state="{sid}"><source type="image/avif" srcset="{ss("avif")}" sizes="100vw"><source type="image/webp" srcset="{ss("webp")}" sizes="100vw">'
                 f'<img src="{r}assets/img/{n}-1600.jpg{v}" srcset="{ss("jpg")}" sizes="100vw" width="2400" height="1350" alt="{esc(tm(alt, L))}" decoding="async"{load}></picture>')
     pics = "".join(pic(view, st[0], st[5 + k], k == 0 and i == 0) for k, view in enumerate(("in", "out")) for i, st in enumerate(S["states"]))
-    clips = " ".join(f'data-{c}="{r}assets/video/use-{c}-{{w}}.mp4?v={ver(PUB / f"assets/video/use-{c}-1600.mp4")}"' for c in ("hail", "wind", "winter"))
+    clips = " ".join(f'data-{v}-{c}="{r}assets/video/use-{v}-{c}-{{w}}.mp4?v={ver(PUB / f"assets/video/use-{v}-{c}-1600.mp4")}"' for v in ("in", "out") for c in ("summer", "hail", "wind", "winter"))
     tabs = "".join(f'<button type="button" role="tab" id="use-t-{st[0]}" aria-controls="use-p-{st[0]}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"} data-state="{st[0]}">{USE_ICON[st[0]]}<span>{esc(t(st[1], L))}</span></button>' for i, st in enumerate(S["states"]))
-    panels = "".join(f'<div class="use-panel" role="tabpanel" id="use-p-{sid}" aria-labelledby="use-t-{sid}"><div><{h}>{esc(t(hd, L))}</{h}><p>{esc(t(p, L))}</p></div>'
-                     f'<div><{sub}>{esc(t(S["gives"], L))}</{sub}><ul>{"".join(f"<li>{esc(t(g, L))}</li>" for g in gs)}</ul></div></div>' for sid, _b, hd, p, gs, _i, _o in S["states"])
+    panels = "".join(f'<div class="use-panel" role="tabpanel" id="use-p-{sid}" aria-labelledby="use-t-{sid}"><div><h2>{esc(t(hd, L))}</h2><p>{esc(t(p, L))}</p></div>'
+                     f'<div><h3>{esc(t(S["gives"], L))}</h3><ul>{"".join(f"<li>{esc(t(g, L))}</li>" for g in gs)}</ul></div></div>' for sid, _b, hd, p, gs, _i, _o in S["states"])
     views = "".join(f'<button type="button" data-view="{v}" aria-pressed="{"true" if v == "in" else "false"}">{esc(t(x, L))}</button>' for v, x in zip(("in", "out"), S["views"]))
-    head = "" if top else f'<div class="wrap use-head"><h2 id="use-h">{esc(t(C.PAGES["how-we-build"]["h1"], L))}</h2><p class="lead">{esc(t(C.PAGES["how-we-build"]["lead"], L))}</p></div>'
-    return f"""<section class="use" id="use"{"" if top else ' aria-labelledby="use-h"'} {clips} data-pause="{esc(tm(S["pause"], L))}" data-play="{esc(tm(S["play"], L))}">{head}
+    return f"""<section class="use" id="use" {clips} data-pause="{esc(tm(S["pause"], L))}" data-play="{esc(tm(S["play"], L))}">
   <div class="use-tabs" role="tablist" aria-label="{esc(tm(S["tabs"], L))}">{tabs}</div>
   <div class="use-stage">{pics}
     <div class="use-views" role="group" aria-label="{esc(tm(S["view_l"], L))}">{views}</div>

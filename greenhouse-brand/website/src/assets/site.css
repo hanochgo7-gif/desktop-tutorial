@@ -1779,9 +1779,5 @@ body { background: #FBFCFB; }
 .crop-type .crop-spec { margin-top: 12px; }
 .crop-type:last-of-type { margin-bottom: 22px; }
 .crop-tabs button[data-crop="shade"] .ct-thumb { object-position: 62% 60%; }
-.use-head { padding-block: clamp(48px, 6vw, 88px) clamp(20px, 2.6vw, 32px); }
-.use-head .lead { margin-top: 10px; }
-.use-panel h4 { font-size: 1rem; color: var(--canopy); }
-.use-panel > div:first-child > h3 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); color: inherit; }
 .legend-wrap.plain { margin-top: 0; }
 .legend-wrap.plain .legend li { grid-template-columns: 1fr; }

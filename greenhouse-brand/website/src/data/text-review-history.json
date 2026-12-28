@@ -2273,6 +2273,11 @@
 "he": "An AI-generated illustration based on photos from our projects: summer is the photo itself; the hail, wind and winter were added by computer. Sizes, spacing and height are not a specification: every project is designed for its crop, the grower's needs, the soil and drainage, and the wind on site.",
 "label": "פסקה (באנגלית)"
 },
+"303004": {
+"g": "how-we-build",
+"he": "An AI-generated illustration based on photos from our projects; the weather, the seasons and the gazelles were added by computer. Sizes, spacing and height are not a specification: every project is designed for its crop, the grower's needs, the soil and drainage, and the wind on site.",
+"label": "פסקה (באנגלית)"
+},
 "f45f7e": {
 "g": "how-we-build",
 "he": "An AI-generated illustration made from our 3D model, not a photo of a real project. Sizes, spacing and height are not a specification: every project is designed for its crop, the grower's needs, the soil and drainage, and the wind on site.",
@@ -5777,6 +5782,11 @@
 }
 },
 "10970": {
+"245069": {
+"g": "how-we-build",
+"he": "From the road beside the field: a net house with the net spread over green fruit trees",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
 "34f967": {
 "g": "how-we-build",
 "he": "The closed net house from outside on a summer day",
@@ -5824,6 +5834,11 @@
 "g": "how-we-build",
 "he": "Drone view after a hailstorm: hail gathered in white lines along the net, under a dark sky",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"5ac29a": {
+"g": "how-we-build",
+"he": "A hailstorm from the road: hail comes down through the seams between the rows and lies on the grass",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 }
 },
 "10975": {
@@ -5863,6 +5878,11 @@
 "8d98cc": {
 "g": "how-we-build",
 "he": "Drone view on a windy day: the net is spread and dust rises from the dirt road",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"965519": {
+"g": "how-we-build",
+"he": "A windy day from the road: the cypresses bend, dust rises from the dirt road and the net stays spread",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 },
 "f6528a": {
@@ -5920,6 +5940,11 @@
 "a9ab38": {
 "g": "how-we-build",
 "he": "Drone view in winter: the poles and cables stand, the net is folded along the rows",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"b0a04c": {
+"g": "how-we-build",
+"he": "Winter from the road: the net is folded in straight rolls along the cables, above bare trees",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 }
 },
@@ -8321,6 +8346,11 @@
 "6adb21": {
 "g": "how-we-build",
 "he": "המידות, המרווחים והגובה אינם מפרט: כל פרויקט מתוכנן לפי הגידול, צורכי המגדל, הקרקע והניקוז ומשטרי הרוחות באתר.",
+"label": "פסקה"
+},
+"788186": {
+"g": "how-we-build",
+"he": "הדמיה שנוצרה בבינה מלאכותית על בסיס צילומים מהפרויקטים שלנו: מזג האוויר, העונות והאיילות נוספו במחשב. המידות, המרווחים והגובה אינם מפרט: כל פרויקט מתוכנן לפי הגידול, צרכי המגדל, הקרקע והניקוז, משטרי הרוחות באתר.",
 "label": "פסקה"
 },
 "e994fc": {
@@ -15157,6 +15187,11 @@
 "he": "מבט רחפן: בית רשת עם רשת פרוסה, בין מטעים ליער",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 },
+"be66a0": {
+"g": "how-we-build",
+"he": "מבט מהדרך שליד השדה: בית רשת עם רשת פרוסה מעל עצי פרי ירוקים",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
 "d67f35": {
 "g": "how-we-build",
 "he": "בית הרשת הסגור מבחוץ ביום קיץ",
@@ -15199,6 +15234,11 @@
 "g": "how-we-build",
 "he": "מבט רחפן אחרי סופת ברד: הברד נאסף בקווים לבנים לאורך הרשת, מתחת לשמיים כהים",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
+"7392b6": {
+"g": "how-we-build",
+"he": "סופת ברד מהדרך: הברד יורד דרך התפרים שבין השורות ומונח על הדשא",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 }
 },
 "975": {
@@ -15235,6 +15275,11 @@
 }
 },
 "979": {
+"0575ae": {
+"g": "how-we-build",
+"he": "יום של רוח מהדרך: הברושים מתכופפים, אבק עולה מדרך העפר והרשת נשארת פרוסה",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
 "4e987e": {
 "g": "how-we-build",
 "he": "מבט רחפן ביום של רוח: הרשת פרוסה ואבק עולה מדרך העפר",
@@ -15304,6 +15349,11 @@
 }
 },
 "985": {
+"56fbfa": {
+"g": "how-we-build",
+"he": "חורף מהדרך: הרשת מקופלת בגלילים ישרים לאורך הכבלים, מעל עצים בשלכת",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
 "c7279f": {
 "g": "how-we-build",
 "he": "חורף מבחוץ: העמודים והכבלים עומדים והרשת מקופלת לאורך השורות",
