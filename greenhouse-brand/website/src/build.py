@@ -125,98 +125,14 @@ def picture(name, alt, L, sizes="100vw", archive=False, widths=(640, 1024, 1600,
 
 # ---------------------------------------------------------------- signature: the section drawing
 def drawing(L, animate=True, sfx=""):
-    """The section drawing: a full desktop version and a two-bay phone version with larger labels, plus the legend."""
+    """The section drawing: a full desktop version and a two-bay phone version with larger labels."""
     D = C.DRAWING
-    legend = "".join(f'<li><span class="k">{i + 1}</span><div><b>{esc(t(a_, L))}</b><span>{esc(t(b_, L))}</span></div></li>' for i, (a_, b_) in enumerate(D["items"]))
     # a photoreal illustration with numbered pins at each part (Hanoch, 25 Nov 2026); positions are fractions of the picture, left/top
     PINS = [(38, 25), (50, 31), (70, 55), (51, 88), (84, 56), (85, 27)]
     pins = "".join(f'<span class="pp-pin" style="left:{x}%;top:{y}%" aria-hidden="true">{i + 1}</span>' for i, (x, y) in enumerate(PINS))
     fig = (f'<figure class="drawing parts-photo"><div class="pp-wrap">{picture("parts-photo", tm(D["alt"], L), L, sizes="(max-width: 1240px) 100vw, 1240px")}{pins}</div>'
            f'<figcaption><span>{esc(t(D["caption"], L))}</span></figcaption></figure>')
-    return fig, f'<ol class="legend">{legend}</ol>'
-
-
-def _drawing_svg(L, mobile, sfx=""):
-    """A section through a net house, drawn as a shop drawing: hatched soil, footings, dimension lines, numbered callouts.
-    The phone version crops to the first two bays and keeps only the callouts that fall inside, at a readable size."""
-    D = C.DRAWING; he = L == "he"; mk = ("m" if mobile else "") + sfx; W = 690 if mobile else 1260
-    poles = [150, 390, 630, 870, 1110]
-    top, gy = 150, 430
-    p = []
-    f = lambda d: f' class="dw-fade" style="--d:{d:.2f}s"'
-    p.append(f'<defs><pattern id="hatch{mk}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="#CDBFA4" stroke-width="2"/></pattern>'
-             f'<marker id="ar{mk}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E4239"/></marker>'
-             f'<marker id="tk{mk}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 0V10" stroke="#4B605B" stroke-width="1.5"/></marker></defs>')
-    p.append(f'<rect x="0" y="{gy}" width="1260" height="70" fill="url(#hatch{mk})"/>')
-    p.append(f'<path class="dw-ground dw-anim" style="--d:0s" d="M0 {gy} H1260"/>')
-    for i, x in enumerate(poles):
-        d = .15 + i * .1
-        p.append(f'<g{f(d)}><rect class="dw-footing" x="{x - 9}" y="{gy}" width="18" height="40"/></g>')
-        p.append(f'<path class="dw-pole dw-anim" style="--d:{d:.2f}s" d="M{x} {gy} V{top}"/>')
-    p.append(f'<path class="dw-cable dw-anim" style="--d:.8s" d="M{poles[0]} {top - 6} H{poles[-1]}"/>')
-    p.append(f'<path class="dw-cable dw-anim" style="--d:1s" d="M{poles[0]} {top} L40 {gy}"/><path class="dw-cable dw-anim" style="--d:1s" d="M{poles[-1]} {top} L1220 {gy}"/>')
-    p.append(f'<g{f(1.05)}><rect class="dw-footing" x="28" y="{gy - 4}" width="24" height="22"/><rect class="dw-footing" x="1208" y="{gy - 4}" width="24" height="22"/></g>')
-    net = f"M{poles[0]} {top} " + " ".join(f"Q{(poles[i] + poles[i + 1]) / 2} {top + 14} {poles[i + 1]} {top}" for i in range(len(poles) - 1))
-    p.append(f'<path class="dw-netfill dw-fade" style="--d:1.5s" d="{net} V{gy} H{poles[0]} Z"/>')
-    p.append(f'<path class="dw-net dw-anim" style="--d:1.2s" d="{net}"/>')
-    p.append(f'<path class="dw-net dw-anim" style="--d:1.45s;stroke-width:3;opacity:.7" d="M{poles[-1] + 6} {top} V{gy}"/>')
-    p.append(f'<path class="dw-cable dw-anim" style="--d:1.6s;opacity:.55" d="M{poles[0]} 300 H{poles[-1]}"/>')
-    # the crop under the net: round orchard trees by default; banana plants and a kiwi pergola for the crop selector
-    trees, bananas, pergola = [], [], []
-    for i in range(len(poles) - 1):
-        cx = (poles[i] + poles[i + 1]) / 2
-        trees.append(f'<g{f(1.7 + i * .08)}><path class="dw-trunk" d="M{cx} {gy} V352"/><path class="dw-crown" d="M{cx - 66} 312 C{cx - 70} 262 {cx - 30} 246 {cx} 248 C{cx + 34} 246 {cx + 72} 264 {cx + 66} 312 C{cx + 60} 348 {cx - 60} 350 {cx - 66} 312 Z"/></g>')
-        for bx in (cx - 52, cx + 52):
-            bananas.append(f'<path class="dw-stem" d="M{bx} {gy} V320"/><path class="dw-leaf" d="M{bx} 320 q-46 -34 -92 -6 M{bx} 320 q46 -34 92 -6 M{bx} 320 q-28 -58 -62 -78 M{bx} 320 q28 -58 62 -78 M{bx} 320 q-4 -60 -2 -96"/>')
-            pergola.append(f'<path class="dw-trunk" d="M{bx} {gy} V300"/>')
-        pergola.append(f'<path class="dw-crown" d="M{cx - 110} 300 C{cx - 96} 280 {cx - 70} 284 {cx - 55} 290 C{cx - 30} 276 {cx} 280 {cx + 10} 288 C{cx + 34} 276 {cx + 70} 282 {cx + 110} 300 Z"/>')
-    p.append(f'<g class="cr cr-trees">{"".join(trees)}</g><g class="cr cr-banana">{"".join(bananas)}</g><g class="cr cr-pergola">{"".join(pergola)}</g>')
-    p.append(f'<path class="dw-drip dw-anim" style="--d:2s" d="M{poles[0] + 10} {gy - 3} H{poles[-1] - 10}"/>')
-    fx0, fx1 = poles[1] + 30, poles[2] - 30
-    fold = " ".join(f"l{8 if i % 2 == 0 else -8} 5" for i in range(4))  # a net folded into pleats
-    p.append(f'<g class="cr cr-fold"><g class="dw-fade" style="--d:2.1s"><path class="dw-foldnet" d="M{fx1} {top - 34} H{fx0 + 14}" marker-end="url(#ar{mk})"/>'
-             f'<path class="dw-fold" d="M{fx0 - 4} {top - 44} {fold}"/></g></g>')
-    # dimension lines: span over one bay, height inside the last bay (desktop only)
-    dy = 104
-    dims = []
-    dims.append(f'<g{f(2.15)}><path class="dw-dim" d="M{poles[2]} {dy} H{poles[3]}" marker-start="url(#tk{mk})" marker-end="url(#tk{mk})"/>'
-             f'<path class="dw-ext" d="M{poles[2]} {dy - 8} V{top - 10} M{poles[3]} {dy - 8} V{top - 10}"/>'
-             f'<text class="dw-note" x="{(poles[2] + poles[3]) / 2}" y="{dy - 8}" text-anchor="middle">{esc(t(D["span"], L))}</text></g>')
-    hx = poles[-1] - 22
-    dims.append(f'<g{f(2.2)}><path class="dw-dim" d="M{hx} {top} V{gy}" marker-start="url(#tk{mk})" marker-end="url(#tk{mk})"/>'
-             f'<text class="dw-note" transform="translate({hx - 8} {(top + gy) / 2}) rotate(-90)" text-anchor="middle">{esc(t(D["height"], L))}</text></g>')
-    # callouts: anchor point -> numbered tag, two rows (above and below the structure); label x differs by language
-    rows = [  # (number, anchor, tag x en, tag x he, tag y)
-        (6, (fx0, top - 30), 230, 430, 56),
-        (1, (510, top + 9), 470, 650, 56),
-        (2, (1000, top - 6), 1000, 1200, 56),
-        (5, (200, 300), 120, 340, 540),
-        (3, (630, 400), 560, 820, 540),
-        (4, (1190, 355), 990, 1200, 540),
-    ]
-    if not mobile:
-        p.extend(dims)
-    if mobile:  # numbers only, every callout re-anchored inside the two-bay crop; the legend below names them
-        mrows = [(2, (270, top - 6), 230, 66), (6, (fx0, top - 30), 420, 66), (1, (510, top + 9), 580, 66),
-                 (4, (79, 330), 80, 540), (5, (200, 300), 250, 540), (3, (630, 400), 560, 540)]
-        for n, (ax, ay), lx, ly in mrows:
-            tip = ly + 20 if ly < ay else ly - 28
-            p.append(f'<g class="co co-{n}"><g{f(2.3 + n * .06)}><path class="dw-lead" d="M{ax} {ay} L{lx} {tip}"/><circle class="dw-dot" cx="{ax}" cy="{ay}" r="6"/>'
-                     f'<circle class="dw-tagc" cx="{lx}" cy="{ly - 4}" r="24"/><text class="dw-tag" x="{lx}" y="{ly + 4}" text-anchor="middle" style="font-size:24px">{n}</text></g></g>')
-    for n, (ax, ay), lxe, lxh, ly in ([] if mobile else rows):
-        lx = lxh if he else lxe
-        name = t(D["items"][n - 1][0], L)
-        tip = ly + 9 if ly < ay else ly - 17
-        p.append(f'<g class="co co-{n}"><g{f(2.3 + n * .06)}><path class="dw-lead" d="M{ax} {ay} L{lx} {tip}"/><circle class="dw-dot" cx="{ax}" cy="{ay}" r="4"/>'
-                 f'<circle class="dw-tagc" cx="{lx}" cy="{ly - 4}" r="13"/><text class="dw-tag" x="{lx}" y="{ly}" text-anchor="middle">{n}</text>'
-                 f'<text class="dw-label" x="{lx - 20 if he else lx + 20}" y="{ly}" text-anchor="start">{esc(name)}</text></g></g>')
-    if not mobile:
-        p.append(f'<text class="dw-note" x="{20 if he else 1240}" y="24" text-anchor="end">{esc(t(D["section"], L))}</text>')  # "end" is the left edge in RTL
-    desc = " ".join(f"{i + 1}. {tm(a_, L)}: {tm(b_, L)}" for i, (a_, b_) in enumerate(D["items"]))
-    k = ("m" if mobile else "d") + sfx
-    vb = "0 20 690 550" if mobile else "0 0 1260 570"
-    return (f'<svg class="dw-{"m" if mobile else "d"}" viewBox="{vb}" role="img" aria-labelledby="dw-t-{L}{k} dw-d-{L}{k}"><title id="dw-t-{L}{k}">{esc(tm(D["title"], L))}</title><desc id="dw-d-{L}{k}">{esc(desc)}</desc>'
-            + "".join(p) + "</svg>")
+    return fig
 
 
 # ---------------------------------------------------------------- map
@@ -689,16 +605,14 @@ def p_index(L):
 
 def p_net(L):
     P = C.PAGES["net-houses"]
-    # the parts as a list, no numbered picture; the working net house is only on "In action" (Hanoch, 28 Dec 2026)
-    legend = "".join(f"<li><div><b>{esc(t(a_, L))}</b><span>{esc(t(b_, L))}</span></div></li>" for a_, b_ in C.DRAWING["items"])
+    # the parts list is gone (Hanoch, 28 Dec 2026); the working net house is only on "In action"
     return f"""
 <main id="main">
 {page_head("net-houses", L, img=("forest", C.TYPES[1]["cap"]))}
 {crop_selector(L, "net")}
-<section class="section white" aria-labelledby="draw-h">
+<section class="section white" aria-labelledby="site-h">
   <div class="wrap">
-    <div class="sec-head"><h2 id="draw-h">{esc(t(P["draw_h"], L))}</h2></div>
-    <div class="split"><div class="legend-wrap one plain"><ul class="legend">{legend}</ul></div><div class="site-note"><h3>{esc(t(P["site_h"], L))}</h3><p class="muted" style="margin-top:8px">{esc(t(P["site_p"], L))}</p></div></div>
+    <div class="split"><h2 id="site-h">{esc(t(P["site_h"], L))}</h2><p class="lead">{esc(t(P["site_p"], L))}</p></div>
     <figure class="band-photo">{picture("p-poles", tm(C.STEPS[2][3], L), L, sizes="(max-width: 1280px) 100vw, 1240px", archive=True, widths=(640, 1024, 1600))}<figcaption><span>{esc(t(C.STEPS[2][3], L))}</span>. <span>{esc(t(C.SITE["archive"], L))}</span>.</figcaption></figure>
   </div>
 </section>
@@ -1097,7 +1011,7 @@ def rootify(s, L):
 def p_crop(slug, L):
     """A page per search intent (banana net houses / hail nets for orchards): the answer, the drawing, what we built, the process, questions."""
     D = C.CROP_PAGES[slug]; G = C.CROP_PAGE
-    fig, _ = drawing(L, animate=False, sfx="p")
+    fig = drawing(L, animate=False, sfx="p")
     fig = fig.replace('<figure class="drawing"', f'<figure class="drawing crop-dw" data-crop="{D["crop"]}"', 1)
     if D["crop"] == "banana":  # a real photo, not the illustration (Merav via Hanoch, 24 Dec 2026)
         fig = (f'<figure class="crop-real">{picture("banana-net", tm(C.CROPS[0]["alt"], L), L, sizes="(max-width: 900px) 100vw, 560px")}'

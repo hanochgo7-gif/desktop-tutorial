@@ -76,14 +76,6 @@ STEPS = [  # OS consult (2.8), one real photo each
 
 DRAWING = {  # labels for the signature section drawing; numbers match the legend
     "title": ("Section through a MIFTAH net house", "חתך של בית רשת של מיפתח"),
-    "items": [
-        (("Net", "רשת"), ("10–30% shade for orchards, against hail and weather damage. 11% for bananas: light and airy, against wind.", "10%–30% צל למטעים: למניעת ברד ופגעי מזג האויר בכל שלבי הגידול. 11% צל לבננות: רשת קלה ואוורירית להגנה מפני רוח ופגעי מזג האויר.")),  # 2.2, 2.3
-        (("Steel cables", "כבלי פלדה"), ("Tensioned across the pole heads to carry the net.", "נמתחים בין ראשי העמודים ונושאים את הרשת.")),  # 2.8
-        (("Galvanized steel poles", "עמודי פלדה מגולוונים"), ("Made in our plant and set at the span and height in the design.", "מיוצרים לפי תכנון ועוברים עיבוד במפעל שלנו, מוצבים בשורות, במפתח ובגובה שנקבעו בתכנון.")),  # 1.7
-        (("Perimeter anchoring", "עיגון היקפי"), ("Edge cables tie the structure to concrete footings buried in the soil.", "כבלי שוליים מעגנים את המבנה לקרקע ליסוד בטון טמון באדמה.")),
-        (("Trellising and support", "הדליה ותמיכה"), ("Built together with the structure: pergola or T-supports for kiwi, orchard trellising, fruit walls, banana support.", "ההדליה והתמיכה מוקמות יחד עם המבנה בהתאם לסוג הגידול ולדרישות המגדל: הדליה בשיטת סוכה או תומכות T לקיווי, הדליה במטעים, קיר פירותי, תמיכה לבננות.")),  # 2.2, 3.1
-        (("Folding", "קיפול"), ("Orchard nets can fold in winter and spread in spring, by hand or automatically.", "במטעים הרשת יכולה להתקפל בחורף ולהיפרס באביב, ידנית או אוטומטית.")),  # 2.3
-    ],
     "caption": ("Spans, heights and net type are set for each project.", "מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט."),  # photoreal illustration in place of the schematic (Hanoch, 25 Nov 2026)
     "alt": ("Illustration of a MIFTAH net house over a young orchard: the net over steel cables, galvanized poles on concrete blocks, anchored perimeter poles, trellis wires and a bay folded for winter", "הדמיה של בית רשת של מיפתח מעל מטע צעיר: הרשת מעל כבלי הפלדה, עמודים מגולוונים על בלוקי בטון, עמודי שוליים מעוגנים, חוטי הדליה ומפתח שהרשת בו מקופלת לחורף"),
     "span": ("span, set per design", "מפתח, לפי התכנון"),
@@ -350,7 +342,6 @@ PAGES = {
         "lead": ("Net houses, shade solutions, windbreaks and trellising. One address, from the first site visit through design and manufacturing to handover.", "אנחנו מתכננים, מייצרים ומקימים בתי רשת לגידולים חקלאיים, פתרונות הצללה לאזורי תפעול, שוברי רוח ומערכות הדליה ותמיכה לגידולים. כתובת אחת החל מהפניה הראשונית דרך ביקור בשטח והבנת צרכי הלקוח, יצור והכנת החומר, התקנה ומסירה ללקוח."),
         "types_h": ("By crop and by use", "לפי גידול ולפי שימוש"),
         "types_h2": ("Shade solutions and windbreaks", "פתרונות הצללה, שוברי רוח ושירות"),
-        "draw_h": ("The parts of the structure", "החלקים של המבנה"),
         "steps_h": ("From site visit to handover", "מהביקור בשטח ועד המסירה"),
         "steps_p": ("The same four steps on every project, from the first site visit to handover.", "אותם ארבעה שלבים בכל פרויקט, מהביקור הראשון בשטח ועד המסירה ללקוח."),
         "site_h": ("Designed for the site and the client", "מתוכנן בהתאם לשטח וללקוח"),

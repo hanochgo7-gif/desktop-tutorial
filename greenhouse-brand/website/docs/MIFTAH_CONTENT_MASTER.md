@@ -91,7 +91,6 @@ To change the copy, edit `content.py`, then run `python3 src/build.py` and this 
 | `lead` | We design, manufacture and install net houses for agricultural crops, shade solutions for work areas, windbreaks, and trellising and support systems. One address from your first call, through a site visit to understand your needs, manufacturing and preparing the material, to installation and handover. | אנחנו מתכננים, מייצרים ומקימים בתי רשת לגידולים חקלאיים, פתרונות הצללה לאזורי תפעול, שוברי רוח ומערכות הדליה ותמיכה לגידולים. כתובת אחת, החל מהפנייה הראשונית, דרך ביקור בשטח והבנת צורכי הלקוח, ייצור והכנת החומר, ועד ההתקנה והמסירה ללקוח. |
 | `types_h` | By crop and by use | לפי גידול ולפי שימוש |
 | `types_h2` | Shade solutions, windbreaks and service | פתרונות הצללה, שוברי רוח ושירות |
-| `draw_h` | The parts of the structure | החלקים של המבנה |
 | `steps_h` | From site visit to handover | מהביקור בשטח ועד המסירה |
 | `steps_p` | The same four steps on every project, from the first site visit to handover. | אותם ארבעה שלבים בכל פרויקט, מהביקור הראשון בשטח ועד המסירה ללקוח. |
 | `site_h` | Designed for the site, not from a catalog | מתוכנן לאתר, לא מקטלוג |
@@ -273,17 +272,6 @@ To change the copy, edit `content.py`, then run `python3 src/build.py` and this 
 | Engineering design / תכנון הנדסי | We calculate the loads and prepare the drawings and the bill of quantities: the list of materials the quote is based on. | הנדסאי בניין מחשבים עומסים ומכינים שרטוטים וכתב כמויות. | Marking out the pole lines from the design, with the local crew |
 | Manufacturing in our plant / ייצור במפעל שלנו | After the quote is approved, poles, nets, cables and fittings are made and checked in our plant. | אחרי אישור הצעת המחיר, העמודים, הרשתות, הכבלים והאביזרים מיוצרים ונבדקים במפעל שלנו. | Galvanized poles from our plant, set out on site to the design |
 | Installation and handover / הקמה ומסירה | Our crews, trained for work at height, build the structure and hand it over to you. | הצוותים שלנו, בעלי הכשרה לעבודה בגובה, מקימים את המבנה ומוסרים אותו ללקוח. | A closed net house with its entrance door |
-
-## Section drawing
-
-| Part | English | Hebrew |
-|---|---|---|
-| Net / רשת | 10–30% shade for orchards, against hail and sunburn at flowering and fruit set. 11% for bananas, light and airy. | 10%–30% צל למטעים, נגד ברד וכוויות שמש בפריחה ובחנטה. 11% לבננות: רשת קלה ואוורירית. |
-| Steel cables / כבלי פלדה | Tensioned across the pole heads to carry the net. | נמתחים בין ראשי העמודים ונושאים את הרשת. |
-| Galvanized steel poles / עמודי פלדה מגולוונים | Made in our plant, set in rows at the span and height the design calls for. | מיוצרים במפעל שלנו ומוצבים בשורות, במפתח ובגובה שנקבעו בתכנון. |
-| Perimeter anchoring / עיגון היקפי | Edge cables tie the structure to the ground against wind. | כבלי שוליים קושרים את המבנה לקרקע מול הרוח. |
-| Trellising and support / הדליה ותמיכה | Built with the structure for the crop: a pergola trellis for kiwi, support for bananas. | נבנית יחד עם המבנה לפי הגידול: הדליה בצורת סוכה לקיווי, תמיכה לבננות. |
-| Folding / קיפול | On orchards, nets can fold away in winter and spread in summer, by hand or automatically. | במטעים הרשת יכולה להתקפל בחורף ולהיפרס בקיץ, ידנית או אוטומטית. |
 
 ## Structure types (Net houses page)
 
@@ -563,7 +551,6 @@ If we add visitor statistics, we will use a service that doesn't track you acros
 29 October 2026.
 
 29 באוקטובר 2026.
-
 
 ## Accessibility statement
 

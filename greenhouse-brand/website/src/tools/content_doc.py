@@ -32,7 +32,6 @@ def main():
         L += [r for k, v in P.items() if (r := row(k, v))]
     L += ["", "## Key facts row (home)", "", "| Figure | English | Hebrew |", "|---|---|---|"] + [f"| {a[0]} / {a[1]} | {b[0]} | {b[1]} |" for a, b in C.FACTS]
     L += ["", "## Process steps", "", "| Step | English | Hebrew | Photo caption (EN) |", "|---|---|---|---|"] + [f"| {h[0]} / {h[1]} | {p[0]} | {p[1]} | {c[0]} |" for _, h, p, c in C.STEPS]
-    L += ["", "## Section drawing", "", "| Part | English | Hebrew |", "|---|---|---|"] + [f"| {a[0]} / {a[1]} | {b[0]} | {b[1]} |" for a, b in C.DRAWING["items"]]
     L += ["", "## Structure types (Net houses page)", ""]
     for ty in C.TYPES:
         L += [f"### {ty['h'][0]} / {ty['h'][1]}", "", f"Crops: {ty['crops'][0]} / {ty['crops'][1]}", "", "| | English | Hebrew |", "|---|---|---|"] + [f"| {a[0]} | {b[0]} | {b[1]} |" for a, b in ty["rows"]] + [""]
