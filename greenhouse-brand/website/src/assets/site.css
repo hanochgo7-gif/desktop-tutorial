@@ -1484,6 +1484,7 @@ html[lang="en"] .hero-os h1 { font-size: clamp(1.75rem, calc((100vw - 2 * var(--
 .gtiles { --c: 4; --gap: 12px; --cap: 30px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr));
   grid-auto-rows: calc((100cqw - (var(--c) - 1) * var(--gap)) / var(--c) * .75 + var(--cap)); grid-auto-flow: dense; gap: var(--gap); }
 .gtiles.g3 { --c: 3; }
+.gtiles.g2 { --c: 2; }  /* two photos: the same size, side by side (Hanoch, 28 Dec 2026) */
 .gt { display: flex; flex-direction: column; min-width: 0; }
 .gt-lead { grid-column: span 2; grid-row: span 2; }
 .gt-open { all: unset; display: block; flex: 1; min-height: 0; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--line); cursor: zoom-in; }
@@ -1492,7 +1493,7 @@ html[lang="en"] .hero-os h1 { font-size: clamp(1.75rem, calc((100vw - 2 * var(--
 .gt-open:hover img { transform: scale(1.04); }
 .gt-cap { margin: 0; height: var(--cap); display: flex; align-items: center; font-size: .875rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gt-cap { display: block; line-height: var(--cap); }
-@media (max-width: 760px) { .gtiles, .gtiles.g3 { --c: 2; --gap: 8px; } .gf { gap: 6px; } .gf-chip { padding: 7px 12px; font-size: .875rem; } }
+@media (max-width: 760px) { .gtiles, .gtiles.g2, .gtiles.g3 { --c: 2; --gap: 8px; } .gf { gap: 6px; } .gf-chip { padding: 7px 12px; font-size: .875rem; } }
 @media (prefers-reduced-motion: reduce) { .gt-open img { transition: none; } .gt-open:hover img { transform: none; } }
 
 /* the viewer */

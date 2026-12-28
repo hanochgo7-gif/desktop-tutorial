@@ -762,7 +762,7 @@ USE_ICON = {
 
 
 def atl_section(L):
-    """The film of the Atlantrees farm (Portugal), our own file, in place of the YouTube video whose title carried years (Hanoch, 23 Dec 2026): on the projects page, and since 6 Dec 2026 also on the turnkey page (Hanoch)."""
+    """The film of the Atlantrees farm (Portugal), our own file, in place of the YouTube video whose title carried years (Hanoch, 23 Dec 2026): on the turnkey page only (Hanoch, 28 Dec 2026)."""
     P = C.PAGES["projects"]
     return f"""<section class="section atl" aria-labelledby="atl-h">
   <div class="wrap split atl-in">
@@ -819,7 +819,6 @@ def p_projects(L):
     <div class="proj-table">{projects_table(L)}</div>
   </div>
 </section>
-{atl_section(L)}
 {il_sites(L)}
 {gallery(L)}
 {cta_band(L, "projects")}
@@ -852,16 +851,16 @@ def gallery(L):
     for gi, (name, items) in enumerate(G["groups"]):
         chips.append(f'<button type="button" class="gf-chip" data-g="g{gi}" aria-pressed="false">{esc(t(name, L))} <span class="gf-n">{len(items)}</span></button>')
         n_ = len(items)
-        leads = {0} if n_ <= 3 else {0, n_ // 2}  # two large photos where one would leave a gap in the 4-column grid
+        leads = set() if n_ == 2 else {0} if n_ <= 3 else {0, n_ // 2}  # two large photos where one would leave a gap in the 4-column grid
         if n_ > 3:
             nl = next(x for x in range(0, 4) if (n_ + 3 * x) % 4 == 0)
             leads = set() if nl == 0 else ({0} if nl == 1 else ({0, n_ // 2} if nl == 2 else {0, n_ // 3, 2 * n_ // 3}))
         tiles = "".join(
             f'<li class="gt{" gt-lead" if k in leads else ""}"><button type="button" class="gt-open" data-full="{full(n)}" aria-label="{esc(tm(G["open"], L))}: {esc(tm(c, L))}">'
-            f'{picture(n, tm(c, L), L, sizes=("(max-width: 760px) 100vw, (max-width: 1100px) 66vw, 50vw" if k in leads else "(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw"))}</button>'
+            f'{picture(n, tm(c, L), L, sizes=("(max-width: 760px) 100vw, (max-width: 1100px) 66vw, 50vw" if k in leads else "50vw" if n_ == 2 else "(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw"))}</button>'
             f'<p class="gt-cap" title="{esc(tm(c, L))}">{esc(t(c, L))}</p></li>' for k, (n, c) in enumerate(items))
         sets.append(f'<div class="gset" data-g="g{gi}"><div class="gset-h"><h3>{esc(t(name, L))}</h3><span class="gset-n">{len(items)} {esc(t(G["photos"], L))}</span></div>'
-                    f'<ul class="gtiles{" g3" if len(items) <= 3 else ""}">{tiles}</ul></div>')
+                    f'<ul class="gtiles{" g2" if len(items) == 2 else " g3" if len(items) == 3 else ""}">{tiles}</ul></div>')
     viewer = (f'<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="{esc(tm(G["viewer"], L))}" hidden>'
               f'<button type="button" class="lb-x" aria-label="{esc(tm(G["close"], L))}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>'
               f'<button type="button" class="lb-nav lb-prev" aria-label="{esc(tm(G["prev"], L))}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
@@ -1250,6 +1249,12 @@ def globe_page():
            ' box.addEventListener("keydown", function (e) { if (e.key !== "Tab") return; var f = [].slice.call(box.querySelectorAll("video[controls], button")).filter(function (x) { return x.offsetParent !== null; });'
            ' if (!f.length) return; var i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } });'
            ' new MutationObserver(function () { if (box.hidden) { var o = document.getElementById("flyb"); if (o) o.focus(); } }).observe(box, { attributes: true, attributeFilter: ["hidden"] }); })();\n')
+    # opens on the whole globe, then flies in and stops where all of Israel is seen, Metula to Eilat (Hanoch, 28 Dec 2026)
+    for old, new in (('  function choose(id) {', '  function country() { var nar = camera.aspect < .85; lookAt(nar ? 31.35 : 31.76, camera.aspect < 1 ? 35.1 : 34.47, nar ? 1.17 : 1.147); }\n  function choose(id) {'),
+                     ('else if (p.g === "il") lookAt(', 'else if (p.id === "il") country();\n    else if (p.g === "il") lookAt('),
+                     ('  requestAnimationFrame(frame);\n})();', '  if (reduce) { country(); yaw = tgt.yaw; pitch = tgt.pitch; dist = distT; tgt = null; } else setTimeout(function () { if (!drag && sel === "il" && !zoomed) country(); }, 900);\n  requestAnimationFrame(frame);\n})();')):
+        assert js.count(old) == 1, old
+        js = js.replace(old, new)
     (out / "globe.js").write_text(js)
     page = src[:i0] + f'<script src="globe.js?v={ver(out / "globe.js")}"></script>' + src[i1 + len("</script>"):]
     for old, new in (('<b class="num">8</b>', '<b class="num">9</b>'), ('<h1 id="h1">פרויקטים בשמונה מדינות.</h1>', '<h1 id="h1">פרויקטים בתשע מדינות.</h1>'),

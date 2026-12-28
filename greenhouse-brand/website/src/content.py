@@ -122,7 +122,7 @@ IL_SITES = [  # places in Israel where MIFTAH has built (Hanoch, 12 Nov 2026), g
     ('ברעם', "Bar'am", 33.059, 35.434, 'ge'),
     ('שומרה', 'Shomera', 33.082, 35.284, 'my'),
     ('אבן מנחם', 'Even Menachem', 33.074, 35.294, 'my'),
-    ('ירון', "Yir'on", 33.078, 35.456, 'ge'),
+    ('יראון', "Yir'on", 33.078, 35.456, 'ge'),
     ('מנרה', 'Manara', 33.196, 35.545, 'ge'),
     ('כרם בן זמרה', 'Kerem Ben Zimra', 33.039, 35.468, 'mg'),
     ('דישון', 'Dishon', 33.081, 35.518, 'mh'),
@@ -976,8 +976,7 @@ GALLERY = {
             ("s131", ("Nets tied at the pole tops", "רשתות קשורות בראשי העמודים")),
         ]),
         (("Orchards in bloom", "מטעים בפריחה"), [
-            ("s199", ("Orchard in bloom under the net", "מטע בפריחה מתחת לרשת")),
-            ("s202", ("Blossom, close up", "פריחה בתקריב")),
+            ("s202", ("Orchard in bloom under the net", "מטע בפריחה מתחת לרשת")),
             ("s259", ("Blossoming branch, turbine behind", "ענף פורח, טורבינה ברקע")),
         ]),
         (("Trellising", "הדליה"), [
