@@ -1,5 +1,6 @@
 """The four states of the finished net house (page how-we-build): media-src/use/<in|out>-<state>.jpg -> AVIF, WebP and JPEG at 3 widths, 16:9.
-Made 25 Dec 2026 from one 3D model and one master picture, so poles, cables and trees sit on the same pixels in every state. Run: python3 src/tools/use_images.py"""
+Since 28 Dec 2026 the base is two real project photos (gallery s075 inside, a04 from the drone): summer is the photo itself (inside: poles recoloured to galvanized),
+hail, wind and winter are edits of the same photo from the same spot. Run: python3 src/tools/use_images.py"""
 from pathlib import Path
 from PIL import Image
 

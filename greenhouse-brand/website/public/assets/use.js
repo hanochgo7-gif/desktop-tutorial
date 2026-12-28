@@ -7,8 +7,8 @@
   var all = function (q) { return [].slice.call(root.querySelectorAll(q)); };
   var stage = root.querySelector(".use-stage"), pics = all(".use-pic"), tabs = all('[role="tab"]'), panels = all(".use-panel"), views = all(".use-views button"), play = root.querySelector(".use-play");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)"), vids = {}, state = "summer", view = "in", cur = null, stopped = calm.matches, seen = false, timer = 0;
-  // hail: opens once, then the falling part repeats; wind: a loop; winter: the net folds once and stays folded
-  var LOOP = { hail: 2.5, wind: 0, winter: null };
+  // hail: the net opens and the hail drops, once; wind: a loop; winter: the net folds once and stays folded
+  var LOOP = { hail: null, wind: 0, winter: null };
 
   function video(s) {
     if (vids[s] || !root.dataset[s]) return vids[s];
@@ -17,7 +17,7 @@
     v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.setAttribute("aria-hidden", "true"); v.tabIndex = -1; v.preload = "auto";
     v.src = root.dataset[s].replace("{w}", stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2) > 1100 ? "1600" : "960");
     v.loop = LOOP[s] === 0;
-    v.addEventListener("ended", function () { if (LOOP[s] === null) { label(); return; } v.currentTime = LOOP[s]; v.play().catch(function () {}); });
+    v.addEventListener("ended", function () { label(); });
     v.addEventListener("playing", function () { if (cur !== v) return;
       if (!v.classList.contains("on")) { v.classList.add("on"); clearTimeout(timer); timer = setTimeout(paint, 400); }  // the still changes underneath, once the clip covers it
       label();
@@ -57,8 +57,13 @@
     if (!first && !stopped) start(true); else label();
     if (cur) { clearTimeout(timer); timer = setTimeout(paint, 1200); } else paint();  // slow line: the still is shown without waiting for the clip
   }
+  // the picture runs below the screen: bring the buttons up to the header so that the ground is in view too
+  function reveal() {
+    var over = stage.getBoundingClientRect().bottom - window.innerHeight, up = root.getBoundingClientRect().top - (document.querySelector("header") || root).offsetHeight;
+    if (over > 24 && up > 24) window.scrollBy({ top: Math.min(over + 8, up), behavior: calm.matches ? "auto" : "smooth" });
+  }
   tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { if (state !== t.dataset.state) { state = t.dataset.state; show(); } else if (!stopped) start(true); });
+    t.addEventListener("click", function () { reveal(); if (state !== t.dataset.state) { state = t.dataset.state; show(); } else if (!stopped) start(true); });
     t.addEventListener("keydown", function (e) {
       var rtl = document.documentElement.dir === "rtl", d = e.key === "ArrowRight" ? (rtl ? -1 : 1) : e.key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
       var n = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : d ? (i + d + tabs.length) % tabs.length : -1;

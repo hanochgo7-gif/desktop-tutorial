@@ -743,14 +743,14 @@ FORM_BRIEF_KEYS = [  # summary labels, in order
 ]
 
 SIM = {  # the 3D page; every line traces to the ledger (numbers in comments)
-    "note": ("An AI-generated illustration made from our 3D model, not a photo of a real project. Sizes, spacing and height are not a specification: every project is designed for its crop, the grower's needs, the soil and drainage, and the wind on site.",
-             "הדמיה שנוצרה בבינה מלאכותית מהמודל התלת-ממדי שלנו, לא צילום של פרויקט אמיתי. המידות, המרווחים והגובה אינם מפרט: כל פרויקט מתוכנן לפי הגידול, צרכי המגדל, הקרקע והניקוז, משטרי הרוחות באתר."),  # Merav #304, approved by Hanoch 17 Nov 2026
+    "note": ("An AI-generated illustration based on photos from our projects: summer is the photo itself; the hail, wind and winter were added by computer. Sizes, spacing and height are not a specification: every project is designed for its crop, the grower's needs, the soil and drainage, and the wind on site.",
+             "הדמיה שנוצרה בבינה מלאכותית על בסיס צילומים מהפרויקטים שלנו: הקיץ הוא הצילום עצמו, והברד, הרוח והחורף נוספו במחשב. המידות, המרווחים והגובה אינם מפרט: כל פרויקט מתוכנן לפי הגידול, צרכי המגדל, הקרקע והניקוז, משטרי הרוחות באתר."),  # Merav #304, approved by Hanoch 17 Nov 2026; first sentence updated 28 Dec 2026, the base is now real photos
     "field_h": ("From the field", "מהשטח"),
     "field_p": ("Photos from our projects.", "צילומים מהפרויקטים שלנו."),
     "field": [("a25", ("Net houses and orchards from the air, the Hermon behind", "בתי רשת ומטעים ממבט אוויר, החרמון ברקע")),
               ("s043", ("Ridge work from the lift, between the net walls", "עבודה ברכס מבמת הרמה, בין דפנות הרשת")),
               ("f-flowers", ("Anemone net house: a light structure, put up and taken down by season", "בית רשת לכלניות: מבנה קל, מוקם ומפורק לפי העונה")),
-              ("s075", ("A long alley under the net", "מעבר ארוך מתחת לרשת"))],  # Hanoch, 23 Nov 2026: stronger real photos from the Drive; the anemones stay, poles and net straightened
+              ("s104", ("Pole rows along the orchard track", "שורות עמודים לאורך דרך המטע"))],  # s075 is now the base of the pictures above, so not repeated here  # Hanoch, 23 Nov 2026: stronger real photos from the Drive; the anemones stay, poles and net straightened
     "go": ("See the net house in action", "ראו את בית הרשת בפעולה"),
     "tabs": ("Choose a state", "בחירת מצב"),
     "views": (("Inside", "מבפנים"), ("Outside", "מבחוץ")),
@@ -762,24 +762,24 @@ SIM = {  # the 3D page; every line traces to the ledger (numbers in comments)
         ("summer", ("Summer", "קיץ"), ("The net is spread", "הרשת פרוסה"),
          ("The net covers the orchard, shades it and protects the fruit from sun damage.", "הרשת מכסה את המטע, נותנת צל ומגינה על הפרי מפני פגעי שמש."),
          [("Light shade, 10%–30% by crop", "צל קל, 10%–30% לפי הגידול"), ("Less sun damage to the fruit", "פחות פגעי שמש בפרי"), ("Less evaporation in the hot season", "פחות התאדות בעונה החמה")],
-         ("Inside a net house in summer: apple trees with fruit under a spread white net", "בתוך בית רשת בקיץ: עצי תפוח עם פרי מתחת לרשת לבנה פרוסה"),
-         ("The closed net house from outside on a summer day", "בית הרשת הסגור מבחוץ ביום קיץ")),  # 2.2, 2.3
+         ("Inside a net house: a grass lane between two rows of fruit trees under a spread white net", "בתוך בית רשת: מעבר דשא בין שתי שורות של עצי פרי, מתחת לרשת לבנה פרוסה"),
+         ("Drone view: a net house with the net spread, between orchards and a forest", "מבט רחפן: בית רשת עם רשת פרוסה, בין מטעים ליער")),  # 2.2, 2.3
         ("hail", ("Hail", "ברד"), ("Hail release", "פריקת ברד"),
          ("Hail rolls to the release lines between the rows and drops to the ground through dedicated fittings.",
           "הברד מתגלגל לקווי הפריקה שבין השורות ויורד לקרקע דרך אביזרי פריקה ייעודיים."),
          [("The crop is protected", "הגידול מוגן"), ("Hail lands between the rows, not on the trees", "הברד יורד בין השורות ולא על העצים"), ("Less load on the structure", "פחות עומס על המבנה")],
-         ("A hailstorm from inside: the seam above the aisle opens and hail drops between the rows, the fruit is intact", "סופת ברד מבפנים: התפר שמעל המעבר נפתח והברד יורד בין השורות, הפרי שלם"),
-         ("The net house in a hailstorm from outside: hail gathered in white lines along the seams", "בית הרשת בסופת ברד מבחוץ: הברד נאסף בקווים לבנים לאורך התפרים")),  # M8
+         ("A hailstorm from inside: the seam above the lane is open and the hail lies on the grass between the rows", "סופת ברד מבפנים: התפר שמעל המעבר פתוח והברד מונח על הדשא שבין השורות"),
+         ("Drone view after a hailstorm: hail gathered in white lines along the net, under a dark sky", "מבט רחפן אחרי סופת ברד: הברד נאסף בקווים לבנים לאורך הרשת, מתחת לשמיים כהים")),  # M8
         ("wind", ("Wind", "רוח"), ("Protection from wind", "הגנה מפני רוח"),
          ("The net is held by steel cables, and perimeter cables anchor the structure to the ground.", "הרשת מחוברת לכבלי פלדה, וכבלי שוליים מעגנים את המבנה לקרקע."),
          [("The trees and the fruit are protected", "העצים והפרי מוגנים"), ("Side nets close the structure", "רשתות צד סוגרות את המבנה"), ("Galvanized steel poles", "עמודי פלדה מגולוונים")],
-         ("Inside on a windy day: the net ripples between the cables and the trees below are sheltered", "מבפנים ביום של רוח: הרשת מתנועעת בין הכבלים והעצים מתחתיה מוגנים"),
-         ("The net house from outside on a windy day", "בית הרשת מבחוץ ביום של רוח")),  # 2.2, 2.3, drawing
+         ("Inside on a windy day: the net stays taut between the cables, clouds pass above it", "מבפנים ביום של רוח: הרשת מתוחה בין הכבלים ועננים חולפים מעליה"),
+         ("Drone view on a windy day: the net is spread and dust rises from the dirt road", "מבט רחפן ביום של רוח: הרשת פרוסה ואבק עולה מדרך העפר")),  # 2.2, 2.3, drawing
         ("winter", ("Winter", "חורף"), ("Seasonal folding", "קיפול עונתי"),
          ("The net folds for winter and spreads in spring, or the reverse, as the crop needs. By hand or automatically.", "במטעים הרשת מתקפלת לחורף ונפרסת באביב, או להפך לפי הגידול. ידנית או אוטומטית."),
          [("Open sky: rain and light reach the trees", "שמיים פתוחים: גשם ואור מגיעים לעצים"), ("The net is kept folded on the cables", "הרשת נשמרת מקופלת על הכבלים"), ("Spread again in spring", "נפרסת שוב באביב")],
-         ("Winter from inside: the net folded and tied along the cables above bare apple trees", "חורף מבפנים: הרשת מקופלת וקשורה לאורך הכבלים מעל עצי תפוח בשלכת"),
-         ("Winter from outside: the poles and cables stand, the net is folded along the rows", "חורף מבחוץ: העמודים והכבלים עומדים והרשת מקופלת לאורך השורות")),  # M9
+         ("Winter from inside: the net folded and tied along the cables above bare fruit trees", "חורף מבפנים: הרשת מקופלת וקשורה לאורך הכבלים מעל עצי פרי בשלכת"),
+         ("Drone view in winter: the poles and cables stand, the net is folded along the rows", "מבט רחפן בחורף: העמודים והכבלים עומדים והרשת מקופלת לאורך השורות")),  # M9
     ],
 }
 

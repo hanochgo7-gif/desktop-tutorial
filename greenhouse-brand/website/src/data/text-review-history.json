@@ -2268,6 +2268,11 @@
 }
 },
 "10304": {
+"2a76f9": {
+"g": "how-we-build",
+"he": "An AI-generated illustration based on photos from our projects: summer is the photo itself; the hail, wind and winter were added by computer. Sizes, spacing and height are not a specification: every project is designed for its crop, the grower's needs, the soil and drainage, and the wind on site.",
+"label": "פסקה (באנגלית)"
+},
 "f45f7e": {
 "g": "how-we-build",
 "he": "An AI-generated illustration made from our 3D model, not a photo of a real project. Sizes, spacing and height are not a specification: every project is designed for its crop, the grower's needs, the soil and drainage, and the wind on site.",
@@ -5764,12 +5769,22 @@
 "g": "how-we-build",
 "he": "Inside a net house in summer: apple trees with fruit under a spread white net",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"a8f95b": {
+"g": "how-we-build",
+"he": "Inside a net house: a grass lane between two rows of fruit trees under a spread white net",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 }
 },
 "10970": {
 "34f967": {
 "g": "how-we-build",
 "he": "The closed net house from outside on a summer day",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"3b9ba2": {
+"g": "how-we-build",
+"he": "Drone view: a net house with the net spread, between orchards and a forest",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 }
 },
@@ -5792,12 +5807,22 @@
 "g": "how-we-build",
 "he": "A hailstorm from inside: the seam above the aisle opens and hail drops between the rows, the fruit is intact",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"8d4e5c": {
+"g": "how-we-build",
+"he": "A hailstorm from inside: the seam above the lane is open and the hail lies on the grass between the rows",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 }
 },
 "10974": {
 "00b133": {
 "g": "how-we-build",
 "he": "The net house in a hailstorm from outside: hail gathered in white lines along the seams",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"4a526e": {
+"g": "how-we-build",
+"he": "Drone view after a hailstorm: hail gathered in white lines along the net, under a dark sky",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 }
 },
@@ -5827,9 +5852,19 @@
 "g": "how-we-build",
 "he": "Inside on a windy day: the net ripples between the cables and the trees below are sheltered",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"384b04": {
+"g": "how-we-build",
+"he": "Inside on a windy day: the net stays taut between the cables, clouds pass above it",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 }
 },
 "10979": {
+"8d98cc": {
+"g": "how-we-build",
+"he": "Drone view on a windy day: the net is spread and dust rises from the dirt road",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
 "f6528a": {
 "g": "how-we-build",
 "he": "The net house from outside on a windy day",
@@ -5865,6 +5900,11 @@
 }
 },
 "10984": {
+"8fad1d": {
+"g": "how-we-build",
+"he": "Winter from inside: the net folded and tied along the cables above bare fruit trees",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
 "b8dfc7": {
 "g": "how-we-build",
 "he": "Winter from inside: the net folded and tied along the cables above bare apple trees",
@@ -5875,6 +5915,11 @@
 "057992": {
 "g": "how-we-build",
 "he": "Winter from outside: the poles and cables stand, the net is folded along the rows",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
+},
+"a9ab38": {
+"g": "how-we-build",
+"he": "Drone view in winter: the poles and cables stand, the net is folded along the rows",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך) (באנגלית)"
 }
 },
@@ -8259,6 +8304,11 @@
 "3e3887": {
 "g": "how-we-build",
 "he": "הדמיה שנוצרה בבינה מלאכותית מהמודל התלת-ממדי שלנו, לא צילום של פרויקט אמיתי. המידות, המרווחים והגובה אינם מפרט: כל פרויקט מתוכנן לפי הגידול, צרכי המגדל, הקרקע והניקוז, משטרי הרוחות באתר.",
+"label": "פסקה"
+},
+"603847": {
+"g": "how-we-build",
+"he": "הדמיה שנוצרה בבינה מלאכותית על בסיס צילומים מהפרויקטים שלנו: הקיץ הוא הצילום עצמו, והברד, הרוח והחורף נוספו במחשב. המידות, המרווחים והגובה אינם מפרט: כל פרויקט מתוכנן לפי הגידול, צרכי המגדל, הקרקע והניקוז, משטרי הרוחות באתר.",
 "label": "פסקה"
 },
 "6adb21": {
@@ -15075,6 +15125,11 @@
 "g": "how-we-build",
 "he": "בתוך בית רשת בקיץ: עצי תפוח עם פרי מתחת לרשת לבנה פרוסה",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
+"5f28e4": {
+"g": "how-we-build",
+"he": "בתוך בית רשת: מעבר דשא בין שתי שורות של עצי פרי, מתחת לרשת לבנה פרוסה",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 }
 },
 "97": {
@@ -15090,6 +15145,11 @@
 }
 },
 "970": {
+"32e118": {
+"g": "how-we-build",
+"he": "מבט רחפן: בית רשת עם רשת פרוסה, בין מטעים ליער",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
 "d67f35": {
 "g": "how-we-build",
 "he": "בית הרשת הסגור מבחוץ ביום קיץ",
@@ -15111,6 +15171,11 @@
 }
 },
 "973": {
+"5b0994": {
+"g": "how-we-build",
+"he": "סופת ברד מבפנים: התפר שמעל המעבר פתוח והברד מונח על הדשא שבין השורות",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
 "65f462": {
 "g": "how-we-build",
 "he": "סופת ברד מבפנים: התפר שמעל המעבר נפתח והברד יורד בין השורות, הפרי שלם",
@@ -15121,6 +15186,11 @@
 "10ab94": {
 "g": "how-we-build",
 "he": "בית הרשת בסופת ברד מבחוץ: הברד נאסף בקווים לבנים לאורך התפרים",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
+"66008b": {
+"g": "how-we-build",
+"he": "מבט רחפן אחרי סופת ברד: הברד נאסף בקווים לבנים לאורך הרשת, מתחת לשמיים כהים",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 }
 },
@@ -15150,9 +15220,19 @@
 "g": "how-we-build",
 "he": "מבפנים ביום של רוח: הרשת מתנועעת בין הכבלים והעצים מתחתיה מוגנים",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
+"ea62d2": {
+"g": "how-we-build",
+"he": "מבפנים ביום של רוח: הרשת מתוחה בין הכבלים ועננים חולפים מעליה",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 }
 },
 "979": {
+"4e987e": {
+"g": "how-we-build",
+"he": "מבט רחפן ביום של רוח: הרשת פרוסה ואבק עולה מדרך העפר",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
 "84265d": {
 "g": "how-we-build",
 "he": "בית הרשת מבחוץ ביום של רוח",
@@ -15209,12 +15289,22 @@
 "g": "how-we-build",
 "he": "חורף מבפנים: הרשת מקופלת וקשורה לאורך הכבלים מעל עצי תפוח בשלכת",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
+"fa13b1": {
+"g": "how-we-build",
+"he": "חורף מבפנים: הרשת מקופלת וקשורה לאורך הכבלים מעל עצי פרי בשלכת",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 }
 },
 "985": {
 "c7279f": {
 "g": "how-we-build",
 "he": "חורף מבחוץ: העמודים והכבלים עומדים והרשת מקופלת לאורך השורות",
+"label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
+},
+"e87487": {
+"g": "how-we-build",
+"he": "מבט רחפן בחורף: העמודים והכבלים עומדים והרשת מקופלת לאורך השורות",
 "label": "תיאור תמונה לעיוורים (לא מוצג על המסך)"
 }
 },
