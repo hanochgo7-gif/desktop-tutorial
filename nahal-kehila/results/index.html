@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://ewddzunakbaxtonysgrd.supabase.co; form-action 'none'; base-uri 'none'">
+<title>תוצאות · שאלון הקהילה</title>
+<link rel="icon" href="../assets/logo.webp">
+<style>
+@font-face{font-family:Assistant;src:url(../assets/assistant-f9805e7a.woff2) format('woff2');font-weight:300 900;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:Assistant;src:url(../assets/assistant-26b77cc3.woff2) format('woff2');font-weight:300 900;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Frank;src:url(../assets/frank-acdf9ed0.woff2) format('woff2');font-weight:300 900;unicode-range:U+0590-05FF,U+200C-2010,U+FB1D-FB4F}
+@font-face{font-family:Frank;src:url(../assets/frank-b8081e5e.woff2) format('woff2');font-weight:300 900;unicode-range:U+0000-00FF,U+2013-2026}
+:root{--night:#1c2612;--gold:#e9dca4;--gold-ink:#75682f;--ivory:#f6f4ec;--paper:#fffdf6;--ink:#1d2218;--muted:#5d6452;--line:#d9dccb;--olive:#3d4c29}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Assistant,system-ui,sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{background:var(--night);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:16px}
+header img{width:56px}header h1{font-family:Frank,serif;font-weight:900;font-size:26px}header p{color:var(--gold);font-weight:700;font-size:14px}
+main{max-width:1200px;margin:0 auto;padding:22px 18px 60px}
+.login{max-width:420px;margin:60px auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.login input{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin:12px 0}
+button{font:inherit;font-weight:800;font-size:16px;padding:11px 18px;border:0;border-radius:12px;background:var(--night);color:var(--gold);cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-family:Frank,serif;font-weight:900;font-size:36px;line-height:1;color:var(--night)}
+.stat span{font-weight:700;color:var(--muted);font-size:14px}
+.stat.hi{background:var(--night)}.stat.hi b{color:var(--gold)}.stat.hi span{color:#e7ecdb}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 18px}
+.filters select{font:inherit;font-size:15px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.tabs{display:flex;gap:8px;margin:8px 0 16px;flex-wrap:wrap}
+.tabs button{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.tabs button.on{background:var(--night);color:var(--gold);border-color:var(--night)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{font-size:16px;font-weight:800;margin-bottom:4px}.card .n{font-size:13px;color:var(--muted);margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(120px,42%) 1fr 64px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.track{height:14px;background:#eceee2;border-radius:7px;overflow:hidden}.track i{display:block;height:100%;background:var(--olive)}
+.row em{font-style:normal;color:var(--muted);text-align:left;direction:ltr}
+.big{font-family:Frank,serif;font-size:42px;font-weight:900;color:var(--night)}
+.texts{max-height:420px;overflow:auto}.texts p{border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}.texts small{color:var(--muted)}
+.wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef0e4;white-space:nowrap}
+td.ph{direction:ltr;text-align:right;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin:8px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><img src="../assets/logo.webp" alt=""><div><h1>שאלון הקהילה · תוצאות</h1><p>הקהילה מתאחדת · לצוות הניתוח בלבד</p></div></header>
+<main>
+  <div class="login" id="login"><b>קוד גישה</b><input id="key" type="password" autocomplete="off"><button id="go">כניסה</button><p class="note" id="lerr"></p></div>
+  <div id="app" class="hidden">
+    <div class="stats" id="stats"></div>
+    <div class="filters">סינון:
+      <select id="fRel"><option value="">כל המשיבים</option><option value="paying">חברים משלמים</option><option value="non">לא חברים (כולל לשעבר ולא בטוחים)</option><option value="prev_merged">היו חברים בעורב או בצריח</option><option value="family">בני משפחה</option></select>
+      <select id="fDec"><option value="">כל הדורות</option><option value="1972-1989">גיוס 1972–1989</option><option value="1990-2004">גיוס 1990–2004</option><option value="2005-2019">גיוס 2005–2019</option><option value="2020-2025">גיוס 2020 ואילך</option></select>
+      <select id="fAssoc"><option value="">כל העמותות הקודמות</option><option value="orev">הרגישו שייכים לעורב</option><option value="tzariach">הרגישו שייכים לצריח</option><option value="sayeret">הרגישו שייכים לסיירת</option><option value="several">לכמה מהן</option><option value="none">לאף אחת</option></select>
+      <select id="fTeam"><option value="">כל הצוותים</option></select>
+    </div>
+    <div class="tabs"><button class="on" data-t="charts">גרפים</button><button data-t="texts">תשובות פתוחות</button><button data-t="contacts">רשימות המשך</button></div>
+    <div id="charts" class="grid"></div>
+    <div id="texts" class="grid hidden"></div>
+    <div id="contacts" class="hidden">
+      <p class="note">רק מי שסימן "אפשר לחזור אליי". הרשימה כוללת מה סימנו כדי שאפשר יהיה לנתב לנציג המתאים. לא להעביר את הקובץ המלא לנציגים, רק את השורות של הצוות שלהם.</p>
+      <p style="margin:10px 0"><button id="csv">הורדה כ־CSV</button></p>
+      <div class="wrap"><table id="ctab"></table></div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var RPC='https://ewddzunakbaxtonysgrd.supabase.co/rest/v1/rpc/kehila_results';
+  var KEY='sb_publishable_gQV6w1bIQz5-84ZhsBrG9Q_gkKi341s';
+  var D=null;
+  var REL={paying:'חבר משלם',prev_merged:'היה חבר בעורב/צריח',prev:'היה חבר בעבר',no:'לא חבר',unsure:'לא בטוח',family:'בן משפחה'};
+  var MERGER={yes:'כן, ידעתי',no:'לא, זה חדש לי',unclear:'שמעתי ולא ברור'};
+  var ASSOC={orev:'עמותת העורב',tzariach:'עמותת הצריח',sayeret:'עמותת הסיירת',several:'לכמה מהן',none:'לאף אחת'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function $(id){return document.getElementById(id)}
+  function load(k){
+    $('lerr').textContent='טוען…';
+    fetch(RPC,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify({k:k})})
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;$('login').classList.add('hidden');$('app').classList.remove('hidden');
+      var teams={};D.responses.forEach(function(r){if(r.team)teams[r.team]=1});Object.keys(teams).sort().forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent='צוות: '+t;$('fTeam').appendChild(o)});render()})
+    .catch(function(){$('lerr').textContent='קוד שגוי'});
+  }
+  var h=location.hash.match(/k=([^&]+)/);if(h){load(decodeURIComponent(h[1]));history.replaceState(null,'',location.pathname)}
+  $('go').onclick=function(){load($('key').value.trim())};
+  $('key').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+  ['fRel','fDec','fAssoc','fTeam'].forEach(function(id){$(id).onchange=render});
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.toggle('on',x===b)});['charts','texts','contacts'].forEach(function(t){$(t).classList.toggle('hidden',t!==b.dataset.t)})}});
+  function rows(){
+    var fr=$('fRel').value,fd=$('fDec').value,fa=$('fAssoc').value,ft=$('fTeam').value;
+    return D.responses.filter(function(r){var a=r.a||{};
+      if(fr==='non'){if(!a.rel||a.rel==='paying'||a.rel==='family')return false}else if(fr&&a.rel!==fr)return false;
+      if(fd){var p=fd.split('-'),y=parseInt(a.year,10);if(!(y>=+p[0]&&y<=+p[1]))return false}
+      if(fa&&a.prev_assoc!==fa)return false;if(ft&&r.team!==ft)return false;return true});
+  }
+  function count(R,k,map){var c={},n=0;R.forEach(function(r){var v=(r.a||{})[k];if(v==null||v==='')return;n++;(Array.isArray(v)?v:[v]).forEach(function(x){x=map&&map[x]||x;c[x]=(c[x]||0)+1})});return {c:c,n:n}}
+  function bars(title,R,k,map,note){var x=count(R,k,map);var keys=Object.keys(x.c).sort(function(a,b){return x.c[b]-x.c[a]});
+    var h='<div class="card"><h3>'+esc(title)+'</h3><div class="n">'+x.n+' ענו'+(note?' · '+esc(note):'')+'</div>';
+    if(!x.n)h+='<p class="note">אין עדיין תשובות</p>';
+    keys.forEach(function(v){var pc=Math.round(100*x.c[v]/x.n);h+='<div class="row"><span>'+esc(v)+'</span><div class="track"><i style="width:'+pc+'%"></i></div><em>'+x.c[v]+' · '+pc+'%</em></div>'});
+    return h+'</div>'}
+  function avg(R,k){var s=0,n=0;R.forEach(function(r){var v=parseFloat((r.a||{})[k]);if(!isNaN(v)){s+=v;n++}});return n?(s/n).toFixed(1):'–'}
+  function nps(R){var p=0,d=0,n=0;R.forEach(function(r){var v=parseInt((r.a||{}).nps,10);if(isNaN(v))return;n++;if(v>=9)p++;else if(v<=6)d++});return n?{v:Math.round(100*(p-d)/n),n:n}:{v:'–',n:0}}
+  function decade(R){var m={'1972–1989':0,'1990–2004':0,'2005–2019':0,'2020 ואילך':0},n=0;R.forEach(function(r){var y=parseInt((r.a||{}).year,10);if(!y)return;n++;m[y<1990?'1972–1989':y<2005?'1990–2004':y<2020?'2005–2019':'2020 ואילך']++});return m}
+  function render(){
+    var R=rows(),all=D.responses.length;
+    var N=nps(R);var cons=D.contacts.filter(function(c){return c.consent_followup}).length;
+    var helpers=R.filter(function(r){var g=(r.a||{}).give||[];return g.length&&g.indexOf('כרגע לא, וזה בסדר גמור')<0}).length;
+    $('stats').innerHTML=[['hi',R.length+(R.length!==all?' / '+all:''),'משיבים'],['',avg(R,'bond_team'),'חיבור לצוות (1–5)'],['',avg(R,'bond_comm'),'חיבור לקהילה (1–5)'],['',N.v,'מדד המלצה (NPS) · '+N.n+' חברים'],['',helpers,'הרימו יד לעזור'],['',cons,'השאירו פרטים (סה״כ)']].map(function(s){return '<div class="stat '+s[0]+'"><b>'+esc(s[1])+'</b><span>'+esc(s[2])+'</span></div>'}).join('');
+    var dec=decade(R),dn=0;for(var k in dec)dn+=dec[k];
+    var dh='<div class="card"><h3>דור (לפי שנת גיוס)</h3><div class="n">'+dn+' ענו</div>';for(var k2 in dec){var pc=dn?Math.round(100*dec[k2]/dn):0;dh+='<div class="row"><span>'+k2+'</span><div class="track"><i style="width:'+pc+'%"></i></div><em>'+dec[k2]+' · '+pc+'%</em></div>'}dh+='</div>';
+    $('charts').innerHTML=[
+      bars('הקשר לעמותה',R,'rel',REL),dh,bars('פלגה',R,'unit'),
+      bars('ידעו על האיחוד?',R,'merger',MERGER,'מדד מפתח לקמפיין'),bars('לאיזו עמותה הרגישו שייכים',R,'prev_assoc',ASSOC),
+      bars('למה לא חברים',R,'barrier',null,'עד 2 · רק לא חברים'),bars('מה יגרום להצטרף',R,'lever',null,'רק לא חברים'),
+      bars('צרכים לשנה הקרובה',R,'needs',null,'עד 3'),bars('השתתפות בשנתיים האחרונות',R,'used'),
+      bars('ימי מילואים בשנה האחרונה',R,'reserve'),bars('מה יעזור למשרתי מילואים',R,'reserve_help',null,'עד 2'),
+      bars('איך רוצים לתרום',R,'give'),bars('זמן זמין',R,'time'),bars('תחום מקצועי',R,'field'),
+      bars('שלב בחיים',R,'stage'),bars('ערוץ מועדף',R,'channel'),bars('אזור',R,'region')
+    ].join('');
+    function texts(title,k){var L=R.filter(function(r){return (r.a||{})[k]});return '<div class="card"><h3>'+esc(title)+'</h3><div class="n">'+L.length+' תשובות</div><div class="texts">'+L.map(function(r){var a=r.a;return '<p>'+esc(a[k])+'<br><small>'+esc(REL[a.rel]||'')+(a.year?' · '+esc(a.year):'')+(k==='oneday'&&a.quote_ok?' · ✓ מותר לצטט':'')+'</small></p>'}).join('')+'</div></div>'}
+    $('texts').innerHTML=texts('אם הייתם מנהלים את העמותה ליום אחד','oneday')+texts('מה לשמר מהעמותה הקודמת (עורב / צריח)','keep')+texts('הסיבה לציון ההמלצה (חברים)','nps_why');
+    var byId={};D.responses.forEach(function(r){byId[r.id]=r});
+    var C=D.contacts.filter(function(c){return c.consent_followup||c.referral});
+    window.__rows=C.map(function(c){var r=byId[c.response_id]||{a:{}},a=r.a||{};return [c.created_at.slice(0,10),c.name||'',c.phone||'',r.team||'',REL[a.rel]||'',a.year||'',a.unit||'',(a.give||[]).join(' | '),a.time||'',a.field||'',(a.needs||[]).join(' | '),(a.reserve_help||[]).join(' | '),c.referral||'',c.consent_updates?'כן':'']});
+    var H=['תאריך','שם','טלפון','צוות','סטטוס','שנת גיוס','פלגה','רוצה לתרום','זמן','תחום','צרכים','עזרה במילואים','הפניה לחבר','מאשר עדכונים'];
+    $('ctab').innerHTML='<tr>'+H.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+window.__rows.map(function(r){return '<tr>'+r.map(function(v,i){return '<td'+(i===2?' class="ph"':'')+'>'+esc(v)+'</td>'}).join('')+'</tr>'}).join('');
+    $('csv').onclick=function(){var lines=[H].concat(window.__rows).map(function(r){return r.map(function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')});var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kehila_contacts.csv';a.click()};
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://ewddzunakbaxtonysgrd.supabase.co; form-action 'none'; base-uri 'none'">
+<title>שאלון הקהילה · עמותת בוגרי סיירת נח״ל</title>
+<meta property="og:title" content="הקהילה מתאחדת · שאלון קהילה">
+<meta property="og:description" content="4 דקות. התשובות שלכם ישפיעו על מה שהעמותה עושה ב־2027.">
+<meta name="theme-color" content="#1c2612">
+<link rel="icon" href="assets/logo.webp">
+<style>
+@font-face{font-family:Assistant;src:url(assets/assistant-f9805e7a.woff2) format('woff2');font-weight:300 900;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:Assistant;src:url(assets/assistant-26b77cc3.woff2) format('woff2');font-weight:300 900;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC;font-display:swap}
+@font-face{font-family:Frank;src:url(assets/frank-acdf9ed0.woff2) format('woff2');font-weight:300 900;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:Frank;src:url(assets/frank-b8081e5e.woff2) format('woff2');font-weight:300 900;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC;font-display:swap}
+:root{--night:#1c2612;--deep:#253217;--olive:#3d4c29;--gold:#e9dca4;--gold-ink:#75682f;--ivory:#f6f4ec;--paper:#fffdf6;--ink:#1d2218;--muted:#5d6452;--line:#d9dccb;--err:#a3321f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Assistant,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+.top{background:var(--night);color:var(--gold);display:flex;align-items:center;gap:10px;padding:10px 16px}
+.top img{width:38px}.top b{font-size:15px}
+.bar{height:5px;background:rgba(233,220,164,.18)}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:22px 18px 30px}
+.hero{background:var(--night) url(assets/team.webp) center 38%/cover;position:relative;color:#fff;border-radius:22px;overflow:hidden;padding:180px 22px 24px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,38,18,.1),rgba(28,38,18,.94) 70%)}
+.hero>*{position:relative}
+.kick{font-weight:800;font-size:13px;letter-spacing:.14em;color:var(--gold)}
+h1{font-family:Frank,serif;font-weight:900;font-size:40px;line-height:1.02;margin:6px 0 10px}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:17px;color:#e7ecdb}
+.merge{background:var(--paper);border:1px solid var(--line);border-right:4px solid var(--gold-ink);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:16px}
+.priv{font-size:14px;color:var(--muted);margin:10px 0 18px}
+.screen{display:none;animation:in .25s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--gold-ink);margin-bottom:6px}
+h2{font-family:Frank,serif;font-weight:800;font-size:26px;line-height:1.2;color:var(--night);margin-bottom:6px}
+.hint{font-size:15px;color:var(--muted);margin-bottom:14px}
+.opts{display:grid;gap:9px;margin-top:10px}
+.opts label{position:relative;display:block}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:block;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-weight:700;font-size:17px;cursor:pointer;transition:background .15s,border-color .15s}
+.opts input:checked+span{background:var(--night);border-color:var(--night);color:var(--gold)}
+.opts input:focus-visible+span{outline:3px solid rgba(117,104,47,.45)}
+.opts input:disabled+span{opacity:.45}
+.scale{display:flex;gap:6px;direction:rtl}
+.scale label{flex:1;position:relative}
+.scale input{position:absolute;opacity:0;inset:0}
+.scale span{display:flex;align-items:center;justify-content:center;height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.scale input:checked+span{background:var(--night);color:var(--gold);border-color:var(--night)}
+.scale.nps span{height:42px;font-size:15px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.sub{font-weight:800;font-size:17px;margin:16px 0 6px}
+input[type=text],input[type=tel],textarea,select{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin-top:8px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(117,104,47,.35);border-color:var(--gold-ink)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:16px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--night)}
+.help{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px;color:var(--muted)}
+.help b{color:var(--ink)}
+.nav{display:flex;gap:10px;margin-top:24px}
+button{font:inherit;font-weight:800;font-size:18px;padding:15px;border:0;border-radius:14px;background:var(--night);color:var(--gold);cursor:pointer;flex:1}
+button.ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line);flex:0 0 auto;padding:15px 20px}
+button:disabled{opacity:.6;cursor:wait}
+.skip{display:block;text-align:center;margin-top:12px;font-size:15px;color:var(--muted);background:none;border:0;padding:6px;font-weight:600;width:100%}
+.err{color:var(--err);font-weight:700;font-size:15px;margin-top:10px;display:none}
+.done{text-align:center;padding:30px 6px}
+.done h2{font-size:34px}
+.done p{font-size:18px;color:var(--muted);margin-top:10px}
+.join{display:inline-block;margin-top:22px;padding:15px 24px;border-radius:14px;background:var(--night);color:var(--gold);font-weight:800;text-decoration:none;font-size:18px}
+</style>
+</head>
+<body>
+<div class="top"><img src="assets/logo.webp" alt=""><b>עמותת בוגרי סיירת נח״ל · שאלון הקהילה</b></div>
+<div class="bar"><i id="bar"></i></div>
+<main>
+  <section class="screen on" id="intro">
+    <div class="hero">
+      <p class="kick">הקהילה מתאחדת</p>
+      <h1>רוצים <em>להכיר אתכם</em> יותר</h1>
+      <p>4 דקות. התשובות שלכם ישפיעו על מה שהעמותה עושה ב־2027, ואת התוצאות נשתף עם כולם.</p>
+    </div>
+    <div class="merge"><b>מה חדש?</b> עמותת העורב, עמותת הצריח של פלחה״ן ועמותת בוגרי סיירת נח״ל התאחדו לעמותה אחת. עכשיו כל בוגרי הסיירת, מכל הפלגות ומכל המחזורים, תחת קורת גג אחת.</div>
+    <p class="priv">התשובות חסויות: רק צוות הניתוח של העמותה רואה אותן, ונציג הצוות לא רואה תשובות אישיות. אפשר לדלג על כל שאלה, ופרטי קשר משאירים רק אם בוחרים בכך בסוף.</p>
+    <button id="start">יאללה, מתחילים</button>
+  </section>
+  <div id="qs"></div>
+  <section class="screen" id="done">
+    <div class="done">
+      <h2>תודה! 💚</h2>
+      <p>התשובות שלך התקבלו. נשתף את התוצאות עם כל הקהילה.</p>
+      <p>עוד לא חברים בעמותה המאוחדת, או שצריך לחדש?</p>
+      <a class="join" href="https://nahal-crm.vercel.app/join" target="_blank" rel="noopener">הצטרפות וחידוש חברות</a>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var URL_RPC='https://ewddzunakbaxtonysgrd.supabase.co/rest/v1/rpc/kehila_submit';
+  var KEY='sb_publishable_gQV6w1bIQz5-84ZhsBrG9Q_gkKi341s';
+  var team=(new URLSearchParams(location.search).get('t')||'').slice(0,40);
+  var A={}, C={};
+  var MEMBER='paying', FAMILY='family';
+  function isFamily(){return A.rel===FAMILY}
+  function isNonMember(){return A.rel && A.rel!==MEMBER && A.rel!==FAMILY}
+  function yr(){return parseInt(A.year,10)||0}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function o(list){return list.map(function(x){return Array.isArray(x)?{v:x[0],t:x[1]}:{v:x,t:x}})}
+  var Q=[
+    {k:'rel',sec:'מי אתם',t:'מה הקשר שלכם לעמותה?',type:'single',req:true,opts:o([['paying','בוגר/ת, משלם/ת דמי חבר בעמותה המאוחדת'],['prev_merged','בוגר/ת, הייתי חבר/ה בעמותת העורב או הצריח'],['prev','בוגר/ת, הייתי חבר/ה בעבר בעמותת הסיירת'],['no','בוגר/ת, לא חבר/ה'],['unsure','בוגר/ת, לא בטוח/ה'],['family','בן/בת משפחה של בוגר']])},
+    {k:'year',sec:'מי אתם',t:'באיזו שנה התגייסתם?',type:'year',show:function(){return !isFamily()}},
+    {k:'unit',sec:'מי אתם',t:'באיזו פלגה שירתתם?',type:'single',show:function(){return !isFamily()},opts:o(['פלחה״ן','פלנ״ט-עורב','פלס״ר','אחר / לא בטוח'])},
+    {k:'stage',sec:'מי אתם',t:'איפה אתם בחיים כרגע?',hint:'עד 2',type:'multi',max:2,show:function(){return !isFamily()},opts:o(['משוחררים טריים','לימודים','בונים קריירה','הורים לילדים קטנים','מבוססים בקריירה','לקראת פרישה או בפרישה'])},
+    {k:'bond',sec:'חיבור',t:'עד כמה אתם מרגישים היום מחוברים…',type:'bond',show:function(){return !isFamily()}},
+    {k:'merger',sec:'חיבור',t:'ידעתם שעמותת העורב, עמותת הצריח ועמותת בוגרי הסיירת התאחדו לעמותה אחת?',type:'single',opts:o([['yes','כן, ידעתי'],['no','לא, זה חדש לי'],['unclear','שמעתי, אבל לא ברור לי מה זה אומר']])},
+    {k:'prev_assoc',sec:'חיבור',t:'לאיזו עמותה הרגשתם שייכים עד היום?',type:'single',show:function(){return !isFamily()},opts:o([['orev','עמותת העורב'],['tzariach','עמותת הצריח'],['sayeret','עמותת בוגרי הסיירת'],['several','לכמה מהן'],['none','לאף אחת']])},
+    {k:'keep',sec:'חיבור',t:'מה חשוב לכם שיישמר מהעמותה שלכם בתוך העמותה המאוחדת?',hint:'לא חובה. כל דבר: אירועים, אנשים, מסורת, אופי',type:'text',show:function(){return A.prev_assoc==='orev'||A.prev_assoc==='tzariach'||A.prev_assoc==='several'}},
+    {k:'used',sec:'חיבור',t:'במה השתתפתם או נעזרתם בשנתיים האחרונות?',hint:'אפשר כמה',type:'multi',none:['לא השתתפתי','לא ידעתי שיש פעילויות כאלה'],show:function(){return !isFamily()},opts:o(['מסע חוסן','קריירה או סדנת שחרור','מנטורינג','אירוע קהילה','ליווי ותמיכה אישית','גלישה או סרפסקי','לא השתתפתי','לא ידעתי שיש פעילויות כאלה'])},
+    {k:'needs',sec:'צרכים',t:'במה הקהילה יכולה לעזור לכם אישית בשנה הקרובה?',hint:'עד 3',type:'multi',max:3,none:['כרגע אני לא צריך/ה כלום'],shuffle:true,opts:o(['הכוונה תעסוקתית וחיבור למעסיקים','מנטור אישי','נטוורקינג מקצועי','לימודים ומלגות','מיצוי זכויות','מפגש או מסע חוסן עם הצוות','פעילות למשפחות','ספורט ופנאי','כרגע אני לא צריך/ה כלום'])},
+    {k:'reserve',sec:'צרכים',t:'כמה ימי מילואים עשיתם בשנה האחרונה?',type:'single',show:function(){return !isFamily()},opts:o(['0','עד 30','31–100','מעל 100','מעדיפ/ה לא לענות'])},
+    {k:'reserve_help',sec:'צרכים',t:'תקופה של מילואים ארוכים משפיעה על כל החיים. מה הכי היה עוזר לכם עכשיו?',hint:'עד 2 · לא חובה',type:'multi',max:2,none:['כרגע לא צריך'],help:true,show:function(){return !isFamily()&&((A.reserve&&A.reserve!=='0'&&A.reserve!=='מעדיפ/ה לא לענות')||yr()>=2015)},opts:o(['הבנה וגמישות מול מעסיק או מוסד לימודים','ייעוץ כלכלי','תמיכה לבני/בנות זוג ולמשפחה','שיחה עם בוגר שעבר את זה','ליווי רגשי מקצועי ודיסקרטי','כרגע לא צריך'])},
+    {k:'nps',sec:'העמותה',t:'כמה סביר שתמליצו לחבר מהצוות להצטרף לעמותה?',type:'nps',show:function(){return A.rel===MEMBER}},
+    {k:'nps_why',sec:'העמותה',t:'מה הסיבה העיקרית לציון שנתתם?',hint:'לא חובה',type:'text',show:function(){return A.rel===MEMBER}},
+    {k:'barrier',sec:'העמותה',t:'מה הסיבה העיקרית שאתם לא חברים בעמותה המאוחדת כרגע?',hint:'עד 2',type:'multi',max:2,shuffle:true,show:isNonMember,opts:o(['לא ידעתי שיש חברות','חשבתי שאני חבר/ה דרך עמותת העורב או הצריח','לא ברור מה מקבלים','לא ברור לאן הכסף הולך','אף אחד לא פנה אליי','לא רלוונטי לשלב שלי','האיחוד בין העמותות בלבל אותי','150 ₪ גבוה בשבילי כרגע','התכוונתי ולא הסתדר'])},
+    {k:'lever',sec:'העמותה',t:'מה הכי היה גורם לכם להצטרף (או לחזור)?',type:'single',other:true,show:isNonMember,opts:o(['פנייה מחבר צוות','שקיפות לאן הולך הכסף','הטבה מקצועית או רשת קשרים','תשלום חודשי קטן','אחר','לא מתכנן/ת כרגע'])},
+    {k:'give',sec:'לקחת חלק',t:'אם הייתה דרך לתרום שמתאימה בדיוק לכם, מה זה היה?',hint:'אפשר כמה',type:'multi',none:['כרגע לא, וזה בסדר גמור'],referral:true,show:function(){return !isFamily()},opts:o(['שיחה אחת עם בוגר צעיר','מנטור למשתחרר','הרצאה או ייעוץ בתחום שלי','פתיחת דלת לגיוס בחברה שלי','אירוח מפגש','עזרה בהפקת אירועים','לעזור לנציג הצוות או להיות נציג','חיבור לחברה או לקרן','תרומה כספית','כרגע לא, וזה בסדר גמור'])},
+    {k:'time',sec:'לקחת חלק',t:'כמה זמן זה ריאלי בשבילכם?',type:'single',show:function(){return (A.give||[]).length&&(A.give||[]).indexOf('כרגע לא, וזה בסדר גמור')<0},opts:o(['פעם-פעמיים בשנה','שעה בחודש','כמה שעות בחודש','לפי פרויקט'])},
+    {k:'field',sec:'לקחת חלק',t:'באיזה תחום אתם עובדים או לומדים?',type:'single',show:function(){return !isFamily()},opts:o(['הייטק','ניהול ועסקים','פיננסים','משפטים','רפואה ובריאות הנפש','חינוך','ביטחון ושירות ציבורי','הנדסה ובנייה','יזמות או עסק עצמאי','שיווק ומדיה','סטודנט/ית','מחפש/ת עבודה','אחר'])},
+    {k:'oneday',sec:'סיום',t:'אם הייתם מנהלים את העמותה ליום אחד, מה הדבר הראשון שהייתם עושים?',hint:'לא חובה',type:'text',quote:true},
+    {k:'where',sec:'סיום',t:'איפה אתם גרים, ואיך הכי נוח לשמוע מהעמותה?',type:'where'},
+    {k:'contact',sec:'סיום',t:'רוצים שנחזור אליכם עם משהו שמתאים לכם?',type:'contact'}
+  ];
+  var root=document.getElementById('qs');
+  function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function choiceList(q,name,multi){
+    var opts=q.shuffle?(function(){var fixed=q.opts.filter(function(x){return (q.none||[]).indexOf(x.v)>=0});var rest=q.opts.filter(function(x){return (q.none||[]).indexOf(x.v)<0});return shuffle(rest).concat(fixed)})():q.opts;
+    return '<div class="opts">'+opts.map(function(x){return '<label><input type="'+(multi?'checkbox':'radio')+'" name="'+name+'" value="'+esc(x.v)+'"><span>'+esc(x.t)+'</span></label>'}).join('')+'</div>';
+  }
+  function scale(name,n0,n1,cls){var h='<div class="scale '+(cls||'')+'">';for(var i=n0;i<=n1;i++)h+='<label><input type="radio" name="'+name+'" value="'+i+'"><span>'+i+'</span></label>';return h+'</div>'}
+  Q.forEach(function(q,i){
+    var body='';
+    if(q.type==='single'){body=choiceList(q,q.k,false);if(q.other)body+='<input type="text" id="'+q.k+'_other" class="hidden" maxlength="200" placeholder="מה?" style="display:none">'}
+    else if(q.type==='multi'){body=choiceList(q,q.k,true);if(q.referral)body+='<p class="sub">יש מישהו מהצוות שכדאי שנפנה אליו?</p><input type="text" id="referral" maxlength="200" placeholder="שם (לא חובה)">'}
+    else if(q.type==='text'){body='<textarea id="'+q.k+'" maxlength="1200"></textarea>'+(q.quote?'<label class="check"><input type="checkbox" id="quote_ok"> אפשר לצטט את התשובה שלי בלי שם</label>':'')}
+    else if(q.type==='year'){var s='<select id="year"><option value="">בחרו שנה</option>';for(var y=2025;y>=1972;y--)s+='<option>'+y+'</option>';body=s+'<option value="na">מעדיפ/ה לא לציין</option></select>'}
+    else if(q.type==='bond'){body='<p class="sub">לצוות שלכם</p>'+scale('bond_team',1,5)+'<div class="ends"><span>1 · בכלל לא</span><span>5 · מאוד</span></div><p class="sub">לקהילת בוגרי הסיירת כולה</p>'+scale('bond_comm',1,5)+'<div class="ends"><span>1 · בכלל לא</span><span>5 · מאוד</span></div>'}
+    else if(q.type==='nps'){body=scale('nps',0,10,'nps')+'<div class="ends"><span>0 · בכלל לא סביר</span><span>10 · בטוח</span></div>'}
+    else if(q.type==='where'){body='<p class="sub">אזור מגורים</p><select id="region"><option value="">בחרו אזור</option>'+['צפון','חיפה והקריות','שרון','מרכז','ירושלים','דרום','יהודה ושומרון','חו״ל'].map(function(r){return '<option>'+r+'</option>'}).join('')+'</select><p class="sub">ערוץ מועדף (עד 2)</p>'+choiceList({opts:o(['קבוצת הוואטסאפ של הצוות','הודעה אישית מהנציג','קהילת הוואטסאפ של העמותה','אינסטגרם','פייסבוק','לינקדאין','מייל','אני לא בקבוצת הצוות'])},'channel',true)}
+    else if(q.type==='contact'){body=choiceList({opts:o([['no','לא תודה'],['yes','כן']])},'wantc',false)+'<div id="cbox" style="display:none"><input type="text" id="c_name" maxlength="80" placeholder="שם" autocomplete="name"><input type="tel" id="c_phone" maxlength="20" placeholder="טלפון נייד" autocomplete="tel" inputmode="tel"><label class="check"><input type="checkbox" id="c_follow"> אפשר לחזור אליי בנושאים שסימנתי</label><label class="check"><input type="checkbox" id="c_upd"> אפשר לעדכן אותי על פעילות העמותה</label></div>'}
+    var help=q.help?'<div class="help"><b>אם עובר עליכם משהו, אתם לא לבד.</b> נט״ל <bdi style="white-space:nowrap">1-800-363-363</bdi> · ער״ן <bdi>1201</bdi>. ובסוף השאלון אפשר לבקש שנחזור אליכם, בדיסקרטיות.</div>':'';
+    var last=i===Q.length-1;
+    var s=el('<section class="screen" data-i="'+i+'"><p class="sec">'+q.sec+'</p><h2>'+esc(q.t)+'</h2>'+(q.hint?'<p class="hint">'+esc(q.hint)+'</p>':'')+body+help+'<p class="err" role="alert"></p><div class="nav"><button type="button" class="ghost back">→</button><button type="button" class="next">'+(last?'שליחה':'הבא')+'</button></div>'+(q.req||last?'':'<button type="button" class="skip">דילוג</button>')+'</section>');
+    root.appendChild(s);
+    var max=q.max, none=q.none||[];
+    if(q.type==='multi'){s.addEventListener('change',function(e){var t=e.target;if(t.name!==q.k)return;var boxes=[].slice.call(s.querySelectorAll('input[name="'+q.k+'"]'));if(t.checked&&none.indexOf(t.value)>=0)boxes.forEach(function(b){if(b!==t)b.checked=false});if(t.checked&&none.indexOf(t.value)<0)boxes.forEach(function(b){if(none.indexOf(b.value)>=0)b.checked=false});if(max){var n=boxes.filter(function(b){return b.checked}).length;boxes.forEach(function(b){b.disabled=!b.checked&&n>=max})}})}
+    if(q.k==='where'){s.addEventListener('change',function(e){if(e.target.name!=='channel')return;var b=[].slice.call(s.querySelectorAll('input[name=channel]'));var n=b.filter(function(x){return x.checked}).length;b.forEach(function(x){x.disabled=!x.checked&&n>=2})})}
+    if(q.other){s.addEventListener('change',function(){var v=(s.querySelector('input[name="'+q.k+'"]:checked')||{}).value;s.querySelector('#'+q.k+'_other').style.display=v==='אחר'?'block':'none'})}
+    if(q.type==='contact'){s.addEventListener('change',function(e){if(e.target.name==='wantc')s.querySelector('#cbox').style.display=e.target.value==='yes'?'block':'none'})}
+    if(q.type==='single'||q.type==='nps'){s.addEventListener('change',function(e){if(e.target.type==='radio'&&q.type==='single'&&!q.other&&!last)setTimeout(function(){go(1)},180)})}
+  });
+  var screens=[].slice.call(root.querySelectorAll('.screen')), cur=-1, hist=[];
+  function collect(i){
+    var q=Q[i], s=screens[i];
+    function checked(n){return [].slice.call(s.querySelectorAll('input[name="'+n+'"]:checked')).map(function(x){return x.value})}
+    if(q.type==='single'){var v=checked(q.k)[0];if(v){A[q.k]=v;if(q.other&&v==='אחר'){var ot=s.querySelector('#'+q.k+'_other').value.trim();if(ot)A[q.k]='אחר: '+ot}}else delete A[q.k]}
+    else if(q.type==='multi'){var m=checked(q.k);if(m.length)A[q.k]=m;else delete A[q.k];if(q.referral)C.referral=s.querySelector('#referral').value.trim()}
+    else if(q.type==='text'){var t=s.querySelector('#'+q.k).value.trim();if(t)A[q.k]=t;else delete A[q.k];if(q.quote)A.quote_ok=s.querySelector('#quote_ok').checked}
+    else if(q.type==='year'){var y=s.querySelector('#year').value;if(y)A.year=y;else delete A.year}
+    else if(q.type==='bond'){var a=checked('bond_team')[0],b=checked('bond_comm')[0];if(a)A.bond_team=a;else delete A.bond_team;if(b)A.bond_comm=b;else delete A.bond_comm}
+    else if(q.type==='nps'){var n=checked('nps')[0];if(n!=null)A.nps=n;else delete A.nps}
+    else if(q.type==='where'){var r=s.querySelector('#region').value;if(r)A.region=r;else delete A.region;var c=checked('channel');if(c.length)A.channel=c;else delete A.channel}
+    else if(q.type==='contact'){var w=checked('wantc')[0];C.want=w==='yes';C.name=s.querySelector('#c_name').value.trim();C.phone=s.querySelector('#c_phone').value.trim();C.consent_followup=s.querySelector('#c_follow').checked;C.consent_updates=s.querySelector('#c_upd').checked}
+  }
+  function err(i,msg){var e=screens[i].querySelector('.err');e.textContent=msg;e.style.display=msg?'block':'none'}
+  function validate(i){
+    var q=Q[i];err(i,'');
+    if(q.req&&!A[q.k]){err(i,'זו השאלה היחידה שחובה לענות עליה 🙂');return false}
+    if(q.type==='contact'&&C.want){var ph=C.phone.replace(/\D/g,'');if(!/^(05\d{8}|9725\d{8}|5\d{8})$/.test(ph)){err(i,'נראה שמספר הטלפון לא תקין');return false}if(!C.consent_followup){err(i,'כדי שנחזור אליך, צריך לסמן "אפשר לחזור אליי"');return false}}
+    return true;
+  }
+  function visible(i){var q=Q[i];return !q.show||q.show()}
+  function show(i){screens.forEach(function(s){s.classList.remove('on')});document.getElementById('intro').classList.remove('on');screens[i].classList.add('on');cur=i;var vis=Q.filter(function(q,j){return visible(j)}).length;var pos=Q.filter(function(q,j){return j<=i&&visible(j)}).length;document.getElementById('bar').style.width=Math.round(100*pos/vis)+'%';window.scrollTo(0,0);var f=screens[i].querySelector('input,select,textarea');}
+  function go(dir){
+    if(cur>=0){collect(cur);if(dir>0&&!validate(cur))return}
+    if(dir<0){if(hist.length){show(hist.pop())}else{screens[cur].classList.remove('on');document.getElementById('intro').classList.add('on');cur=-1}return}
+    var n=cur+1;while(n<Q.length&&!visible(n)){n++}
+    if(n>=Q.length){submit();return}
+    if(cur>=0)hist.push(cur);show(n);
+  }
+  root.addEventListener('click',function(e){var t=e.target;if(t.classList.contains('next'))go(1);else if(t.classList.contains('back'))go(-1);else if(t.classList.contains('skip')){var s=screens[cur];[].slice.call(s.querySelectorAll('input[type=radio],input[type=checkbox]')).forEach(function(x){x.checked=false;x.disabled=false});[].slice.call(s.querySelectorAll('textarea,select,input[type=text]')).forEach(function(x){x.value=''});go(1)}});
+  document.getElementById('start').addEventListener('click',function(){go(1)});
+  var sending=false;
+  function submit(){
+    if(sending)return;sending=true;
+    var btn=screens[cur].querySelector('.next');btn.disabled=true;btn.textContent='שולח…';
+    Q.forEach(function(q,i){if(!visible(i)){['k'].forEach(function(){delete A[q.k]});if(q.k==='bond'){delete A.bond_team;delete A.bond_comm}if(q.k==='nps'){delete A.nps}if(q.k==='oneday')delete A.quote_ok}});
+    var c={referral:C.referral||''};
+    if(C.want){c.name=C.name;c.phone=C.phone;c.consent_followup=!!C.consent_followup;c.consent_updates=!!C.consent_updates}
+    fetch(URL_RPC,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify({p:{team:team,a:A,c:c}})})
+      .then(function(r){if(!r.ok)throw new Error(r.status);screens[cur].classList.remove('on');document.getElementById('done').classList.add('on');document.getElementById('bar').style.width='100%';window.scrollTo(0,0)})
+      .catch(function(){sending=false;btn.disabled=false;btn.textContent='שליחה';err(cur,'משהו השתבש בשליחה. נסו שוב בעוד רגע.')});
+  }
+})();
+</script>
+</body>
+</html>
