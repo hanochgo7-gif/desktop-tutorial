@@ -1,47 +1,772 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gotovski.com/</loc><lastmod>2026-09-22</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://gotovski.com/about.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/story.html</loc><lastmod>2026-09-23</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/projects.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/gallery.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://gotovski.com/articles.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/contact.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/services/station-construction.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/services/station-renovation.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/services/gas-stations.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/services/fuel-piping.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/services/earthworks.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/services/data-center.html</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/services/data-center-360.html</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gotovski.com/articles/gas-station-construction-process.html</loc><lastmod>2026-09-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/articles/environment-protection.html</loc><lastmod>2026-09-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/articles/data-center-generator-farm.html</loc><lastmod>2026-09-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/en/</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gotovski.com/en/about.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/en/projects.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/en/contact.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/en/services/station-construction.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/en/services/station-renovation.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/en/services/gas-stations.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/en/services/fuel-piping.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/en/services/earthworks.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://gotovski.com/en/services/data-center.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gotovski.com/en/services/data-center-360.html</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gotovski.com/en/story.html</loc></url>
-  <url><loc>https://gotovski.com/en/articles.html</loc></url>
-  <url><loc>https://gotovski.com/en/articles/data-center-generator-farm.html</loc></url>
-  <url><loc>https://gotovski.com/en/articles/environment-protection.html</loc></url>
-  <url><loc>https://gotovski.com/en/articles/gas-station-construction-process.html</loc></url>
-  <url><loc>https://gotovski.com/en/gallery.html</loc></url>
-  <url><loc>https://gotovski.com/careers.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://gotovski.com/en/careers.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://gotovski.com/careers-project-manager.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gotovski.com/en/careers-project-manager.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gotovski.com/careers-engineer.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gotovski.com/en/careers-engineer.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gotovski.com/careers-procurement.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gotovski.com/en/careers-procurement.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gotovski.com/careers-billing.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gotovski.com/en/careers-billing.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://gotovski.com/about.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/about.html"/>
+    <image:image><image:loc>https://gotovski.com/images/team-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/about-env.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/about-open.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/about-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/site-briefing.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-sonol.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/articles.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/articles.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-welding-shade.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-sump-works.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dispenser-service.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/environment-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-cinematic.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/careers-billing.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers-billing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers-billing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers-billing.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tanks-before-burial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/careers-engineer.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers-engineer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers-engineer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers-engineer.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-first-tank.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/careers-procurement.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers-procurement.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers-procurement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers-procurement.html"/>
+    <image:image><image:loc>https://gotovski.com/images/pipe-bundle-crane.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/careers-project-manager.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers-project-manager.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers-project-manager.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers-project-manager.html"/>
+    <image:image><image:loc>https://gotovski.com/images/shoham-install-crew.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/careers.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers.html"/>
+    <image:image><image:loc>https://gotovski.com/images/team-wide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/contact.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/contact.html"/>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-office.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-mail.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-address.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-btn-whatsapp.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-btn-instagram.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-btn-mail.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/gallery.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/gallery.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-lowering.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-site-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-site-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-sonol.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-crane-truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-building.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-excavator.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-wall.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-risers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-install-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/team-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-delivery.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-roof-bridge.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-corner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-doorway.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-crane-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-sump-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-sump-works.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/data-center-generator-farm.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/fuel-piping-island.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-breaking.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/drainage-channel.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dispenser-service.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/canopy-roof-work.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dor-alon-small-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/crane-dusk.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-in-pit-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-cat.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-works-fenced.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/adblue-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/floor-repair.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/air-station-paving.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-fence.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-before-burial.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-welding-shade.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-sumps-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-fusion-site.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/crew-pipes-tanks.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-trench.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-assembly.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-bundle-crane.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/day-tank-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/green-tank-lift.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/"/>
+    <image:image><image:loc>https://gotovski.com/images/hero-tank-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/logo-paz.png</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/logo-sonol.png</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/logo-dor-alon.png</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/logo-mega-or.png</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/meta-office.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/meta-area.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/meta-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/crane-dusk.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/svc-gas.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-fusion-site.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-breaking.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-cutaway.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/sim-datacenter.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/plan-blueprint.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-aerial-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-second-tank.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/day-tank-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-video-poster.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/projects.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/projects.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-site-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/day-tank-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-wall.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-crane-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-risers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-welding-shade.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/green-tank-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-crane-truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-roof-bridge.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-fusion-site.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-corner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-sump-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-in-pit-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/floor-repair.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dispenser-service.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-breaking.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/air-station-paving.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-shoham.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-install-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-doorway.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/sonol-shoham-canopy.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/sonol-shoham-island.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-excavator.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/drainage-channel.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-building.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-sump-works.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-sumps-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-aerial-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-video-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-pit-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-liner-seams.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-sand-bed.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-crane.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-lowering.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-first-tank.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-second-tank.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-sumps-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-pipes-ready.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-fittings.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-trench-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-trench-marked.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-cathodic.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-risers-painted.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-roof-paint.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-trench.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-cat.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-fence.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dor-alon-small-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-works-fenced.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/story.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/story.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/story.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/story.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-second-tank.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/services/data-center.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/data-center.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/data-center.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/data-center.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-aerial-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-shoham.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-cutaway.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tour/generator-farm-preview.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-crane-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-crane-truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/day-tank-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/green-tank-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-welding-shade.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-wall.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/services/earthworks.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/earthworks.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/earthworks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/earthworks.html"/>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-cat.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-excavator.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/drainage-channel.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/air-station-paving.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/services/fuel-piping.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/fuel-piping.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/fuel-piping.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/fuel-piping.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-sump-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/crew-pipes-tanks.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-fusion-site.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-trench.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-wall.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-assembly.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/fuel-piping-island.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-sumps-install.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/services/fuel-tanks.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-lowering.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-sand-bed.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-crane.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-first-tank.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-sumps-cover.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/services/gas-stations.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/gas-stations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/gas-stations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/gas-stations.html"/>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/svc-gas.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-cat.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-works-fenced.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/team-wide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/services/station-construction.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/station-construction.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/station-construction.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/station-construction.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-delivery.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-cross-section.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/site-briefing.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-sonol.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-excavator.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-building.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/canopy-roof-work.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/services/station-renovation.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/station-renovation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/station-renovation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/station-renovation.html"/>
+    <image:image><image:loc>https://gotovski.com/images/night-sumps-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-works-fenced.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-breaking.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/floor-repair.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dispenser-service.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/articles/data-center-generator-farm.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/articles/data-center-generator-farm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/articles/data-center-generator-farm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/articles/data-center-generator-farm.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-video-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/data-center-generator-farm.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/articles/environment-protection.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/articles/environment-protection.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/articles/environment-protection.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/articles/environment-protection.html"/>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/environment-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/articles/gas-station-construction-process.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/articles/gas-station-construction-process.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/articles/gas-station-construction-process.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/articles/gas-station-construction-process.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-sonol.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/articles/private-fuel-station.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://gotovski.com/images/dispenser-service.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/articles/single-wall-fuel-tanks-2035.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-second-tank.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/articles/tank-tightness-testing.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://gotovski.com/images/tank-sump-install.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/about.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/about.html"/>
+    <image:image><image:loc>https://gotovski.com/images/team-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/about-env.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/about-open.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/about-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/site-briefing.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-sonol.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/articles.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/articles.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-welding-shade.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/environment-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-cinematic.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/careers-billing.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers-billing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers-billing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers-billing.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tanks-before-burial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/careers-engineer.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers-engineer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers-engineer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers-engineer.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-first-tank.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/careers-procurement.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers-procurement.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers-procurement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers-procurement.html"/>
+    <image:image><image:loc>https://gotovski.com/images/pipe-bundle-crane.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/careers-project-manager.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers-project-manager.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers-project-manager.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers-project-manager.html"/>
+    <image:image><image:loc>https://gotovski.com/images/shoham-install-crew.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/careers.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/careers.html"/>
+    <image:image><image:loc>https://gotovski.com/images/team-wide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/contact.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/contact.html"/>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-office.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-mail.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-address.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-btn-whatsapp.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-btn-instagram.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/contact-btn-mail.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/gallery.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/gallery.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-lowering.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-site-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-site-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-sonol.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-crane-truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-building.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-excavator.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-wall.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-risers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-install-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/team-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-delivery.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-roof-bridge.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-corner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-doorway.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-crane-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-sump-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-sump-works.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/data-center-generator-farm.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/fuel-piping-island.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-breaking.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/drainage-channel.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dispenser-service.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/canopy-roof-work.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dor-alon-small-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/crane-dusk.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-in-pit-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-cat.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-works-fenced.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/adblue-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/floor-repair.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/air-station-paving.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-fence.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-before-burial.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-welding-shade.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-sumps-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-fusion-site.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/crew-pipes-tanks.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-trench.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-assembly.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-bundle-crane.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/day-tank-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/green-tank-lift.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/"/>
+    <image:image><image:loc>https://gotovski.com/images/hero-tank-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/logo-paz.png</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/logo-sonol.png</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/logo-dor-alon.png</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/logo-mega-or.png</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/meta-office.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/meta-area.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/meta-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/crane-dusk.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/svc-gas.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-fusion-site.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-breaking.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-cutaway.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/sim-datacenter-en.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/plan-blueprint.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-aerial-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/day-tank-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-video-poster.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/projects.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/projects.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-site-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/day-tank-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-wall.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-crane-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-risers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-welding-shade.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/green-tank-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-crane-truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-roof-bridge.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-fusion-site.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-corner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-sump-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-in-pit-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/floor-repair.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dispenser-service.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-breaking.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/air-station-paving.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-shoham.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-install-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/shoham-doorway.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/sonol-shoham-canopy.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/sonol-shoham-island.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-excavator.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/drainage-channel.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-building.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-sump-works.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-sumps-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-aerial-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-video-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-pit-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-liner-seams.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-sand-bed.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-crane.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-tank-lowering.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-first-tank.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-second-tank.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-sumps-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-pipes-ready.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-fittings.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-trench-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-trench-marked.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-cathodic.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-risers-painted.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-roof-paint.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-trench.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-cat.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-fence.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dor-alon-small-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-works-fenced.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/story.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/story.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/story.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/story.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-second-tank.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/services/data-center.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/data-center.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/data-center.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/data-center.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-aerial-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-in-pit-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-shoham.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/datacenter-cutaway.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tour/generator-farm-preview.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-crane-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tanks-crane-truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/day-tank-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/green-tank-lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-welding-shade.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-wall.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/services/earthworks.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/earthworks.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/earthworks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/earthworks.html"/>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-cat.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-excavator.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/drainage-channel.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/air-station-paving.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/services/fuel-piping.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/fuel-piping.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/fuel-piping.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/fuel-piping.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-sump-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/crew-pipes-tanks.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-fusion-site.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pipe-trench.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-wall.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/valve-manifold-assembly.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/fuel-piping-island.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-sumps-install.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/services/gas-stations.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/gas-stations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/gas-stations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/gas-stations.html"/>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/svc-gas.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-cat.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/pump-base.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-works-fenced.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/team-wide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/services/station-construction.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/station-construction.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/station-construction.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/station-construction.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-delivery.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-cross-section.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/site-briefing.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-sonol.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour-sumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/earthworks-excavator.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-pour.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-building.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/canopy-roof-work.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/services/station-renovation.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/services/station-renovation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/services/station-renovation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/services/station-renovation.html"/>
+    <image:image><image:loc>https://gotovski.com/images/night-sumps-install.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/station-forecourt.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/excavation-active-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/night-works-fenced.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paving-roller.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/concrete-breaking.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/floor-repair.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/dispenser-service.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/articles/data-center-generator-farm.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/articles/data-center-generator-farm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/articles/data-center-generator-farm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/articles/data-center-generator-farm.html"/>
+    <image:image><image:loc>https://gotovski.com/images/hartuv-video-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/data-center-generator-farm.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/articles/environment-protection.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/articles/environment-protection.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/articles/environment-protection.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/articles/environment-protection.html"/>
+    <image:image><image:loc>https://gotovski.com/images/pit-liner-workers.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/environment-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gotovski.com/en/articles/gas-station-construction-process.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gotovski.com/articles/gas-station-construction-process.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gotovski.com/en/articles/gas-station-construction-process.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gotovski.com/articles/gas-station-construction-process.html"/>
+    <image:image><image:loc>https://gotovski.com/images/tank-lift-sonol.webp</image:loc></image:image>
+    <image:image><image:loc>https://gotovski.com/images/paz-station-construction.webp</image:loc></image:image>
+  </url>
 </urlset>

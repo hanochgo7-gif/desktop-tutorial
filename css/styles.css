@@ -2773,3 +2773,9 @@ html[dir="ltr"] .form select { background-position: right 14px center; padding-l
 }
 /* מסלול הדלק בטלפון: מקום גם לכרטיס של שלוש שורות */
 @media (max-width: 760px) { .ff--live .ff__steps { min-height: 164px; } }
+/* כפתורי הפנייה בצד המאמרים: טקסט לבן וקריא */
+.article-aside .aside-card--cta a.btn, .article-aside .aside-card--cta a.btn:hover { color: #fff !important; }
+/* טבלה עם תאים ממוזגים: רקע אחיד במקום פסים */
+.article-body table:has([rowspan]) tbody tr { background: #fff; }
+.article-body table:has([rowspan]) td[rowspan], .article-body table:has([rowspan]) tr > td:first-child:nth-last-child(4) { font-weight: 600; }
+@media (max-width: 640px) { .article-body table { font-size: .86rem; } .article-body th, .article-body td { padding: 10px 9px; } }

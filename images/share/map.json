@@ -352,6 +352,34 @@
       "height": 630,
       "source": "images/tanks-before-burial.webp",
       "rendering": false
+    },
+    "articles/single-wall-fuel-tanks-2035.html": {
+      "image": "images/share/articles-single-wall-fuel-tanks-2035.jpg",
+      "alt": "מיכלי דלק בדופן אחת: מה חייבים להחליף, ועד מתי | ש.גוטובסקי בע״מ. בתמונה: מנוף מוריד מיכל דלק לבור מרופד ביריעת איטום, עובד באפוד זוהר מכוון",
+      "width": 1200,
+      "height": 630,
+      "rendering": false
+    },
+    "articles/tank-tightness-testing.html": {
+      "image": "images/share/articles-tank-tightness-testing.jpg",
+      "alt": "בדיקות אטימות בתחנות דלק: כל כמה זמן, באיזו שיטה ומה עושים כשנכשלים | ש.גוטובסקי בע״מ. בתמונה: שוחת מיכל צהובה פתוחה עם חיבורי צנרת דלק",
+      "width": 1200,
+      "height": 630,
+      "rendering": false
+    },
+    "articles/private-fuel-station.html": {
+      "image": "images/share/articles-private-fuel-station.jpg",
+      "alt": "תחנת תדלוק פנימית לעסק, לקיבוץ או לצי רכב | ש.גוטובסקי בע״מ. בתמונה: משאבת סולר פתוחה בזמן טיפול",
+      "width": 1200,
+      "height": 630,
+      "rendering": false
+    },
+    "services/fuel-tanks.html": {
+      "image": "images/share/services-fuel-tanks.jpg",
+      "alt": "מיכלי דלק תת־קרקעיים: התקנה, החלפה ופינוי | ש.גוטובסקי בע״מ. בתמונה: עובדים מכוונים מיכל דלק שיורד לבור",
+      "width": 1200,
+      "height": 630,
+      "rendering": false
     }
   },
   "skipped": {

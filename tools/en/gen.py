@@ -205,6 +205,10 @@ def prepare(page, soup):
     for c in soup.find_all(string=lambda t: isinstance(t, Comment)):
         c.extract()
 
+    # Elements that link to pages without an English copy.
+    for t in soup.select("[data-he-only]"):
+        t.decompose()
+
     if page in LEGAL:
         # The file holds the English <main> (plus the whitespace around it).
         legal = BeautifulSoup((TOOL / "legal" / page).read_text("utf-8"), "html.parser")
