@@ -53,9 +53,9 @@ td.ph{direction:ltr;text-align:right;white-space:nowrap}
   <div id="app" class="hidden">
     <div class="stats" id="stats"></div>
     <div class="filters">סינון:
-      <select id="fRel"><option value="">כל המשיבים</option><option value="paying">חברים משלמים</option><option value="non">לא חברים (כולל לשעבר ולא בטוחים)</option><option value="prev_merged">היו חברים בעורב או בצריח</option><option value="family">בני משפחה</option></select>
+      <select id="fRel"><option value="">כל המשיבים</option><option value="paying">חברים משלמים</option><option value="non">לא חברים (כולל לשעבר ולא בטוחים)</option><option value="prev_merged">היו חברים בעורב, בצריח או בינשוף</option><option value="family">בני משפחה</option></select>
       <select id="fDec"><option value="">כל הדורות</option><option value="1972-1989">גיוס 1972–1989</option><option value="1990-2004">גיוס 1990–2004</option><option value="2005-2019">גיוס 2005–2019</option><option value="2020-2025">גיוס 2020 ואילך</option></select>
-      <select id="fAssoc"><option value="">כל העמותות הקודמות</option><option value="orev">הרגישו שייכים לעורב</option><option value="tzariach">הרגישו שייכים לצריח</option><option value="sayeret">הרגישו שייכים לסיירת</option><option value="several">לכמה מהן</option><option value="none">לאף אחת</option></select>
+      <select id="fAssoc"><option value="">כל העמותות הקודמות</option><option value="orev">הרגישו שייכים לעורב</option><option value="tzariach">הרגישו שייכים לצריח</option><option value="yanshuf">הרגישו שייכים לינשוף</option><option value="several">לכמה מהן</option><option value="none">לאף אחת</option></select>
       <select id="fTeam"><option value="">כל הצוותים</option></select>
     </div>
     <div class="tabs"><button class="on" data-t="charts">גרפים</button><button data-t="texts">תשובות פתוחות</button><button data-t="contacts">רשימות המשך</button></div>
@@ -73,9 +73,9 @@ td.ph{direction:ltr;text-align:right;white-space:nowrap}
   var RPC='https://ewddzunakbaxtonysgrd.supabase.co/rest/v1/rpc/kehila_results';
   var KEY='sb_publishable_gQV6w1bIQz5-84ZhsBrG9Q_gkKi341s';
   var D=null;
-  var REL={paying:'חבר משלם',prev_merged:'היה חבר בעורב/צריח',prev:'היה חבר בעבר',no:'לא חבר',unsure:'לא בטוח',family:'בן משפחה'};
+  var REL={paying:'חבר משלם',prev_merged:'היה חבר בעורב/צריח/ינשוף',prev:'היה חבר בעבר',no:'לא חבר',unsure:'לא בטוח',family:'בן משפחה'};
   var MERGER={yes:'כן, ידעתי',no:'לא, זה חדש לי',unclear:'שמעתי ולא ברור'};
-  var ASSOC={orev:'עמותת העורב',tzariach:'עמותת הצריח',sayeret:'עמותת הסיירת',several:'לכמה מהן',none:'לאף אחת'};
+  var ASSOC={orev:'עמותת העורב',tzariach:'עמותת הצריח',yanshuf:'עמותת הינשוף',several:'לכמה מהן',none:'לאף אחת'};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function $(id){return document.getElementById(id)}
   function load(k){
@@ -123,7 +123,7 @@ td.ph{direction:ltr;text-align:right;white-space:nowrap}
       bars('שלב בחיים',R,'stage'),bars('ערוץ מועדף',R,'channel'),bars('אזור',R,'region')
     ].join('');
     function texts(title,k){var L=R.filter(function(r){return (r.a||{})[k]});return '<div class="card"><h3>'+esc(title)+'</h3><div class="n">'+L.length+' תשובות</div><div class="texts">'+L.map(function(r){var a=r.a;return '<p>'+esc(a[k])+'<br><small>'+esc(REL[a.rel]||'')+(a.year?' · '+esc(a.year):'')+(k==='oneday'&&a.quote_ok?' · ✓ מותר לצטט':'')+'</small></p>'}).join('')+'</div></div>'}
-    $('texts').innerHTML=texts('אם הייתם מנהלים את העמותה ליום אחד','oneday')+texts('מה לשמר מהעמותה הקודמת (עורב / צריח)','keep')+texts('הסיבה לציון ההמלצה (חברים)','nps_why');
+    $('texts').innerHTML=texts('אם הייתם מנהלים את העמותה ליום אחד','oneday')+texts('מה לשמר מהעמותה הקודמת (עורב / צריח / ינשוף)','keep')+texts('הסיבה לציון ההמלצה (חברים)','nps_why');
     var byId={};D.responses.forEach(function(r){byId[r.id]=r});
     var C=D.contacts.filter(function(c){return c.consent_followup||c.referral});
     window.__rows=C.map(function(c){var r=byId[c.response_id]||{a:{}},a=r.a||{};return [c.created_at.slice(0,10),c.name||'',c.phone||'',r.team||'',REL[a.rel]||'',a.year||'',a.unit||'',(a.give||[]).join(' | '),a.time||'',a.field||'',(a.needs||[]).join(' | '),(a.reserve_help||[]).join(' | '),c.referral||'',c.consent_updates?'כן':'']});
