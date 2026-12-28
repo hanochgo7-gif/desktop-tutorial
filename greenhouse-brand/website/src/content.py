@@ -355,8 +355,6 @@ PAGES = {
         "steps_p": ("The same four steps on every project, from the first site visit to handover.", "אותם ארבעה שלבים בכל פרויקט, מהביקור הראשון בשטח ועד המסירה ללקוח."),
         "site_h": ("Designed for the site and the client", "מתוכנן בהתאם לשטח וללקוח"),
         "site_p": ("Before we design, we look at the grower's requirements, the crop, the soil, drainage and the local wind. Every project is fitted to its site.", "לפני שמתכננים מבנה, בודקים את דרישות המגדל, תנאי השטח, צרכי הגידול, הקרקע, הניקוז, אזור גאוגרפי ומשטר הרוחות המקומי לצרכי התכנון. כל פרויקט מותאם ספציפית לדרישות שעולות מהשטח ובכך מייצר אופטימיזציה ללקוח."),
-        "abroad_h": ("Abroad", "בחו״ל"),
-        "abroad_p": ("Abroad, we find the land, design the project and see it built on site.", "בחו״ל אנחנו מאתרים את השטח מתכננים את הפרויקט, ודואגים לביצוע בשטח."),  # 3.2
     },
     "turnkey-farms": {
         "title": ("Turnkey agricultural farms for investors | MIFTAH Projects", "חוות חקלאיות עד מפתח למשקיעים | מיפתח פרויקטים"),
@@ -839,7 +837,6 @@ HOME3 = {
     "crop_ill": ("Illustration", "הדמיה"),
     "crop_note": ("Spans, heights and net type are set for each project.", "מפתחים, גבהים וסוג רשת נקבעים לכל פרויקט לפי הגידול ודרישות הלקוח."),
     "proof_h": ("Net houses on three continents.", "בתי רשת בשלוש יבשות."),  # 3.2
-    "proof_p": ("Abroad, we find the land, design the project and see it built on site.", "בחו״ל אנחנו מאתרים את השטח מתכננים את הפרויקט, ודואגים לביצוע בשטח."),  # 3.2, 3.3
     "proof_go": ("All projects, on the globe", "כל הפרויקטים, על הגלובוס"),
     "steps_swipe": ("Swipe sideways for all four steps", "החליקו לצד כדי לראות את ארבעת השלבים"),
     "steps_h": ("From bare soil to a closed net house.", "מאדמה חשופה ועד בית רשת סגור."),
@@ -894,6 +891,11 @@ CROPS = [  # the crop selector; every row traces to the ledger. Four rows for ev
               (("Structure", "מבנה"), ("Net houses, shade for work areas, windbreaks and trellising; also dismantling and reusing material for a new structure", "בתי רשת, פתרונות הצללה לאזורי תפעול במפתחים רחבים, שוברי רוח, הדליה; וגם פירוק והכנת החומר למבנה חדש")),
               (("Season", "עונה"), ("Planned for the crop, for example a net that folds in winter and spreads in spring", "לפי הגידול, למשל רשת שמתקפלת בחורף ונפרסת באביב"))],
      "proj": None},  # 2.1, 2.4-2.6
+    {"id": "shade", "label": ("Shade and windbreaks", "הצללה ושוברי רוח"), "say": PAGES["net-houses"]["types_h2"], "types": ("sheds", "service"), "rows": [], "proj": None,  # moved here from its own section (Hanoch, 28 Dec 2026)
+     "shots": [("g-blue-shade", ("Blue shade net over a yard", "רשת הצללה כחולה מעל משטח")),
+               ("g-shade-op", ("Work-area shade, green shade net", "סככת תפעול, רשת הצללה ירוקה")),
+               ("g-shade-air", ("High angle: the work-area shade", "צילום מגובה: סככת התפעול")),
+               ("g-orchard-net", ("Blue net at an orchard edge", "רשת כחולה בשולי מטע"))]},  # real MIFTAH photos, captions as in the gallery
 ]
 
 

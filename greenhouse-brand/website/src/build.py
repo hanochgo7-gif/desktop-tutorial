@@ -247,6 +247,8 @@ def map_svg(L):
 
 def thumb(cid):
     """The crop tab's small round picture: a close-up when one exists (crop_images.py THUMB), else the crop illustration."""
+    sh = next((c for c in C.CROPS if c["id"] == cid and c.get("shots")), None)
+    if sh: return f'{sh["shots"][0][0]}-640.jpg'
     return f"crop-{cid}-thumb.jpg" if (PUB / f"assets/img/crop-{cid}-thumb.jpg").exists() else f"crop-{cid}-640.jpg"
 
 
@@ -513,6 +515,12 @@ def kinds(cr, L):
             f'<li class="more">{esc(t(more, L))}</li></ul>')
 
 
+def shot_ratio(n):
+    from PIL import Image
+    w, h = Image.open(PUB / f"assets/img/{n}-640.jpg").size
+    return h / w
+
+
 def crop_selector(L, where="home"):
     """'Which net house for your crop?': tabs that switch the specs, the matching project and the drawing."""
     H = C.HOME3
@@ -524,19 +532,30 @@ def crop_selector(L, where="home"):
         sz = "(max-width: 900px) calc(100vw - 32px), 560px"
         return (f'<picture class="cp" data-crop="{cr["id"]}"><source type="image/avif" srcset="{ss("avif")}" sizes="{sz}"><source type="image/webp" srcset="{ss("webp")}" sizes="{sz}">'
                 f'<img src="{r}assets/img/crop-{cr["id"]}-960.jpg{v}" srcset="{ss("jpg")}" sizes="{sz}" width="1280" height="960" alt="{esc(t(cr["alt"], L))}" loading="lazy" decoding="async"></picture>')
-    fig = (f'<figure class="crop-ph crop-dw" data-crop="banana"><div class="cp-stack">{"".join(pic(cr) for cr in C.CROPS)}</div>'
-           f'<figcaption>{esc(t(H["crop_note"], L))}</figcaption></figure>')
+    # work-area shade and windbreaks: several real photos, one shown, the rest one tap away (Hanoch, 28 Dec 2026)
+    def shots(cr):
+        return (f'<div class="cp cp-shots" data-crop="{cr["id"]}">' + "".join(f'<div class="cp-shot{" on" if k == 0 else ""}">{picture(n, tm(c, L), L, sizes="(max-width: 900px) calc(100vw - 32px), 900px")}</div>' for k, (n, c) in enumerate(cr["shots"])) + "</div>")
+    sh = next(cr for cr in C.CROPS if cr.get("shots"))
+    thumbs = (f'<div class="cp-thumbs" role="group" aria-label="{esc(tm(sh["label"], L))}: {esc(tm(C.GALLERY["photos"], L))}">' + "".join(
+        f'<button type="button" aria-pressed="{"true" if k == 0 else "false"}" aria-label="{esc(tm(C.GALLERY["open"], L))}: {esc(tm(c, L))}"><img src="{r}assets/img/{n}-640.jpg" alt="" width="640" height="{round(640 * shot_ratio(n))}" loading="lazy" decoding="async"></button>' for k, (n, c) in enumerate(sh["shots"])) + "</div>")
+    caps = '<figcaption class="fc-shots" aria-live="polite">' + "".join(f'<span{"" if k == 0 else " hidden"}>{esc(t(c, L))}</span>' for k, (_, c) in enumerate(sh["shots"])) + "</figcaption>"
+    fig = (f'<figure class="crop-ph crop-dw" data-crop="banana"><div class="cp-stack">{"".join(shots(cr) if cr.get("shots") else pic(cr) for cr in C.CROPS)}</div>{thumbs}'
+           f'<figcaption class="fc-crop">{esc(t(H["crop_note"], L))}</figcaption>{caps}</figure>')
     tabs, panels = [], []
     for i, cr in enumerate(C.CROPS):
         sel = i == 0
         tabs.append(f'<button type="button" role="tab" id="tab-{cr["id"]}-{where}" aria-controls="crop-{cr["id"]}-{where}" aria-selected="{"true" if sel else "false"}"'
                     f'{"" if sel else " tabindex=" + chr(34) + "-1" + chr(34)} data-crop="{cr["id"]}"><img class="ct-thumb" src="{r}assets/img/{thumb(cr["id"])}?v={ver(PUB / "assets/img" / thumb(cr["id"]))}" alt="" width="44" height="44" loading="lazy" decoding="async"><span>{esc(t(cr["label"], L))}</span></button>')
-        rows = "".join(f'<div><dt>{esc(t(k, L))}</dt><dd>{esc(t(v, L))}</dd></div>' for k, v in cr["rows"])
+        dl = lambda rw: "".join(f'<div><dt>{esc(t(k, L))}</dt><dd>{esc(t(v, L))}</dd></div>' for k, v in rw)
+        if cr.get("types"):  # two solutions in one tab, each under its own heading
+            spec = "".join(f'<section class="crop-type"><h3>{esc(t(ty["h"], L))}</h3><p>{esc(t(ty["crops"], L))}</p><dl class="crop-spec">{dl(ty["rows"])}</dl></section>' for ty in C.TYPES if ty["id"] in cr["types"])
+        else:
+            spec = f'{kinds(cr, L)}<dl class="crop-spec">{dl(cr["rows"])}</dl>'
         proj = (f'<p class="crop-proj"><span>{esc(t(H["crop_proj"], L))}</span>{esc(t(cr["proj"], L))}</p>' if cr["proj"] else "")
-        q = qs(need="nethouse") if cr["id"] == "other" else qs(crop=cr["id"], need="nethouse")
+        q = "" if cr["id"] == "shade" else qs(need="nethouse") if cr["id"] == "other" else qs(crop=cr["id"], need="nethouse")
         panels.append(f'<div class="crop-panel" role="tabpanel" id="crop-{cr["id"]}-{where}" aria-labelledby="tab-{cr["id"]}-{where}"{"" if sel else " hidden"}>'
-                      f'<p class="crop-say">{esc(t(cr["say"], L))}</p>{kinds(cr, L)}<dl class="crop-spec">{rows}</dl>{proj}'
-                      f'<a class="btn btn-primary" href="contact.html{q}" data-track="cta_click" data-label="crop-{cr["id"]}">{esc(t(H["crop_cta"] if cr["id"] != "other" else H["crop_ask"], L))}</a>{crop_more(cr["id"], L)}</div>')
+                      f'<p class="crop-say">{esc(t(cr["say"], L))}</p>{spec}{proj}'
+                      f'<a class="btn btn-primary" href="contact.html{q}" data-track="cta_click" data-label="crop-{cr["id"]}">{esc(t(C.SITE["cta"] if cr["id"] == "shade" else H["crop_cta"] if cr["id"] != "other" else H["crop_ask"], L))}</a>{crop_more(cr["id"], L)}</div>')
     return f"""<section class="section crop cable-top" id="crop" aria-labelledby="crop-h-{where}">
   <div class="wrap">
     <div class="crop-head"><h2 id="crop-h-{where}">{esc(t(H["crop_h"], L))}</h2></div>
@@ -643,7 +662,7 @@ def p_index(L):
 
 <section class="section dark world" aria-labelledby="proof-h">
   <div class="wrap world-grid">
-    <div><p class="kicker">{esc(t(O["world_k"], L))}</p><h2 id="proof-h">{esc(t(H["proof_h"], L))}</h2><p class="lead">{esc(t(H["proof_p"], L))}</p><p class="more"><a href="projects.html">{esc(t(H["proof_go"], L))}</a></p></div>
+    <div><p class="kicker">{esc(t(O["world_k"], L))}</p><h2 id="proof-h">{esc(t(H["proof_h"], L))}</h2><p class="more"><a href="projects.html">{esc(t(H["proof_go"], L))}</a></p></div>
     <div><ul class="markets">{more}</ul></div>
   </div>
 </section>
@@ -669,27 +688,17 @@ def p_index(L):
 
 def p_net(L):
     P = C.PAGES["net-houses"]
-    fig, legend = drawing(L, animate=False)
-    # crops are answered by the crop selector; sheds, windbreaks and service follow as structures and services
-    types = "".join(f'<article class="type" id="{ty["id"]}"><div><h3>{esc(t(ty["h"], L))}</h3><p class="crops">{esc(t(ty["crops"], L))}</p></div>'
-                    f'<div><dl>{"".join(f"<dt>{esc(t(a, L))}</dt><dd>{esc(t(b, L))}</dd>" for a, b in ty["rows"])}</dl></div></article>' for ty in C.TYPES if ty["id"] in ("sheds", "service"))
+    # the parts as a list; the working net house stands in for the old numbered picture (Hanoch, 28 Dec 2026)
+    legend = "".join(f"<li><div><b>{esc(t(a_, L))}</b><span>{esc(t(b_, L))}</span></div></li>" for a_, b_ in C.DRAWING["items"])
     return f"""
 <main id="main">
 {page_head("net-houses", L, img=("forest", C.TYPES[1]["cap"]))}
 {crop_selector(L, "net")}
-<section class="section abroad-band" aria-labelledby="abroad-h"><div class="wrap abroad-in"><h2 id="abroad-h" class="h-small">{esc(t(P["abroad_h"], L))}</h2><p>{esc(t(P["abroad_p"], L))}</p></div></section>
-<section class="section" aria-labelledby="types-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="types-h">{esc(t(P["types_h2"], L))}</h2></div>
-    <div class="types">{types}</div>
-  </div>
-</section>
+{use_stage(L, "h3")}
 <section class="section white" aria-labelledby="draw-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="draw-h">{esc(t(P["draw_h"], L))}</h2></div>
-    {fig}
-    <div class="split" style="margin-top:28px"><div class="legend-wrap one">{legend}</div><div class="site-note"><h3>{esc(t(P["site_h"], L))}</h3><p class="muted" style="margin-top:8px">{esc(t(P["site_p"], L))}</p>
-      <p class="more sim-link"><a href="how-we-build.html">{esc(t(C.SIM["go"], L))}</a></p></div></div>
+    <div class="split"><div class="legend-wrap one plain"><ul class="legend">{legend}</ul></div><div class="site-note"><h3>{esc(t(P["site_h"], L))}</h3><p class="muted" style="margin-top:8px">{esc(t(P["site_p"], L))}</p></div></div>
     <figure class="band-photo">{picture("p-poles", tm(C.STEPS[2][3], L), L, sizes="(max-width: 1280px) 100vw, 1240px", archive=True, widths=(640, 1024, 1600))}<figcaption><span>{esc(t(C.STEPS[2][3], L))}</span>. <span>{esc(t(C.SITE["archive"], L))}</span>.</figcaption></figure>
   </div>
 </section>
@@ -703,26 +712,24 @@ def p_net(L):
 </main>"""
 
 
-def p_sim(L):
+def use_stage(L, h="h2"):
     """One finished net house in four states, inside and outside (Hanoch, 25 Dec 2026). Stills carry the page; use.js adds the switching and three short clips.
     Without JavaScript all four states are listed one under another."""
-    S = C.SIM; r = rel(L)
+    S = C.SIM; r = rel(L); sub = "h3" if h == "h2" else "h4"; top = h == "h2"  # h3: inside another page, under its own heading, nothing fetched early
     def pic(view, sid, alt, first):
         n = f"use-{view}-{sid}"; v = "?v=" + ver(PUB / f"assets/img/{n}-1600.jpg")
         ss = lambda ext: ", ".join(f"{r}assets/img/{n}-{w}.{ext}{v} {w}w" for w in (960, 1600, 2400))
-        load = ' fetchpriority="high"' if first else ' loading="lazy"'
+        load = ' fetchpriority="high"' if first and top else ' loading="lazy"'
         return (f'<picture class="use-pic{" on" if first else ""}" data-view="{view}" data-state="{sid}"><source type="image/avif" srcset="{ss("avif")}" sizes="100vw"><source type="image/webp" srcset="{ss("webp")}" sizes="100vw">'
                 f'<img src="{r}assets/img/{n}-1600.jpg{v}" srcset="{ss("jpg")}" sizes="100vw" width="2400" height="1350" alt="{esc(tm(alt, L))}" decoding="async"{load}></picture>')
     pics = "".join(pic(view, st[0], st[5 + k], k == 0 and i == 0) for k, view in enumerate(("in", "out")) for i, st in enumerate(S["states"]))
     clips = " ".join(f'data-{c}="{r}assets/video/use-{c}-{{w}}.mp4?v={ver(PUB / f"assets/video/use-{c}-1600.mp4")}"' for c in ("hail", "wind", "winter"))
     tabs = "".join(f'<button type="button" role="tab" id="use-t-{st[0]}" aria-controls="use-p-{st[0]}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"} data-state="{st[0]}">{USE_ICON[st[0]]}<span>{esc(t(st[1], L))}</span></button>' for i, st in enumerate(S["states"]))
-    panels = "".join(f'<div class="use-panel" role="tabpanel" id="use-p-{sid}" aria-labelledby="use-t-{sid}"><div><h2>{esc(t(h, L))}</h2><p>{esc(t(p, L))}</p></div>'
-                     f'<div><h3>{esc(t(S["gives"], L))}</h3><ul>{"".join(f"<li>{esc(t(g, L))}</li>" for g in gs)}</ul></div></div>' for sid, _b, h, p, gs, _i, _o in S["states"])
+    panels = "".join(f'<div class="use-panel" role="tabpanel" id="use-p-{sid}" aria-labelledby="use-t-{sid}"><div><{h}>{esc(t(hd, L))}</{h}><p>{esc(t(p, L))}</p></div>'
+                     f'<div><{sub}>{esc(t(S["gives"], L))}</{sub}><ul>{"".join(f"<li>{esc(t(g, L))}</li>" for g in gs)}</ul></div></div>' for sid, _b, hd, p, gs, _i, _o in S["states"])
     views = "".join(f'<button type="button" data-view="{v}" aria-pressed="{"true" if v == "in" else "false"}">{esc(t(x, L))}</button>' for v, x in zip(("in", "out"), S["views"]))
-    return f"""
-<main id="main">
-{page_head("how-we-build", L)}
-<section class="use" id="use" {clips} data-pause="{esc(tm(S["pause"], L))}" data-play="{esc(tm(S["play"], L))}">
+    head = "" if top else f'<div class="wrap use-head"><h2 id="use-h">{esc(t(C.PAGES["how-we-build"]["h1"], L))}</h2><p class="lead">{esc(t(C.PAGES["how-we-build"]["lead"], L))}</p></div>'
+    return f"""<section class="use" id="use"{"" if top else ' aria-labelledby="use-h"'} {clips} data-pause="{esc(tm(S["pause"], L))}" data-play="{esc(tm(S["play"], L))}">{head}
   <div class="use-tabs" role="tablist" aria-label="{esc(tm(S["tabs"], L))}">{tabs}</div>
   <div class="use-stage">{pics}
     <div class="use-views" role="group" aria-label="{esc(tm(S["view_l"], L))}">{views}</div>
@@ -731,10 +738,18 @@ def p_sim(L):
   <div class="wrap use-panels" aria-live="polite">{panels}</div>
   <p class="wrap sim-note">{esc(t(S["note"], L))}</p>
 </section>
+<script src="{r}assets/use.js?v={VER["use"]}" defer></script>"""
+
+
+def p_sim(L):
+    S = C.SIM
+    return f"""
+<main id="main">
+{page_head("how-we-build", L)}
+{use_stage(L)}
 <section class="wrap field" aria-labelledby="field-h"><h2 id="field-h">{esc(t(S["field_h"], L))}</h2><p class="lead">{esc(t(S["field_p"], L))}</p>
   <ul class="field-grid">{"".join(f'<li><figure>{picture(n, "", L, sizes="(max-width: 760px) 100vw, 50vw")}<figcaption>{esc(t(c, L))}</figcaption></figure></li>' for n, c in S["field"])}</ul></section>
 {cta_band(L, "sim")}
-<script src="{r}assets/use.js?v={VER["use"]}" defer></script>
 </main>"""
 
 
@@ -1190,9 +1205,9 @@ def globe_page():
     for old, new in (("מיפתח פרויקטים · חקלאות שיש לה בית", "מיפתח פרויקטים חקלאות שיש לה בית"), ("MIFTAH Projects · Where agriculture feels at home", "MIFTAH Projects - Where agriculture feels at home"),
                      ('d: "4 פרויקטים בגליל ובגולן"', 'd: "פרויקטים נבחרים בישראל"'), ('d: "4 projects in the Galilee and the Golan"', 'd: "Selected projects in Israel"'),
                      ("מכפר מסריק לגליל, לגולן, ולשבע מדינות מעבר לים. בכל פרויקט בחו״ל אנחנו מתכננים, מדריכים צוות מקומי ומנהלים את הביצוע.",
-                      "ישראל ומדינות בעולם. בחו״ל אנחנו מאתרים את השטח מתכננים את הפרויקט, ודואגים לביצוע בשטח."),
+                      "ישראל ומדינות בעולם."),
                      ("From Kfar Masaryk to the Galilee, the Golan and seven countries abroad. On every project abroad we design, train a local crew and manage the build.",
-                      "Israel and countries around the world. Abroad, we plan the work, train local crews and manage the build."),
+                      "Israel and countries around the world."),
                      # opened without ?lang and without a saved choice: the browser's language (Hebrew browsers get Hebrew)
                      ('d: "פרויקט מורכב", w: "ייצור מקומי וצוותים מקומיים, הסתיים בזמן"', 'd: "פרויקט מורכב לגידול דגים", w: "ייצור מקומי והתקנה בשטח, הסתיים בזמן"'),  # Merav, 5 Nov 2026
                      ('d: "A complex project", w: "Local production and local crews, delivered on schedule"', 'd: "A complex fish-farming project", w: "Local production and installation on site, delivered on schedule"'),
@@ -1248,7 +1263,7 @@ def globe_page():
     assert stat in page; page = page.replace(stat, "").replace(".stats { display: grid; grid-template-columns: repeat(3,", ".stats { display: grid; grid-template-columns: repeat(2,")
     assert page.count("מיפתח פרויקטים · חקלאות שיש לה בית") == 1
     page = page.replace("מיפתח פרויקטים · חקלאות שיש לה בית", "מיפתח פרויקטים חקלאות שיש לה בית")
-    page = page.replace("מכפר מסריק לגליל, לגולן, ולשבע מדינות מעבר לים. בכל פרויקט בחו״ל אנחנו מתכננים, מדריכים צוות מקומי ומנהלים את הביצוע.", "ישראל ומדינות בעולם. בחו״ל אנחנו מאתרים את השטח מתכננים את הפרויקט, ודואגים לביצוע בשטח.")  # the text before the script runs (review team, 18 Nov 2026)
+    page = page.replace("מכפר מסריק לגליל, לגולן, ולשבע מדינות מעבר לים. בכל פרויקט בחו״ל אנחנו מתכננים, מדריכים צוות מקומי ומנהלים את הביצוע.", "ישראל ומדינות בעולם.")  # the text before the script runs (review team, 18 Nov 2026)
     page = page.replace("#flybadge.real {", "#flybadge:empty { display: none; }\n  #flybadge.real {", 1)
     page = page.replace('<button class="lang" id="lang" type="button" lang="en">English</button>',
                         '<button class="lang" id="lang" type="button" lang="en">English</button><a id="globe-cta" class="globe-cta" href="../he/contact.html">דברו איתנו על הפרויקט</a>', 1)

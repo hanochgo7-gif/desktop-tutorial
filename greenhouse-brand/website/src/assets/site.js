@@ -183,6 +183,11 @@
 
   // ---- crop selector: tabs switch the specs, the project and the drawing (arrow keys move between tabs) ----
   document.querySelectorAll(".crop").forEach(function (sec) {
+    // the shade tab's photos: a tap on a small one shows it large
+    var sh = sec.querySelectorAll(".cp-shot"), tb = sec.querySelectorAll(".cp-thumbs button"), cs = sec.querySelectorAll(".fc-shots span");
+    tb.forEach(function (b, i) { b.addEventListener("click", function () {
+      tb.forEach(function (x, j) { x.setAttribute("aria-pressed", i === j ? "true" : "false"); sh[j].classList.toggle("on", i === j); cs[j].hidden = i !== j; });
+    }); });
     var tabs = Array.prototype.slice.call(sec.querySelectorAll('[role="tab"]')), fig = sec.querySelector(".crop-dw"), tmr = 0;
     function shown() { var s = sec.querySelector('[role="tab"][aria-selected="true"]'); return s ? s.dataset.crop : ""; }
     var last = shown();
