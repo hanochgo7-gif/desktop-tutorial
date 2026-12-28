@@ -113,13 +113,14 @@ def picture(name, alt, L, sizes="100vw", archive=False, widths=(640, 1024, 1600,
     if not have:
         raise SystemExit(f"missing public/assets/img/{name}-*.jpg: run python3 src/tools/images.py first")
     r = rel(L)
-    def srcset(ext): return ", ".join(f"{r}assets/img/{name}-{w}.{ext} {w}w" for w in have)
+    v = "?v=" + ver(PUB / f"assets/img/{name}-{have[-1]}.jpg")  # a replaced photo keeps its name; the version makes browsers fetch the new one
+    def srcset(ext): return ", ".join(f"{r}assets/img/{name}-{w}.{ext}{v} {w}w" for w in have)
     from PIL import Image
     w0, h0 = Image.open(PUB / f"assets/img/{name}-{have[-1]}.jpg").size
     cls = ' class="archive"' if archive else ""
     return (f'<picture><source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}">'
             f'<source type="image/webp" srcset="{srcset("webp")}" sizes="{sizes}">'
-            f'<img src="{r}assets/img/{name}-{have[min(1, len(have) - 1)]}.jpg" srcset="{srcset("jpg")}" sizes="{sizes}" width="{w0}" height="{h0}" alt="{esc(alt)}"{' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'}{cls}></picture>')
+            f'<img src="{r}assets/img/{name}-{have[min(1, len(have) - 1)]}.jpg{v}" srcset="{srcset("jpg")}" sizes="{sizes}" width="{w0}" height="{h0}" alt="{esc(alt)}"{' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'}{cls}></picture>')
 
 
 # ---------------------------------------------------------------- signature: the section drawing
