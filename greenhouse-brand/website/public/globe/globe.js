@@ -36,7 +36,7 @@
     { id: "s14", g: "il", site: true, sub: true, lat: 33.059, lon: 35.434, prec: "exact", he: { n: "ברעם", d: "פרויקט של מיפתח", w: "מועצה אזורית גליל עליון" }, en: { n: "Bar'am", d: "A MIFTAH project", w: "Upper Galilee Regional Council" } },
     { id: "s15", g: "il", site: true, sub: true, lat: 33.082, lon: 35.284, prec: "exact", he: { n: "שומרה", d: "פרויקט של מיפתח", w: "מועצה אזורית מעלה יוסף" }, en: { n: "Shomera", d: "A MIFTAH project", w: "Ma'ale Yosef Regional Council" } },
     { id: "s16", g: "il", site: true, sub: true, lat: 33.074, lon: 35.294, prec: "exact", he: { n: "אבן מנחם", d: "פרויקט של מיפתח", w: "מועצה אזורית מעלה יוסף" }, en: { n: "Even Menachem", d: "A MIFTAH project", w: "Ma'ale Yosef Regional Council" } },
-    { id: "s17", g: "il", site: true, sub: true, lat: 33.078, lon: 35.456, prec: "exact", he: { n: "ירון", d: "פרויקט של מיפתח", w: "מועצה אזורית גליל עליון" }, en: { n: "Yir'on", d: "A MIFTAH project", w: "Upper Galilee Regional Council" } },
+    { id: "s17", g: "il", site: true, sub: true, lat: 33.078, lon: 35.456, prec: "exact", he: { n: "יראון", d: "פרויקט של מיפתח", w: "מועצה אזורית גליל עליון" }, en: { n: "Yir'on", d: "A MIFTAH project", w: "Upper Galilee Regional Council" } },
     { id: "s18", g: "il", site: true, sub: true, lat: 33.196, lon: 35.545, prec: "exact", he: { n: "מנרה", d: "פרויקט של מיפתח", w: "מועצה אזורית גליל עליון" }, en: { n: "Manara", d: "A MIFTAH project", w: "Upper Galilee Regional Council" } },
     { id: "s19", g: "il", site: true, sub: true, lat: 33.039, lon: 35.468, prec: "exact", he: { n: "כרם בן זמרה", d: "פרויקט של מיפתח", w: "מועצה אזורית מרום הגליל" }, en: { n: "Kerem Ben Zimra", d: "A MIFTAH project", w: "Merom HaGalil Regional Council" } },
     { id: "s20", g: "il", site: true, sub: true, lat: 33.081, lon: 35.518, prec: "exact", he: { n: "דישון", d: "פרויקט של מיפתח", w: "מועצה אזורית מבואות החרמון" }, en: { n: "Dishon", d: "A MIFTAH project", w: "Mevo'ot HaHermon Regional Council" } },
@@ -428,10 +428,12 @@
     c.innerHTML = '<span class="k">' + t.k + "</span><h3>" + esc(p[L].n) + "</h3><p>" + esc(p[L].d) + (p[L].w ? ". " + esc(p[L].w) : "") + ".</p><dl>" + rows + "</dl>" + fly;
     var fb = document.getElementById("flyb"); if (fb) fb.addEventListener("click", openFly);
   }
+  function country() { var nar = camera.aspect < .85; lookAt(nar ? 31.35 : 31.76, camera.aspect < 1 ? 35.1 : 34.47, nar ? 1.17 : 1.147); }
   function choose(id) {
     sel = id;
     var p = P.filter(function (z) { return z.id === id; })[0];
     if (p.site) lookAt(p.lat, p.lon, 1 + .1 / Math.max(.62, Math.min(1, camera.aspect)));
+    else if (p.id === "il") country();
     else if (p.g === "il") lookAt(32.98, 35.43, 1 + .062 / Math.max(.62, Math.min(1, camera.aspect)));
     else lookAt(p.lat, p.lon, null);
     document.querySelectorAll(".item").forEach(function (bt) { bt.setAttribute("aria-pressed", bt.dataset.id === id ? "true" : "false"); });
@@ -462,6 +464,7 @@
   if (location.hash === "#compact") document.getElementById("stage").classList.add("compact");
   setLang(L);
   sel = "il"; card(); lookAt(30, 25, null); tgt = null; yaw = -25 * Math.PI / 180; pitch = 26 * Math.PI / 180;
+  if (reduce) { country(); yaw = tgt.yaw; pitch = tgt.pitch; dist = distT; tgt = null; } else setTimeout(function () { if (!drag && sel === "il" && !zoomed) country(); }, 900);
   requestAnimationFrame(frame);
 })();
 
