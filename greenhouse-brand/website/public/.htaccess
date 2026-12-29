@@ -111,6 +111,9 @@ ErrorDocument 404 /404.html
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif|mp4|webm)$">
+    Header set X-Robots-Tag "noindex, noimageindex"
+  </FilesMatch>
 </IfModule>
 # Turn on once HTTPS works on www.miftah.co.il (release checklist). HSTS only after the redirect is confirmed.
 # RewriteEngine On
