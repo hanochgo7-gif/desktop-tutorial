@@ -666,3 +666,12 @@
   window.addEventListener("pageshow", function (e) { if (e.persisted) again(); });
   if (want) { listen(true); play(true); }
 })();
+/* Pictures are not offered for saving: no right-click menu and no dragging on photos and films (Hanoch, 29 Dec 2026).
+   A deterrent only: whatever a browser shows can still be captured. */
+(function () {
+  "use strict";
+  function pic(e) { return e.target && e.target.closest && e.target.closest("img, picture, video"); }
+  ["contextmenu", "dragstart"].forEach(function (n) {
+    document.addEventListener(n, function (e) { if (pic(e)) e.preventDefault(); });
+  });
+})();

@@ -238,7 +238,7 @@ def head(slug, L, crumbs=None, noindex=False, r=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-{'<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'}
+{'<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, noimageindex, max-image-preview:none">'}
 {f'<meta name="google-site-verification" content="{esc(GOOGLE_VERIFY)}">' if GOOGLE_VERIFY and slug == "index" else ""}
 {links}
 <meta name="theme-color" content="#0E4239">
@@ -1058,14 +1058,6 @@ RENDER = {"index": p_index, "banana-net-houses": lambda L: p_crop("banana-net-ho
           "privacy": lambda L: p_prose("privacy", L, C.PRIVACY), "accessibility": lambda L: p_prose("accessibility", L, C.A11Y)}
 
 
-SITEMAP_IMAGES = {  # the real photos on each page (and the 3D still), largest size
-    "index": ["hero-1600.jpg", "p-site-1600.jpg", "p-marking-1600.jpg", "p-poles-1600.jpg", "p-closed-1600.jpg"],
-    "net-houses": ["forest-1600.jpg", "p-poles-1600.jpg"], "turnkey-farms": ["valley-1600.jpg"],
-    "banana-net-houses": ["valley-1600.jpg"], "orchard-hail-nets": ["forest-1600.jpg"],
-    "projects": ["p-closed-1600.jpg", "p-site-1600.jpg"], "about": ["p-marking-1600.jpg"], "how-we-build": ["use-in-summer-1600.jpg"],
-}
-
-
 def globe_page():
     """Copies the 3D globe (greenhouse-brand/globe) into public/globe/: self-hosted three.js and fonts,
     the inline script moved to globe.js (the CSP allows no inline script), and ?lang=en|he for the embed."""
@@ -1354,9 +1346,8 @@ def main():
             continue
         for L in LANGS:
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{url(slug, a, True)}"/>' for a in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{url(slug, "en", True)}"/>'
-            imgs = "".join(f"<image:image><image:loc>{DOMAIN}/assets/img/{n}</image:loc></image:image>" for n in SITEMAP_IMAGES.get(slug, []))
-            urls.append(f"<url><loc>{url(slug, L, True)}</loc><lastmod>{lastmod[f'{L}/{slug}']}</lastmod>{alts}{imgs}</url>")
-    write(PUB / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
+            urls.append(f"<url><loc>{url(slug, L, True)}</loc><lastmod>{lastmod[f'{L}/{slug}']}</lastmod>{alts}</url>")
+    write(PUB / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
     write(PUB / "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /text-review/\nDisallow: /site-editor/\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     write(PUB / "site.webmanifest", json.dumps({"name": "MIFTAH Projects", "short_name": "MIFTAH", "start_url": "/", "display": "browser", "background_color": "#F2F5F3", "theme_color": "#0E4239",
                                                "icons": [{"src": "/assets/favicon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/favicon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
@@ -1371,7 +1362,8 @@ def main():
           "  ExpiresByType font/woff2 \"access plus 1 year\"\n  ExpiresByType image/avif \"access plus 1 month\"\n  ExpiresByType image/webp \"access plus 1 month\"\n  ExpiresByType image/jpeg \"access plus 1 month\"\n  ExpiresByType video/mp4 \"access plus 1 month\"\n  ExpiresByType video/webm \"access plus 1 month\"\n</IfModule>\n"
           "<IfModule mod_deflate.c>\n  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml application/manifest+json text/plain\n</IfModule>\n"
           "<IfModule mod_headers.c>\n  Header always set X-Content-Type-Options \"nosniff\"\n  Header always set Referrer-Policy \"strict-origin-when-cross-origin\"\n"
-          "  Header always set Content-Security-Policy \"" + csp + "\"\n  Header always set Permissions-Policy \"" + perms + "\"\n  Header always set Cross-Origin-Opener-Policy \"same-origin\"\n</IfModule>\n"
+          "  Header always set Content-Security-Policy \"" + csp + "\"\n  Header always set Permissions-Policy \"" + perms + "\"\n  Header always set Cross-Origin-Opener-Policy \"same-origin\"\n"
+          "  <FilesMatch \"\\.(jpe?g|png|webp|avif|gif|mp4|webm)$\">\n    Header set X-Robots-Tag \"noindex, noimageindex\"\n  </FilesMatch>\n</IfModule>\n"
           "# Turn on once HTTPS works on www.miftah.co.il (release checklist). HSTS only after the redirect is confirmed.\n"
           "# RewriteEngine On\n# RewriteCond %{HTTPS} off [OR]\n# RewriteCond %{HTTP_HOST} !^www\\. [NC]\n# RewriteRule ^ https://www.miftah.co.il%{REQUEST_URI} [L,R=301]\n"
           "# Header always set Strict-Transport-Security \"max-age=31536000\"\n")
@@ -1396,6 +1388,12 @@ def main():
             {"source": "/(.*)", "has": [{"type": "query", "key": "mfe"}], "headers": [{"key": "Content-Security-Policy", "value": csp.replace("; frame-ancestors 'self'", "")}]},
             {"source": "/assets/(site.css|site.js|use.js|vendor/.*|fonts/.*)", "headers": long_cache},
             {"source": "/assets/(img|video|audio)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
+            # pictures and films stay out of image search, and other sites cannot show them from here (Hanoch, 29 Dec 2026).
+            # Not in robots.txt: a search engine has to fetch the file to see the noindex. The share picture (og-) may be shown elsewhere.
+            {"source": "/assets/(img|video)/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, noimageindex"}]},
+            {"source": "/assets/img/((?!og-).*)", "headers": [{"key": "Cross-Origin-Resource-Policy", "value": "same-origin"}]},
+            {"source": "/assets/video/(.*)", "headers": [{"key": "Cross-Origin-Resource-Policy", "value": "same-origin"}]},
+            {"source": "/globe/(.*).(jpg|png|webp|mp4)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, noimageindex"}]},
             {"source": "/globe/globe.js", "headers": long_cache},  # versioned with ?v= like the other scripts
             {"source": "/text-review/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}, {"key": "Cache-Control", "value": "no-cache"}]},  # the owners' copy-review page
             {"source": "/site-editor/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}, {"key": "Cache-Control", "value": "no-cache"}]},  # the owners' live editor

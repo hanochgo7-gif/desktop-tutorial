@@ -870,6 +870,42 @@
    ]
   },
   {
+   "source": "/assets/(img|video)/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, noimageindex"
+    }
+   ]
+  },
+  {
+   "source": "/assets/img/((?!og-).*)",
+   "headers": [
+    {
+     "key": "Cross-Origin-Resource-Policy",
+     "value": "same-origin"
+    }
+   ]
+  },
+  {
+   "source": "/assets/video/(.*)",
+   "headers": [
+    {
+     "key": "Cross-Origin-Resource-Policy",
+     "value": "same-origin"
+    }
+   ]
+  },
+  {
+   "source": "/globe/(.*).(jpg|png|webp|mp4)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, noimageindex"
+    }
+   ]
+  },
+  {
    "source": "/globe/globe.js",
    "headers": [
     {
